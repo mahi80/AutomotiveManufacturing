@@ -6,7 +6,7 @@ author: "[Company Name] · Version 1.0 · November 2026 · Confidential, for inv
 
 # 1. The opportunity in one paragraph
 
-Frontier AI labs are moving from buying labelled data to buying **practice environments** (reinforcement learning environments) where models learn to do real professional work. Labs are already signing seven-figure RL-environment contracts, and complex RL tasks can cost up to $20,000 each. Most of that spend so far goes to coding and finance. **Manufacturing and regulated industries are under-served**, even though they are a huge share of the economy. The know-how sits in companies' closed records, not on the internet. We will license those records, turn them into expert-verified datasets and simulations, and sell them to the labs.
+Frontier AI labs are moving from buying labelled data to buying **practice environments** (reinforcement learning environments) where models learn to do real professional work. Labs are already signing seven-figure RL-environment contracts, and RL tasks mostly cost $200–$2,000 each, with rare, very complex ones up to $20,000. Most of that spend so far goes to coding and finance. **Manufacturing and regulated industries are under-served**, even though they are a huge share of the economy. The know-how sits in companies' closed records, not on the internet. We will license those records, turn them into expert-verified datasets and simulations, and sell them to the labs.
 
 # 2. What we do
 

@@ -48,6 +48,16 @@ All inputs are assumptions. The Phase 0 pilot is designed to measure the two num
 | EBITDA Y2 | –1.62 | 3.22 | 19.9 |
 | EBITDA Y3 | 2.10 | 27.0 | 107.4 |
 
+**Sensitivity (Base case, Year 3).** The two assumptions that matter most are how many labs license each task and the price per licence:
+
+| Labs per task | Price $500 | Price $1,000 |
+|---|---|---|
+| 1.0 (each task sold once) | Revenue $12M; EBITDA –$9M | Revenue $22M; EBITDA $0M |
+| 1.5 | Revenue $17M; EBITDA –$4.5M | Revenue $32M; EBITDA $9M |
+| 2.5 (Base) | Revenue $27M; EBITDA $4.5M | Revenue $52M; EBITDA $27M |
+
+If a lab insists on exclusivity, each task is sold only once. In that case the price must carry the exclusivity premium (reported at 4–5x), not the standard price. Pricing exclusivity correctly is what protects the model.
+
 For comparison, Mercor went from about $1M of annualised revenue at the end of 2023 to about $35M at the end of 2024 and about $760M at the end of 2025. Our Base case is well below that path. Our Aggressive case assumes we win several labs early and turn records into tasks at scale.
 
 ## 1.3 What drives scalability

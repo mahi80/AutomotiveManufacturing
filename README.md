@@ -36,6 +36,9 @@ Licensing anonymised, real-world manufacturing workflows from manufacturers and 
 |---|---|
 | [docs/STRATEGY.md](docs/STRATEGY.md) | Positioning vs Scale AI / Mercor, go-to-market plan, growth and scaling model, risks |
 | [docs/Strategy_Memo.docx](docs/Strategy_Memo.docx) | Word version for investors |
+| [docs/INVESTOR_NOTE.md](docs/INVESTOR_NOTE.md) | Answers to investor questions: growth numbers, segment focus, team, US entity and alternatives |
+| [docs/Investor_Note.docx](docs/Investor_Note.docx) | Word version of the investor note |
+| [docs/growth_model.py](docs/growth_model.py) | Illustrative 3-scenario growth model (edit assumptions and re-run) |
 
 ## Programme map
 

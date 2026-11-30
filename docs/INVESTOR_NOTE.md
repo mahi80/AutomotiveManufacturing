@@ -142,16 +142,7 @@ Most of the team and the expert network sit in India, while customers pay in US 
 
 **Bottom line:** a US parent is the best fit, because our customers are US labs. Singapore is the strongest alternative if Asian funds (including US funds' Singapore and Hong Kong offices) lead. **Let the lead investor's requirement decide**, and avoid moving twice.
 
-# 6. Open points to settle early
-
-| Topic | Action |
-|---|---|
-| Founder commitment | Agree the timeline for full-time commitment and a clean separation of IP from current employment |
-| Lead investor profile | Decide whether to target US, Singapore or Indian lead investors first. This decides the structure |
-| Pilot budget | Fund Phase 0 (simulated plant, 200 tasks, 3 partner pilots, 1 lab pilot) |
-| Advisors | Recruit a lab-side advisor and a cross-border legal/tax adviser |
-
-# 7. Next steps (next 30 days)
+# 6. Next steps (next 30 days)
 
 1. Agree segment focus (automotive and component quality first) and the seed budget range
 2. Shortlist and approach candidates for Head of Lab Partnerships and Head of Manufacturing Partnerships

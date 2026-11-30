@@ -2,6 +2,34 @@
 
 Licensing anonymised, real-world manufacturing workflows from manufacturers and suppliers. The records are turned into expert-verified training tasks and simulated environments for AI labs.
 
+## Why we are doing this
+
+**Mission:** make AI models capable of performing complex professional work reliably.
+
+**What we do:** we are an AI company that acquires commercial rights to real-world professional workflows, converts them into **professionally verified training datasets and interactive simulations**, and licenses these products to leading AI laboratories.
+
+**The problem:** frontier models are strong at general knowledge and coding but unreliable at long, multi-step professional work. Examples are running an 8D investigation, approving a PPAP, closing a pharma deviation or assessing an engineering change. The know-how for this work sits in companies' closed records and in experienced people's heads, not on the public internet. Labs need licensed, expert-verified examples and environments in which to practise it.
+
+**Our approach**
+
+| Step | What we do |
+|---|---|
+| 1. Acquire rights | License anonymised records of completed work from manufacturers and suppliers, with revenue share and free AI tools in return |
+| 2. Convert | Turn records into graded tasks, expert-verified answers and rubrics, and interactive simulations (a virtual plant, lab or quality office) |
+| 3. Verify | Have every task built, solved and graded by domain professionals (quality heads, Six Sigma Black Belts, QA/QC managers) |
+| 4. License | Supply datasets and environments to AI labs for training, fine-tuning, reinforcement learning and evaluation |
+
+**Initial target customers:** OpenAI, Anthropic, Google DeepMind, Meta, xAI, Mistral AI
+
+**Who uses the product inside those labs:** model training, fine-tuning, reinforcement learning and evaluation teams
+
+**Why manufacturing first**
+
+- Labs already have far more coding and finance training data than manufacturing data. Finance environments already have specialist suppliers.
+- Manufacturing work is governed by standards (IATF 16949, AIAG core tools, Schedule M, ICH, AS9100). That means records have a known structure and answers can be graded.
+- India has dense MSME clusters with years of quality records and a strong reason to digitise them (BIS Quality Control Orders, revised Schedule M, ZED certification).
+- The same approach extends later to other professional domains, such as finance, insurance and legal operations.
+
 ## Programme map
 
 | Group | Verticals | Status |

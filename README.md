@@ -30,6 +30,13 @@ Licensing anonymised, real-world manufacturing workflows from manufacturers and 
 - India has dense MSME clusters with years of quality records and a strong reason to digitise them (BIS Quality Control Orders, revised Schedule M, ZED certification).
 - The same approach extends later to other professional domains, such as finance, insurance and legal operations.
 
+## Investor and strategy documents
+
+| Document | Purpose |
+|---|---|
+| [docs/STRATEGY.md](docs/STRATEGY.md) | Positioning vs Scale AI / Mercor, go-to-market plan, growth and scaling model, risks |
+| [docs/Strategy_Memo.docx](docs/Strategy_Memo.docx) | Word version for investors |
+
 ## Programme map
 
 | Group | Verticals | Status |

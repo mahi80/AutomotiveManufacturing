@@ -20,12 +20,15 @@ Licensing anonymised, real-world manufacturing workflows from manufacturers and 
 
 **Partners:** OEMs, Tier-1, Tier-2/3 suppliers (MSMEs), tool rooms, engineering services firms, retired experts
 
-**Key workflows:** NCR, 8D, CAPA, PFMEA and control plans, inspection and SPC, engineering change, maintenance, production planning, PPAP
+**Frameworks:** IATF 16949:2016 (replaced ISO/TS 16949), the AIAG core tools (APQP, control plan, PPAP, FMEA, MSA, SPC), the AIAG & VDA FMEA handbook (DFMEA, PFMEA, FMEA-MSR, Action Priority), VDA 6.3 / 6.5 / VDA 2, AIAG CQI special-process and shop-floor guidelines, ISO 26262 / ASPICE / ISO/SAE 21434 for E/E, and CMVR / AIS / BIS / ZED for India
+
+**Key records:** 8D, CAPA, NCR, DFMEA, system FMEA, PFMEA, special characteristics, DVP&R, control plans, PPAP / PPF, MSA, SPC, layered process audits, VDA 6.3 audits, CQI self-assessments, ECN, warranty and field returns, sub-tier supplier records
 
 | Document | Purpose |
 |---|---|
 | [docs/SCOPE.md](docs/SCOPE.md) | What we ask from automotive manufacturers and suppliers, how they benefit, governance, phases |
 | [docs/Scope_Document.docx](docs/Scope_Document.docx) | Word version for sharing with vendors |
+| [research/automotive.md](research/automotive.md) | Framework map and full record catalogue by lifecycle stage, with sources |
 
 ### Other discrete assembly verticals (planned)
 
@@ -45,20 +48,20 @@ Licensing anonymised, real-world manufacturing workflows from manufacturers and 
 
 ## B. Components & sub-processes
 
-Often MSMEs. The fastest partners to sign up, with high volumes of quality and process records.
+Often MSMEs. The fastest partners to sign up, with high volumes of quality and process records. All of these also work under IATF 16949 and the AIAG core tools. Full detail and sources are in [research/components.md](research/components.md).
 
-| Vertical | Key workflows | Typical defects / problems | India clusters |
-|---|---|---|---|
-| **Fasteners** | Cold heading and thread rolling set-up, heat treatment records, coating, PPAP, lot traceability | Head cracks, thread defects, hydrogen embrittlement, torque–tension failures | Ludhiana, Jalandhar, Chennai, Pune |
-| **Castings** | Methoding and gating design, melt and sand control, X-ray / NDT records, fettling | Porosity, shrinkage, sand inclusions, cold shuts | Rajkot, Kolhapur, Coimbatore, Belagavi |
-| **Forgings** | Die design, billet heating, trimming, heat treatment, ultrasonic testing | Laps, folds, under-fill, die wear | Pune, Ludhiana, Jamshedpur |
-| **Sheet metal & stamping** | Die try-out, press set-up, strip layout, dimensional reports | Splits, wrinkles, springback, burrs | Pune, Chennai, Manesar, Faridabad |
-| **Precision machining** | CNC programming, process sheets, tool life, CMM reports | Dimensional drift, chatter, surface finish | Pune, Coimbatore, Bengaluru, Rajkot |
-| **Plastics & injection moulding** | Mould trials, process window set-up, colour matching | Short shots, sink marks, flash, warpage | Daman, Delhi NCR, Chennai, Pune |
-| **Rubber & polymers** | Compound formulation records, curing, extrusion and moulding | Under-cure, blisters, dimensional variation | Kottayam, Kolkata, Chennai |
-| **Bearings & gears** | Grinding, heat treatment, noise and vibration testing | Pitting, noise, runout | Vadodara, Rajkot, Pune |
-| **Springs & wire products** | Coiling set-up, stress relieving, load testing | Load out of spec, fatigue failures | Pune, Ludhiana, Chennai |
-| **Heat treatment & surface finishing** | Furnace cycles, case-depth testing, plating and coating records | Distortion, soft spots, coating adhesion | Pune, Ludhiana, Chennai |
+| Vertical | Special-process assessment | Key standards / regulation | Typical defects / problems | India clusters |
+|---|---|---|---|---|
+| **Fasteners** | CQI-9, CQI-11, CQI-12 | ISO 898-1/-2, ISO 4042, ISO 16426, ISO 3269; **BIS Quality Control Order** (IS 1363 / 1364) | Head cracks, thread defects, hydrogen embrittlement, decarb, torque–tension failures | Ludhiana, Jalandhar, Chennai, Pune |
+| **Castings** | CQI-27 | Casting simulation, radiography (e.g. ASTM E505) | Gas/shrinkage porosity, inclusions, cold shuts, hot tears, core shift | Rajkot, Kolhapur, Coimbatore, Belagavi |
+| **Forgings** | CQI-9 (heat treat) | UT / MPI testing, forging simulation | Laps, folds, under-fill, cracks, die wear, grain flow | Pune, Ludhiana, Jamshedpur |
+| **Sheet metal & stamping** | CQI-15 (welded assemblies), CQI-12 | Forming simulation, die buy-off, run-at-rate | Splits, wrinkles, springback, thinning, burrs | Pune, Chennai, Manesar, Faridabad |
+| **Precision machining** | – | GD&T, CMM, SPC | Dimensional drift, chatter, surface finish, burrs | Pune, Coimbatore, Bengaluru, Rajkot |
+| **Plastics & injection moulding** | CQI-23 | Scientific moulding (6-study mould qualification), DOE | Short shots, flash, sink, warpage, burn marks, weld lines | Daman, Delhi NCR, Chennai, Pune |
+| **Rubber & polymers** | CQI-30 | Compound testing (rheometer), cure control | Bubbles, scorch, under-cure, shrinkage, bond failure | Kottayam, Kolkata, Chennai |
+| **Bearings & gears** | CQI-9 | ISO 1328-1, AGMA 2015-1 (gears); ISO 281, ISO 492 (bearings) | Pitting, spalling, noise, runout, grinding burn | Vadodara, Rajkot, Pune |
+| **Springs & wire products** | CQI-9, CQI-12 | EN 13906, shot-peening (Almen) control | Load out of spec, fatigue, relaxation | Pune, Ludhiana, Chennai |
+| **Heat treat, finishing, welding & brazing** | CQI-9, CQI-11, CQI-12, CQI-15, CQI-29 | Pyrometry (TUS / SAT), AMS 2750 (aerospace) | Distortion, soft spots, case depth, coating adhesion, weld porosity | Pune, Ludhiana, Chennai |
 
 ---
 
@@ -102,10 +105,19 @@ Often MSMEs. The fastest partners to sign up, with high volumes of quality and p
 
 ---
 
+## Research status
+
+| Group | Research depth |
+|---|---|
+| A. Automotive | **Done** – [research/automotive.md](research/automotive.md) |
+| B. Components & sub-processes | **Done** – [research/components.md](research/components.md) |
+| A (other), C, D, E | Overview only – detailed research pending |
+
 ## Repository layout (proposed)
 
 ```
 docs/                  Automotive scope document (current)
+research/              Standards and record-type research per group
 manufacturing/
   automotive/          to move docs/ here
   fasteners/

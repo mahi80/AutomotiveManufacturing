@@ -16,7 +16,7 @@ Raw data never leaves the partner's premises. Only cleaned, anonymised task reco
 
 | # | Objective | Measure of success |
 |---|---|---|
-| O1 | Build a licensed, high-quality corpus of real automotive manufacturing workflows | 5,000+ verified task records across 6 domains in year 1 |
+| O1 | Build a licensed, high-quality corpus of real automotive manufacturing workflows | [Target] verified task records across the 11 domains in year 1 |
 | O2 | Turn those records into graded training tasks and simulated environments for AI labs | Every task has an expert-verified answer and grading rubric |
 | O3 | Create clear, measurable value for every partner | Each partner receives a working AI tool and a revenue statement within 6 months |
 | O4 | Do all of this without exposing partner, customer or employee confidential data | Zero re-identification incidents; partner sign-off on 100% of transferred batches |
@@ -26,7 +26,8 @@ Raw data never leaves the partner's premises. Only cleaned, anonymised task reco
 ## 3.1 In scope
 
 - Records of **completed, closed** manufacturing engineering and operations work (typically the last 2–5 years)
-- Six workflow domains: quality, process engineering, inspection, engineering change, maintenance, production and supplier quality (section 5)
+- Eleven workflow domains across the automotive lifecycle: problem solving, process and design risk, launch and approval, measurement, audits, engineering change, maintenance, warranty, supply chain, and E/E and software (section 5)
+- Records generated under IATF 16949, the AIAG core tools (APQP, PPAP, FMEA, MSA, SPC, control plan), the AIAG & VDA FMEA handbook, VDA 6.3/6.5, and AIAG CQI special-process assessments
 - On-site anonymisation and partner review before any transfer
 - Paid interviews and re-enactment sessions with partner engineers (optional, compensated)
 - A free AI tool for each partner, built on its own data, for internal use
@@ -56,14 +57,23 @@ Raw data never leaves the partner's premises. Only cleaned, anonymised task reco
 
 ## 5.1 Record types by domain
 
-| Domain | Records / artifacts | Indicative volume per partner | AI training use | Priority |
-|---|---|---|---|---|
-| **Quality problem solving** | NCRs, 8D reports, CAPA records, customer complaints with closure evidence, why-why and fishbone analyses | 100+ closed cases | Root-cause reasoning, containment and corrective-action planning | P1 |
-| **Process engineering** | PFMEA, control plans, process flow diagrams, work instructions with revision history | 20+ part families | Writing and updating FMEAs; linking failure modes to controls | P1 |
-| **Inspection and SPC** | SPC data, CMM reports, gauge R&R studies, out-of-tolerance investigations | 6–12 months per line | Reading capability data; spotting drift and special causes | P2 |
-| **Engineering change** | ECR/ECN records, BOM before/after, drawing revision notes, approval and validation trail | 50+ changes | Change impact analysis; updating BOM and process documents | P2 |
-| **Maintenance** | Breakdown logs, RCA sheets, PM schedules, MTBF/MTTR records, spare-part decisions | 12+ months | Fault diagnosis; maintenance planning | P2 |
-| **Production and supplier quality** | Schedules with constraints, changeover and expedite decisions, PPAP packages, incoming inspection, sub-supplier corrective actions | 3–6 months / 10+ PPAPs | Planning under constraints; supplier qualification | P3 |
+Records are grouped by the stage of the automotive product lifecycle (APQP), so that each one can become a realistic multi-step task. For example: DFMEA → special characteristics → PFMEA → control plan → PPAP.
+
+| Domain | Records / artifacts | Framework | Indicative volume per partner | AI training use | Prio. |
+|-----------|---------------------|----------|--------|-----------|-----|
+| **Problem solving** | 8D reports, CAPA records, NCRs and deviation/concession requests, customer complaints with closure evidence, 5-Why / fishbone / is-is-not analyses | IATF 16949 §10.2, CQI-20 | 100+ closed cases | Root-cause reasoning, containment, corrective-action planning, effectiveness checks | P1 |
+| **Process risk and control** | PFMEA, control plans (prototype, pre-launch, production), process flow diagrams, work instructions, error-proofing records | AIAG-VDA FMEA, Control Plan, IATF 16949 §10.2.4 | 20+ part families | Writing and linking PFMEA to controls; rating S/O/D and Action Priority | P1 |
+| **Design risk** *(design-responsible suppliers only)* | DFMEA, system FMEA, FMEA-MSR, special characteristics (CC/SC) lists, DVP&R, design reviews | AIAG-VDA FMEA, APQP, IATF 16949 §4.4.1.2 | 10+ products | Design risk analysis; flowing special characteristics from design to process | P1 |
+| **Launch and approval** | APQP gateway records, feasibility commitments, PPAP packages (18 elements) or VDA 2/PPF, run-at-rate, Maturity Level Assurance reports | APQP, PPAP, VDA 2, VDA MLA | 10+ launches | Reviewing PPAPs for completeness; launch-readiness decisions | P2 |
+| **Measurement and process control** | MSA studies (gauge R&R, bias, linearity, attribute agreement), SPC charts, capability (Cpk/Ppk) studies, CMM reports | AIAG MSA, AIAG & VDA SPC | 6–12 months per line | Judging gauge acceptability; spotting drift and special causes | P2 |
+| **Audits** | Layered process audits, VDA 6.3 process audits, VDA 6.5 product audits, internal IATF audits, CQI special-process self-assessments (CQI-9 heat treat, CQI-11 plating, CQI-12 coating, CQI-15 welding, CQI-23 molding, CQI-27 casting, CQI-30 rubber) | CQI-8, VDA 6.3/6.5, CQI-9 to CQI-30 | Last 2–3 years | Scoring audits; writing action plans; finding gaps | P2 |
+| **Engineering change** | ECR/ECN records, BOM before/after, drawing revision notes, re-validation and re-PPAP trail | IATF 16949, PPAP | 50+ changes | Change impact analysis; re-approval decisions | P2 |
+| **Maintenance** | Breakdown logs, RCA sheets, PM / TPM schedules, MTBF/MTTR records, spare-part decisions | IATF 16949 §8.5.1.5 | 12+ months | Fault diagnosis; maintenance planning | P2 |
+| **Warranty and field returns** | Warranty claims and trends, returned-part analysis, no-trouble-found (NTF) decisions | IATF 16949 §10.2.5–10.2.6, CQI-14 | 12+ months | Warranty root cause; NTF decisions | P3 |
+| **Supply chain** | Sub-tier supplier assessments, incoming inspection, pass-through characteristics, escalations, production schedules with constraints | CQI-19 | 3–6 months | Supplier risk assessment; planning under constraints | P3 |
+| **E/E and software** *(electronics/EV suppliers only)* | Hazard analyses (HARA), safety concepts, requirement traceability, ASPICE work products, cyber threat analyses (TARA) | ISO 26262, Automotive SPICE, ISO/SAE 21434 | Per project | Safety and cyber risk analysis; traceability checks | P3 |
+
+A full catalogue of record types by lifecycle stage, and process-specific records for component suppliers (fasteners, castings, forgings, moulding, rubber, heat treat and others), is available on request.
 
 ## 5.2 What makes a record valuable
 
@@ -102,7 +112,8 @@ Partners can choose one model or combine them.
 | **Free AI tool** | An 8D / CAPA copilot (or maintenance diagnosis assistant) set up on their own data, for internal use | Within 6–8 weeks of signing |
 | **Process health review** | Gap analysis of PFMEAs and control plans against what their quality records actually show | With the first data batch |
 | **Cleaner documentation** | Digitised, structured, searchable versions of their own historical records, returned to them | Ongoing |
-| **Audit readiness** | Better-organised evidence for IATF 16949 and customer audits | Ongoing |
+| **Audit readiness** | Better-organised evidence for IATF 16949, VDA 6.3, CQI self-assessments and customer audits | Ongoing |
+| **MSME certification support** | Structured records that help with MSME ZED certification (Bronze / Silver / Gold) and BIS conformity where a Quality Control Order applies | Ongoing |
 | **Early access** | First use of AI models and tools trained on the combined multi-partner data | Year 1–2 |
 | **Paid expert work** | Income for engineers who take part in interviews, re-enactment and grading | Ongoing |
 | **Recognition (optional)** | Named as a founding manufacturing data partner, only with written consent | On request |
@@ -219,16 +230,19 @@ These are the intended benefits. Each partner's actual results will be measured 
 
 1. Which QMS, ERP, MES, PLM and CMMS systems do you use? Are records digital, paper, or both?
 2. How many 8D / CAPA cases do you close each year? How far back do records go?
-3. Are PFMEAs and control plans version-controlled, with revision history available?
-4. Which vehicle segments do you supply (passenger car, two-wheeler, commercial vehicle, EV, off-highway)?
-5. Do any customer contracts restrict sharing quality records, even anonymised? Which ones?
-6. Who owns the drawings for the parts you make: you or the OEM?
-7. Do you record root-cause reasoning (why-why, fishbone, data analysis), or only the final action?
-8. Do you track whether corrective actions worked (repeat failures, PPM trend)?
-9. How are maintenance breakdowns and their root causes logged?
-10. Who approves this internally: MD, Plant Head, Quality Head, Legal?
-11. Which quality or engineering problem would you most like an AI tool to help with?
-12. Which engagement model interests you: A (revenue share), B (tools), C (re-enactment), D (co-development)?
+3. Are PFMEAs and control plans version-controlled, with revision history available? Have you moved to the AIAG & VDA FMEA handbook (Action Priority) or do you still use RPN?
+4. Are you design-responsible for any products (DFMEA, DVP&R), or build-to-print only?
+5. Which special processes do you run or buy in (heat treat, plating, coating, welding, molding, casting, rubber)? Do you carry out annual CQI self-assessments?
+6. Which customers audit you, and how (VDA 6.3, layered process audits, customer-specific audits)?
+7. Which vehicle segments do you supply (passenger car, two-wheeler, commercial vehicle, EV, off-highway)?
+8. Do any customer contracts restrict sharing quality records, even anonymised? Which ones?
+9. Who owns the drawings for the parts you make: you or the OEM?
+10. Do you record root-cause reasoning (why-why, fishbone, data analysis), or only the final action?
+11. Do you track whether corrective actions worked (repeat failures, PPM trend)?
+12. How are maintenance breakdowns and their root causes logged?
+13. Who approves this internally: MD, Plant Head, Quality Head, Legal?
+14. Which quality or engineering problem would you most like an AI tool to help with?
+15. Which engagement model interests you: A (revenue share), B (tools), C (re-enactment), D (co-development)?
 
 # Appendix B: Data readiness checklist
 
@@ -238,6 +252,11 @@ These are the intended benefits. Each partner's actual results will be measured 
 | Records include root-cause analysis, not just final action | |
 | Corrective-action effectiveness is tracked | |
 | PFMEA and control plans have revision history | |
+| DFMEA / DVP&R available (design-responsible suppliers) | |
+| PPAP packages retained for active parts | |
+| MSA and SPC records available for special characteristics | |
+| CQI special-process self-assessments done annually | |
+| VDA 6.3 / layered process audit reports available | |
 | ECN records link to BOM and drawing changes | |
 | Maintenance breakdowns logged with cause and fix | |
 | Customer contracts reviewed for data-sharing restrictions | |

@@ -1,42 +1,45 @@
-# Manufacturing Workflow Data Programme
+# Assay – Verified Industrial Know-How, Licensed for AI
 
-Licensing anonymised, real-world manufacturing workflows from manufacturers and suppliers. The records are turned into expert-verified training tasks and simulated environments for AI labs.
+*Assay is a working name, pending trademark and domain checks.*
+
+Assay turns the real work records of manufacturers and regulated operators (quality investigations, corrective actions, audits, deviations and change controls) into expert-verified datasets, simulated work environments and evaluations for AI labs. It then sells AI copilots built on the same knowledge back to the manufacturers who supply the records.
 
 ## Why we are doing this
 
-**Mission:** make AI models capable of performing complex professional work reliably.
+**Mission:** make AI models capable of performing complex professional work reliably, starting with industrial quality and regulated operations.
 
-**What we do:** we are an AI company that acquires commercial rights to real-world professional workflows, converts them into **professionally verified training datasets and interactive simulations**, and licenses these products to leading AI laboratories.
+**The problem:** frontier models are strong at general knowledge and coding but unreliable at long, multi-step professional work. Examples are running an 8D investigation, approving a PPAP, closing a pharma deviation or assessing an engineering change. The know-how for this work sits in companies' closed records and in experienced people's heads, not on the public internet.
 
-**The problem:** frontier models are strong at general knowledge and coding but unreliable at long, multi-step professional work. Examples are running an 8D investigation, approving a PPAP, closing a pharma deviation or assessing an engineering change. The know-how for this work sits in companies' closed records and in experienced people's heads, not on the public internet. Labs need licensed, expert-verified examples and environments in which to practise it.
+**What we are:** a neolab for industrial operations, not just a data vendor. We own a rights-cleared, standards-graded corpus of industrial work, and serve two customer sides from it.
+
+| Side | What they get |
+|---|---|
+| **AI labs** (initial targets: OpenAI, Anthropic, Google DeepMind, Meta, xAI, Mistral AI) | Environments, graded datasets, private evaluations and a public manufacturing benchmark, for training, fine-tuning, reinforcement learning and evaluation teams |
+| **Manufacturers and regulated operators** | Revenue share and compliance support for contributing records; AI copilots for CAPA/8D, audits, deviations and supplier quality |
 
 **Our approach**
 
 | Step | What we do |
 |---|---|
-| 1. Acquire rights | License anonymised records of completed work from manufacturers and suppliers, with revenue share and free AI tools in return |
+| 1. Acquire rights | License anonymised records of completed work from manufacturers and suppliers, with OEM-consent frameworks, revenue share and free tools |
 | 2. Convert | Turn records into graded tasks, expert-verified answers and rubrics, and interactive simulations (a virtual plant, lab or quality office) |
 | 3. Verify | Have every task built, solved and graded by domain professionals (quality heads, Six Sigma Black Belts, QA/QC managers) |
-| 4. License | Supply datasets and environments to AI labs for training, fine-tuning, reinforcement learning and evaluation |
-
-**Initial target customers:** OpenAI, Anthropic, Google DeepMind, Meta, xAI, Mistral AI
-
-**Who uses the product inside those labs:** model training, fine-tuning, reinforcement learning and evaluation teams
+| 4. License and sell | License environments, datasets and evals to labs (moving to multi-quarter retainers); sell copilots to manufacturers by subscription |
 
 **Why manufacturing first**
 
-- Labs already have far more coding and finance training data than manufacturing data. Finance environments already have specialist suppliers.
-- Manufacturing work is governed by standards (IATF 16949, AIAG core tools, Schedule M, ICH, AS9100). That means records have a known structure and answers can be graded.
+- Labs already have far more coding and finance training data than manufacturing data; quality and supplier operations are under-served.
+- Manufacturing work is governed by standards (IATF 16949, AIAG core tools, Schedule M, ICH, AS9100), so records have a known structure and answers can be graded.
 - India has dense MSME clusters with years of quality records and a strong reason to digitise them (BIS Quality Control Orders, revised Schedule M, ZED certification).
-- The same approach extends later to other professional domains, such as finance, insurance and legal operations.
+- The same approach extends to pharma, other regulated industries and compliance and audit operations.
 
 ## Investor documents
 
 | Document | Purpose |
 |---|---|
-| [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md) | One investor brief: market, positioning vs Scale AI / Mercor, segment focus, go-to-market, growth model and numbers, team, company structure, risks |
+| [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md) | Master plan and investor brief: business, products, market, competitors, five growth engines, milestones, 5-year model, what must be true, risks, team, structure, name |
 | [docs/Investor_Brief.docx](docs/Investor_Brief.docx) | Word version for investors |
-| [docs/growth_model.py](docs/growth_model.py) | Illustrative 3-scenario growth model (edit assumptions and re-run) |
+| [docs/growth_model.py](docs/growth_model.py) | 5-year, 3-scenario growth model with lab and copilot revenue, total vs recurring (edit assumptions and re-run) |
 
 ## Programme map
 

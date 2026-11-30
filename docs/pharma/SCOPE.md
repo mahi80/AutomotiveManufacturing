@@ -1,12 +1,12 @@
 ---
 title: "Pharmaceutical Manufacturing Workflow Data Programme"
 subtitle: "Scope Document: what we ask from pharmaceutical manufacturers, and how they benefit"
-author: "[Company Name] · Version 1.0 · November 2026 · Confidential, for discussion"
+author: "Assay (working name) · Version 1.0 · November 2026 · Confidential, for discussion"
 ---
 
 # 1. Executive summary
 
-[Company Name] builds training data and simulated work environments that teach AI models to do real pharmaceutical quality and manufacturing work reliably. Examples are investigating deviations and OOS results, assessing change controls, reviewing batch records and writing CAPAs. We license these products to the AI research labs that build frontier models.
+Assay builds training data and simulated work environments that teach AI models to do real pharmaceutical quality and manufacturing work reliably. Examples are investigating deviations and OOS results, assessing change controls, reviewing batch records and writing CAPAs. We license these products to the AI research labs that build frontier models.
 
 The best source of this know-how is the GMP work pharmaceutical manufacturers have already done. This programme asks a small group of formulation manufacturers, API manufacturers, CDMOs and testing laboratories to **license anonymised records of completed, closed quality work**. In return they get **revenue share, free AI tools built on their own data, GMP and data-integrity review support and early access** to the resulting AI capabilities.
 
@@ -159,7 +159,7 @@ These are the intended benefits. Each partner's actual results will be measured 
 
 # 9. Roles and responsibilities
 
-| Activity | [Company Name] | Partner |
+| Activity | Assay | Partner |
 |---|---|---|
 | NDA and licence agreement | Drafts and negotiates | Reviews and signs |
 | Record discovery | Leads the session and questionnaire | Provides a QA Head / Site Quality contact |
@@ -192,7 +192,7 @@ These are the intended benefits. Each partner's actual results will be measured 
 - Digitised, structured copy of their own closed investigations
 - Quarterly revenue statements
 
-**Produced by [Company Name]** (partner-anonymised)
+**Produced by Assay** (partner-anonymised)
 
 - Graded training tasks and evaluation sets
 - Simulated plant and laboratory environments for AI reinforcement learning

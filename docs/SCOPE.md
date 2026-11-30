@@ -1,12 +1,12 @@
 ---
 title: "Automotive Manufacturing Workflow Data Programme"
 subtitle: "Scope Document: what we ask from automotive manufacturers and suppliers, and how they benefit"
-author: "[Company Name] · Version 1.0 · November 2026 · Confidential, for discussion"
+author: "Assay (working name) · Version 1.0 · November 2026 · Confidential, for discussion"
 ---
 
 # 1. Executive summary
 
-[Company Name] builds training data and simulated work environments that teach AI models to do real manufacturing engineering work reliably. Examples are solving quality problems, maintaining PFMEAs and control plans, handling engineering changes and diagnosing breakdowns. We license these products to the AI research labs that build frontier models.
+Assay builds training data and simulated work environments that teach AI models to do real manufacturing engineering work reliably. Examples are solving quality problems, maintaining PFMEAs and control plans, handling engineering changes and diagnosing breakdowns. We license these products to the AI research labs that build frontier models.
 
 The best source of this know-how is the work automotive manufacturers and suppliers have already done. This programme asks a small group of OEMs, Tier-1, Tier-2/3 suppliers and tool rooms to **license anonymised records of completed work**. In return they get **revenue share, free AI tools built on their own data, process-improvement insight and early access** to the resulting AI capabilities.
 
@@ -156,7 +156,7 @@ These are the intended benefits. Each partner's actual results will be measured 
 
 # 9. Roles and responsibilities
 
-| Activity | [Company Name] | Partner |
+| Activity | Assay | Partner |
 |---|---|---|
 | NDA and licence agreement | Drafts and negotiates | Reviews and signs |
 | Record discovery | Leads the session and questionnaire | Provides a Quality / Plant contact |
@@ -188,7 +188,7 @@ These are the intended benefits. Each partner's actual results will be measured 
 - Digitised, structured copy of their own historical records
 - Quarterly revenue statements
 
-**Produced by [Company Name]** (partner-anonymised)
+**Produced by Assay** (partner-anonymised)
 
 - Graded training tasks and evaluation sets
 - Simulated plant environments for AI reinforcement learning

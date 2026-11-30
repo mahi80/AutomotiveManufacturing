@@ -8,7 +8,7 @@ Licensing anonymised, real-world manufacturing workflows from manufacturers and 
 |---|---|---|
 | **A. Discrete assembly** | Automotive, Two-wheeler & EV, Aerospace, Defence, Rail, Heavy engineering, Machine tools, White goods, Medical devices, Agri & construction equipment | Automotive **active**, rest planned |
 | **B. Components & sub-processes** | Fasteners, Castings, Forgings, Sheet metal & stamping, Precision machining, Plastics & injection moulding, Rubber & polymers, Bearings & gears, Springs & wire products, Heat treatment & surface finishing | Planned |
-| **C. Process industries** | Pharma, Chemicals & specialty chemicals, Steel & metals, Cement, Food & beverage, FMCG, Textiles & apparel, Paints & coatings, Packaging, Paper | Planned |
+| **C. Process industries** | Pharma, Chemicals & specialty chemicals, Steel & metals, Cement, Food & beverage, FMCG, Textiles & apparel, Paints & coatings, Packaging, Paper | Pharma **scope ready**, rest planned |
 | **D. High-tech** | Electronics / EMS, Semiconductors & OSAT, Solar modules, Battery cells & packs | Planned |
 | **E. Cross-cutting** | PLM & engineering change, Quality management (IATF / ISO / GMP), Maintenance & reliability, Supply chain & planning, EHS | Planned |
 
@@ -70,6 +70,19 @@ Often MSMEs. The fastest partners to sign up, with high volumes of quality and p
 ## C. Process industries
 
 Full detail and sources: [research/process-industries.md](research/process-industries.md).
+
+### Manufacturing – Pharma (scope ready)
+
+**Partners:** formulation manufacturers (MSMEs), API manufacturers, CDMOs, contract testing labs, QA consultants and retired professionals
+
+**Key records:** deviations, CAPA, OOS/OOT investigations, change control, batch record review, complaints and recalls, validation, APQR, quality risk assessments, audits
+
+| Document | Purpose |
+|---|---|
+| [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) | What we ask from pharmaceutical manufacturers, how they benefit, GMP-safe governance, phases |
+| [docs/pharma/Pharma_Scope_Document.docx](docs/pharma/Pharma_Scope_Document.docx) | Word version for sharing with pharma partners |
+
+### All process-industry verticals
 
 | Vertical | Key workflows | Standards / watch-outs | India clusters |
 |---|---|---|---|
@@ -154,4 +167,5 @@ After editing a Markdown scope document, regenerate its Word version:
 
 ```bash
 pandoc docs/SCOPE.md -o docs/Scope_Document.docx --reference-doc=docs/reference.docx
+pandoc docs/pharma/SCOPE.md -o docs/pharma/Pharma_Scope_Document.docx --reference-doc=docs/reference.docx
 ```

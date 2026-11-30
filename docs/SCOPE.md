@@ -15,7 +15,7 @@ Raw data never leaves the partner's premises. Only cleaned, anonymised task reco
 # 2. Objectives
 
 | # | Objective | Measure of success |
-|---|---|---|
+|--|--------------------|--------------------|
 | O1 | Build a licensed, high-quality corpus of real automotive manufacturing workflows | [Target] verified task records across the 11 domains in year 1 |
 | O2 | Turn those records into graded training tasks and simulated environments for AI labs | Every task has an expert-verified answer and grading rubric |
 | O3 | Create clear, measurable value for every partner | Each partner receives a working AI tool and a revenue statement within 6 months |

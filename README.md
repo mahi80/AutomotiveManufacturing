@@ -39,7 +39,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 |---|---|
 | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md) | Master plan and investor brief: business, products, market, competitors, five growth engines, milestones, 5-year model, what must be true, risks, team, structure, name |
 | [docs/Investor_Brief.docx](docs/Investor_Brief.docx) | Word version for investors |
-| [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Example partner profiles (Sanofi India, Uno Minda, Krishna Maruti, Maruti Suzuki): what each would supply and get ([Word](docs/Partner_Profiles.docx)) |
+| [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Partner types and value proposition (anonymised): automotive OEMs, Tier-1/2/3 and vendors; pharma companies, API, packaging, CDMO, labs and vendors; what each supplies, gets and why it partners ([Word](docs/Partner_Profiles.docx)) |
 | [docs/growth_model.py](docs/growth_model.py) | 5-year, 3-scenario growth model with lab and copilot revenue, total vs recurring (edit assumptions and re-run) |
 
 ## Programme map

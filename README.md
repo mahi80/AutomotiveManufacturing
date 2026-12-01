@@ -39,7 +39,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 |---|---|
 | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md) | Master plan and investor brief: business, products, market, competitors, five growth engines, milestones, 5-year model, what must be true, risks, team, structure, name |
 | [docs/Investor_Brief.docx](docs/Investor_Brief.docx) | Word version for investors |
-| [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Partner types and value proposition (anonymised): automotive OEMs, Tier-1/2/3 and vendors; pharma companies, API, packaging, CDMO, labs and vendors; what each supplies, gets and why it partners; benefits menu with evidence, founding-partner terms, illustrative value and partner protections ([Word](docs/Partner_Profiles.docx)) |
+| [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Partner types and value proposition (anonymised): the "cost centre to profit centre" offer; automotive OEMs, Tier-1/2/3 and vendors; tractor, construction and heavy-machinery makers, heavy fabrication suppliers and vendors; pharma companies, API, packaging, CDMO, labs and vendors; what each supplies, gets and why it partners; benefits menu with evidence, founding-partner terms, illustrative value and partner protections ([Word](docs/Partner_Profiles.docx)) |
 | [docs/growth_model.py](docs/growth_model.py) | 5-year, 3-scenario growth model with lab and copilot revenue, total vs recurring (edit assumptions and re-run) |
 
 ## Programme map
@@ -84,7 +84,7 @@ Full detail and sources: [research/discrete-assembly.md](research/discrete-assem
 | Machine tools | Assembly and alignment tests, field service diagnosis | ISO 230 | Bengaluru, Coimbatore, Rajkot |
 | White goods | Line quality, field failure and warranty analysis, reliability testing | ISO 9001; BIS appliance QCOs, BEE labelling | Noida, Pune, Sri City |
 | Medical devices | Design history files, risk management files, complaints, CAPA, validation | ISO 13485, ISO 14971, IEC 62304; CDSCO Medical Devices Rules 2017 | Ahmedabad, Vizag (AMTZ), Chennai |
-| Agri & construction equipment | Assembly quality, warranty and field failures, PDI | ISO 9001, CMVR | Pune, Faridabad, Chennai |
+| Agri & construction equipment | Assembly quality, warranty and field failures, PDI, weld and structural investigations | ISO 9001 and maker supplier manuals (IATF 16949 does not apply), ISO 3834 / AWS D14 welding, TREM and CEV emission stages, CMVR | Pune, Faridabad, Chennai |
 
 ---
 
@@ -171,7 +171,7 @@ Full detail and sources: [research/cross-cutting.md](research/cross-cutting.md).
 | Wave | Verticals | Why |
 |---|---|---|
 | **1 – now** | Automotive Tier-2/3, fasteners, castings, heat-treat & finishing job shops | Active scope document; CQI-structured records; dense MSME clusters |
-| **2 – next** | Pharma (formulations, API, CDMOs), electronics / EMS, EV battery packs, food & beverage | Highly structured records (deviations, OOS, IPC defects, AIS-156 tests, HACCP); regulation-driven documentation |
+| **2 – next** | Pharma (formulations, API, CDMOs), electronics / EMS, EV battery packs, food & beverage; tractors, construction equipment and their heavy-fabrication suppliers | Highly structured records (deviations, OOS, IPC defects, AIS-156 tests, HACCP); regulation-driven documentation. Heavy machinery shares suppliers with automotive and adds field-failure and welding records |
 | **3 – later** | Aerospace Tier-2/3, medical devices, rail, heavy engineering, solar, textiles, chemicals | Good records, but fewer partners or more sensitivity |
 | **Horizontal** | PLM / engineering change, maintenance, EHS, quality management | Task sets that draw records from every vertical |
 | **Avoid / limit** | Defence, semiconductors | Classified or export-controlled data; very sensitive IP – expert re-enactment only |

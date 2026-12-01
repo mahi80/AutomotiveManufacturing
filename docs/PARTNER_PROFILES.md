@@ -1,7 +1,7 @@
 ---
 title: "Assay Partner Network: Partner Types and Value Proposition"
 subtitle: "What each type of manufacturer and vendor would supply, what it gets, and why it would partner with us"
-author: "Assay (working name) · Version 3.0 · December 2026 · Confidential, for internal planning"
+author: "Assay (working name) · Version 4.0 · December 2026 · Confidential, for internal planning"
 ---
 
 # What Assay is building, in plain words
@@ -10,13 +10,13 @@ author: "Assay (working name) · Version 3.0 · December 2026 · Confidential, f
 
 ## The problem we are solving
 
-AI models such as ChatGPT, Claude and Gemini are good at writing and coding, but weak at real factory work: finding why a batch of bolts cracked, writing an 8D report, approving a PPAP, or closing a pharma deviation or OOS investigation. They are weak because this know-how is not on the internet. It sits in factories' files and in experienced engineers' heads. AI labs are now paying for real-world expert work to train their models, and manufacturing is almost entirely missing.
+AI models such as ChatGPT, Claude and Gemini are good at writing and coding, but weak at real factory work: finding why a batch of bolts cracked, writing an 8D report, approving a PPAP, working out why an excavator boom cracked in the field, or closing a pharma deviation or OOS investigation. They are weak because this know-how is not on the internet. It sits in factories' files and in experienced engineers' heads. AI labs are now paying for real-world expert work to train their models, and manufacturing is almost entirely missing.
 
 ## What Assay does, in four steps
 
 | Step | What happens | Who is involved |
 |--------|------------------------------|----------|
-| **1. Collect** | Manufacturers and their vendors license us their old, **closed** quality records (8Ds, CAPAs, audits, deviations, OOS investigations). We anonymise them on their site. Nothing confidential leaves | Partner's quality team, Assay engineers |
+| **1. Collect** | Manufacturers and their vendors license us their old, **closed** quality records (8Ds, CAPAs, audits, weld and field-failure investigations, deviations, OOS investigations). We anonymise them on their site. Nothing confidential leaves | Partner's quality team, Assay engineers |
 | **2. Convert** | Each record becomes a **practice exercise**: the problem, the evidence, and the correct answer. Retired quality experts check every answer and write the marking scheme. We also build "virtual factories" where AI practises an investigation step by step | Assay, retired experts |
 | **3. License to AI labs** | AI labs pay to train and test their models on these exercises. The same exercise can be licensed to several labs | AI labs |
 | **4. Give back to factories** | The partner gets a share of the licence revenue, plus AI assistants (copilots) that draft its next 8D, CAPA or deviation report from similar past cases | Partner |
@@ -35,12 +35,19 @@ AI models such as ChatGPT, Claude and Gemini are good at writing and coding, but
 
 *All examples are invented, typical scenarios. No real company is described.*
 
-| | **Automotive: fastener maker (Tier-3)** | **Automotive: chain from vehicle maker to Tier-3** | **Pharma: generic tablet manufacturer** | **Pharma: API supplier** | **Other manufacturing: electronics assembler** |
-|---|---|---|---|---|---|
-| **What they give** | 200 closed crack investigations with test data and process logs | Supplier escalation from the vehicle maker, the Tier-1's 8D and the Tier-3's heat-treatment records for the same defect | 150 closed deviation and OOS investigations (e.g. dissolution failures) with batch records and lab data | Impurity investigations and process-change records | Solder-defect 8Ds with reflow profiles and inspection images |
-| **The exercise** | "Why did these bolts crack, and how do you stop it?" | "Line rejections are rising: trace the cause down the chain and decide who owns the fix" | "Dissolution failed at 6 months. Is it the API, the excipient, the process or the lab? What do you do about released batches?" | "Did the process change cause the rising impurity, and is the change justified?" | "Is the defect from the stencil, the paste, the reflow profile or the board?" |
-| **Who checks the answer** | Retired fastener metallurgist | Former vehicle-maker supplier-quality head | Former QA head of a regulated-market plant | Former API plant QA head | Former electronics process engineer |
-| **What the partner gets** | Revenue share; a free 8D copilot | Supplier-quality copilot; better 8Ds from suppliers | Investigation assistant; inspection readiness; revenue share | Faster customer-audit responses; revenue share | 8D copilot; defect search across past cases |
+| | **Automotive: fastener maker (Tier-3)** | **Automotive: chain from vehicle maker to Tier-3** | **Heavy machinery: fabrication supplier to an excavator maker** |
+|-------|-------------|-------------|-------------|
+| **What they give** | 200 closed crack investigations with test data and process logs | Supplier escalation from the vehicle maker, the Tier-1's 8D and the Tier-3's heat-treatment records for the same defect | 120 closed weld-defect and crack investigations with welding records, test reports and field feedback |
+| **The exercise** | "Why did these bolts crack, and how do you stop it?" | "Line rejections are rising: trace the cause down the chain and decide who owns the fix" | "Booms crack after 2,000 hours. Is it design, welding, material or misuse, and what about machines already working?" |
+| **Who checks the answer** | Retired fastener metallurgist | Former vehicle-maker supplier-quality head | Retired welding and structures engineer |
+| **What the partner gets** | Revenue share; a free 8D copilot | Supplier-quality copilot; better 8Ds from suppliers | Welding-defect assistant; audit readiness; revenue share |
+
+| | **Pharma: generic tablet manufacturer** | **Pharma: API supplier** | **Other manufacturing: electronics assembler** |
+|-------|-------------|-------------|-------------|
+| **What they give** | 150 closed deviation and OOS investigations (e.g. dissolution failures) with batch records and lab data | Impurity investigations and process-change records | Solder-defect 8Ds with reflow profiles and inspection images |
+| **The exercise** | "Dissolution failed at 6 months. Is it the API, the excipient, the process or the lab? What do you do about released batches?" | "Did the process change cause the rising impurity, and is the change justified?" | "Is the defect from the stencil, the paste, the reflow profile or the board?" |
+| **Who checks the answer** | Former QA head of a regulated-market plant | Former API plant QA head | Former electronics process engineer |
+| **What the partner gets** | Investigation assistant; inspection readiness; revenue share | Faster customer-audit responses; revenue share | 8D copilot; defect search across past cases |
 
 ## What Assay is not
 
@@ -52,7 +59,7 @@ The rest of this document explains, partner type by partner type, what each woul
 
 # How to read this document
 
-This document describes **partner types**, not named companies. Each type is a template that fits many companies, in India and globally. A vehicle-maker profile, for example, applies equally to an Indian, Japanese, European or American OEM. A large generic-pharma profile applies to any Indian or global generic manufacturer that exports to regulated markets. Each type covers:
+This document describes **partner types**, not named companies. Each type is a template that fits many companies, in India and globally. A vehicle-maker profile, for example, applies equally to an Indian, Japanese, European or American OEM. An equipment-maker profile applies equally to an Indian, Korean, British, Japanese or American maker of construction machines or tractors. A large generic-pharma profile applies to any Indian or global generic manufacturer that exports to regulated markets. Each type covers:
 
 1. **Typical profile:** what this kind of company looks like
 2. **Role in the network:** why this type matters to Assay
@@ -64,11 +71,69 @@ This document describes **partner types**, not named companies. Each type is a t
 8. **Engagement model, who to approach, and whose consent is needed**
 9. **A worked example** (invented and anonymised)
 
-**Anonymisation convention.** In all Assay documents, partners are referred to only by codes: OEM-1, T1-A (Tier-1), T2-B (Tier-2), T3-C (Tier-3), PH-1 (pharma manufacturer), API-1, PKG-1 (packaging vendor), CDMO-1, LAB-1. The mapping from code to real company is held only by Assay's partnerships lead, under NDA.
+**Anonymisation convention.** In all Assay documents, partners are referred to only by codes: OEM-1, T1-A (Tier-1), T2-B (Tier-2), T3-C (Tier-3), PH-1 (pharma manufacturer), API-1, PKG-1 (packaging vendor), CDMO-1, LAB-1. Equipment and tractor makers use OEM codes, and their suppliers use tier codes. The mapping from code to real company is held only by Assay's partnerships lead, under NDA.
 
 *All worked examples are invented scenarios of the kind each partner type typically handles. They do not describe any real company or incident.*
 
-# 1. Why companies partner with Assay: the core value proposition
+# 1. The offer: from cost centre to profit centre
+
+In every manufacturer, the quality department, the IT systems that hold its records, and supplier development are **cost centres**. They spend money, and their best possible result is that nothing goes wrong. Assay's offer is to give these functions something they have never had: **an income line, and savings they can prove.**
+
+**The pitch in three lines: "Get paid for problems you've already solved."**
+
+1. **Your closed files earn.** A knowledge royalty (the revenue share in section 2.2) each time an AI lab licenses exercises built from them. Founding partners get an advance on signing.
+2. **Your team gets an AI quality engineer trained on your own history**, so you never solve the same problem twice.
+3. **Nothing confidential leaves your plant.** You approve every batch and can stop at any time.
+
+**First step:** 50 closed files, 2 hours of your time, 14 days, no cost. You get your Quality X-ray (section 1.5).
+
+## 1.1 What changes, function by function
+
+| Function | Today: a cost | With Assay: earns or saves | Where it shows up |
+|----------|------------------|------------------|-----------|
+| **Quality** | Pays engineers to investigate problems and file reports. Closed files are never used again | Closed files earn a royalty. The copilot cuts investigation hours and repeat failures | Royalty statement; hours saved; cost of poor quality |
+| **IT and digital** | Pays to run and store quality, ERP and document systems. Is asked for an AI plan with little budget | The stored data earns. A working AI programme arrives with no licence fee. Paper archives are digitised free | Data income line; licence and digitisation spend avoided |
+| **Supplier quality and purchasing** | Pays engineers to chase suppliers' corrective actions, and absorbs the cost of supplier failures | Suppliers answer better the first time. Cross-tier cases earn royalties | Line rejections; supplier closure time |
+| **Service and warranty** | Pays claims and chargebacks, often without the evidence to dispute them | Root-cause files that support disputes and recoveries | Chargebacks avoided or recovered |
+| **Training and HR** | Pays for training, then loses know-how when senior people retire | A training simulator built from the company's own cases. Retirees earn as paid verifiers | Time for new engineers to work independently |
+
+## 1.2 The pitch to the IT and digital head: "the only AI project that pays you"
+
+Every other AI vendor asks the IT head for budget. Assay arrives with income.
+
+| What IT heads face | Evidence | What Assay gives |
+|-------------|------------------|------------------|
+| Most stored data is never used | Surveys put unused or "dark" data at 55% of what organisations hold (Splunk) and 68% of the data available to them (Seagate / IDC) | Closed quality records, some of the least-used data in the company, start earning |
+| Pressure to show returns from AI | Only 19% of IT leaders say their AI initiatives have met or exceeded business goals (State of the CIO 2026) | An AI programme with income and measured savings from the first quarters |
+| Staff already use public AI tools for work | Of the 45% of professionals who use AI at work regularly, 67% do so through personal accounts their IT team has not approved (Verizon DBIR 2026) | A governed copilot inside the company's own environment, so engineers have no reason to paste problems into public tools |
+| Every data project adds security and compliance work | Customers and auditors ask for certified handling of sensitive records | On-site anonymisation; Assay carries the ISO 27001, TISAX and SOC 2 work (section 3.1) |
+
+**What IT has to do:** provide read-only exports from the quality, ERP and document systems, a secure workspace on site or in the company's own cloud, and one named contact. Assay does the rest.
+
+## 1.3 The profit-centre statement
+
+Every quarter each partner receives a one-page **profit-centre statement**. It is the page the quality head or IT head takes to the finance head.
+
+**Illustration: the mid-size supplier from section 2.5 (₹200 crore in annual sales).** *Illustrative assumptions for planning, not promises. Replace every assumption with the partner's own figures.*
+
+| Line | How it is measured | Low case, a year | High case, a year |
+|-------------|------------------------|----------|----------|
+| **A. Knowledge royalty** | Licence statements (section 2.5 totals, spread over three years) | ₹13 lakh | ₹57 lakh |
+| **B. Engineering time saved** | Hours per investigation before and after: 750–1,200 hours at an assumed ₹600 an hour | ₹4.5 lakh | ₹7 lakh |
+| **C. Lower cost of poor quality** | Repeat failures, rework and customer claims against the pilot baseline | ₹50 lakh | ₹1 crore |
+| **Total value** | A + B + C | **about ₹68 lakh** | **about ₹1.64 crore** |
+| Royalty alone, against the cost of quality-data systems | Assumed ₹20 lakh a year for quality software, storage and archives | Covers about two-thirds | Covers it almost three times |
+| Total value, against the cost of the whole quality function | Assumed ₹2 crore a year (about 1% of sales) | Covers about one-third | Covers about four-fifths |
+
+**How to use the phrase honestly**
+
+- **Safe to say from day one:** "We give your quality and IT functions an income line for the first time", and "your closed files stop being dead storage and start earning".
+- **Say only after the Quality X-ray, using the partner's own numbers:** "this data can pay for the systems that store it", or "this function can largely pay for itself".
+- **"Profit centre" is the direction, not a promise.** On these assumptions, royalties plus savings cover between a third and four-fifths of a mid-size supplier's quality function. It becomes a true profit centre when exclusive or cross-tier exercises raise royalties, or when savings grow as more plants use the tools.
+- **For large companies**, royalties are small next to the size of the department. Make the claim about the programme, not the department: "an AI programme that pays for itself".
+- **Never promise a rupee figure.** Royalties depend on demand from AI labs.
+
+## 1.4 The four values behind the offer
 
 Every partner type gets value in four ways. The profiles below show which matter most to each type.
 
@@ -82,6 +147,20 @@ Every partner type gets value in four ways. The profiles below show which matter
 **What partners never give up:** ownership of their data, control over what leaves their site, and their identity. Originals are never altered or removed. Every batch is approved by the partner before transfer. Any record can be withdrawn.
 
 **What it costs them:** a few hours of staff time in the pilot. Assay does the extraction, anonymisation and engineering work on site.
+
+## 1.5 The first step: a free Quality X-ray
+
+Before any licence is signed, and under an NDA only, Assay takes 50–100 of the company's closed 8Ds, non-conformance reports or deviations and returns the following within two weeks.
+
+| What the company sees | Why it matters |
+|------------------------|------------------|
+| Recurring root causes it had not connected, and how often problems come back | Insight about its own plant, not a sales pitch |
+| An estimate of what poor quality is costing | The baseline for the profit-centre statement |
+| An AI scorecard: how today's leading AI models score on its own cases (anonymised, run only with the company's consent and under no-training terms) | Shows that its engineers' expertise is scarce and valuable |
+| The copilot answering one live problem from the company's own history | Shows the tool working before anything is signed |
+| A first, projected profit-centre statement | The numbers the quality or IT head takes to finance |
+
+If the company does not continue, Assay deletes the records and certifies it in writing. Each X-ray costs Assay about two engineer-weeks.
 
 Section 2 sets out the full benefits menu, with evidence and an illustrative value calculation. Section 3 sets out the protections in every agreement.
 
@@ -98,6 +177,7 @@ Version 2 described four values in general terms. This section sets out exactly 
 | **"Human error" is used as a root cause, and regulators reject it** | Over 80% of process deviations are attributed to human error (PwC); about 56% of deviations are documented that way (Pharmaceutical Online). FDA repeatedly criticises this as an inadequate root cause. | Guided root-cause analysis that pushes past "human error" to the system cause, with similar past cases as evidence |
 | **Writing, not thinking, consumes investigation time** | Most investigation time goes on writing, formatting and reviewing reports rather than root-cause analysis (ISPE). AI drafting cut documentation time by 40–60% in reported cases, and one pilot cut CAPA review effort by 75% (IntuitionLabs summary). A biopharma gen-AI maintenance copilot reduced corrective-maintenance workload by 40–50% (McKinsey). | Draft 8Ds, CAPAs and deviation reports in the partner's own format, for the engineer to check and sign |
 | **Warranty costs are being pushed down the chain** | OEMs increasingly recover warranty costs from suppliers; one large OEM introduced a 50/50 split of ordinary warranty costs for new business, with recalls handled separately and suppliers potentially liable in full (Foley). Suppliers who can prove root cause with evidence are best placed to dispute or reduce chargebacks. | Evidence-backed 8Ds and root-cause files that stand up in warranty and chargeback discussions |
+| **Field failures in heavy machinery are costly** | Across the global heavy-equipment industry (construction, mining and farm machines), warranty claims were about $4.9 billion in a year, about 1% of sales (Warranty Week, 2022 data). The end customer also loses working days. | A field-failure assistant that finds similar past failures by hours, application and symptom |
 | **Experienced people are retiring** | The US alone will need 3.8 million manufacturing workers by 2033, with 1.9 million roles possibly unfilled and about 2.8 million openings from retirements (Deloitte / Manufacturing Institute). 97% of manufacturers worry about losing institutional knowledge (NAM). 26% of skilled industrial workers are eligible to retire (KPMG). | Senior engineers' reasoning captured as cases; training exercises for new staff; paid work for retirees as verifiers |
 | **Auditors expect captured knowledge** | IATF 16949 clause 7.1.6 (organisational knowledge) expects lessons learned from failures to be captured and shared, and lessons learned must be part of new-product introduction. | A searchable, structured lessons-learned library built from the partner's closed records |
 
@@ -133,14 +213,14 @@ Every partner chooses from this menu. Section 2.3 shows the standard package by 
 
 | Partner size | Typical types | Engagement | Package |
 |----------|----------|----------|------------------------------|
-| **Anchor sponsor** | A1 OEM, P1 multinational | D (co-development) | Supplier-quality or investigation copilot built with them; advisory board seat; consortium governance; optional warrants; supplier-development programme for their supply base |
-| **Large** | A2, A3, P2, P5 | A (licence + revenue share) | 20–30% revenue share; signing fee or minimum guarantee if founding; cross-plant copilot at partner discount; inspection and audit readiness; paid expert hours |
+| **Anchor sponsor** | A1 OEM, H1 and H2 equipment and tractor makers, P1 multinational | D (co-development) | Supplier-quality or investigation copilot built with them; advisory board seat; consortium governance; optional warrants; supplier-development programme for their supply base |
+| **Large** | A2, A3, H3, P2, P5 | A (licence + revenue share) | 20–30% revenue share; signing fee or minimum guarantee if founding; cross-plant copilot at partner discount; inspection and audit readiness; paid expert hours |
 | **Mid-size** | A4, P3, P4, P6 | A or B | Free copilot or revenue share (partner's choice); records digitised; audit and warranty evidence; benchmark report |
-| **Small / MSME** | A5, A6, P7 | B (data for tools) | Free copilot; records digitised; help preparing ZED and IATF evidence; training credits; small revenue share once volumes justify it |
+| **Small / MSME** | A5, A6, H4, P7 | B (data for tools) | Free copilot; records digitised; help preparing ZED and IATF evidence; training credits; small revenue share once volumes justify it |
 
 ## 2.4 Founding-partner programme
 
-The first 10 automotive and 5 pharma partners to sign a licence are **founding partners**. They receive:
+The first 10 automotive or heavy-machinery partners and the first 5 pharma partners to sign a licence are **founding partners** (the "Founding 15"). They receive:
 
 - **25–30% revenue share** (vs 20% standard), locked for the first three years
 - **A signing fee or a minimum annual guarantee**, set against revenue share
@@ -157,14 +237,14 @@ These terms follow how other data owners are paid by AI companies. Public deals 
 
 **Example: a mid-size Tier-2 casting supplier, ₹200 crore in annual sales.** *All figures are illustrative assumptions for planning, not promises. Actual value depends on record quality, lab demand and pilot results.*
 
-| Value line | Assumption | Low case | Base case |
+| Value line | Assumption | Low case | High case |
 |--------|------------------------------|----------|----------|
 | **Revenue share** | 250–400 usable closed 8Ds from 5 years; 1–1.5 exercises each; $700–900 per licence; licensed by 1.3–1.8 labs; 20% of licence revenue | about $45,000 (≈ ₹40 lakh) | about $195,000 (≈ ₹1.7 crore) |
 | **Engineering time saved** | 100 8Ds a year; 30 hours each; 25–40% saved by drafting and case search | 750 hours a year | 1,200 hours a year (≈ 0.6 of an engineer) |
 | **Cost of poor quality** | COPQ at the low end of published ranges; 0.25–0.5 percentage point reduction | ≈ ₹50 lakh a year | ≈ ₹1 crore a year |
 | **Audit and warranty** | Fewer findings; evidence to dispute chargebacks | Not quantified | Not quantified |
 
-*Revenue share is spread over two to three years as exercises are licensed. Converted at about ₹88 to the US dollar.*
+*The low case uses the bottom of each range and the high case the top. Revenue share is spread over two to three years as exercises are licensed. Converted at about ₹88 to the US dollar. Section 1.3 turns these figures into a yearly profit-centre statement.*
 
 The lesson for every conversation: **revenue share opens the door, but the operating benefits (time saved and lower cost of poor quality) are usually larger and arrive sooner.** Lead with the problem the partner already pays for.
 
@@ -173,6 +253,39 @@ The lesson for every conversation: **revenue share opens the door, but the opera
 India's ZED (Zero Defect Zero Effect) certification scheme subsidises 80% of certification costs for micro, 60% for small and 50% for medium enterprises (100% for women-owned MSMEs). It also funds up to 75% of testing and quality-certification costs (up to ₹50,000), up to ₹2 lakh for handholding and consultancy, and up to ₹3 lakh for zero-effect technology. Over 6.7 lakh MSMEs have been certified.
 
 Assay complements, not replaces, this scheme. The structured records and lessons-learned library Assay builds are the evidence an MSME needs for ZED, IATF 16949 and customer audits. Assay will help partner MSMEs assemble that evidence as part of the package.
+
+## 2.7 Signature offers (proposed)
+
+These additions make the offer easy to remember and repeat. **Each needs a go or no-go from the founders before it is offered to any partner.** "Core" means we recommend it for the standard offer. "Build" means it needs product work first.
+
+| Offer | The line | What the partner gets | Status |
+|----------|-------------|------------------------|-------|
+| **Quality X-ray** | "50 files, 14 days, no cost" | The free diagnostic in section 1.5, including the AI scorecard | Core |
+| **Profit-centre statement** | "Your quality function gets an income line" | The quarterly one-page statement in section 1.3 | Core |
+| **Supplier-rating lift** | "Better 8Ds, better rating, more business" | Faster, first-time-accepted corrective actions, which customers' supplier scorecards reward | Core (positioning) |
+| **Expert on call** | "A retired OEM quality head on call" | A few hours a month from Assay's expert bench, for a live problem or to check a critical report before the customer sees it | Core, hours capped |
+| **Radar alerts** | "Could this happen here?" | A weekly check of new public FDA warning letters (pharma) or public recalls (vehicles and machines) against the partner's own records | Core |
+| **Training simulator** | "A flight simulator for quality engineers" | New joiners practise on the plant's own past failures, using the virtual factory built for AI labs. Can carry a problem-solver credential later | Core |
+| **Launch pre-mortem** | "See your next launch's failures first" | The likeliest failures from the partner's own history, to start the PFMEA or risk assessment for a new part or product | Core |
+| **You set the dial** | "Test-only, train or exclusive: you choose" | Records can be limited to testing AI and never training it, at a lower royalty. Exclusive use earns more | Core |
+| **Knowledge vault and awards** | "Quality people finally get the credit" | A senior engineer's cases preserved under their name; an annual "Investigation of the Year" prize judged by Assay's experts | Core, low cost |
+| **Live royalty dashboard** | "Watch your records earn" | Each record's uses and earnings, updated as licences are signed | Core once licences start |
+| **Speak it, don't write it** | "Describe the problem in Hindi, get the report in English" | Voice and photo intake on a phone in local languages, drafted in the customer's format. Strongest for MSMEs and dealers | Build |
+| **Write once** | "One investigation, every customer's format" | The same investigation output in each customer's template or portal format | Build |
+| **Mock inspector** | "Meet the inspector before the inspector comes" | AI that questions the team using patterns from public inspection findings | Build (pharma) |
+| **Private AI** | "Your company's own AI quality engineer" | A model tuned on the partner's records and run in its own environment | Large partners, priced |
+| **Outcome guarantee** | "25% faster in 90 days, or walk away" | Exit with no obligation if the pilot misses its target | Needs approval |
+| **Fair terms and no lock-in** | "Nobody gets a better deal, and if you leave you keep everything" | Founding partners get any better terms later given to the same partner type. Partners keep their digitised records and library on exit | Needs approval |
+| **Referral royalty** | "Bring a supplier, earn on their royalty" | A small extra share for two years on the records of a partner they introduce. Joining must stay voluntary for that supplier | Needs approval |
+| **Partner equity pool** | "Owners, not just suppliers" | A pool of Assay equity allocated to partners by contribution | Needs investor approval |
+
+**What we should not promise**
+
+- **"Free forever" copilots for everyone.** The growth model depends on copilot subscriptions. Free access stays tied to contributing records and to a fixed term.
+- **Lower insurance premiums.** Possible later, but only once insurers agree.
+- **Early access to new AI models.** That is not ours to give.
+- **Benchmarks across competing supply chains.** These raise the competition-law issues in section 3.2.
+- **A fixed royalty amount.** Royalties depend on demand from AI labs.
 
 # 3. Partner protections
 
@@ -211,7 +324,7 @@ Exchanging information between competitors, even indirectly through a third-part
 
 ## 3.4 Data-protection law
 
-India's Digital Personal Data Protection Rules were notified in November 2025 and come into force in phases up to May 2027, with consent-manager provisions from November 2026. Assay removes personal data (names, signatures, employee IDs, patient details) during on-site anonymisation, so exercise data contains no personal data. Where a record cannot be anonymised safely, it is excluded. Other regions are covered in section 8.
+India's Digital Personal Data Protection Rules were notified in November 2025 and come into force in phases up to May 2027, with consent-manager provisions from November 2026. Assay removes personal data (names, signatures, employee IDs, patient details) during on-site anonymisation, so exercise data contains no personal data. Where a record cannot be anonymised safely, it is excluded. Other regions are covered in section 9.
 
 # 4. The partner pattern
 
@@ -238,7 +351,16 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Tier-3 | **A5 Process shop (MSME)** | Heat treatment, plating, fasteners, machining | "Prove the heat-treatment batch was or wasn't the cause" |
 | Other vendors | **A6** | Tooling, equipment, calibration | "Was it the gauge, the tool or the process?" |
 
-## 5.2 Pharma chain
+## 5.2 Tractor, construction and heavy-machinery chain
+
+| Link | Partner type | Typical records | Cross-chain exercise example |
+|---|---|---|---|
+| Equipment or tractor maker | **H1 Construction and mining equipment maker**, **H2 Tractor and farm-equipment maker** | Field failures, warranty, supplier non-conformances | "Booms are cracking in the field: design, welding, material or misuse?" |
+| Structures and fabrication | **H3 Heavy fabrication and machining supplier** | Weld defects, non-destructive testing, dimensions, coating | "Was the welding procedure followed, and was it adequate?" |
+| Components | **H4 vendors** (hydraulics, castings, cabs, coating) | Leaks, contamination, process defects | "Is the leak from the cylinder, the hose or the assembly?" |
+| Field | **H4 dealers and service networks** | Service reports, repeat repairs | "Turn a technician's description into a diagnosis" |
+
+## 5.3 Pharma chain
 
 | Link | Partner type | Typical records | Cross-chain exercise example |
 |---|---|---|---|
@@ -466,7 +588,164 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Calibration and test labs | Gauge and calibration records, MSA studies | Faster MSA and calibration reporting |
 | Packaging and logistics providers | Transit damage investigations | Damage root-cause assistant |
 
-# 7. Pharma partner types
+# 7. Tractor, construction and heavy-machinery partner types
+
+This group covers makers of tractors and farm equipment, makers of construction and mining equipment (excavators, backhoe loaders, wheel loaders, compactors, cranes), and the suppliers of their structures, cabs, hydraulics and drivelines. Three things set it apart from automotive.
+
+1. **A different rulebook.** IATF 16949 covers cars, trucks, buses and motorcycles, not agricultural, industrial or off-road machines. These companies work to ISO 9001, each maker's own supplier quality manual (usually with APQP- and PPAP-style approvals), and welding and structural standards such as ISO 3834, EN 1090 and AWS D14.
+2. **Low volume, high mix, long life.** Construction and mining machines are built in thousands, not millions (tractors are the high-volume exception), and they work for a decade or more. The same problem returns less often, so memory of past cases matters more. That memory usually sits with a few senior welding, structures and quality engineers.
+3. **Failures happen in the field and cost the end customer money.** A cracked boom or a failed hydraulic system stops a contractor's site or a farmer's harvest. Warranty is counted in machine hours as well as months, and dealers hold much of the failure information.
+
+**Why this group matters to Assay.** India is the world's largest tractor market, with over 10.5 lakh tractors retailed in FY2025-26, the first year above 10 lakh. It is also the third-largest construction-equipment market: about 1.37 lakh machines were sold in FY2025-26, exports rose 32%, and over 95% of the equipment sold in India is made in India. Many suppliers in this chain also serve automotive, wind, rail, and oil and gas, so one partner often opens several sectors. Welding, structural fatigue and hydraulics know-how is, we believe, almost absent from AI training data.
+
+## H1. Construction and mining equipment maker (global or Indian) – *the sponsor for this chain*
+
+**Typical profile.** A maker of excavators, backhoe loaders, wheel loaders, compactors, cranes or mining trucks. Often the Indian operation of a global group headquartered in Asia, Europe or North America, building for India and for export. One to five plants, a few hundred direct suppliers, and a dealer network that sells, services and handles warranty. Buys engines, hydraulics, axles and electronics from global specialists, and structures, cabs and fabrications from local suppliers.
+
+**Role in the network.** The **sponsor for the heavy-machinery chain**, as the vehicle maker is in automotive. Its field-failure records are valuable, but its biggest contribution is consent and encouragement for its fabricators and component vendors to join.
+
+**What they would supply**
+
+| Record type | Exercise it becomes |
+|-------------|---------------|
+| Field-failure and warranty analyses (machine hours, application, failed-part findings), where cleared | Diagnose a field failure from service reports, hours and teardown findings |
+| Dealer service reports and pre-delivery inspection findings (dealers and customers coded) | Triage a field complaint: design, manufacturing, supplier part or misuse |
+| Supplier non-conformance reports, corrective-action requests and supplier audits | Decide containment and judge a supplier's corrective action |
+| Structural and fatigue test reports for released designs (results and reasoning only) | Judge whether a weld or design change will stop a crack |
+| Assembly-line defects (hydraulic leaks, contamination, torque, wiring) | Find the source of repeat leaks or contamination |
+| Closed launch problems from new emission stages (after-treatment, sensors, software) | Investigate a new-technology failure with little history |
+| **Supplier consent framework** | Allows fabricators and vendors to license their own process records without exposing the maker's designs |
+
+**What we exclude.** Machine designs, drawings and specifications; prices and supplier commercial terms; dealer and end-customer identities; telematics data that could identify a customer or site; anything under recall, safety investigation, certification dispute or litigation.
+
+**What's in it for them**
+
+| Their pain point | What Assay gives them |
+|-------------|---------------|
+| Field failures stop customers' sites. Across the heavy-equipment industry, warranty claims run at about 1% of sales, about $4.9 billion in a year (Warranty Week, 2022 data) | A field-failure assistant that finds similar past failures by hours, application and symptom. Faster root cause means fewer repeat claims |
+| Much failure information sits with dealers, as free text | Service reports structured and searchable; patterns across dealers surfaced early |
+| Weld and structural quality depends on a few suppliers and a few experts | Training cases and a copilot for fabricators; senior structures engineers' reasoning captured |
+| New emission stages bring technology with no failure history | Structured investigation support, and an expert bench that includes engineers who went through the equivalent change in on-road vehicles |
+| Supplier corrective actions are weak and slow | Better first-time responses from suppliers using the same copilot |
+| Global groups expect each operation to show results from AI | A working AI programme with measured results and no licence fee, which the Indian operation can show the group |
+
+**Why they say yes.** (1) Field failures and warranty are board-level costs. (2) It strengthens the local supply base that most of their machines are now built from. (3) Designs stay out, and the local operation gets an AI result to show headquarters.
+
+| Objection | Our answer |
+|-------------|---------------|
+| "Headquarters controls our data." | Start with records the local operation owns: local supplier non-conformances and plant defects. Processing stays in the country. Headquarters can approve the consent framework once and reuse it in other regions |
+| "Dealer and customer data is sensitive." | Dealers, customers and sites are coded or removed before anything leaves. Telematics that could identify a site is excluded |
+| "Field failures could become product-liability evidence." | Only closed cases with no open claim, recall or litigation are used. Legal signs off each batch, and any record can be withdrawn |
+| "Our volumes are low. Is there enough data?" | Low volume is the point. Each case is rich, and cases that run from dealer to plant to fabricator are rare and valuable |
+
+**How we prove it (pilot KPIs).** Time from field report to confirmed root cause; repeat-failure rate on pilot components; first-time acceptance of supplier corrective actions; number of suppliers and dealers using the tools.
+
+**Engagement model and who to approach.** Consortium sponsor plus co-development (model D). Approach the heads of quality, product support (service and warranty) and supplier quality at the local operation, with the digital or AI lead as co-sponsor. Consent needed: legal, and group headquarters for anything beyond locally owned records.
+
+**Worked example (invented).** OEM-4 sees boom cracks on a 20-tonne excavator at 1,800–2,500 hours, mostly in quarry work. The record has dealer reports, crack locations, the fabricator's weld-inspection history, the fatigue test and the fix (a changed weld sequence and a reinforcement plate). The exercise: *"Is this design, welding, material or misuse, and what do you do about machines already working?"* A former structures head of an equipment maker verifies. OEM-4 gets a field-failure assistant and better corrective actions from its fabricators.
+
+## H2. Tractor and farm-equipment maker
+
+**Typical profile.** A maker of tractors (typically 20–120 hp), harvesters or implements, Indian or global, selling in very high volumes at home and exporting. Large plants with in-house engines, transmissions and hydraulics, a supplier base shared heavily with automotive, and a dealer network that reaches small towns. Demand is seasonal, tied to monsoon and harvest.
+
+**Role in the network.** A **high-volume bridge between automotive and heavy machinery**: automotive-style volumes and suppliers, with off-highway products and field conditions. Brings driveline and hydraulics depth, and a second sponsor for suppliers it shares with vehicle makers.
+
+**What they would supply**
+
+| Record type | Exercise it becomes |
+|-------------|---------------|
+| Field complaints by season, crop, soil and application (dealers and farmers removed) | Diagnose a field failure: design, build, supplier part or usage |
+| Transmission, hydraulic-lift, power take-off and clutch failure analyses | Find the root cause from teardown findings and hours |
+| Closed engine and after-treatment issues from new emission stages | Investigate a new-technology problem |
+| Casting, forging, gear and heat-treatment defects on in-house parts | Link a defect to process data |
+| Supplier 8Ds, non-conformance reports and audits | Judge a supplier's corrective action |
+| Seasonal ramp-up problems and their fixes | Plan quality controls for a peak-season ramp |
+
+**What we exclude.** Designs and specifications; prices, dealer margins and subsidy-scheme data; farmer and dealer identities; certification and test-agency submissions; anything under recall or litigation.
+
+**What's in it for them**
+
+| Their pain point | What Assay gives them |
+|-------------|---------------|
+| Peak-season failures hurt most: a tractor down at sowing or harvest can cost the farmer the season | Faster diagnosis from similar past cases; season-by-season failure patterns surfaced before the next peak |
+| Stricter emission stages bring new engine and after-treatment technology (TREM Stage V was notified for larger tractor engines from October 2026) | Structured investigation support and an expert bench for new-technology failures |
+| Dealers in small towns describe problems inconsistently and in many languages | Voice and local-language intake that turns a mechanic's description into a structured report (proposed, section 2.7) |
+| Very high volumes mean small defect rates add up to large numbers | Repeat-defect detection across plants and seasons |
+| Shared suppliers often serve their automotive customers first | The same copilot and expectations those suppliers already meet for automotive, extended to tractor parts |
+
+**Why they say yes.** Uptime in season is their brand, and the tools reach dealers and suppliers they cannot supervise directly.
+
+| Objection | Our answer |
+|-------------|---------------|
+| "Farmers' and dealers' data cannot leave." | It does not. Identities are removed on site, and only the technical content of closed cases is used |
+| "We already run automotive-style quality." | Then the records are well structured, so the partnership takes little effort and pays sooner |
+
+**How we prove it.** Time to root cause on field complaints; repeat failures in the following season; quality of dealer reports; first-time acceptance of supplier corrective actions.
+
+**Engagement model.** Sponsor (model D), or data licence plus revenue share (model A). Approach the heads of quality, customer care or service, and supplier quality. Consent needed: legal, and headquarters for a global group.
+
+**Worked example (invented).** OEM-5 gets a wave of hydraulic-lift complaints from paddy regions during the transplanting season. The record traces it to fine silt entering through a breather, with seal-wear data and the fix (a redesigned breather and a shorter filter-change interval). The exercise: *"Why does the lift fail only in these regions and this season, and what is the fix for new and existing tractors?"* A former head of tractor product support verifies. OEM-5 gets a field-failure assistant and season-by-season pattern alerts.
+
+## H3. Heavy fabrication and machining supplier (multi-sector contract manufacturer)
+
+**Typical profile.** A supplier of large welded structures, machined parts and assemblies to global equipment makers: booms, arms, chassis, frames, cabs, counterweights and towers. Often founder-led, with several plants in one industrial cluster, a few hundred to a few thousand employees, and parts from a few kilograms to tens of tonnes. Usually serves several sectors at once, for example construction and mining equipment, wind, rail and metro, oil and gas, solar and power, and exports to several continents. Certified to ISO 9001 and to welding standards such as ISO 3834, EN 1090 and (for rail) EN 15085, with welders qualified to AWS or EN standards. Runs cutting, forming, manual and robotic welding, machining, blasting, painting and coating in-house.
+
+**Role in the network.** A **multi-sector anchor**. One partner brings welding, machining and coating depth across five or six industries, and most of its records are process records it owns itself. The natural first partner in this chain.
+
+**What they would supply**
+
+| Record type | Exercise it becomes |
+|-------------|---------------|
+| Weld-defect investigations (cracks, porosity, lack of fusion, distortion) with welding parameters and inspection results | Find the cause of a weld defect and correct the procedure |
+| Welding-procedure and welder-qualification records, with test results | Qualify a welding procedure; judge whether a change needs requalification |
+| Non-destructive testing reports (ultrasonic, magnetic-particle, dye-penetrant) and repair records | Decide accept, repair or reject, and justify it against the standard |
+| Dimensional problems on large fabrications (fixtures, weld sequence, heat distortion, machining datums) | Find why a large structure is out of tolerance and correct the sequence or fixture |
+| Coating failures (adhesion, thickness, corrosion, salt-spray results) | Diagnose a paint or coating failure |
+| Customer non-conformance reports, 8Ds and corrective-action requests from several sectors | Write a corrective action a global customer would accept |
+| First-article inspections and new-part development records | Plan and review a first article |
+| Findings and responses from customer and certification audits | Prepare for, and respond to, a welding-quality audit |
+
+**What we exclude.** Customer drawings, models and specifications; prices and order volumes; customer names and part numbers; anything a customer contract restricts; defence-related or export-controlled work; records under dispute.
+
+**What's in it for them**
+
+| Their pain point | What Assay gives them |
+|-------------|---------------|
+| Every customer and sector wants the same corrective action in its own format, portal and standard | One investigation written once and output in each customer's format (proposed, section 2.7) |
+| Low volume and high mix: the same problem returns years later on a different part, and nobody remembers the fix | Similar-case search across all plants and sectors, so the same problem is never solved twice |
+| Weld quality depends on a few senior welding engineers and inspectors | Their reasoning captured as cases; a training simulator for new welding and quality engineers |
+| Global customers audit hard, and export orders depend on audit results and the speed of corrective actions | Audit-readiness packs and faster, evidence-backed responses that protect supplier ratings |
+| Rework, repair and scrap on large parts are very expensive, and so is replacing a part already shipped overseas | Repeat causes caught earlier; lower cost of poor quality |
+| Quality, IT and documentation are pure cost in a thin-margin contract business | An income line from closed records (section 1) |
+
+**Why they say yes.** (1) Most of the records are their own process records, so fewer consents are needed than at a company that owns designs. (2) Export growth depends on supplier ratings, and the tools improve exactly what customers score. (3) Founder-led companies can decide quickly, and a quality function that earns is an easy story to tell.
+
+| Objection | Our answer |
+|-------------|---------------|
+| "Our customers' NDAs forbid sharing anything." | Drawings, part numbers and customer names never leave. We start with records that are yours alone: welding procedures, welder qualifications, internal defects and coating tests. Customer-linked records are added only with that customer's consent |
+| "Some of our work is for sensitive sectors." | Defence-related and export-controlled work is excluded entirely. Sectors are switched on one at a time |
+| "Welding know-how is our edge." | Parameters are scaled or abstracted, so exercises teach the reasoning, not your settings. Test-only or exclusive use is available (section 2.7) |
+| "We have many plants. This will be a big project." | Start with one plant and one sector. Assay does the on-site work |
+
+**How we prove it.** First-time acceptance of corrective actions by customers; time to close non-conformances; weld-repair rate and repeat-defect rate on pilot lines; audit findings; engineer hours per investigation.
+
+**Engagement model.** Data licence plus revenue share (model A), on founding-partner terms if early. Approach the founder or managing director, the group quality head and the IT or digital head. Consent needed: customers, but only for customer-linked records.
+
+**Worked example (invented).** T1-F welds excavator booms and wind-turbine frames in the same plant. Ultrasonic testing finds lack-of-fusion defects in thick-plate butt welds on one line. The record has the welding procedure, preheat and interpass temperatures, the wire batch, welder qualifications and the fix (corrected preheat and a changed joint preparation). The exercise: *"Find the cause, decide what to do with the parts already welded, and say whether the procedure needs requalification."* A retired welding engineer verifies. T1-F gets a welding-defect assistant, audit-readiness support and revenue share.
+
+## H4. Other heavy-machinery vendors and service partners
+
+| Vendor type | What they would supply | What they get |
+|---|---|---|
+| Hydraulics makers (cylinders, pumps, valves, hoses) | Leak and contamination investigations, cleanliness test records, pressure-test failures | Leak and contamination root-cause assistant; evidence for warranty disputes |
+| Castings, forgings, gears and axles | Defect investigations with process data; heat-treatment records | Free 8D copilot; revenue share (as type A4) |
+| Cab and operator-station makers | Leak, noise and fit investigations; roll-over and falling-object protection test records | Faster customer responses; audit readiness |
+| Coating and painting applicators | Adhesion and corrosion failure analyses | Coating-failure assistant |
+| Attachment and implement makers | Wear and breakage investigations | Field-failure search; revenue share |
+| Dealers and service networks (with the maker's consent) | Service reports, failure descriptions, repeat-repair records | Technician diagnosis assistant; faster warranty approval |
+| Rental and fleet operators | Maintenance and breakdown histories | Maintenance diagnosis assistant |
+
+# 8. Pharma partner types
 
 ## P1. Multinational pharma manufacturer (global company's site)
 
@@ -659,7 +938,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Calibration providers | Out-of-tolerance investigations | Impact-assessment support |
 | Cold-chain logistics providers | Temperature excursion investigations | Excursion assessment assistant |
 
-# 8. Working with global companies: regional considerations
+# 9. Working with global companies: regional considerations
 
 | Region | Common quality methods | Data-protection law | Approach notes |
 |---|---|---|---|
@@ -669,45 +948,54 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | **United States** | AIAG core tools, 8D, FDA 21 CFR 210/211 | Sector and state privacy laws | Direct, ROI-driven; legal review of data licences is thorough |
 | **China / ASEAN** | IATF 16949, customer-specific methods | China's Personal Information Protection Law (PIPL) and data-export rules | Cross-border data transfer rules may require local processing |
 | **Mexico** | IATF 16949, AIAG and VDA (serving US and German OEMs) | Federal data-protection law | Large supplier base for US and global OEMs |
+| **South Korea** | ISO 9001, group quality systems, IATF 16949 for automotive | Personal Information Protection Act (PIPA) | Many makers and Tier-1s operate in India through subsidiaries; begin with locally owned records |
+| **United Kingdom** | ISO 9001, 8D, each maker's supplier quality manual | UK GDPR and Data Protection Act 2018 | Similar to the EU; group-wide frameworks need head-office approval |
 
-**For global partners:** keep anonymisation and processing in the partner's country where the law requires it, and transfer only anonymised, non-personal exercise data. Adapt the copilot to the partner's own problem-solving method (8D, A3 or other).
+**For global partners:** keep anonymisation and processing in the partner's country where the law requires it, and transfer only anonymised, non-personal exercise data. Adapt the copilot to the partner's own problem-solving method (8D, A3 or other). For subsidiaries of global groups, start with records the local operation owns and let headquarters approve the framework once.
 
-# 9. Summary: all partner types at a glance
+**For heavy machinery:** IATF 16949 does not apply, so grade exercises against ISO 9001, the maker's supplier quality manual and the relevant welding and structural standards (section 7).
+
+# 10. Summary: all partner types at a glance
 
 | Code | Partner type | Role | Main records | Main benefit | Model | Main sensitivity |
-|---|---|---|---|---|---|---|
+|-------|-------------|-----------|-----------------|---------------|----------|-------------|
 | A1 | Vehicle maker (OEM) | Network sponsor | Supplier escalations, rejections, audits, consent framework | Supplier-quality copilot; Tier-2/3 capability | D | Designs, recalls, supplier commercials |
 | A2 | OEM-affiliated Tier-1 | High-volume specialist | Product 8Ds, process defects, PFMEA | Faster 8Ds; defect assistant | A (with OEM consent) | OEM and shareholder consent |
 | A3 | Large diversified Tier-1 | Multi-process anchor | 8D, castings, electronics, PFMEA, PPAP | Cross-plant copilot; supplier tool | A | OEM drawings; JV partners |
 | A4 | Tier-2 component maker | Core component data | Defects, process data, CQI assessments | Free 8D copilot; revenue | B / A | Customer drawings |
 | A5 | Tier-3 process shop | Volume base | Batch records, tests, complaints | Evidence to defend; audit help; revenue | B | Customer restrictions |
+| A6 | Other automotive vendors | Chain completers | Tool trials, calibration, equipment history | Searchable know-how; revenue share | B | Customer tooling designs |
+| H1 | Construction and mining equipment maker | Sponsor for heavy machinery | Field failures, warranty, supplier non-conformances, consent framework | Field-failure assistant; stronger fabricators | D | Designs; dealer and customer data; headquarters consent |
+| H2 | Tractor and farm-equipment maker | Volume bridge to automotive | Field complaints, driveline and hydraulics failures, supplier 8Ds | Season-by-season failure patterns; dealer intake | D / A | Farmer and dealer data; designs |
+| H3 | Heavy fabrication and machining supplier | Multi-sector anchor | Weld defects, testing, dimensions, coating, customer non-conformances | Welding-defect assistant; audit readiness; revenue | A | Customer NDAs; sensitive sectors |
+| H4 | Other heavy-machinery vendors and service | Chain completers | Leaks, contamination, service reports | Diagnosis assistants; warranty evidence | B | Maker's consent for dealer data |
 | P1 | Multinational pharma site | Reference partner | Deviations, OOS, CAPA, change control | AI evidence; investigation assistant | D / C | Global policy; patient data |
 | P2 | Large generic pharma | Volume pharma partner | Investigations across sites | Better investigations; inspection readiness | A | Regulator-facing records |
 | P3 | API manufacturer | Chemistry depth | Impurity, yield, deviations | Audit responses; investigations | A / B | Process know-how |
 | P4 | Excipient / packaging vendor | Supply-chain link | Complaints, COAs, defects | Evidence-based complaint handling | B | Customer artwork |
 | P5 | CDMO / CMO | Multi-client depth | Deviations, tech transfer | Client-format investigations | C → A | Client ownership |
 | P6 | Contract testing lab | Lab investigations | OOS Phase I, method transfer | Faster lab investigations | A / C | Client identities |
-| A6 | Other automotive vendors | Chain completers | Tool trials, calibration, equipment history | Searchable know-how; revenue share | B | Customer tooling designs |
 | P7 | Other pharma vendors | Chain completers | Equipment, water, HVAC, calibration records | Evidence for client audits | B | Client sites |
 
 **Engagement models:** A = data licence + revenue share · B = data-for-tools swap · C = expert re-enactment (no partner data) · D = co-development / consortium sponsor.
 
-# 10. Recommended sequence
+# 11. Recommended sequence
 
 | Wave | Partner types | Why |
 |---|---|---|
 | **1** | A1 OEM sponsor (approach early), A3 large Tier-1 (one division), A4 and A5 component makers in one cluster | The OEM unlocks its supply base; component makers sign fast and supply core data |
 | **2** | A2 OEM-affiliated Tier-1s (with OEM consent), P2 large generic pharma (one site), P3 API makers | Deepens automotive chain; opens pharma with volume |
 | **3** | P1 multinational pharma (co-development), P5 CDMOs, P4 packaging vendors, P6 labs | Completes the pharma chain |
+| **Heavy machinery** | H3 heavy fabrication supplier first (one plant, one sector), then H1 and H2 makers as sponsors, then H4 vendors and dealers | Fabricators own most of their records and are often founder-led, so they can move first; makers then unlock field data and the wider supply base. Can run alongside waves 1 and 2 |
 | **Global** | Global OEMs and Tier-1s through their Indian operations first, then their home-country supplier bases | Same templates; local processing where law requires |
 
-# 11. How to tailor a profile for a specific company
+# 12. How to tailor a profile for a specific company
 
 Before approaching a company, complete this checklist using public information and first conversations. Record it under the company's code, not its name.
 
 | Question | Why it matters |
 |---|---|
-| Which partner type is it (A1–A6, P1–P7)? Does it span more than one? | Sets the starting template |
+| Which partner type is it (A1–A6, H1–H4, P1–P7)? Does it span more than one, or more than one sector? | Sets the starting template |
 | Who are its main customers, and who owns the designs or dossiers it works with? | Decides whose consent is needed |
 | Is it part of a joint venture or a global group with central data policies? | Decides engagement model and entry point |
 | Which certifications, standards and regulators apply? | Shapes record types and grading |
@@ -715,10 +1003,11 @@ Before approaching a company, complete this checklist using public information a
 | What public quality or regulatory pressures does it face? | Shows which pain point to lead with |
 | Which countries' data laws apply to its records? | Decides where anonymisation and processing happen |
 | Who are the likely sponsors (quality head, supplier development, digital/AI lead)? | Decides who to approach first |
+| Which line of the cost-centre-to-profit-centre pitch fits the sponsor (quality, IT, supplier quality, warranty, training)? | Decides the opening message (section 1.1) |
 
-# 12. What version 3 adds
+# 13. What versions 3 and 4 add
 
-A review of version 2 found these gaps. All are now covered.
+**Version 3.** A review of version 2 found these gaps. All are now covered.
 
 | Gap in version 2 | Fixed in |
 |------------------------------|------|
@@ -735,7 +1024,22 @@ A review of version 2 found these gaps. All are now covered.
 | Competition-law risk of benchmarking and hub-and-spoke exchange not addressed | 3.2 |
 | Contract protections (ownership, lab use limits, audit, exit, indemnity) not spelled out | 3.3 |
 | DPDP Rules timeline missing | 3.4 |
-| Summary table left out A6 and P7 vendors | 9 |
+| Summary table left out A6 and P7 vendors | 10 |
+
+**Version 4** adds the following.
+
+| Addition in version 4 | Where |
+|------------------------------|------|
+| The offer framed as "from cost centre to profit centre", with a three-line pitch | 1 |
+| Function-by-function view: quality, IT, supplier quality, warranty, training | 1.1 |
+| Pitch to the IT and digital head, with evidence | 1.2 |
+| Quarterly profit-centre statement, with illustrative numbers and guidance on using the phrase honestly | 1.3 |
+| Free Quality X-ray as the first step | 1.5 |
+| Signature offers, each with a status | 2.7 |
+| Tractor, construction and heavy-machinery partner types (H1–H4) and their chain map | 5.2, 7 |
+| South Korea and the United Kingdom in the regional notes | 9 |
+| "Base case" in the value example relabelled "High case", because it uses the top of each range | 2.5 |
+
 
 # Sources
 
@@ -756,5 +1060,15 @@ A review of version 2 found these gaps. All are now covered.
 - ENX Association, TISAX: https://enx.com/tisax
 - Ministry of Electronics and IT, Digital Personal Data Protection Rules, 2025
 - Ministry of MSME, ZED Certification Scheme: https://zed.msme.gov.in
+- Indian Construction Equipment Manufacturers' Association (ICEMA), FY2025-26 industry results, as reported by Autocar Professional, NBM&CW and Equipment India (May 2026)
+- Autocar Professional, FY2025-26 tractor retail data (April 2026)
+- SIQ, scope of IATF 16949 (cars, buses, trucks and motorcycles; not agricultural, industrial or off-road vehicles): https://www.siq.si/?p=8665
+- American Welding Society, D14 Committee on Machinery and Equipment (D14.3 and D14.0 specifications): https://www.aws.org/about/get-involved/committees/d14-committee-on-machinery-and-equipment/
+- Warranty Week, Worldwide Heavy Equipment Warranty Report (9 November 2023): https://www.warrantyweek.com/archive/ww20231109.html
+- Reports on India's TREM Stage V and CEV Stage V emission notifications (Autocar Professional; ICRA via NBM&CW; DieselNet)
+- Splunk, The State of Dark Data: https://www.splunk.com/en_us/form/the-state-of-dark-data.html
+- Seagate and IDC, Rethink Data report (July 2020)
+- Verizon, 2026 Data Breach Investigations Report, as reported by The Register (May 2026)
+- CIO.com and Foundry, State of the CIO 2026: https://www.cio.com/article/4178006/state-of-the-cio-2026-cios-set-the-course-for-ai-roi.html
 
 *This document is for internal planning. Partner types are generalised and do not describe any specific company. Worked examples are invented. Legal and regulatory points need professional review for each partner and country.*

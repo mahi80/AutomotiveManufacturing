@@ -4,6 +4,52 @@ subtitle: "What each type of manufacturer and vendor would supply, what it gets,
 author: "Assay (working name) · Version 3.0 · December 2026 · Confidential, for internal planning"
 ---
 
+# What Assay is building, in plain words
+
+**Assay** is the working name of the company we are building. In one line: *Assay turns factories' past quality work into practice exercises for AI, licenses those exercises to AI labs, and gives the resulting AI assistants back to the factories.*
+
+## The problem we are solving
+
+AI models such as ChatGPT, Claude and Gemini are good at writing and coding, but weak at real factory work: finding why a batch of bolts cracked, writing an 8D report, approving a PPAP, or closing a pharma deviation or OOS investigation. They are weak because this know-how is not on the internet. It sits in factories' files and in experienced engineers' heads. AI labs are now paying for real-world expert work to train their models, and manufacturing is almost entirely missing.
+
+## What Assay does, in four steps
+
+| Step | What happens | Who is involved |
+|--------|------------------------------|----------|
+| **1. Collect** | Manufacturers and their vendors license us their old, **closed** quality records (8Ds, CAPAs, audits, deviations, OOS investigations). We anonymise them on their site. Nothing confidential leaves | Partner's quality team, Assay engineers |
+| **2. Convert** | Each record becomes a **practice exercise**: the problem, the evidence, and the correct answer. Retired quality experts check every answer and write the marking scheme. We also build "virtual factories" where AI practises an investigation step by step | Assay, retired experts |
+| **3. License to AI labs** | AI labs pay to train and test their models on these exercises. The same exercise can be licensed to several labs | AI labs |
+| **4. Give back to factories** | The partner gets a share of the licence revenue, plus AI assistants (copilots) that draft its next 8D, CAPA or deviation report from similar past cases | Partner |
+
+## What one exercise looks like
+
+| Part | Example (automotive) |
+|--------|------------------------------|
+| **The problem** | "A customer reports cracked M10 bolts after assembly. 3 of 5,000 failed." |
+| **The evidence** | Hardness and tensile test results, plating bath records, heat-treatment charts, baking times, fracture photos |
+| **The task for the AI** | "Find the root cause, the containment action and the permanent fix. Say which evidence supports your answer." |
+| **The verified answer** | Hydrogen embrittlement: parts were baked too late after plating. Fix: bake within the required time and add a check to the control plan |
+| **The marking scheme** | Points for the correct root cause, for rejecting "operator error", for proper containment, and for a fix that stops it recurring |
+
+## Worked examples across industries
+
+*All examples are invented, typical scenarios. No real company is described.*
+
+| | **Automotive: fastener maker (Tier-3)** | **Automotive: chain from vehicle maker to Tier-3** | **Pharma: generic tablet manufacturer** | **Pharma: API supplier** | **Other manufacturing: electronics assembler** |
+|---|---|---|---|---|---|
+| **What they give** | 200 closed crack investigations with test data and process logs | Supplier escalation from the vehicle maker, the Tier-1's 8D and the Tier-3's heat-treatment records for the same defect | 150 closed deviation and OOS investigations (e.g. dissolution failures) with batch records and lab data | Impurity investigations and process-change records | Solder-defect 8Ds with reflow profiles and inspection images |
+| **The exercise** | "Why did these bolts crack, and how do you stop it?" | "Line rejections are rising: trace the cause down the chain and decide who owns the fix" | "Dissolution failed at 6 months. Is it the API, the excipient, the process or the lab? What do you do about released batches?" | "Did the process change cause the rising impurity, and is the change justified?" | "Is the defect from the stencil, the paste, the reflow profile or the board?" |
+| **Who checks the answer** | Retired fastener metallurgist | Former vehicle-maker supplier-quality head | Former QA head of a regulated-market plant | Former API plant QA head | Former electronics process engineer |
+| **What the partner gets** | Revenue share; a free 8D copilot | Supplier-quality copilot; better 8Ds from suppliers | Investigation assistant; inspection readiness; revenue share | Faster customer-audit responses; revenue share | 8D copilot; defect search across past cases |
+
+## What Assay is not
+
+- **Not a buyer of trade secrets.** We do not take drawings, formulas, prices, capacity or customer terms.
+- **Not a data broker.** Raw records never leave the partner. Only anonymised exercises are licensed, under strict limits on how labs may use them.
+- **Not a consultancy.** The partner gets lasting tools and income, not a one-off report.
+
+The rest of this document explains, partner type by partner type, what each would supply, what it gets, and why it would join.
+
 # How to read this document
 
 This document describes **partner types**, not named companies. Each type is a template that fits many companies, in India and globally. A vehicle-maker profile, for example, applies equally to an Indian, Japanese, European or American OEM. A large generic-pharma profile applies to any Indian or global generic manufacturer that exports to regulated markets. Each type covers:

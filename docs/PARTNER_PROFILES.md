@@ -1,7 +1,7 @@
 ---
 title: "Assay Partner Network: Partner Types and Value Proposition"
 subtitle: "What each type of manufacturer and vendor would supply, what it gets, and why it would partner with us"
-author: "Assay (working name) · Version 2.0 · December 2026 · Confidential, for internal planning"
+author: "Assay (working name) · Version 3.0 · December 2026 · Confidential, for internal planning"
 ---
 
 # How to read this document
@@ -37,7 +37,137 @@ Every partner type gets value in four ways. The profiles below show which matter
 
 **What it costs them:** a few hours of staff time in the pilot. Assay does the extraction, anonymisation and engineering work on site.
 
-# 2. The partner pattern
+Section 2 sets out the full benefits menu, with evidence and an illustrative value calculation. Section 3 sets out the protections in every agreement.
+
+# 2. What partners get: the full benefits menu
+
+Version 2 described four values in general terms. This section sets out exactly what a partner receives, the evidence that each problem is real and costly, and what the package looks like for a company of each size.
+
+## 2.1 Evidence: the problems we solve are real and expensive
+
+| Problem | Evidence | What Assay gives |
+|------------|------------------------------|---------------|
+| **Poor quality costs money** | The cost of poor quality is commonly put at 15–20% of sales, and up to 40% of operations (ASQ). Industrial-engineering studies give a range of 5–35% of sales, average about 15% (IISE). Only 31% of quality professionals say their organisation understands these costs (ASQE, 2025). | Copilots that shorten investigations and cut repeat failures; a cost-of-poor-quality view built from the partner's own records |
+| **Investigations are the most-cited pharma failure** | "Failure to investigate" (21 CFR 211.192) was cited 116 times in FDA Form 483s in FY2024, second only to quality-unit responsibilities (184). FDA drug warning letters rose 59% to 303 in FY2025. Data-integrity issues featured in about 15% of all FY2025 warning letters and about 60% of those to Indian sites. | An investigation assistant trained on verified cases; structured, ALCOA+-ready records; mock-inspection packs |
+| **"Human error" is used as a root cause, and regulators reject it** | Over 80% of process deviations are attributed to human error (PwC); about 56% of deviations are documented that way (Pharmaceutical Online). FDA repeatedly criticises this as an inadequate root cause. | Guided root-cause analysis that pushes past "human error" to the system cause, with similar past cases as evidence |
+| **Writing, not thinking, consumes investigation time** | Most investigation time goes on writing, formatting and reviewing reports rather than root-cause analysis (ISPE). AI drafting cut documentation time by 40–60% in reported cases, and one pilot cut CAPA review effort by 75% (IntuitionLabs summary). A biopharma gen-AI maintenance copilot reduced corrective-maintenance workload by 40–50% (McKinsey). | Draft 8Ds, CAPAs and deviation reports in the partner's own format, for the engineer to check and sign |
+| **Warranty costs are being pushed down the chain** | OEMs increasingly recover warranty costs from suppliers; one large OEM introduced a 50/50 split of ordinary warranty costs for new business, with recalls handled separately and suppliers potentially liable in full (Foley). Suppliers who can prove root cause with evidence are best placed to dispute or reduce chargebacks. | Evidence-backed 8Ds and root-cause files that stand up in warranty and chargeback discussions |
+| **Experienced people are retiring** | The US alone will need 3.8 million manufacturing workers by 2033, with 1.9 million roles possibly unfilled and about 2.8 million openings from retirements (Deloitte / Manufacturing Institute). 97% of manufacturers worry about losing institutional knowledge (NAM). 26% of skilled industrial workers are eligible to retire (KPMG). | Senior engineers' reasoning captured as cases; training exercises for new staff; paid work for retirees as verifiers |
+| **Auditors expect captured knowledge** | IATF 16949 clause 7.1.6 (organisational knowledge) expects lessons learned from failures to be captured and shared, and lessons learned must be part of new-product introduction. | A searchable, structured lessons-learned library built from the partner's closed records |
+
+## 2.2 The benefits menu
+
+Every partner chooses from this menu. Section 2.3 shows the standard package by size.
+
+| Category | Benefit | Detail |
+|--------|------------|------------------------------|
+| **Financial** | Revenue share | A share of net licence revenue from exercises built on the partner's records: **20% standard, 25–30% for founding partners**. Paid quarterly with a statement showing which exercises earned what |
+| | Signing fee or minimum guarantee | Founding and anchor partners: a fixed payment on signing, or a guaranteed annual minimum set against revenue share |
+| | Paid expert hours | Partner engineers and retirees can be paid as part-time verifiers and graders (with the partner's consent), at professional day rates |
+| | Lower cost of poor quality | Faster investigations, fewer repeat failures, fewer escapes to customers |
+| **Operational** | Free copilot licences | 8D, CAPA, deviation, OOS and audit-response copilots for the term of the partnership (model B) or at a partner discount (model A) |
+| | Records digitised and structured | Paper and spreadsheet records turned into a searchable, structured database the partner keeps |
+| | Lessons-learned library | Similar-case search across the partner's own history |
+| **Compliance** | Audit and inspection readiness | Gap review against IATF 16949, VDA 6.3, CQI, Schedule M, EU and FDA GMP; mock-audit packs |
+| | Better investigation quality | Root causes beyond "human error"; CAPA effectiveness checks |
+| | Evidence for warranty and complaints | Structured root-cause files to defend or reduce chargebacks and customer claims |
+| **People** | Knowledge capture | Senior engineers' reasoning recorded before they retire or move |
+| | Training content | Real (anonymised) cases turned into exercises for new engineers and for the partner's own suppliers |
+| | Training credits | Free seats on Assay's quality-skills training for partner staff |
+| **Strategic** | Early AI adoption | First use of industrial AI tools, shaped around the partner's process |
+| | Advisory board seat | Founding partners help set Assay's product roadmap |
+| | Supplier development | OEMs and large Tier-1s raise their suppliers' problem-solving capability |
+| | Optional equity | Warrants or equity for a small number of anchor partners, by negotiation |
+| **Commercial** | Certification badge | "Assay Verified Partner" mark, for use with customers and in tenders (opt-in) |
+| | Anonymised peer benchmark | How the partner's investigation speed and repeat-failure rate compare with anonymised peers, built under competition-law rules (section 3.2) |
+| | Co-marketing | Joint case studies and conference talks, only if the partner opts in |
+| | Priority access | New copilot features and new record types first |
+
+## 2.3 What each size of partner gets
+
+| Partner size | Typical types | Engagement | Package |
+|----------|----------|----------|------------------------------|
+| **Anchor sponsor** | A1 OEM, P1 multinational | D (co-development) | Supplier-quality or investigation copilot built with them; advisory board seat; consortium governance; optional warrants; supplier-development programme for their supply base |
+| **Large** | A2, A3, P2, P5 | A (licence + revenue share) | 20–30% revenue share; signing fee or minimum guarantee if founding; cross-plant copilot at partner discount; inspection and audit readiness; paid expert hours |
+| **Mid-size** | A4, P3, P4, P6 | A or B | Free copilot or revenue share (partner's choice); records digitised; audit and warranty evidence; benchmark report |
+| **Small / MSME** | A5, A6, P7 | B (data for tools) | Free copilot; records digitised; help preparing ZED and IATF evidence; training credits; small revenue share once volumes justify it |
+
+## 2.4 Founding-partner programme
+
+The first 10 automotive and 5 pharma partners to sign a licence are **founding partners**. They receive:
+
+- **25–30% revenue share** (vs 20% standard), locked for the first three years
+- **A signing fee or a minimum annual guarantee**, set against revenue share
+- **An advisory board seat** for their quality head
+- **Free copilot licences for three years**, whichever engagement model they choose
+- **First choice of exercise themes and first access to new features**
+- **Optional warrants or equity** for anchor sponsors (A1, P1), by negotiation
+
+In return, founding partners agree to a minimum record volume over 12 months, to take part in a measured pilot, and to act as a reference (name kept confidential unless they choose otherwise).
+
+These terms follow how other data owners are paid by AI companies. Public deals include about $60 million a year for a large online forum's content, over $250 million across five years for a news group, and a stock-photo company's contributor fund that pays contributors in proportion to deal revenue every six months with an opt-out. Over 90 such licensing deals are now public. Assay's model applies the same principle to industrial records: a fixed element, a usage-linked share, and transparent statements.
+
+## 2.5 Illustrative value for a typical partner
+
+**Example: a mid-size Tier-2 casting supplier, ₹200 crore in annual sales.** *All figures are illustrative assumptions for planning, not promises. Actual value depends on record quality, lab demand and pilot results.*
+
+| Value line | Assumption | Low case | Base case |
+|--------|------------------------------|----------|----------|
+| **Revenue share** | 250–400 usable closed 8Ds from 5 years; 1–1.5 exercises each; $700–900 per licence; licensed by 1.3–1.8 labs; 20% of licence revenue | about $45,000 (≈ ₹40 lakh) | about $195,000 (≈ ₹1.7 crore) |
+| **Engineering time saved** | 100 8Ds a year; 30 hours each; 25–40% saved by drafting and case search | 750 hours a year | 1,200 hours a year (≈ 0.6 of an engineer) |
+| **Cost of poor quality** | COPQ at the low end of published ranges; 0.25–0.5 percentage point reduction | ≈ ₹50 lakh a year | ≈ ₹1 crore a year |
+| **Audit and warranty** | Fewer findings; evidence to dispute chargebacks | Not quantified | Not quantified |
+
+*Revenue share is spread over two to three years as exercises are licensed. Converted at about ₹88 to the US dollar.*
+
+The lesson for every conversation: **revenue share opens the door, but the operating benefits (time saved and lower cost of poor quality) are usually larger and arrive sooner.** Lead with the problem the partner already pays for.
+
+## 2.6 Extra support for MSMEs
+
+India's ZED (Zero Defect Zero Effect) certification scheme subsidises 80% of certification costs for micro, 60% for small and 50% for medium enterprises (100% for women-owned MSMEs). It also funds up to 75% of testing and quality-certification costs (up to ₹50,000), up to ₹2 lakh for handholding and consultancy, and up to ₹3 lakh for zero-effect technology. Over 6.7 lakh MSMEs have been certified.
+
+Assay complements, not replaces, this scheme. The structured records and lessons-learned library Assay builds are the evidence an MSME needs for ZED, IATF 16949 and customer audits. Assay will help partner MSMEs assemble that evidence as part of the package.
+
+# 3. Partner protections
+
+A partner hands Assay its most sensitive operational history. This section sets out the protections in every agreement. Version 2 mentioned some of them only briefly.
+
+## 3.1 Information security
+
+| Protection | Detail |
+|--------|------------------------------|
+| **Certifications** | Assay will obtain ISO 27001 and TISAX (Assessment Level 2, then 3) before handling records from German OEM supply chains, which require it of suppliers handling sensitive information. SOC 2 for US partners and lab customers |
+| **On-site processing** | Anonymisation happens on the partner's premises or in the partner's cloud tenancy. Raw records never leave |
+| **Access controls** | Named staff only, background-checked, under individual confidentiality agreements; full access logs available to the partner |
+| **Clean environments** | Each partner's raw data kept in a separate environment; no mixing of raw records between partners |
+
+## 3.2 Competition-law safeguards
+
+Exchanging information between competitors, even indirectly through a third-party platform, can breach competition law. The EU's 2023 Horizontal Guidelines give no safe harbour for information exchange and expressly cover indirect "hub-and-spoke" exchange through a third party. Similar principles apply in India, the US and elsewhere. Assay therefore:
+
+- **Never collects or shares** prices, costs, margins, capacity, volumes, customer terms or future plans
+- **Uses only historical, closed records**, anonymised so that no partner, customer or product can be identified
+- **Aggregates any benchmark** across enough partners that no single partner's data can be inferred
+- **Runs clean-team rules**: staff who see one partner's raw records do not work on a competitor's
+- **Gets competition-law review** of the benchmark and consortium design before launch, in each region
+
+## 3.3 Contract terms in every agreement
+
+| Term | What the partner gets |
+|--------|------------------------------|
+| **Ownership** | The partner keeps ownership of its original records. Assay owns only the anonymised exercises it builds, under licence |
+| **Use restrictions on labs** | AI labs licensing the exercises must not attempt re-identification, must not use the data to target the partner or its customers, and must not resell raw exercises |
+| **Approval and withdrawal** | Partner signs off every batch; can withdraw any record from future licences |
+| **Audit rights** | Partner can audit Assay's handling of its records once a year |
+| **Termination** | On exit, Assay destroys raw and intermediate copies and certifies it in writing. Already-licensed exercises stay licensed; no new licences are issued |
+| **Indemnity and insurance** | Assay indemnifies the partner for breaches caused by Assay, backed by cyber and professional-liability insurance |
+| **Transparency** | Quarterly statements of which exercises were built and licensed, and revenue earned |
+
+## 3.4 Data-protection law
+
+India's Digital Personal Data Protection Rules were notified in November 2025 and come into force in phases up to May 2027, with consent-manager provisions from November 2026. Assay removes personal data (names, signatures, employee IDs, patient details) during on-site anonymisation, so exercise data contains no personal data. Where a record cannot be anonymised safely, it is excluded. Other regions are covered in section 8.
+
+# 4. The partner pattern
 
 | Step | What happens | Partner effort |
 |---|---|---|
@@ -48,11 +178,11 @@ Every partner type gets value in four ways. The profiles below show which matter
 | **5. Build** | Assay turns records into graded exercises and simulations, verified by retired professionals | None |
 | **6. Share value** | Revenue share, tools and services (see each type) | Feedback on the tools |
 
-# 3. Supply-chain maps: why the whole chain matters
+# 5. Supply-chain maps: why the whole chain matters
 
 Assay's most valuable exercises follow a problem **across tiers**, because that is how real quality problems are solved and what labs cannot get elsewhere. Partnering along a whole chain is therefore worth more than the sum of individual partners.
 
-## 3.1 Automotive chain
+## 5.1 Automotive chain
 
 | Tier | Partner type | Typical records | Cross-tier exercise example |
 |---|---|---|---|
@@ -62,7 +192,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Tier-3 | **A5 Process shop (MSME)** | Heat treatment, plating, fasteners, machining | "Prove the heat-treatment batch was or wasn't the cause" |
 | Other vendors | **A6** | Tooling, equipment, calibration | "Was it the gauge, the tool or the process?" |
 
-## 3.2 Pharma chain
+## 5.2 Pharma chain
 
 | Link | Partner type | Typical records | Cross-chain exercise example |
 |---|---|---|---|
@@ -73,7 +203,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Contract lab | **P6 Contract testing lab** | OOS / OOT, method transfer, lab incidents | "Lab error or real failure? Run the Phase I investigation" |
 | Other vendors | **P7** | Equipment, water systems, HVAC, calibration | "Did the HVAC excursion affect product quality?" |
 
-# 4. Automotive partner types
+# 6. Automotive partner types
 
 ## A1. Vehicle maker (OEM) – *the network sponsor*
 
@@ -290,7 +420,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Calibration and test labs | Gauge and calibration records, MSA studies | Faster MSA and calibration reporting |
 | Packaging and logistics providers | Transit damage investigations | Damage root-cause assistant |
 
-# 5. Pharma partner types
+# 7. Pharma partner types
 
 ## P1. Multinational pharma manufacturer (global company's site)
 
@@ -483,7 +613,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | Calibration providers | Out-of-tolerance investigations | Impact-assessment support |
 | Cold-chain logistics providers | Temperature excursion investigations | Excursion assessment assistant |
 
-# 6. Working with global companies: regional considerations
+# 8. Working with global companies: regional considerations
 
 | Region | Common quality methods | Data-protection law | Approach notes |
 |---|---|---|---|
@@ -496,7 +626,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 
 **For global partners:** keep anonymisation and processing in the partner's country where the law requires it, and transfer only anonymised, non-personal exercise data. Adapt the copilot to the partner's own problem-solving method (8D, A3 or other).
 
-# 7. Summary: all partner types at a glance
+# 9. Summary: all partner types at a glance
 
 | Code | Partner type | Role | Main records | Main benefit | Model | Main sensitivity |
 |---|---|---|---|---|---|---|
@@ -511,10 +641,12 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | P4 | Excipient / packaging vendor | Supply-chain link | Complaints, COAs, defects | Evidence-based complaint handling | B | Customer artwork |
 | P5 | CDMO / CMO | Multi-client depth | Deviations, tech transfer | Client-format investigations | C → A | Client ownership |
 | P6 | Contract testing lab | Lab investigations | OOS Phase I, method transfer | Faster lab investigations | A / C | Client identities |
+| A6 | Other automotive vendors | Chain completers | Tool trials, calibration, equipment history | Searchable know-how; revenue share | B | Customer tooling designs |
+| P7 | Other pharma vendors | Chain completers | Equipment, water, HVAC, calibration records | Evidence for client audits | B | Client sites |
 
 **Engagement models:** A = data licence + revenue share · B = data-for-tools swap · C = expert re-enactment (no partner data) · D = co-development / consortium sponsor.
 
-# 8. Recommended sequence
+# 10. Recommended sequence
 
 | Wave | Partner types | Why |
 |---|---|---|
@@ -523,7 +655,7 @@ Assay's most valuable exercises follow a problem **across tiers**, because that 
 | **3** | P1 multinational pharma (co-development), P5 CDMOs, P4 packaging vendors, P6 labs | Completes the pharma chain |
 | **Global** | Global OEMs and Tier-1s through their Indian operations first, then their home-country supplier bases | Same templates; local processing where law requires |
 
-# 9. How to tailor a profile for a specific company
+# 11. How to tailor a profile for a specific company
 
 Before approaching a company, complete this checklist using public information and first conversations. Record it under the company's code, not its name.
 
@@ -537,5 +669,46 @@ Before approaching a company, complete this checklist using public information a
 | What public quality or regulatory pressures does it face? | Shows which pain point to lead with |
 | Which countries' data laws apply to its records? | Decides where anonymisation and processing happen |
 | Who are the likely sponsors (quality head, supplier development, digital/AI lead)? | Decides who to approach first |
+
+# 12. What version 3 adds
+
+A review of version 2 found these gaps. All are now covered.
+
+| Gap in version 2 | Fixed in |
+|------------------------------|------|
+| Revenue share mentioned but never quantified; no payment terms | 2.2, 2.4 |
+| No evidence that partners' problems are real and costly | 2.1 |
+| No worked value calculation for a partner | 2.5 |
+| Benefits not tailored by company size | 2.3 |
+| No founding-partner incentives (signing fee, minimum guarantee, board seat, equity) | 2.4 |
+| No income for individual engineers and retirees | 2.2 (paid expert hours) |
+| Warranty chargebacks to suppliers not used as a selling point | 2.1, 2.2 |
+| IATF 16949 lessons-learned requirement not linked to the offer | 2.1 |
+| No link to government MSME support (ZED) | 2.6 |
+| Information-security certifications (TISAX, ISO 27001, SOC 2) not committed | 3.1 |
+| Competition-law risk of benchmarking and hub-and-spoke exchange not addressed | 3.2 |
+| Contract protections (ownership, lab use limits, audit, exit, indemnity) not spelled out | 3.3 |
+| DPDP Rules timeline missing | 3.4 |
+| Summary table left out A6 and P7 vendors | 9 |
+
+# Sources
+
+- ASQ, Cost of Quality: https://asq.org/quality-resources/cost-of-quality
+- IISE and ASQE (2025) cost-of-quality surveys, as cited in industry summaries
+- RAPS, FY2024 FDA Form 483 observations (21 CFR 211.192 cited 116 times)
+- FDA warning-letter analyses for FY2025 (Certainty; The FDA Group; Pharmaceutical Online)
+- PwC, human error in pharmaceutical manufacturing; Pharmaceutical Online (Locwin), deviation root causes
+- ISPE, How generative AI is transforming deviation management: https://ispe.org/pharmaceutical-engineering/ispeak/how-generative-ai-transforming-deviation-management-lessons
+- IntuitionLabs, AI in Veeva Vault QMS: automating CAPA and deviations: https://intuitionlabs.ai/articles/automating-capa-deviations-veeva-vault-qms-ai
+- McKinsey, Gen AI: a game changer for biopharma operations: https://www.mckinsey.com/industries/life-sciences/our-insights/gen-ai-a-game-changer-for-biopharma-operations
+- Foley & Lardner, OEM 50/50 warranty share programme: https://www.foley.com/?p=57062
+- MEMA, Automotive Warranty Best Practices (2023): https://www.mema.org/system/files/2023%20Automotive%20Warranty%20Best%20Practices%20Final%20Document.pdf
+- Deloitte and The Manufacturing Institute, manufacturing talent study (2024); NAM, institutional-knowledge survey; KPMG, skilled-workforce retirement data
+- IATF 16949:2016, clauses 4.3.1 and 7.1.6 (organisational knowledge, lessons learned)
+- Public AI content-licensing deals (online-forum, news-group and stock-image contributor-fund agreements), as reported by Reuters, The Wall Street Journal and company announcements
+- European Commission, Guidelines on horizontal co-operation agreements (2023), chapter on information exchange
+- ENX Association, TISAX: https://enx.com/tisax
+- Ministry of Electronics and IT, Digital Personal Data Protection Rules, 2025
+- Ministry of MSME, ZED Certification Scheme: https://zed.msme.gov.in
 
 *This document is for internal planning. Partner types are generalised and do not describe any specific company. Worked examples are invented. Legal and regulatory points need professional review for each partner and country.*

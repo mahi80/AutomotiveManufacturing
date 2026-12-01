@@ -18,6 +18,40 @@ author: "Assay (working name) · Version 2.0 · November 2026 · Confidential, f
 
 **Why "neolab", not "data vendor":** investors are backing research-first companies that own a domain corpus and run training and verification inside a high-stakes domain. Labs are also consolidating suppliers and bringing capability in-house: in September 2026 Google DeepMind took on Mechanize's co-founder and team in a talent and technology-licence deal. A pure task-seller is exposed to that. A company that owns rights-cleared records, sets the grading standard and sells software to manufacturers is not.
 
+## 1.1 What we are building, in plain words
+
+**Assay is the working name of the company we are building** (see section 14 on clearing the name). In one line: *Assay turns factories' past quality work into practice exercises for AI, sells that training to AI labs, and sells the resulting AI assistants back to the factories.*
+
+**The problem.** AI models like ChatGPT and Claude are good at writing and coding, but bad at real industrial work. Examples are investigating why a batch of bolts cracked, writing an 8D report, approving a PPAP or closing a pharma deviation. The know-how for this isn't on the internet. It sits in factories' files and in experienced engineers' heads.
+
+**What Assay does, in four steps**
+
+| Step | What happens |
+|--------|-------------------------|
+| **1. Collect** | Factories (auto parts suppliers, pharma plants) license us their old, closed quality records: 8Ds, CAPAs, audits, deviations. We anonymise them on their site |
+| **2. Convert** | We turn each record into a practice exercise: the problem, the evidence, and the correct answer. Retired quality experts check every answer. We also build a "virtual factory" where AI can practise step by step |
+| **3. Sell to AI labs** | OpenAI, Anthropic, Google and others pay to train and test their models on these exercises. The same exercise set can be sold to several labs |
+| **4. Sell back to factories** | We build AI assistants (a CAPA copilot, an audit-readiness tool) and sell them to manufacturers by subscription |
+
+**A worked example: a fastener maker in Ludhiana**
+
+| Stage | What happens |
+|--------|-------------------------|
+| **The partner** | A bolt manufacturer in Ludhiana agrees to join the partner network |
+| **What they give** | 200 closed investigations into cracked bolts, each with the defect description, test data (hardness, tensile, coating), process logs (heading, heat treatment, plating) and the final root cause and fix |
+| **What we do** | Anonymise the records on site, so no company, customer or part names leave the plant. Turn each case into an exercise: *"Here is the defect, the test data and the process log. Find the root cause and the corrective action."* A retired quality head confirms the correct answer and writes the grading rubric |
+| **What the AI lab gets** | 200 realistic, graded fastener-failure exercises (for example, a hydrogen-embrittlement case traced to the plating process) to train and test its models |
+| **What the bolt maker gets** | A share of the revenue each time the exercises are licensed, plus a free AI assistant that drafts the first version of its next crack investigation from similar past cases |
+| **What Assay gets** | Licence revenue from several labs for the same exercises, and a new copilot customer |
+
+**Why this can work**
+
+- AI labs are spending billions on this kind of training data, but almost none of it is about manufacturing.
+- Industry standards like IATF 16949 and GMP define what a "correct" answer is, so the exercises can be graded reliably.
+- India has dense clusters of suppliers with years of records, and experts are affordable.
+
+**Why it can be a big company, not just a data supplier.** Assay owns the rights-cleared records, which are hard for anyone else to copy. And it has two kinds of customers, AI labs and manufacturers, so it does not depend only on six AI labs.
+
 # 2. The market
 
 | Signal | Figure |

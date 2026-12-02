@@ -2,3 +2,9 @@ out/
 preview/
 node_modules/
 package*.json
+narration.wav
+clips/
+*.onnx
+voices-*.bin
+stt/
+__pycache__/

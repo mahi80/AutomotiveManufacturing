@@ -1,4 +1,4 @@
-# Assay – Verified Industrial Know-How, Licensed for AI
+# Assay – Verified Industrial Know-How
 
 *Assay is a working name, pending trademark and domain checks.*
 

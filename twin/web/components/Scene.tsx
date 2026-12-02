@@ -1,0 +1,450 @@
+"use client";
+
+import * as THREE from "three";
+import { Suspense, useEffect, useMemo, useRef, type ComponentRef } from "react";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { CameraControls, Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
+import { LEVEL_COLOR, PATH_LEN, levelFor, pathAt, type Level, type Plant, type V3 } from "@/lib/plants";
+import { labels } from "@/lib/labels";
+import { MODELS, type ModelSlot } from "@/lib/models";
+import { useClaim, usePlant, useTwin } from "@/lib/store";
+import { FASTENER_MACHINES } from "./machines/fasteners";
+import { C, Part, Rod, glow } from "./machines/kit";
+import { MOULDING_MACHINES, MouldingPipes } from "./machines/moulding";
+
+const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES };
+
+/* ---------- station state shown in the scene ---------- */
+
+function useLevel(plant: Plant, id: string): Level {
+  const mode = useTwin((s) => s.mode);
+  const moment = useTwin((s) => s.moment);
+  const agentStep = useTwin((s) => s.agentStep);
+  const claim = useClaim();
+  return levelFor(plant, id, mode, moment, claim, agentStep);
+}
+
+function Beacon({ plant, id, p }: { plant: Plant; id: string; p: V3 }) {
+  const level = useLevel(plant, id);
+  const mat = useRef<THREE.MeshBasicMaterial>(null);
+  const light = useRef<THREE.PointLight>(null);
+  const base = useMemo(() => new THREE.Color(LEVEL_COLOR[level]), [level]);
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    const blink = level === "bad" ? (Math.sin(t * 7) > 0 ? 1 : 0.12) : level === "warn" ? 0.6 + 0.4 * Math.sin(t * 3) : 1;
+    mat.current?.color.copy(base).multiplyScalar(level === "none" ? 0.4 : 2.8 * blink);
+    if (light.current) light.current.intensity = level === "bad" ? 16 * blink : 0;
+  });
+  return (
+    <group position={p}>
+      <Rod r={0.035} h={0.9} p={[0, -0.55, 0]} />
+      <mesh>
+        <cylinderGeometry args={[0.11, 0.11, 0.26, 16]} />
+        <meshBasicMaterial ref={mat} toneMapped={false} />
+      </mesh>
+      <pointLight ref={light} color="#ff3a2a" distance={9} decay={2} intensity={0} />
+    </group>
+  );
+}
+
+function FloorRing({ plant, id }: { plant: Plant; id: string }) {
+  const level = useLevel(plant, id);
+  const mode = useTwin((s) => s.mode);
+  const ring = useRef<THREE.MeshBasicMaterial>(null);
+  const base = useMemo(() => new THREE.Color(LEVEL_COLOR[level]), [level]);
+  useFrame(({ clock }) => {
+    const pulse = level === "bad" || level === "info" ? 0.72 + 0.28 * Math.sin(clock.elapsedTime * 4) : 1;
+    ring.current?.color.copy(base).multiplyScalar(2.0 * pulse);
+  });
+  const show = mode === "live" ? level === "bad" : level !== "none";
+  if (!show) return null;
+  return (
+    <group position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh>
+        <ringGeometry args={[2.78, 2.98, 72]} />
+        <meshBasicMaterial ref={ring} toneMapped={false} />
+      </mesh>
+      <mesh position={[0, 0, -0.005]}>
+        <circleGeometry args={[2.78, 56]} />
+        <meshBasicMaterial color={LEVEL_COLOR[level]} transparent opacity={0.1} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+}
+
+/* ---------- machines: a real model if one is listed, otherwise the placeholder ---------- */
+
+function Glb({ url, scale = 1, rotationY = 0, y = 0 }: ModelSlot) {
+  const { scene } = useGLTF(url);
+  const obj = useMemo(() => {
+    const copy = scene.clone(true);
+    copy.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
+    return copy;
+  }, [scene]);
+  return <primitive object={obj} scale={scale} rotation={[0, rotationY, 0]} position={[0, y, 0]} />;
+}
+
+function StationGroup({ plant, id }: { plant: Plant; id: string }) {
+  const spot = plant.spots[id];
+  const select = useTwin((st) => st.select);
+  const slot = MODELS[`${plant.id}/${id}`];
+  const Machine = MACHINES[plant.id][id];
+  const onClick = (e: ThreeEvent<MouseEvent>) => {
+    if (e.delta > 6) return;
+    e.stopPropagation();
+    select(id);
+  };
+  return (
+    <group position={[spot.x, 0, spot.z]}>
+      <group
+        onClick={onClick}
+        onPointerOver={() => { document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { document.body.style.cursor = "auto"; }}
+      >
+        {slot ? (
+          <Suspense fallback={<Machine />}><Glb {...slot} /></Suspense>
+        ) : (
+          <Machine />
+        )}
+      </group>
+      <Beacon plant={plant} id={id} p={spot.beacon} />
+      <FloorRing plant={plant} id={id} />
+    </group>
+  );
+}
+
+/* ---------- hall, conveyor, parts on the move ---------- */
+
+function Line({ s, p }: { s: V3; p: V3 }) {
+  return (
+    <mesh position={p}>
+      <boxGeometry args={s} />
+      <meshStandardMaterial color={C.yellow} roughness={0.6} emissive={C.yellow} emissiveIntensity={0.12} />
+    </mesh>
+  );
+}
+
+function Zone({ cx, cz, w, d }: { cx: number; cz: number; w: number; d: number }) {
+  return (
+    <>
+      <Line s={[w, 0.012, 0.1]} p={[cx, 0.006, cz - d / 2]} />
+      <Line s={[w, 0.012, 0.1]} p={[cx, 0.006, cz + d / 2]} />
+      <Line s={[0.1, 0.012, d]} p={[cx - w / 2, 0.006, cz]} />
+      <Line s={[0.1, 0.012, d]} p={[cx + w / 2, 0.006, cz]} />
+    </>
+  );
+}
+
+function Hall() {
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[400, 400]} />
+        <meshStandardMaterial color="#222b35" roughness={0.5} metalness={0.25} />
+      </mesh>
+      <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, -2.3]} />
+      <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, 2.3]} />
+      <Part s={[48, 4.4, 0.4]} p={[3, 2.2, -11.6]} c="#232b35" m={0.15} r={0.8} />
+      <Part s={[0.4, 4.4, 27]} p={[22.6, 2.2, 1.7]} c="#232b35" m={0.15} r={0.8} />
+      {[-18, -9, 0, 9, 18].map((x) => <Part key={x} s={[0.6, 5.4, 0.6]} p={[x, 2.7, -11.2]} c={C.steelDark} m={0.7} r={0.4} />)}
+      {[-13.5, -4.5, 4.5, 13.5].map((x) => (
+        <mesh key={x} position={[x, 3.7, -11.36]}>
+          <boxGeometry args={[5.2, 0.1, 0.06]} />
+          <meshBasicMaterial color={glow("#cfe8ff", 2.4)} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Conveyor({ from }: { from: number }) {
+  const arc = useMemo(
+    () => Array.from({ length: 12 }, (_, k) => {
+      const a = ((k + 0.5) / 12) * Math.PI;
+      return { x: 12.5 + 5 * Math.sin(a), z: -5 * Math.cos(a), r: -a };
+    }),
+    [],
+  );
+  const len = 25 - from, cx = from / 2; // row 1 starts where this plant's belt starts
+  return (
+    <group>
+      <Part s={[len, 0.56, 1.0]} p={[cx, 0.4, -5]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+      <Part s={[len, 0.1, 1.3]} p={[cx, 0.75, -5]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+      <Part s={[len, 0.07, 0.05]} p={[cx, 0.86, -5.68]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+      <Part s={[len, 0.07, 0.05]} p={[cx, 0.86, -4.32]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+      {arc.map((g, i) => (
+        <group key={i} position={[g.x, 0, g.z]} rotation={[0, g.r, 0]}>
+          <Part s={[1.44, 0.56, 1.0]} p={[0, 0.4, 0]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+          <Part s={[1.44, 0.1, 1.3]} p={[0, 0.75, 0]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+        </group>
+      ))}
+      <Part s={[23, 0.56, 1.0]} p={[1, 0.4, 5]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+      <Part s={[23, 0.1, 1.3]} p={[1, 0.75, 5]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+      <Part s={[23, 0.07, 0.05]} p={[1, 0.86, 5.68]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+      <Part s={[23, 0.07, 0.05]} p={[1, 0.86, 4.32]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+    </group>
+  );
+}
+
+/** Bins of bolts, or single covers, riding the belt. */
+function Carriers({ plant }: { plant: Plant }) {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const moment = useTwin((s) => s.moment);
+  const covers = plant.id === "moulding";
+  const count = covers ? 30 : 22;
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const tint = useMemo(() => ({ good: new THREE.Color(covers ? C.cover : C.bin), bad: new THREE.Color("#e5484d") }), [covers]);
+  const travelled = useRef(0);
+  useFrame((_, dt) => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const span = PATH_LEN - plant.beltFrom;
+    travelled.current += Math.min(dt, 0.05) * 1.5;
+    for (let i = 0; i < count; i++) {
+      const d = plant.beltFrom + (((i * span) / count + travelled.current) % span);
+      const [x, z, r] = pathAt(d);
+      const reject = covers && moment === 1 && i % 5 === 0; // during the scrap spike the camera takes these off the belt
+      const hidden = (plant.hideAfter !== null && moment === plant.hideAfter.moment && d > plant.hideAfter.d) || (reject && plant.rejectAt !== null && d > plant.rejectAt);
+      dummy.position.set(x, covers ? 0.845 : 1.06, z);
+      dummy.rotation.set(0, r, 0);
+      dummy.scale.setScalar(hidden ? 0.0001 : 1);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+      mesh.setColorAt(i, reject ? tint.bad : tint.good);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  });
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, count]} castShadow receiveShadow frustumCulled={false}>
+      <boxGeometry args={covers ? [0.62, 0.07, 0.36] : [0.95, 0.5, 0.7]} />
+      <meshStandardMaterial color="#ffffff" metalness={covers ? 0.1 : 0.5} roughness={covers ? 0.6 : 0.38} />
+    </instancedMesh>
+  );
+}
+
+/** Lots or scrap bins that the story points at: waiting, suspect or held. */
+function Marks({ plant }: { plant: Plant }) {
+  const moment = useTwin((s) => s.moment);
+  const mode = useTwin((s) => s.mode);
+  const agentStep = useTwin((s) => s.agentStep);
+  const spot = plant.marks[moment], info = plant.data.marks[moment];
+  if (!spot || !info) return null;
+  const held = moment === 2 && (mode === "capa" || (mode === "agent" && agentStep >= plant.data.agent.steps.length - 1));
+  const scrap = plant.id === "moulding" && moment === 1;
+  const color = held ? LEVEL_COLOR.info : scrap ? LEVEL_COLOR.bad : LEVEL_COLOR.warn;
+  const body = plant.id === "fasteners" ? C.bin : scrap ? C.red : C.carton;
+  return (
+    <group>
+      {Array.from({ length: info.count }, (_, i) => (
+        <group key={i} position={spot.at(i)}>
+          <mesh castShadow receiveShadow>
+            <boxGeometry args={[0.8, 0.5, 0.62]} />
+            <meshStandardMaterial color={body} metalness={plant.id === "fasteners" ? 0.5 : 0.15} roughness={0.5} emissive={color} emissiveIntensity={0.45} />
+          </mesh>
+          {scrap ? null : (
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.235, 0]}>
+              <ringGeometry args={[0.58, 0.7, 36]} />
+              <meshBasicMaterial color={glow(color, 2.2)} toneMapped={false} />
+            </mesh>
+          )}
+        </group>
+      ))}
+    </group>
+  );
+}
+
+function Trace() {
+  const mode = useTwin((s) => s.mode);
+  const claim = useClaim();
+  const dot = useRef<THREE.Mesh>(null);
+  const tube = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    for (let d = 0; d <= PATH_LEN; d += 0.5) { const [x, z] = pathAt(d); pts.push(new THREE.Vector3(x, 1.72, z)); }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 180, 0.045, 8, false);
+  }, []);
+  useEffect(() => () => tube.dispose(), [tube]);
+  useFrame(({ clock }) => {
+    if (!dot.current) return;
+    const [x, z] = pathAt((clock.elapsedTime * 9) % PATH_LEN);
+    dot.current.position.set(x, 1.72, z);
+  });
+  if (mode !== "warranty" || !claim) return null;
+  return (
+    <group>
+      <mesh geometry={tube}><meshBasicMaterial color={glow("#38bdf8", 1.8)} toneMapped={false} /></mesh>
+      <mesh ref={dot}>
+        <sphereGeometry args={[0.2, 18, 18]} />
+        <meshBasicMaterial color={glow("#e0f2fe", 3.2)} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+}
+
+function PlantFloor({ plant }: { plant: Plant }) {
+  return (
+    <>
+      {plant.marks.map((m, i) => (m ? <Zone key={i} {...m.zone} /> : null))}
+      <Conveyor from={plant.beltFrom} />
+      <Carriers plant={plant} />
+      <Marks plant={plant} />
+      <Trace />
+      {plant.id === "moulding" ? <MouldingPipes /> : null}
+      {plant.data.stations.map((s) => <StationGroup key={s.id} plant={plant} id={s.id} />)}
+    </>
+  );
+}
+
+/* ---------- light, camera, effects ---------- */
+
+function Mood() {
+  const plant = usePlant();
+  const night = useTwin((s) => plant.data.moments[s.moment].night);
+  const sun = useRef<THREE.DirectionalLight>(null);
+  const hemi = useRef<THREE.HemisphereLight>(null);
+  const work = useRef<THREE.Group>(null);
+  const k = useRef(0);
+  useFrame(({ scene }, dt) => {
+    k.current += ((night ? 1 : 0) - k.current) * Math.min(1, dt * 2);
+    const day = 1 - k.current;
+    if (sun.current) sun.current.intensity = 0.75 + 2.4 * day;
+    if (hemi.current) hemi.current.intensity = 0.24 + 0.48 * day;
+    work.current?.children.forEach((l) => { (l as THREE.PointLight).intensity = 22 * k.current; });
+    scene.environmentIntensity = 0.42 + 0.75 * day;
+  });
+  return (
+    <>
+      <hemisphereLight ref={hemi} args={["#cfe1ff", "#12161c", 0.5]} />
+      <directionalLight ref={sun} position={[-16, 30, 20]} color="#fff1dc" intensity={2.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}>
+        <orthographicCamera attach="shadow-camera" args={[-30, 30, 24, -24, 1, 90]} />
+      </directionalLight>
+      <group ref={work}>
+        {plant.nightLights.map((p) => <pointLight key={p.join()} position={p} color="#bcd7ff" distance={20} decay={2} intensity={0} />)}
+      </group>
+    </>
+  );
+}
+
+function orbit(t: V3, dist: number, azDeg: number, elDeg: number): [number, number, number, number, number, number] {
+  const az = (azDeg * Math.PI) / 180, el = (elDeg * Math.PI) / 180;
+  return [t[0] + dist * Math.cos(el) * Math.sin(az), t[1] + dist * Math.sin(el), t[2] + dist * Math.cos(el) * Math.cos(az), t[0], t[1], t[2]];
+}
+
+function Rig() {
+  const ref = useRef<ComponentRef<typeof CameraControls>>(null);
+  const first = useRef(true);
+  const size = useThree((s) => s.size);
+  const plant = usePlant();
+  const selected = useTwin((s) => s.selected);
+  const mode = useTwin((s) => s.mode);
+  const moment = useTwin((s) => s.moment);
+  const agentStep = useTwin((s) => s.agentStep);
+  const tall = size.width / Math.max(1, size.height) < 1.05;
+  const wide = size.width >= 1000;
+
+  useEffect(() => {
+    const cc = ref.current;
+    if (!cc) return;
+    const cam = cc.camera as THREE.PerspectiveCamera;
+    if (cam.fov !== (tall ? 50 : 38)) {
+      cam.fov = tall ? 50 : 38;
+      cam.updateProjectionMatrix();
+    }
+    // Fit the view to the free part of the screen: on wide screens the panel covers the left side.
+    const aspect = size.width / Math.max(1, size.height);
+    const panel = wide ? Math.min(0.42, 432 / size.width) : 0;
+    const tanV = Math.tan(((tall ? 50 : 38) * Math.PI) / 360);
+    const fit = (need: number, min: number, max: number) => Math.min(max, Math.max(min, need / (2 * tanV * aspect * (1 - panel))));
+    const y = 0.8;
+    const lift = tall ? 0.09 : 0.05; // share of the view height kept clear for the top bar
+    const steps = plant.data.agent.steps;
+    const station = (id: string) => {
+      const s = plant.spots[id];
+      const dist = tall ? fit(15, 18, 30) : fit(16, 15, 30);
+      return { v: orbit([s.x, y, s.z], dist, tall ? -24 : -26, s.el ?? (tall ? 34 : 28)), dist };
+    };
+    let view: { v: [number, number, number, number, number, number]; dist: number };
+    if (selected && plant.spots[selected]) view = station(selected);
+    else if (mode === "agent" && agentStep >= 0 && agentStep < steps.length) view = station(steps[agentStep].station);
+    else if (moment === 1 && (mode === "live" || mode === "capa")) {
+      const need = plant.nightView.need ?? 15;
+      const dist = tall ? fit(need - 1, 17, 30) : fit(need, 14, 30);
+      view = { v: orbit(plant.nightView.target, dist, plant.nightView.az, plant.nightView.el ?? (tall ? 36 : 30)), dist };
+    } else {
+      const dist = tall ? fit(35, 40, 72) : fit(41, 40, 82);
+      view = { v: tall ? orbit([3, 0, 0.3], dist, -68, 42) : orbit([2.5, y, 0.3], dist, -24, 36), dist };
+    }
+    const animate = !first.current;
+    first.current = false;
+    cc.setFocalOffset(-(panel / 2) * 2 * view.dist * tanV * aspect, lift * 2 * view.dist * tanV, 0, animate);
+    cc.setLookAt(...view.v, animate);
+  }, [plant, selected, mode, moment, agentStep, tall, wide, size.width, size.height]);
+
+  return <CameraControls ref={ref} makeDefault minDistance={7} maxDistance={95} maxPolarAngle={1.45} smoothTime={0.55} />;
+}
+
+function LabelProjector() {
+  const v = useMemo(() => new THREE.Vector3(), []);
+  useFrame(({ camera, size }) => {
+    labels.forEach(({ el, pos }) => {
+      v.set(pos[0], pos[1], pos[2]).project(camera);
+      const on = v.z > -1 && v.z < 1 && Math.abs(v.x) < 1.2 && Math.abs(v.y) < 1.2;
+      el.style.display = on ? "" : "none";
+      if (!on) return;
+      const x = (v.x * 0.5 + 0.5) * size.width, y = (-v.y * 0.5 + 0.5) * size.height;
+      el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      el.style.zIndex = String(2000 - Math.round(v.z * 1000));
+    });
+  });
+  return null;
+}
+
+function Effects() {
+  const fx = useTwin((s) => s.fx);
+  if (fx === "low") return null;
+  if (fx === "high") {
+    return (
+      <EffectComposer multisampling={4}>
+        <N8AO aoRadius={1.6} intensity={2.4} distanceFalloff={1} halfRes />
+        <Bloom mipmapBlur luminanceThreshold={1} intensity={0.7} radius={0.7} />
+        <Vignette eskil={false} offset={0.18} darkness={0.55} />
+        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      </EffectComposer>
+    );
+  }
+  return (
+    <EffectComposer multisampling={4}>
+      <Bloom mipmapBlur luminanceThreshold={1} intensity={0.7} radius={0.7} />
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+    </EffectComposer>
+  );
+}
+
+export default function Scene() {
+  const plant = usePlant();
+  return (
+    <Canvas
+      shadows
+      dpr={[1, 1.75]}
+      camera={{ position: [-16, 26, 40], fov: 38, near: 0.5, far: 400 }}
+      gl={{ antialias: true, powerPreference: "high-performance" }}
+    >
+      <color attach="background" args={["#0a0f14"]} />
+      <fog attach="fog" args={["#0a0f14", 70, 170]} />
+      <Mood />
+      <Environment resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={3.2} position={[0, 14, 0]} target={[0, 0, 0]} scale={[34, 9, 1]} />
+        <Lightformer form="rect" intensity={1.8} color="#bfd9ff" position={[-18, 6, 14]} target={[0, 1, 0]} scale={[16, 7, 1]} />
+        <Lightformer form="rect" intensity={1.3} color="#ffd9b0" position={[18, 5, -12]} target={[0, 1, 0]} scale={[14, 6, 1]} />
+        <Lightformer form="ring" intensity={2.2} position={[0, 9, 16]} target={[0, 1, 0]} scale={3.5} />
+      </Environment>
+      <Hall />
+      <PlantFloor key={plant.id} plant={plant} />
+      <Rig />
+      <LabelProjector />
+      <Effects />
+    </Canvas>
+  );
+}

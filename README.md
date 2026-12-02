@@ -42,6 +42,12 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Partner types and value proposition (anonymised): the "cost centre to profit centre" offer; automotive OEMs, Tier-1/2/3 and vendors; tractor, construction and heavy-machinery makers, heavy fabrication suppliers and vendors; pharma companies, API, packaging, CDMO, labs and vendors; what each supplies, gets and why it partners; benefits menu with evidence, founding-partner terms, illustrative value and partner protections ([Word](docs/Partner_Profiles.docx)) |
 | [docs/growth_model.py](docs/growth_model.py) | 5-year, 3-scenario growth model with lab and copilot revenue, total vs recurring (edit assumptions and re-run) |
 
+## Demo
+
+| Item | Purpose |
+|---|---|
+| [twin/](twin/README.md) | 3D twin of two simulated plants (fasteners and injection moulding) with quality views, a camera feed and a scored AI-investigation replay. Next.js and React Three Fiber front end; Python simulator with FastAPI and OpenCV. All data is simulated |
+
 ## Programme map
 
 | Group | Verticals | Status |
@@ -192,6 +198,7 @@ Full detail and sources: [research/cross-cutting.md](research/cross-cutting.md).
 ```
 docs/                  Automotive scope document (current)
 research/              Standards and record-type research per group
+twin/                  Virtual plant twin: web app (twin/web) and simulator (twin/sim)
 manufacturing/
   automotive/          to move docs/ here
   fasteners/

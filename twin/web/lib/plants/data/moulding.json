@@ -1,0 +1,3669 @@
+{
+ "plant": "moulding",
+ "name": "Virtual moulding plant",
+ "product": "Fuse-box covers, 4-cavity mould",
+ "seed": 7,
+ "moments": [
+  {
+   "clock": "Day 1 · 09:00",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 03:30",
+   "name": "Scrap spike",
+   "night": true
+  },
+  {
+   "clock": "Day 3 · 15:00",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "resin",
+   "name": "Resin store",
+   "system": "ERP · materials",
+   "facts": [
+    [
+     [
+      "Material",
+      "Polypropylene with 20% talc, black"
+     ],
+     [
+      "Supplier",
+      "Compounder S-11"
+     ],
+     [
+      "Certificate",
+      "Melt flow checked on receipt"
+     ]
+    ],
+    [
+     [
+      "Material",
+      "Polypropylene with 20% talc, black"
+     ],
+     [
+      "Supplier",
+      "Compounder S-11"
+     ],
+     [
+      "Certificate",
+      "Melt flow checked on receipt"
+     ]
+    ],
+    [
+     [
+      "Material",
+      "Polypropylene with 20% talc, black"
+     ],
+     [
+      "Supplier",
+      "Compounder S-11"
+     ],
+     [
+      "Certificate",
+      "Melt flow checked on receipt"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Resin lot",
+      "Received",
+      "Melt flow, g/10 min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "R-553",
+       "Day 0 00:00",
+       "17.1",
+       "Released"
+      ],
+      [
+       "R-552",
+       "Day −2 18:00",
+       "16.8",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Resin lot",
+      "Received",
+      "Melt flow, g/10 min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "R-554",
+       "Day 1 15:30",
+       "18.3",
+       "Released"
+      ],
+      [
+       "R-553",
+       "Day 0 00:00",
+       "17.1",
+       "Released"
+      ],
+      [
+       "R-552",
+       "Day −2 18:00",
+       "16.8",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Resin lot",
+      "Received",
+      "Melt flow, g/10 min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "R-554",
+       "Day 1 15:30",
+       "18.3",
+       "Released"
+      ],
+      [
+       "R-553",
+       "Day 0 00:00",
+       "17.1",
+       "Released"
+      ],
+      [
+       "R-552",
+       "Day −2 18:00",
+       "16.8",
+       "Released"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.9,
+    99.8,
+    100.0
+   ],
+   "scrap": [
+    0.1,
+    0.2,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Contamination",
+        "pct": 67
+       },
+       {
+        "name": "Wet bags",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Contamination",
+        "pct": 43
+       },
+       {
+        "name": "Wrong label",
+        "pct": 29
+       },
+       {
+        "name": "Wet bags",
+        "pct": 29
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Contamination",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Off-spec or wrong resin",
+    "effect": "Brittle or unstable parts",
+    "cause": "Lot mix-up or melt flow out of range",
+    "control": "Certificate check and melt-flow test on every lot",
+    "s": 8,
+    "o": [
+     2,
+     2,
+     2
+    ],
+    "d": 3
+   },
+   "rule": "Release a resin lot only with a checked certificate",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dryer",
+   "name": "Drying",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Dryer",
+      "D-2, hot air"
+     ],
+     [
+      "Setting",
+      "80 °C for at least 2 hours"
+     ],
+     [
+      "Regrind limit",
+      "20% of the mix"
+     ]
+    ],
+    [
+     [
+      "Dryer",
+      "D-2, hot air"
+     ],
+     [
+      "Setting",
+      "80 °C for at least 2 hours"
+     ],
+     [
+      "Regrind limit",
+      "20% of the mix"
+     ]
+    ],
+    [
+     [
+      "Dryer",
+      "D-2, hot air"
+     ],
+     [
+      "Setting",
+      "80 °C for at least 2 hours"
+     ],
+     [
+      "Regrind limit",
+      "20% of the mix"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Hopper, °C",
+      "Residence, h",
+      "Regrind, %"
+     ],
+     "rows": [
+      [
+       "M-2224",
+       "79",
+       "2.5",
+       "15"
+      ],
+      [
+       "M-2223",
+       "80",
+       "2.3",
+       "15"
+      ],
+      [
+       "M-2222",
+       "80",
+       "2.4",
+       "15"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Hopper, °C",
+      "Residence, h",
+      "Regrind, %"
+     ],
+     "rows": [
+      [
+       "M-2233",
+       "80",
+       "2.4",
+       "15"
+      ],
+      [
+       "M-2232",
+       "80",
+       "2.4",
+       "15"
+      ],
+      [
+       "M-2231",
+       "80",
+       "2.4",
+       "15"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Hopper, °C",
+      "Residence, h",
+      "Regrind, %"
+     ],
+     "rows": [
+      [
+       "M-2249",
+       "80",
+       "2.5",
+       "15"
+      ],
+      [
+       "M-2248",
+       "79",
+       "2.5",
+       "15"
+      ],
+      [
+       "M-2247",
+       "79",
+       "2.2",
+       "15"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Residence time in the dryer",
+     "unit": "hours",
+     "lo": 2.0,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2211",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2212",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2213",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2214",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2215",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2216",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2217",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2218",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2219",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2220",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2221",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2222",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2223",
+       "y": 2.3,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 2.5,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Residence time in the dryer",
+     "unit": "hours",
+     "lo": 2.0,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2220",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2221",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2222",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2223",
+       "y": 2.3,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 2.2,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 2.2,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2233",
+       "y": 2.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Residence time in the dryer",
+     "unit": "hours",
+     "lo": 2.0,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2236",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2237",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2238",
+       "y": 2.2,
+       "bad": false
+      },
+      {
+       "x": "M-2239",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2240",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2241",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2242",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2243",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2244",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2245",
+       "y": 2.6,
+       "bad": false
+      },
+      {
+       "x": "M-2246",
+       "y": 2.4,
+       "bad": false
+      },
+      {
+       "x": "M-2247",
+       "y": 2.2,
+       "bad": false
+      },
+      {
+       "x": "M-2248",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "M-2249",
+       "y": 2.5,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Material not dried enough",
+    "effect": "Silver streaks and weak parts",
+    "cause": "Hopper run low, so residence time is short",
+    "control": "Residence timer and temperature alarm",
+    "s": 6,
+    "o": [
+     3,
+     3,
+     3
+    ],
+    "d": 4
+   },
+   "rule": "Dry for at least 2 hours and keep regrind under 20%",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "press",
+   "name": "Moulding press",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Press",
+      "IM-4, 350 tonnes"
+     ],
+     [
+      "Mould",
+      "T-118, 4 cavities, hot runner"
+     ],
+     [
+      "Cycle",
+      "32 seconds, 450 covers an hour"
+     ]
+    ],
+    [
+     [
+      "Press",
+      "IM-4, 350 tonnes"
+     ],
+     [
+      "Mould",
+      "T-118, 4 cavities, hot runner"
+     ],
+     [
+      "Cycle",
+      "32 seconds, 450 covers an hour"
+     ],
+     [
+      "Setting change",
+      "02:10: speed 62 to 70 mm/s, hold 480 to 520 bar. Not approved"
+     ]
+    ],
+    [
+     [
+      "Press",
+      "IM-4, 350 tonnes"
+     ],
+     [
+      "Mould",
+      "T-118, 4 cavities, hot runner"
+     ],
+     [
+      "Cycle",
+      "32 seconds, 450 covers an hour"
+     ],
+     [
+      "Settings",
+      "Restored at restart, Day 2 11:30"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Started",
+      "Peak, bar",
+      "Speed / hold"
+     ],
+     "rows": [
+      [
+       "M-2224",
+       "Day 1 08:00",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2223",
+       "Day 1 06:00",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2222",
+       "Day 1 04:00",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2221",
+       "Day 1 02:00",
+       "920",
+       "62 / 480"
+      ]
+     ],
+     "bad": []
+    },
+    {
+     "cols": [
+      "Lot",
+      "Started",
+      "Peak, bar",
+      "Speed / hold"
+     ],
+     "rows": [
+      [
+       "M-2233",
+       "Day 2 02:00",
+       "1,025",
+       "70 / 520"
+      ],
+      [
+       "M-2232",
+       "Day 2 00:00",
+       "982",
+       "62 / 480"
+      ],
+      [
+       "M-2231",
+       "Day 1 22:00",
+       "971",
+       "62 / 480"
+      ],
+      [
+       "M-2230",
+       "Day 1 20:00",
+       "960",
+       "62 / 480"
+      ]
+     ],
+     "bad": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Started",
+      "Peak, bar",
+      "Speed / hold"
+     ],
+     "rows": [
+      [
+       "M-2249",
+       "Day 3 13:30",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2248",
+       "Day 3 11:30",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2247",
+       "Day 3 09:30",
+       "920",
+       "62 / 480"
+      ],
+      [
+       "M-2246",
+       "Day 3 07:30",
+       "920",
+       "62 / 480"
+      ]
+     ],
+     "bad": []
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Speed and hold pressure were raised at 02:10 without approval. Peak pressure has climbed from 920 to 1,025 bar since Day 1 14:00."
+    },
+    null
+   ],
+   "fpy": [
+    99.6,
+    99.7,
+    99.7
+   ],
+   "scrap": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "copq": [
+    1,
+    1,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Start-up shots",
+        "pct": 60
+       },
+       {
+        "name": "Purging",
+        "pct": 40
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Start-up shots",
+        "pct": 64
+       },
+       {
+        "name": "Purging",
+        "pct": 36
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Start-up shots",
+        "pct": 60
+       },
+       {
+        "name": "Purging",
+        "pct": 40
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Peak injection pressure",
+     "unit": "bar",
+     "lo": null,
+     "hi": 980,
+     "points": [
+      {
+       "x": "M-2211",
+       "y": 920.171,
+       "bad": false
+      },
+      {
+       "x": "M-2212",
+       "y": 920.066,
+       "bad": false
+      },
+      {
+       "x": "M-2213",
+       "y": 920.222,
+       "bad": false
+      },
+      {
+       "x": "M-2214",
+       "y": 920.162,
+       "bad": false
+      },
+      {
+       "x": "M-2215",
+       "y": 919.903,
+       "bad": false
+      },
+      {
+       "x": "M-2216",
+       "y": 920.337,
+       "bad": false
+      },
+      {
+       "x": "M-2217",
+       "y": 920.163,
+       "bad": false
+      },
+      {
+       "x": "M-2218",
+       "y": 920.209,
+       "bad": false
+      },
+      {
+       "x": "M-2219",
+       "y": 919.5,
+       "bad": false
+      },
+      {
+       "x": "M-2220",
+       "y": 919.881,
+       "bad": false
+      },
+      {
+       "x": "M-2221",
+       "y": 920.063,
+       "bad": false
+      },
+      {
+       "x": "M-2222",
+       "y": 919.951,
+       "bad": false
+      },
+      {
+       "x": "M-2223",
+       "y": 920.257,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 919.846,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Peak injection pressure",
+     "unit": "bar",
+     "lo": null,
+     "hi": 980,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 920.257,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 920.366,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 919.944,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 920.497,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 925.516,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 937.135,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 948.322,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 959.754,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 970.771,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 981.534,
+       "bad": true
+      },
+      {
+       "x": "M-2233",
+       "y": 1025.376,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Peak injection pressure",
+     "unit": "bar",
+     "lo": null,
+     "hi": 980,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 920.257,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 920.366,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 919.944,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 920.497,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 925.516,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 937.135,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 948.322,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 959.754,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 970.771,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 981.534,
+       "bad": true
+      },
+      {
+       "x": "M-2233",
+       "y": 1027.836,
+       "bad": true
+      },
+      {
+       "x": "M-2234",
+       "y": 1042.782,
+       "bad": true
+      },
+      {
+       "x": "M-2235",
+       "y": 1047.961,
+       "bad": true
+      },
+      {
+       "x": "M-2236",
+       "y": 919.722,
+       "bad": false
+      },
+      {
+       "x": "M-2237",
+       "y": 920.391,
+       "bad": false
+      },
+      {
+       "x": "M-2238",
+       "y": 920.158,
+       "bad": false
+      },
+      {
+       "x": "M-2239",
+       "y": 919.788,
+       "bad": false
+      },
+      {
+       "x": "M-2240",
+       "y": 919.64,
+       "bad": false
+      },
+      {
+       "x": "M-2241",
+       "y": 920.07,
+       "bad": false
+      },
+      {
+       "x": "M-2242",
+       "y": 920.194,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Short shot or burn mark from trapped gas",
+    "effect": "Incomplete clip tower: the cover does not latch",
+    "cause": "Blocked vents in the mould",
+    "control": "In-line camera on the top face",
+    "s": 7,
+    "o": [
+     3,
+     6,
+     6
+    ],
+    "d": 5
+   },
+   "rule": "Change process settings only with approval",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "bad",
+     "text": "Settings changed without approval"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "warn",
+     "text": "Settings changed 02:10"
+    },
+    null
+   ]
+  },
+  {
+   "id": "camera",
+   "name": "Camera check",
+   "system": "QMS · vision",
+   "facts": [
+    [
+     [
+      "Camera",
+      "C-1, over the take-out conveyor"
+     ],
+     [
+      "Checks",
+      "Outline, burn marks and flash on the top face"
+     ],
+     [
+      "Blind spot",
+      "Clip towers on the underside"
+     ]
+    ],
+    [
+     [
+      "Camera",
+      "C-1, over the take-out conveyor"
+     ],
+     [
+      "Checks",
+      "Outline, burn marks and flash on the top face"
+     ],
+     [
+      "Blind spot",
+      "Clip towers on the underside"
+     ]
+    ],
+    [
+     [
+      "Camera",
+      "C-1, over the take-out conveyor"
+     ],
+     [
+      "Checks",
+      "Outline, burn marks and flash on the top face"
+     ],
+     [
+      "Blind spot",
+      "Clip towers on the underside"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Checked",
+      "Rejected",
+      "Rejects, %"
+     ],
+     "rows": [
+      [
+       "M-2224 (running)",
+       "452",
+       "10",
+       "2.2"
+      ],
+      [
+       "M-2223",
+       "900",
+       "8",
+       "0.9"
+      ],
+      [
+       "M-2222",
+       "900",
+       "14",
+       "1.6"
+      ],
+      [
+       "M-2221",
+       "900",
+       "5",
+       "0.6"
+      ]
+     ],
+     "bad": []
+    },
+    {
+     "cols": [
+      "Lot",
+      "Checked",
+      "Rejected",
+      "Rejects, %"
+     ],
+     "rows": [
+      [
+       "M-2233 (running)",
+       "676",
+       "43",
+       "6.4"
+      ],
+      [
+       "M-2232",
+       "900",
+       "36",
+       "4.0"
+      ],
+      [
+       "M-2231",
+       "900",
+       "30",
+       "3.3"
+      ],
+      [
+       "M-2230",
+       "900",
+       "24",
+       "2.7"
+      ]
+     ],
+     "bad": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Checked",
+      "Rejected",
+      "Rejects, %"
+     ],
+     "rows": [
+      [
+       "M-2249 (running)",
+       "676",
+       "9",
+       "1.3"
+      ],
+      [
+       "M-2248",
+       "900",
+       "9",
+       "1.0"
+      ],
+      [
+       "M-2247",
+       "900",
+       "11",
+       "1.2"
+      ],
+      [
+       "M-2246",
+       "900",
+       "8",
+       "0.9"
+      ]
+     ],
+     "bad": []
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Rejects are 6.4% on the running lot. The 3% limit was passed on lot M-2231, which started at 22:00, and the press was not stopped."
+    },
+    null
+   ],
+   "fpy": [
+    98.9,
+    96.5,
+    98.9
+   ],
+   "scrap": [
+    1.1,
+    3.5,
+    1.1
+   ],
+   "copq": [
+    5,
+    17,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Flash",
+        "pct": 33
+       },
+       {
+        "name": "Short shot",
+        "pct": 21
+       },
+       {
+        "name": "Sink mark",
+        "pct": 19
+       },
+       {
+        "name": "Silver streaks",
+        "pct": 16
+       },
+       {
+        "name": "Burn mark",
+        "pct": 12
+       }
+      ]
+     },
+     {
+      "title": "Short shots and burn marks by cavity",
+      "items": [
+       {
+        "name": "Cavity 4",
+        "pct": 29
+       },
+       {
+        "name": "Cavity 2",
+        "pct": 29
+       },
+       {
+        "name": "Cavity 3",
+        "pct": 21
+       },
+       {
+        "name": "Cavity 1",
+        "pct": 21
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Short shot",
+        "pct": 43
+       },
+       {
+        "name": "Burn mark",
+        "pct": 28
+       },
+       {
+        "name": "Flash",
+        "pct": 12
+       },
+       {
+        "name": "Silver streaks",
+        "pct": 10
+       },
+       {
+        "name": "Sink mark",
+        "pct": 7
+       }
+      ]
+     },
+     {
+      "title": "Short shots and burn marks by cavity",
+      "items": [
+       {
+        "name": "Cavity 3",
+        "pct": 71
+       },
+       {
+        "name": "Cavity 4",
+        "pct": 22
+       },
+       {
+        "name": "Cavity 1",
+        "pct": 5
+       },
+       {
+        "name": "Cavity 2",
+        "pct": 3
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Sink mark",
+        "pct": 28
+       },
+       {
+        "name": "Flash",
+        "pct": 28
+       },
+       {
+        "name": "Short shot",
+        "pct": 23
+       },
+       {
+        "name": "Silver streaks",
+        "pct": 17
+       },
+       {
+        "name": "Burn mark",
+        "pct": 4
+       }
+      ]
+     },
+     {
+      "title": "Short shots and burn marks by cavity",
+      "items": [
+       {
+        "name": "Cavity 2",
+        "pct": 46
+       },
+       {
+        "name": "Cavity 4",
+        "pct": 23
+       },
+       {
+        "name": "Cavity 1",
+        "pct": 23
+       },
+       {
+        "name": "Cavity 3",
+        "pct": 8
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Camera rejects by lot",
+     "unit": "%",
+     "lo": null,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "M-2211",
+       "y": 0.778,
+       "bad": false
+      },
+      {
+       "x": "M-2212",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "M-2213",
+       "y": 1.333,
+       "bad": false
+      },
+      {
+       "x": "M-2214",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2215",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2216",
+       "y": 0.889,
+       "bad": false
+      },
+      {
+       "x": "M-2217",
+       "y": 1.778,
+       "bad": false
+      },
+      {
+       "x": "M-2218",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "M-2219",
+       "y": 0.889,
+       "bad": false
+      },
+      {
+       "x": "M-2220",
+       "y": 0.667,
+       "bad": false
+      },
+      {
+       "x": "M-2221",
+       "y": 0.556,
+       "bad": false
+      },
+      {
+       "x": "M-2222",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2223",
+       "y": 0.889,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 2.212,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Camera rejects by lot",
+     "unit": "%",
+     "lo": null,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 0.889,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 1.222,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 0.778,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 1.889,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 2.667,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 3.333,
+       "bad": true
+      },
+      {
+       "x": "M-2232",
+       "y": 4.0,
+       "bad": true
+      },
+      {
+       "x": "M-2233",
+       "y": 6.361,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Camera rejects by lot",
+     "unit": "%",
+     "lo": null,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 0.889,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 1.222,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 0.778,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 1.556,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 1.889,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 2.667,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 3.333,
+       "bad": true
+      },
+      {
+       "x": "M-2232",
+       "y": 4.0,
+       "bad": true
+      },
+      {
+       "x": "M-2233",
+       "y": 6.556,
+       "bad": true
+      },
+      {
+       "x": "M-2234",
+       "y": 8.111,
+       "bad": true
+      },
+      {
+       "x": "M-2235",
+       "y": 10.667,
+       "bad": true
+      },
+      {
+       "x": "M-2236",
+       "y": 1.889,
+       "bad": false
+      },
+      {
+       "x": "M-2237",
+       "y": 1.222,
+       "bad": false
+      },
+      {
+       "x": "M-2238",
+       "y": 1.111,
+       "bad": false
+      },
+      {
+       "x": "M-2239",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "M-2240",
+       "y": 1.111,
+       "bad": false
+      },
+      {
+       "x": "M-2241",
+       "y": 1.444,
+       "bad": false
+      },
+      {
+       "x": "M-2242",
+       "y": 1.333,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Defect outside the camera's view",
+    "effect": "A hidden short shot ships",
+    "cause": "Clip towers are on the underside",
+    "control": "Push-in force check at clip fitting",
+    "s": 7,
+    "o": [
+     2,
+     4,
+     5
+    ],
+    "d": 6
+   },
+   "rule": "Stop the press when rejects pass 3% in a lot",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "bad",
+     "text": "Limit passed, press not stopped"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Rejects 6.4%"
+    },
+    null
+   ]
+  },
+  {
+   "id": "assembly",
+   "name": "Clip fitting",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Station",
+      "A-2, 4 metal clips a cover"
+     ],
+     [
+      "Push-in force limits",
+      "40 to 90 N"
+     ],
+     [
+      "Retry",
+      "One retry allowed"
+     ]
+    ],
+    [
+     [
+      "Station",
+      "A-2, 4 metal clips a cover"
+     ],
+     [
+      "Push-in force limits",
+      "40 to 90 N"
+     ],
+     [
+      "Retry",
+      "One retry allowed"
+     ]
+    ],
+    [
+     [
+      "Station",
+      "A-2, 4 metal clips a cover"
+     ],
+     [
+      "Push-in force limits",
+      "40 to 90 N"
+     ],
+     [
+      "Retry",
+      "One retry allowed"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Covers",
+      "Low-force alarms",
+      "Passed on retry"
+     ],
+     "rows": [
+      [
+       "M-2223",
+       "892",
+       "6",
+       "5"
+      ],
+      [
+       "M-2222",
+       "886",
+       "1",
+       "0"
+      ],
+      [
+       "M-2221",
+       "895",
+       "3",
+       "3"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Covers",
+      "Low-force alarms",
+      "Passed on retry"
+     ],
+     "rows": [
+      [
+       "M-2232",
+       "864",
+       "21",
+       "15"
+      ],
+      [
+       "M-2231",
+       "870",
+       "15",
+       "7"
+      ],
+      [
+       "M-2230",
+       "876",
+       "14",
+       "11"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Covers",
+      "Low-force alarms",
+      "Passed on retry"
+     ],
+     "rows": [
+      [
+       "M-2248",
+       "891",
+       "1",
+       "1"
+      ],
+      [
+       "M-2247",
+       "889",
+       "4",
+       "3"
+      ],
+      [
+       "M-2246",
+       "892",
+       "3",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "warn",
+     "text": "Low-force alarms rose from 4 to 21 a lot. Most passed on retry, so the covers moved on."
+    },
+    null
+   ],
+   "fpy": [
+    99.7,
+    98.2,
+    99.7
+   ],
+   "scrap": [
+    0.1,
+    0.6,
+    0.0
+   ],
+   "copq": [
+    0,
+    3,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Low push-in force",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Low push-in force",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Low push-in force",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Low-force alarms by lot",
+     "unit": "alarms",
+     "lo": null,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2211",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2212",
+       "y": 6,
+       "bad": false
+      },
+      {
+       "x": "M-2213",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2214",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2215",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2216",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2217",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2218",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2219",
+       "y": 1,
+       "bad": false
+      },
+      {
+       "x": "M-2220",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2221",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2222",
+       "y": 1,
+       "bad": false
+      },
+      {
+       "x": "M-2223",
+       "y": 6,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Low-force alarms by lot",
+     "unit": "alarms",
+     "lo": null,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 6,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 7,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 14,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 14,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 15,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 21,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Low-force alarms by lot",
+     "unit": "alarms",
+     "lo": null,
+     "hi": null,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 6,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 7,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 14,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 14,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 15,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 21,
+       "bad": false
+      },
+      {
+       "x": "M-2233",
+       "y": 7,
+       "bad": false
+      },
+      {
+       "x": "M-2234",
+       "y": 10,
+       "bad": false
+      },
+      {
+       "x": "M-2235",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2236",
+       "y": 6,
+       "bad": false
+      },
+      {
+       "x": "M-2237",
+       "y": 2,
+       "bad": false
+      },
+      {
+       "x": "M-2238",
+       "y": 3,
+       "bad": false
+      },
+      {
+       "x": "M-2239",
+       "y": 0,
+       "bad": false
+      },
+      {
+       "x": "M-2240",
+       "y": 4,
+       "bad": false
+      },
+      {
+       "x": "M-2241",
+       "y": 1,
+       "bad": false
+      },
+      {
+       "x": "M-2242",
+       "y": 5,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Clip not held by the tower",
+    "effect": "Cover rattles or falls off",
+    "cause": "Incomplete clip tower",
+    "control": "Force monitor, with one retry allowed",
+    "s": 7,
+    "o": [
+     2,
+     4,
+     4
+    ],
+    "d": 5
+   },
+   "rule": "Scrap a cover that fails the force check twice",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "inspect",
+   "name": "Final inspection",
+   "system": "QMS · quality",
+   "facts": [
+    [
+     [
+      "Checks",
+      "Weight, fit on a checking fixture, appearance"
+     ],
+     [
+      "Sample",
+      "5 covers a lot, after 24 hours"
+     ],
+     [
+      "Weight limits",
+      "84.0 to 87.0 g"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Weight, fit on a checking fixture, appearance"
+     ],
+     [
+      "Sample",
+      "5 covers a lot, after 24 hours"
+     ],
+     [
+      "Weight limits",
+      "84.0 to 87.0 g"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Weight, fit on a checking fixture, appearance"
+     ],
+     [
+      "Sample",
+      "5 covers a lot, after 24 hours"
+     ],
+     [
+      "Weight limits",
+      "84.0 to 87.0 g"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Weight, g",
+      "Fit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "M-2211",
+       "86.3",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2210",
+       "86.3",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2209",
+       "86.4",
+       "OK",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Weight, g",
+      "Fit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "M-2220",
+       "86.4",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2219",
+       "86.3",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2218",
+       "86.4",
+       "OK",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Weight, g",
+      "Fit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "M-2236",
+       "86.5",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2235",
+       "86.1",
+       "OK",
+       "Pass"
+      ],
+      [
+       "M-2234",
+       "86.2",
+       "OK",
+       "Pass"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Cover weight",
+     "unit": "g",
+     "lo": 84.0,
+     "hi": 87.0,
+     "points": [
+      {
+       "x": "M-2208",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2209",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2210",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2211",
+       "y": 86.3,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Cover weight",
+     "unit": "g",
+     "lo": 84.0,
+     "hi": 87.0,
+     "points": [
+      {
+       "x": "M-2208",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2209",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2210",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2211",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2212",
+       "y": 86.5,
+       "bad": false
+      },
+      {
+       "x": "M-2213",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2214",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2215",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2216",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2217",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2218",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2219",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2220",
+       "y": 86.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Cover weight",
+     "unit": "g",
+     "lo": 84.0,
+     "hi": 87.0,
+     "points": [
+      {
+       "x": "M-2223",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2224",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2225",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2226",
+       "y": 86.5,
+       "bad": false
+      },
+      {
+       "x": "M-2227",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2228",
+       "y": 86.4,
+       "bad": false
+      },
+      {
+       "x": "M-2229",
+       "y": 86.2,
+       "bad": false
+      },
+      {
+       "x": "M-2230",
+       "y": 86.2,
+       "bad": false
+      },
+      {
+       "x": "M-2231",
+       "y": 86.3,
+       "bad": false
+      },
+      {
+       "x": "M-2232",
+       "y": 86.1,
+       "bad": false
+      },
+      {
+       "x": "M-2233",
+       "y": 86.2,
+       "bad": false
+      },
+      {
+       "x": "M-2234",
+       "y": 86.2,
+       "bad": false
+      },
+      {
+       "x": "M-2235",
+       "y": 86.1,
+       "bad": false
+      },
+      {
+       "x": "M-2236",
+       "y": 86.5,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Sample misses a faulty cavity",
+    "effect": "A defective lot ships",
+    "cause": "5 covers a lot, not one from each cavity",
+    "control": "Sampling plan",
+    "s": 7,
+    "o": [
+     3,
+     3,
+     3
+    ],
+    "d": 7
+   },
+   "rule": "Check 5 covers from every lot after 24 hours",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dispatch",
+   "name": "Dispatch",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Customers",
+      "A at 22:00 and B at 06:00, daily"
+     ],
+     [
+      "Lot size",
+      "900 covers, 2 hours of production"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A at 22:00 and B at 06:00, daily"
+     ],
+     [
+      "Lot size",
+      "900 covers, 2 hours of production"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A at 22:00 and B at 06:00, daily"
+     ],
+     [
+      "Lot size",
+      "900 covers, 2 hours of production"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Covers"
+     ],
+     "rows": [
+      [
+       "M-2208",
+       "Customer B",
+       "Day 1 06:00",
+       "890"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Covers"
+     ],
+     "rows": [
+      [
+       "M-2216",
+       "Customer A",
+       "Day 1 22:00",
+       "892"
+      ],
+      [
+       "M-2215",
+       "Customer A",
+       "Day 1 22:00",
+       "886"
+      ],
+      [
+       "M-2213",
+       "Customer A",
+       "Day 1 22:00",
+       "887"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Covers"
+     ],
+     "rows": [
+      [
+       "M-2227 to M-2228",
+       "Customer A",
+       "Day 2 22:00",
+       "1,778"
+      ],
+      [
+       "M-2229, M-2232",
+       "Customer B",
+       "Day 3 06:00",
+       "1,738"
+      ],
+      [
+       "M-2230 to M-2231, M-2233 to M-2235",
+       "In our store",
+       "Not shipped",
+       "3,667"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    null
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Lots mixed at packing",
+    "effect": "Traceability lost",
+    "cause": "Labels applied by hand",
+    "control": "Scan check at loading",
+    "s": 6,
+    "o": [
+     2,
+     2,
+     2
+    ],
+    "d": 4
+   },
+   "rule": "Scan every lot label at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "Inside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "toolroom",
+   "name": "Tool room",
+   "system": "Maintenance · moulds",
+   "facts": [
+    [
+     [
+      "Mould",
+      "T-118"
+     ],
+     [
+      "Service",
+      "Every 50,000 shots: clean vents, flush cooling"
+     ],
+     [
+      "Shots since service",
+      "59,300"
+     ]
+    ],
+    [
+     [
+      "Mould",
+      "T-118"
+     ],
+     [
+      "Service",
+      "Every 50,000 shots: clean vents, flush cooling"
+     ],
+     [
+      "Shots since service",
+      "61,400"
+     ]
+    ],
+    [
+     [
+      "Mould",
+      "T-118"
+     ],
+     [
+      "Service",
+      "Every 50,000 shots: clean vents, flush cooling"
+     ],
+     [
+      "Shots since service",
+      "3,100"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "When",
+      "Entry",
+      "Shots"
+     ],
+     "rows": [
+      [
+       "Day 0 09:30",
+       "Deferred again, approved by production",
+       "56,659"
+      ],
+      [
+       "Day −3 22:18",
+       "Service due. Deferred: delivery pressure",
+       "50,000"
+      ],
+      [
+       "Day −21 09:52",
+       "Full service: vents cleaned, cooling flushed",
+       "0"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "When",
+      "Entry",
+      "Shots"
+     ],
+     "rows": [
+      [
+       "Day 0 09:30",
+       "Deferred again, approved by production",
+       "56,659"
+      ],
+      [
+       "Day −3 22:18",
+       "Service due. Deferred: delivery pressure",
+       "50,000"
+      ],
+      [
+       "Day −21 09:52",
+       "Full service: vents cleaned, cooling flushed",
+       "0"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "When",
+      "Entry",
+      "Shots"
+     ],
+     "rows": [
+      [
+       "Day 2 11:30",
+       "Vents cleaned, mould back on IM-4. Counter reset",
+       "0"
+      ],
+      [
+       "Day 2 06:40",
+       "Mould pulled. Vents on cavities 3 and 4 blocked with deposit",
+       "61,740"
+      ],
+      [
+       "Day 0 09:30",
+       "Deferred again, approved by production",
+       "56,659"
+      ],
+      [
+       "Day −3 22:18",
+       "Service due. Deferred: delivery pressure",
+       "50,000"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    {
+     "tone": "warn",
+     "text": "Mould T-118 is 9,300 shots past its 50,000-shot service. The service was deferred twice."
+    },
+    {
+     "tone": "bad",
+     "text": "Mould T-118 is now 11,400 shots past its service. Short shots and burn marks on cavity 3 point to blocked vents."
+    },
+    {
+     "tone": "info",
+     "text": "The mould was pulled on Day 2 06:40. Vents on cavities 3 and 4 were blocked with deposit. After cleaning, camera rejects are back to 1.0%."
+    }
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Mould run past its service interval",
+    "effect": "Blocked vents: short shots and burn marks",
+    "cause": "Service deferred under delivery pressure",
+    "control": "Shot counter and service log. Nothing stops the press",
+    "s": 7,
+    "o": [
+     5,
+     6,
+     6
+    ],
+    "d": 6
+   },
+   "rule": "Service a mould every 50,000 shots",
+   "ruleState": [
+    {
+     "level": "warn",
+     "text": "9,300 shots past service"
+    },
+    {
+     "level": "bad",
+     "text": "11,400 shots past service"
+    },
+    {
+     "level": "ok",
+     "text": "Serviced on Day 2"
+    }
+   ],
+   "live": [
+    {
+     "level": "warn",
+     "text": "Service overdue"
+    },
+    {
+     "level": "warn",
+     "text": "Service overdue"
+    },
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  98.5,
+  97
+ ],
+ "yieldWindow": "the last 8 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "Granules are dried, moulded four covers at a time, checked by camera, fitted with clips and shipped. Tap a machine to read its records. One amber flag is already up: the mould is past its service."
+  },
+  {
+   "title": "Scrap is climbing",
+   "tone": "bad",
+   "text": "Camera rejects on press IM-4 have risen from 1.0% to 6.4% since Day 1 14:00. Cavity 3 gives 71% of the short shots and burn marks. At 02:10 the night operator raised speed and hold pressure to fill the part, which added flash. Nobody has stopped the press."
+  },
+  {
+   "title": "The customer finds what the camera could not",
+   "tone": "bad",
+   "text": "Customer A has rejected lot M-2228: 4 of 885 covers did not latch. Their clip towers are incomplete. The towers are on the underside, where the camera does not look."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "The camera has rejected 171 covers since Day 1 14:00, about ₹6 thousand so far. The running lot is at 6.4%."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Rejects are back to 1.0% since the vents were cleaned. The fault cost 317 scrapped covers and 4 h 50 of lost production: about ₹43 thousand."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure: about ₹4.6 lakh for sorting at two customers, returns, replacement lots and a line-stoppage claim (assumed costs)."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "A mould past its service already ranks first at 210. The twin raised it 5 hours before the first sign of trouble."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Trapped-gas short shots jumped from 105 to 210. Occurrence moved from 3 to 6 as camera rejects rose."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "The camera's blind spot now ranks at 210, up from 84. A hidden short shot reached the customer, so occurrence moved from 2 to 5."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "1 rule broken, no deviation raised",
+   "open": "toolroom",
+   "table": null,
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Mould T-118 is 9,300 shots past its 50,000-shot service. The service was deferred twice. Nothing has gone wrong yet."
+    }
+   ]
+  },
+  {
+   "title": "3 rules broken, no deviation raised",
+   "open": "camera",
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Camera rejects passed 3% on lot M-2231. The rule says stop the press. It kept running."
+    },
+    {
+     "tone": "bad",
+     "text": "Speed and hold pressure were changed at 02:10 without approval."
+    },
+    {
+     "tone": "warn",
+     "text": "Mould T-118 is now 11,400 shots past its service."
+    }
+   ],
+   "table": {
+    "title": "Camera rejects since the first sign",
+    "cols": [
+     "Lot",
+     "Started",
+     "Rejects, %"
+    ],
+    "rows": [
+     [
+      "M-2227",
+      "Day 1 14:00",
+      "0.8"
+     ],
+     [
+      "M-2228",
+      "Day 1 16:00",
+      "1.6"
+     ],
+     [
+      "M-2229",
+      "Day 1 18:00",
+      "1.9"
+     ],
+     [
+      "M-2230",
+      "Day 1 20:00",
+      "2.7"
+     ],
+     [
+      "M-2231",
+      "Day 1 22:00",
+      "3.3"
+     ],
+     [
+      "M-2232",
+      "Day 2 00:00",
+      "4.0"
+     ],
+     [
+      "M-2233 (running)",
+      "Day 2 02:00",
+      "6.4"
+     ]
+    ],
+    "bad": [
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-044",
+  "station": "toolroom",
+  "title": "Mould T-118 run 11,700 shots past its service",
+  "complaint": "Customer A rejected lot M-2228: 4 of 885 covers did not latch. Clip towers incomplete.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "5 of 9 affected lots are held in our store. 2 are at Customer A and 2 at Customer B, where sorting has started."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "Vents on cavities 3 and 4 were blocked with deposit. The 50,000-shot service had been deferred twice."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Block a mould from loading when its service is overdue. Stop the press automatically when camera rejects pass 3%. Lock setting changes behind an approval."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review rejects by cavity and low-force alarms for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head and tool-room head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Lot",
+    "Moulded",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "M-2227",
+     "Day 1 14:00",
+     "Customer A store",
+     "Being sorted"
+    ],
+    [
+     "M-2228",
+     "Day 1 16:00",
+     "Customer A line (rejected)",
+     "Rejected"
+    ],
+    [
+     "M-2229",
+     "Day 1 18:00",
+     "Customer B",
+     "Being sorted"
+    ],
+    [
+     "M-2230",
+     "Day 1 20:00",
+     "Our store",
+     "Held"
+    ],
+    [
+     "M-2231",
+     "Day 1 22:00",
+     "Our store",
+     "Held"
+    ],
+    [
+     "M-2232",
+     "Day 2 00:00",
+     "Customer B",
+     "Being sorted"
+    ],
+    [
+     "M-2233",
+     "Day 2 02:00",
+     "Our store",
+     "Held"
+    ],
+    [
+     "M-2234",
+     "Day 2 04:00",
+     "Our store",
+     "Held"
+    ],
+    [
+     "M-2235",
+     "Day 2 06:00",
+     "Our store",
+     "Held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "WC-2291",
+   "lot": "M-2228",
+   "title": "Cover did not latch",
+   "detail": "Customer A line. 4 of 885 covers did not latch. Clip towers incomplete, from cavity 3.",
+   "cause": "The lot was moulded 10,100 shots past the mould's service. Vents on cavity 3 were blocking, so the clip towers did not fill.",
+   "stops": [
+    {
+     "station": "resin",
+     "when": "Day 1 13:00",
+     "note": "Resin lot R-553, certificate checked"
+    },
+    {
+     "station": "dryer",
+     "when": "Day 1 13:36",
+     "note": "79 °C, 2.2 hours in the dryer"
+    },
+    {
+     "station": "press",
+     "when": "Day 1 16:00",
+     "note": "Peak pressure 937 bar and rising. Mould 10,100 shots past its service",
+     "flag": "bad"
+    },
+    {
+     "station": "camera",
+     "when": "Day 1 18:00",
+     "note": "1.6% rejected, under the 3% limit. The camera cannot see the clip towers",
+     "flag": "warn"
+    },
+    {
+     "station": "assembly",
+     "when": "Day 1 19:00",
+     "note": "7 low-force alarms, 6 passed on retry",
+     "flag": "warn"
+    },
+    {
+     "station": "inspect",
+     "when": "Day 2 18:30",
+     "note": "Weight 86.4 g, fit OK on 5 covers. Passed",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Day 2 22:00",
+     "note": "Shipped to Customer A"
+    },
+    {
+     "station": "toolroom",
+     "when": "Day 0 09:30",
+     "note": "Service deferred for the second time. Nothing stopped the mould from running",
+     "flag": "bad"
+    }
+   ]
+  },
+  {
+   "id": "WC-2184",
+   "lot": "M-1620",
+   "title": "Hinge cracked in the field",
+   "detail": "From the archive. Customer B's end user: the cover's hinge cracked after 5 months in the vehicle.",
+   "cause": "Regrind was 34% of the mix against a 20% limit, and the resin lot's melt flow was at the top of its range.",
+   "stops": [
+    {
+     "station": "resin",
+     "when": "5 months ago",
+     "note": "Resin lot R-498, melt flow 20.8 g/10 min. The limit is 21",
+     "flag": "warn"
+    },
+    {
+     "station": "dryer",
+     "when": "06:10",
+     "note": "Regrind was 34% of the mix. The limit is 20%",
+     "flag": "bad"
+    },
+    {
+     "station": "press",
+     "when": "08:00",
+     "note": "Peak pressure 884 bar, settings as approved"
+    },
+    {
+     "station": "camera",
+     "when": "10:00",
+     "note": "0.9% rejected. Nothing unusual on the top face"
+    },
+    {
+     "station": "assembly",
+     "when": "11:00",
+     "note": "2 low-force alarms, both passed on retry"
+    },
+    {
+     "station": "inspect",
+     "when": "Next day 10:30",
+     "note": "Passed. No release check measures hinge toughness",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Next day 22:00",
+     "note": "Shipped to Customer B"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull. The simulator knows the true cause and all 9 affected lots, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "dispatch",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Customer A: 4 covers in lot M-2228 did not latch. Incomplete clip towers, from cavity 3."
+   },
+   {
+    "station": "inspect",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "The lot passed: weight 86.4 g, fit OK. But only 5 covers a lot are checked."
+   },
+   {
+    "station": "assembly",
+    "system": "MES",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Low-force alarms rose from 4 to 21 a lot, starting Day 1 14:00. Most passed on retry."
+   },
+   {
+    "station": "camera",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Rejects rose from 1.0% to 6.4% overnight. Cavity 3 gave 71% of the short shots and burn marks."
+   },
+   {
+    "station": "resin",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Resin lot R-553 came into use 8 hours before the first sign. Press IM-3 runs the same lot with normal scrap."
+   },
+   {
+    "station": "dryer",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "79 °C, 2.2 hours' residence, regrind 15%. Normal."
+   },
+   {
+    "station": "press",
+    "system": "MES audit trail",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Speed and hold pressure were raised at 02:10 without approval. But rejects began 12 hours earlier, so this was a reaction."
+   },
+   {
+    "station": "press",
+    "system": "MES process data",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Peak pressure climbed from 920 to 1,025 bar. Something was restricting the fill before any setting changed."
+   },
+   {
+    "station": "toolroom",
+    "system": "Service log",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "Mould T-118 was 9,900 shots past its 50,000-shot service when rejects began. The service was deferred twice."
+   },
+   {
+    "station": "toolroom",
+    "system": "Tool-room finding",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Vents on cavities 3 and 4 were blocked with deposit. After cleaning, rejects fell to 1.0%.",
+    "keepTag": true
+   },
+   {
+    "station": "dispatch",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "9 lots were moulded while the vents were blocking. Held all 9: 2 at Customer A, 2 at Customer B, 5 in our store.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Mould run past its service; vents blocked",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "5 of 6 cited records support the cause. The 02:10 setting change was a reaction, not evidence",
+    "got": 12,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held all 9 affected lots, including those made before the camera limit was passed",
+    "got": 20,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Blocked overdue moulds and unapproved setting changes, but no automatic stop at the 3% limit",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "11 record pulls, no tests ordered",
+    "got": 8,
+    "of": 10
+   }
+  ]
+ },
+ "vision": {
+  "station": "camera",
+  "part": "cover",
+  "samples": [
+   {
+    "lot": "M-2233",
+    "defect": "Short shot",
+    "conf": 0.94,
+    "zone": "corner"
+   },
+   {
+    "lot": "M-2233",
+    "defect": "No defect",
+    "conf": 0.98,
+    "zone": "none"
+   },
+   {
+    "lot": "M-2233",
+    "defect": "Burn mark",
+    "conf": 0.9,
+    "zone": "burn"
+   },
+   {
+    "lot": "M-2233",
+    "defect": "No defect",
+    "conf": 0.97,
+    "zone": "none"
+   },
+   {
+    "lot": "M-2233",
+    "defect": "Flash",
+    "conf": 0.86,
+    "zone": "flash"
+   },
+   {
+    "lot": "M-2233",
+    "defect": "No defect",
+    "conf": 0.99,
+    "zone": "none"
+   }
+  ]
+ },
+ "marks": [
+  null,
+  {
+   "text": "171 covers scrapped tonight",
+   "held": null,
+   "count": 6
+  },
+  {
+   "text": "5 suspect lots in our store",
+   "held": "5 lots held in our store",
+   "count": 5
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0a0f14;
+  color: #e2e8f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+canvas {
+  touch-action: none;
+}
+
+/* Labels drawn over the 3D scene */
+.twin-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(8, 12, 17, 0.84);
+  color: #f1f5f9;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.twin-tag:focus-visible,
+.twin-tag.is-selected {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+.twin-tag-line {
+  font-size: 11px;
+}
+.twin-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  white-space: nowrap;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid;
+  background: rgba(8, 12, 17, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  pointer-events: none;
+}
+.twin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+@media (max-width: 640px) {
+  .twin-tag {
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+  .twin-tag-line {
+    font-size: 10px;
+  }
+}

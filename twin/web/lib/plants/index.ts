@@ -1,0 +1,143 @@
+import fastenersJson from "./data/fasteners.json";
+import mouldingJson from "./data/moulding.json";
+import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, StationData, V3 } from "./types";
+
+export * from "./types";
+
+export const MODES: { id: Mode; label: string }[] = [
+  { id: "live", label: "Live" },
+  { id: "yield", label: "Yield and scrap" },
+  { id: "fmea", label: "FMEA risk" },
+  { id: "capa", label: "Deviations and CAPA" },
+  { id: "warranty", label: "Warranty trace" },
+  { id: "agent", label: "AI investigation" },
+];
+
+export const LEVEL_COLOR: Record<Level, string> = {
+  ok: "#34d399",
+  warn: "#f59e0b",
+  bad: "#ef4444",
+  info: "#38bdf8",
+  none: "#64748b",
+};
+
+// The floor path every plant shares: row 1 (+x), a half circle, row 2 (-x).
+const R = 5, ROW1 = 25, ARC = Math.PI * R, ROW2 = 23;
+export const PATH_LEN = ROW1 + ARC + ROW2;
+export function pathAt(d: number): V3 {
+  if (d < ROW1) return [-12.5 + d, -5, 0];
+  if (d < ROW1 + ARC) { const a = (d - ROW1) / R; return [12.5 + R * Math.sin(a), -R * Math.cos(a), -a]; }
+  return [12.5 - (d - ROW1 - ARC), 5, -Math.PI];
+}
+export const spotDistance = (s: Spot) => (s.z < 0 ? s.x + 12.5 : ROW1 + ARC + (12.5 - s.x));
+
+function build(id: PlantId, label: string, json: unknown, rest: Omit<Plant, "id" | "label" | "data" | "station">): Plant {
+  const data = json as Snapshot;
+  const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
+  for (const s of data.stations) if (!rest.spots[s.id]) throw new Error(`${id}: no floor position for station "${s.id}"`);
+  return { id, label, data, station, ...rest };
+}
+
+const hold = (n: number): V3 => [-8.4 + 0.9 * n, 0.25, 8.3];
+
+export const PLANTS: Record<PlantId, Plant> = {
+  fasteners: build("fasteners", "Fasteners", fastenersJson, {
+    spots: {
+      wire: { x: -10.5, z: -5, tagY: 3.6, beacon: [-2.0, 3.35, 0.7] },
+      heading: { x: -3.5, z: -5, tagY: 4.2, beacon: [1.15, 4.45, 1.4] },
+      rolling: { x: 3.5, z: -5, tagY: 3.5, beacon: [1.0, 3.45, 1.6] },
+      furnace: { x: 10, z: -5, tagY: 4.6, beacon: [2.2, 3.7, 1.1] },
+      plating: { x: 10.2, z: 5, tagY: 4.4, beacon: [2.95, 4.3, 2.45] },
+      oven: { x: 3.5, z: 5, tagY: 4.0, beacon: [1.9, 3.7, -1.1] },
+      inspect: { x: -3.5, z: 5, tagY: 3.7, beacon: [0.95, 3.6, -1.05] },
+      dispatch: { x: -10.5, z: 5, tagY: 3.4, beacon: [-0.25, 2.3, 0] },
+    },
+    beltFrom: 0,
+    hideAfter: { moment: 1, d: 45.2 }, // nothing leaves plating while the oven is down
+    rejectAt: null,
+    nightView: { target: [5.3, 0.8, 3.4], az: -122 },
+    nightLights: [[6.5, 7, 1.4]],
+    marks: [
+      null,
+      { at: (i) => [5.65 + 0.9 * (i % 4), 0.25, 2.2 + 0.8 * Math.floor(i / 4)], note: [7, 1.9, 2.6], zone: { cx: 7, cz: 2.6, w: 4.2, d: 2.1 } },
+      { at: hold, note: [-7.5, 1.7, 8.3], zone: { cx: -7.5, cz: 8.3, w: 3.6, d: 1.6 } },
+    ],
+  }),
+  moulding: build("moulding", "Moulding", mouldingJson, {
+    spots: {
+      resin: { x: -10.5, z: -5, tagY: 3.5, beacon: [2.0, 2.45, 0.9] },
+      dryer: { x: -5.2, z: -5, tagY: 4.9, beacon: [1.5, 2.65, 0.45] },
+      press: { x: 2.0, z: -5, tagY: 5.3, tagX: -1.9, beacon: [-0.12, 4.6, 0.83] },
+      camera: { x: 9.6, z: -5, tagY: 3.7, beacon: [0.95, 3.6, 1.05] },
+      assembly: { x: 10.2, z: 5, tagY: 4.8, beacon: [0, 4.3, -0.9] },
+      inspect: { x: 3.2, z: 5, tagY: 3.6, beacon: [1.6, 3.45, 2.15] },
+      dispatch: { x: -10.5, z: 5, tagY: 3.4, beacon: [-0.25, 2.3, 0] },
+      toolroom: { x: 10.2, z: -9.6, tagY: 4.6, beacon: [1.05, 4.1, 0], offPath: true, el: 44 },
+    },
+    beltFrom: 19.5, // the belt starts where the robot puts covers down
+    hideAfter: null,
+    rejectAt: 22.5, // the camera's reject chute
+    nightView: { target: [5.2, 0.8, -6.0], az: -12, el: 50, need: 18 },
+    nightLights: [[8.6, 6.5, -2.6], [1.6, 7, -2.2]],
+    marks: [
+      null,
+      { at: (i) => [7.7 + 0.9 * (i % 3), 0.25, -3.2 + 0.72 * Math.floor(i / 3)], note: [8.6, 1.15, -1.9], zone: { cx: 8.6, cz: -2.85, w: 3.3, d: 1.75 } },
+      { at: hold, note: [-6.6, 1.7, 8.3], zone: { cx: -6.6, cz: 8.3, w: 5.4, d: 1.6 } },
+    ],
+  }),
+};
+export const PLANT_LIST: Plant[] = [PLANTS.fasteners, PLANTS.moulding];
+
+export const rpn = (s: StationData, m: Moment) => s.fmea.s * s.fmea.o[m] * s.fmea.d;
+
+// What each station's beacon, floor ring and tag show in the current view.
+export function levelFor(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number): Level {
+  const s = p.station[id];
+  if (!s) return "none";
+  if (mode === "live") return s.live[moment]?.level ?? "ok";
+  if (mode === "yield") {
+    const fpy = s.fpy[moment];
+    if (fpy == null) return "none";
+    return fpy >= p.data.yieldBands[0] ? "ok" : fpy >= p.data.yieldBands[1] ? "warn" : "bad";
+  }
+  if (mode === "fmea") { const r = rpn(s, moment); return r >= 200 ? "bad" : r >= 100 ? "warn" : "ok"; }
+  if (mode === "capa") {
+    if (moment === 2 && p.data.capa.station === id) return "bad";
+    const state = s.ruleState[moment];
+    return state.level === "ok" ? "none" : state.level;
+  }
+  if (mode === "warranty") {
+    const stop = claim?.stops.find((t) => t.station === id);
+    if (!stop) return "none";
+    return stop.flag === "bad" ? "bad" : stop.flag === "warn" ? "warn" : "info";
+  }
+  const steps = p.data.agent.steps;
+  if (agentStep < 0) return "none";
+  let level: Level = "none";
+  for (let i = 0; i <= agentStep && i < steps.length; i++) {
+    const st = steps[i];
+    if (st.station !== id || st.keepTag) continue;
+    level = st.verdict === "clear" ? "ok" : st.verdict === "clue" ? "warn" : "bad";
+  }
+  if (steps[Math.min(agentStep, steps.length - 1)].station === id && level === "none") level = "info";
+  return level;
+}
+
+export function tagLine(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number): string {
+  const s = p.station[id];
+  if (!s) return "";
+  if (mode === "live") return s.live[moment]?.text ?? "";
+  if (mode === "yield") {
+    const fpy = s.fpy[moment], scrap = s.scrap[moment];
+    return fpy == null || scrap == null ? "" : `Yield ${fpy.toFixed(1)}% · scrap ${scrap.toFixed(1)}%`;
+  }
+  if (mode === "fmea") return `Risk ${rpn(s, moment)}`;
+  if (mode === "capa") {
+    if (moment === 2 && p.data.capa.station === id) return p.data.capa.id;
+    const state = s.ruleState[moment];
+    return state.level === "ok" ? "" : state.text;
+  }
+  if (mode === "warranty") { const stop = claim?.stops.find((t) => t.station === id); return stop?.flag ? (stop.flag === "bad" ? "Cause found here" : "Could not detect it") : ""; }
+  const lv = levelFor(p, id, mode, moment, claim, agentStep);
+  return lv === "ok" ? "Ruled out" : lv === "warn" ? "Clue" : lv === "bad" ? "Cause found" : lv === "info" ? "Checking" : "";
+}

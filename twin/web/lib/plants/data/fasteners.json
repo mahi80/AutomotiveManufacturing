@@ -1,0 +1,3927 @@
+{
+ "plant": "fasteners",
+ "name": "Virtual fastener plant",
+ "product": "M10 bolts, grade 10.9",
+ "seed": 7,
+ "moments": [
+  {
+   "clock": "Day 1 · 08:15",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 05:30",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 4 · 10:20",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "wire",
+   "name": "Wire store",
+   "system": "ERP · materials",
+   "facts": [
+    [
+     [
+      "Supplier",
+      "Wire mill S-02"
+     ],
+     [
+      "Steel",
+      "Alloy steel for grade 10.9"
+     ],
+     [
+      "Certificate",
+      "Mill certificate checked on receipt"
+     ]
+    ],
+    [
+     [
+      "Supplier",
+      "Wire mill S-02"
+     ],
+     [
+      "Steel",
+      "Alloy steel for grade 10.9"
+     ],
+     [
+      "Certificate",
+      "Mill certificate checked on receipt"
+     ]
+    ],
+    [
+     [
+      "Supplier",
+      "Wire mill S-02"
+     ],
+     [
+      "Steel",
+      "Alloy steel for grade 10.9"
+     ],
+     [
+      "Certificate",
+      "Mill certificate checked on receipt"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Received",
+      "Heat no.",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-218",
+       "Day 1 07:25",
+       "H-7731",
+       "Released"
+      ],
+      [
+       "C-217",
+       "Day 1 03:55",
+       "H-7731",
+       "Released"
+      ],
+      [
+       "C-216",
+       "Day 1 00:25",
+       "H-7729",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Received",
+      "Heat no.",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-223",
+       "Day 2 05:15",
+       "H-7731",
+       "Released"
+      ],
+      [
+       "C-222",
+       "Day 2 01:45",
+       "H-7729",
+       "Released"
+      ],
+      [
+       "C-221",
+       "Day 1 22:15",
+       "H-7731",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Received",
+      "Heat no.",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-236",
+       "Day 4 02:45",
+       "H-7731",
+       "Released"
+      ],
+      [
+       "C-235",
+       "Day 3 23:15",
+       "H-7731",
+       "Released"
+      ],
+      [
+       "C-234",
+       "Day 3 19:45",
+       "H-7729",
+       "Released"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.8,
+    99.8,
+    99.8
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "copq": [
+    1,
+    1,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface seam",
+        "pct": 59
+       },
+       {
+        "name": "Rust",
+        "pct": 25
+       },
+       {
+        "name": "Wrong diameter",
+        "pct": 15
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface seam",
+        "pct": 60
+       },
+       {
+        "name": "Rust",
+        "pct": 28
+       },
+       {
+        "name": "Wrong diameter",
+        "pct": 12
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface seam",
+        "pct": 58
+       },
+       {
+        "name": "Rust",
+        "pct": 29
+       },
+       {
+        "name": "Wrong diameter",
+        "pct": 13
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong steel grade",
+    "effect": "Strength below grade 10.9",
+    "cause": "Coil mix-up at receipt",
+    "control": "Certificate check and spark test",
+    "s": 9,
+    "d": 3,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Release a coil only with a checked mill certificate",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "heading",
+   "name": "Cold heading",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Machine",
+      "Header H-3"
+     ],
+     [
+      "Rate",
+      "180 parts a minute"
+     ],
+     [
+      "Head height limits",
+      "6.22 to 6.58 mm"
+     ]
+    ],
+    [
+     [
+      "Machine",
+      "Header H-3"
+     ],
+     [
+      "Rate",
+      "180 parts a minute"
+     ],
+     [
+      "Head height limits",
+      "6.22 to 6.58 mm"
+     ]
+    ],
+    [
+     [
+      "Machine",
+      "Header H-3"
+     ],
+     [
+      "Rate",
+      "180 parts a minute"
+     ],
+     [
+      "Head height limits",
+      "6.22 to 6.58 mm"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Head height, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0393",
+       "Day 1 08:00",
+       "6.41",
+       "OK"
+      ],
+      [
+       "L-0392",
+       "Day 1 07:25",
+       "6.40",
+       "OK"
+      ],
+      [
+       "L-0391",
+       "Day 1 06:50",
+       "6.42",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Head height, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0422",
+       "Day 2 05:15",
+       "6.41",
+       "OK"
+      ],
+      [
+       "L-0421",
+       "Day 2 04:40",
+       "6.42",
+       "OK"
+      ],
+      [
+       "L-0420",
+       "Day 2 04:05",
+       "6.44",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Head height, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0513",
+       "Day 4 10:20",
+       "6.42",
+       "OK"
+      ],
+      [
+       "L-0512",
+       "Day 4 09:45",
+       "6.45",
+       "OK"
+      ],
+      [
+       "L-0511",
+       "Day 4 09:10",
+       "6.41",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.9,
+    98.9,
+    98.9
+   ],
+   "scrap": [
+    0.7,
+    0.7,
+    0.7
+   ],
+   "copq": [
+    5,
+    4,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Head height out of limit",
+        "pct": 45
+       },
+       {
+        "name": "Burr",
+        "pct": 33
+       },
+       {
+        "name": "Crack at head",
+        "pct": 22
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Head height out of limit",
+        "pct": 47
+       },
+       {
+        "name": "Burr",
+        "pct": 32
+       },
+       {
+        "name": "Crack at head",
+        "pct": 22
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Head height out of limit",
+        "pct": 46
+       },
+       {
+        "name": "Burr",
+        "pct": 31
+       },
+       {
+        "name": "Crack at head",
+        "pct": 23
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Head height",
+     "unit": "mm",
+     "lo": 6.22,
+     "hi": 6.58,
+     "points": [
+      {
+       "x": "L-0380",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0381",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0382",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0383",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0384",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0385",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0386",
+       "y": 6.39,
+       "bad": false
+      },
+      {
+       "x": "L-0387",
+       "y": 6.4,
+       "bad": false
+      },
+      {
+       "x": "L-0388",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0389",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0390",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0391",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0392",
+       "y": 6.4,
+       "bad": false
+      },
+      {
+       "x": "L-0393",
+       "y": 6.41,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Head height",
+     "unit": "mm",
+     "lo": 6.22,
+     "hi": 6.58,
+     "points": [
+      {
+       "x": "L-0409",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0410",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0411",
+       "y": 6.44,
+       "bad": false
+      },
+      {
+       "x": "L-0412",
+       "y": 6.44,
+       "bad": false
+      },
+      {
+       "x": "L-0413",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0414",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0415",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0416",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0417",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0418",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0419",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0420",
+       "y": 6.44,
+       "bad": false
+      },
+      {
+       "x": "L-0421",
+       "y": 6.42,
+       "bad": false
+      },
+      {
+       "x": "L-0422",
+       "y": 6.41,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Head height",
+     "unit": "mm",
+     "lo": 6.22,
+     "hi": 6.58,
+     "points": [
+      {
+       "x": "L-0500",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0501",
+       "y": 6.4,
+       "bad": false
+      },
+      {
+       "x": "L-0502",
+       "y": 6.44,
+       "bad": false
+      },
+      {
+       "x": "L-0503",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0504",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0505",
+       "y": 6.4,
+       "bad": false
+      },
+      {
+       "x": "L-0506",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0507",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0508",
+       "y": 6.43,
+       "bad": false
+      },
+      {
+       "x": "L-0509",
+       "y": 6.4,
+       "bad": false
+      },
+      {
+       "x": "L-0510",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0511",
+       "y": 6.41,
+       "bad": false
+      },
+      {
+       "x": "L-0512",
+       "y": 6.45,
+       "bad": false
+      },
+      {
+       "x": "L-0513",
+       "y": 6.42,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Crack at the head",
+    "effect": "Bolt head breaks in service",
+    "cause": "Worn die or poor wire surface",
+    "control": "Visual check and die-life counter",
+    "s": 8,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Change the die at 90% of rated life",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "rolling",
+   "name": "Thread rolling",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Machine",
+      "Roller R-2"
+     ],
+     [
+      "Thread",
+      "M10 × 1.5, class 6g"
+     ],
+     [
+      "Pitch diameter limits",
+      "8.862 to 8.994 mm"
+     ]
+    ],
+    [
+     [
+      "Machine",
+      "Roller R-2"
+     ],
+     [
+      "Thread",
+      "M10 × 1.5, class 6g"
+     ],
+     [
+      "Pitch diameter limits",
+      "8.862 to 8.994 mm"
+     ]
+    ],
+    [
+     [
+      "Machine",
+      "Roller R-2"
+     ],
+     [
+      "Thread",
+      "M10 × 1.5, class 6g"
+     ],
+     [
+      "Pitch diameter limits",
+      "8.862 to 8.994 mm"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Pitch dia., mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0392",
+       "Day 1 08:00",
+       "8.918",
+       "OK"
+      ],
+      [
+       "L-0391",
+       "Day 1 07:25",
+       "8.922",
+       "OK"
+      ],
+      [
+       "L-0390",
+       "Day 1 06:50",
+       "8.931",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Pitch dia., mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0421",
+       "Day 2 05:15",
+       "8.942",
+       "OK"
+      ],
+      [
+       "L-0420",
+       "Day 2 04:40",
+       "8.919",
+       "OK"
+      ],
+      [
+       "L-0419",
+       "Day 2 04:05",
+       "8.926",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Time",
+      "Pitch dia., mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0512",
+       "Day 4 10:20",
+       "8.932",
+       "OK"
+      ],
+      [
+       "L-0511",
+       "Day 4 09:45",
+       "8.945",
+       "OK"
+      ],
+      [
+       "L-0510",
+       "Day 4 09:10",
+       "8.936",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.1,
+    99.1
+   ],
+   "scrap": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "copq": [
+    4,
+    3,
+    4
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pitch diameter low",
+        "pct": 52
+       },
+       {
+        "name": "Thread lap",
+        "pct": 31
+       },
+       {
+        "name": "Damaged thread",
+        "pct": 17
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pitch diameter low",
+        "pct": 51
+       },
+       {
+        "name": "Thread lap",
+        "pct": 33
+       },
+       {
+        "name": "Damaged thread",
+        "pct": 16
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pitch diameter low",
+        "pct": 52
+       },
+       {
+        "name": "Thread lap",
+        "pct": 29
+       },
+       {
+        "name": "Damaged thread",
+        "pct": 18
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Pitch diameter",
+     "unit": "mm",
+     "lo": 8.862,
+     "hi": 8.994,
+     "points": [
+      {
+       "x": "L-0379",
+       "y": 8.919,
+       "bad": false
+      },
+      {
+       "x": "L-0380",
+       "y": 8.939,
+       "bad": false
+      },
+      {
+       "x": "L-0381",
+       "y": 8.932,
+       "bad": false
+      },
+      {
+       "x": "L-0382",
+       "y": 8.926,
+       "bad": false
+      },
+      {
+       "x": "L-0383",
+       "y": 8.93,
+       "bad": false
+      },
+      {
+       "x": "L-0384",
+       "y": 8.922,
+       "bad": false
+      },
+      {
+       "x": "L-0385",
+       "y": 8.925,
+       "bad": false
+      },
+      {
+       "x": "L-0386",
+       "y": 8.928,
+       "bad": false
+      },
+      {
+       "x": "L-0387",
+       "y": 8.901,
+       "bad": false
+      },
+      {
+       "x": "L-0388",
+       "y": 8.923,
+       "bad": false
+      },
+      {
+       "x": "L-0389",
+       "y": 8.941,
+       "bad": false
+      },
+      {
+       "x": "L-0390",
+       "y": 8.931,
+       "bad": false
+      },
+      {
+       "x": "L-0391",
+       "y": 8.922,
+       "bad": false
+      },
+      {
+       "x": "L-0392",
+       "y": 8.918,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Pitch diameter",
+     "unit": "mm",
+     "lo": 8.862,
+     "hi": 8.994,
+     "points": [
+      {
+       "x": "L-0408",
+       "y": 8.931,
+       "bad": false
+      },
+      {
+       "x": "L-0409",
+       "y": 8.944,
+       "bad": false
+      },
+      {
+       "x": "L-0410",
+       "y": 8.924,
+       "bad": false
+      },
+      {
+       "x": "L-0411",
+       "y": 8.916,
+       "bad": false
+      },
+      {
+       "x": "L-0412",
+       "y": 8.95,
+       "bad": false
+      },
+      {
+       "x": "L-0413",
+       "y": 8.924,
+       "bad": false
+      },
+      {
+       "x": "L-0414",
+       "y": 8.92,
+       "bad": false
+      },
+      {
+       "x": "L-0415",
+       "y": 8.932,
+       "bad": false
+      },
+      {
+       "x": "L-0416",
+       "y": 8.904,
+       "bad": false
+      },
+      {
+       "x": "L-0417",
+       "y": 8.94,
+       "bad": false
+      },
+      {
+       "x": "L-0418",
+       "y": 8.925,
+       "bad": false
+      },
+      {
+       "x": "L-0419",
+       "y": 8.926,
+       "bad": false
+      },
+      {
+       "x": "L-0420",
+       "y": 8.919,
+       "bad": false
+      },
+      {
+       "x": "L-0421",
+       "y": 8.942,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Pitch diameter",
+     "unit": "mm",
+     "lo": 8.862,
+     "hi": 8.994,
+     "points": [
+      {
+       "x": "L-0499",
+       "y": 8.93,
+       "bad": false
+      },
+      {
+       "x": "L-0500",
+       "y": 8.949,
+       "bad": false
+      },
+      {
+       "x": "L-0501",
+       "y": 8.919,
+       "bad": false
+      },
+      {
+       "x": "L-0502",
+       "y": 8.933,
+       "bad": false
+      },
+      {
+       "x": "L-0503",
+       "y": 8.931,
+       "bad": false
+      },
+      {
+       "x": "L-0504",
+       "y": 8.921,
+       "bad": false
+      },
+      {
+       "x": "L-0505",
+       "y": 8.936,
+       "bad": false
+      },
+      {
+       "x": "L-0506",
+       "y": 8.934,
+       "bad": false
+      },
+      {
+       "x": "L-0507",
+       "y": 8.936,
+       "bad": false
+      },
+      {
+       "x": "L-0508",
+       "y": 8.912,
+       "bad": false
+      },
+      {
+       "x": "L-0509",
+       "y": 8.937,
+       "bad": false
+      },
+      {
+       "x": "L-0510",
+       "y": 8.936,
+       "bad": false
+      },
+      {
+       "x": "L-0511",
+       "y": 8.945,
+       "bad": false
+      },
+      {
+       "x": "L-0512",
+       "y": 8.932,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Pitch diameter below limit",
+    "effect": "Thread strips under load",
+    "cause": "Rolling die wear",
+    "control": "Thread gauge on every lot",
+    "s": 7,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Gauge the thread on every lot",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "furnace",
+   "name": "Heat treatment",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Furnace",
+      "F-1, quench and temper"
+     ],
+     [
+      "Hardening",
+      "880 °C, 45 min soak"
+     ],
+     [
+      "Hardness limits",
+      "32 to 39 HRC"
+     ]
+    ],
+    [
+     [
+      "Furnace",
+      "F-1, quench and temper"
+     ],
+     [
+      "Hardening",
+      "880 °C, 45 min soak"
+     ],
+     [
+      "Hardness limits",
+      "32 to 39 HRC"
+     ]
+    ],
+    [
+     [
+      "Furnace",
+      "F-1, quench and temper"
+     ],
+     [
+      "Hardening",
+      "880 °C, 45 min soak"
+     ],
+     [
+      "Hardness limits",
+      "32 to 39 HRC"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Furnace, °C",
+      "Soak, min",
+      "Hardness, HRC"
+     ],
+     "rows": [
+      [
+       "L-0391",
+       "880",
+       "45",
+       "36"
+      ],
+      [
+       "L-0390",
+       "881",
+       "45",
+       "37"
+      ],
+      [
+       "L-0389",
+       "881",
+       "45",
+       "37"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Furnace, °C",
+      "Soak, min",
+      "Hardness, HRC"
+     ],
+     "rows": [
+      [
+       "L-0420",
+       "879",
+       "45",
+       "37"
+      ],
+      [
+       "L-0419",
+       "880",
+       "45",
+       "37"
+      ],
+      [
+       "L-0418",
+       "881",
+       "45",
+       "36"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Furnace, °C",
+      "Soak, min",
+      "Hardness, HRC"
+     ],
+     "rows": [
+      [
+       "L-0510",
+       "879",
+       "45",
+       "37"
+      ],
+      [
+       "L-0509",
+       "880",
+       "45",
+       "37"
+      ],
+      [
+       "L-0508",
+       "881",
+       "45",
+       "38"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "copq": [
+    3,
+    3,
+    3
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Hardness high",
+        "pct": 44
+       },
+       {
+        "name": "Hardness low",
+        "pct": 36
+       },
+       {
+        "name": "Distortion",
+        "pct": 19
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Hardness high",
+        "pct": 43
+       },
+       {
+        "name": "Hardness low",
+        "pct": 39
+       },
+       {
+        "name": "Distortion",
+        "pct": 18
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Hardness high",
+        "pct": 45
+       },
+       {
+        "name": "Hardness low",
+        "pct": 36
+       },
+       {
+        "name": "Distortion",
+        "pct": 19
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Hardness",
+     "unit": "HRC",
+     "lo": 32,
+     "hi": 39,
+     "points": [
+      {
+       "x": "L-0378",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0379",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0380",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0381",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0382",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0383",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0384",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0385",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0386",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0387",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0388",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0389",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0390",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0391",
+       "y": 36,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hardness",
+     "unit": "HRC",
+     "lo": 32,
+     "hi": 39,
+     "points": [
+      {
+       "x": "L-0407",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0408",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0409",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0410",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0411",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0412",
+       "y": 35,
+       "bad": false
+      },
+      {
+       "x": "L-0413",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0414",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0415",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0416",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0417",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0418",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0419",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0420",
+       "y": 37,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hardness",
+     "unit": "HRC",
+     "lo": 32,
+     "hi": 39,
+     "points": [
+      {
+       "x": "L-0497",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0498",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0499",
+       "y": 39,
+       "bad": false
+      },
+      {
+       "x": "L-0500",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0501",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0502",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0503",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0504",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0505",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0506",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0507",
+       "y": 36,
+       "bad": false
+      },
+      {
+       "x": "L-0508",
+       "y": 38,
+       "bad": false
+      },
+      {
+       "x": "L-0509",
+       "y": 37,
+       "bad": false
+      },
+      {
+       "x": "L-0510",
+       "y": 37,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Hardness above limit",
+    "effect": "Brittle bolt, higher embrittlement risk",
+    "cause": "Tempering temperature low",
+    "control": "Hardness test on every lot",
+    "s": 8,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Hold furnace temperature within ±10 °C",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "plating",
+   "name": "Plating",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Line",
+      "P-1, zinc electroplating"
+     ],
+     [
+      "Bath pH limits",
+      "5.0 to 5.5"
+     ],
+     [
+      "Coating limits",
+      "8 to 12 µm"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "P-1, zinc electroplating"
+     ],
+     [
+      "Bath pH limits",
+      "5.0 to 5.5"
+     ],
+     [
+      "Coating limits",
+      "8 to 12 µm"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "P-1, zinc electroplating"
+     ],
+     [
+      "Bath pH limits",
+      "5.0 to 5.5"
+     ],
+     [
+      "Coating limits",
+      "8 to 12 µm"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Plated at",
+      "Coating, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0386",
+       "Day 1 07:50",
+       "9.5",
+       "OK"
+      ],
+      [
+       "L-0385",
+       "Day 1 07:15",
+       "9.5",
+       "OK"
+      ],
+      [
+       "L-0384",
+       "Day 1 06:40",
+       "9.4",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Plated at",
+      "Coating, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0416",
+       "Day 2 01:20",
+       "9.6",
+       "OK"
+      ],
+      [
+       "L-0415",
+       "Day 2 00:45",
+       "9.7",
+       "OK"
+      ],
+      [
+       "L-0414",
+       "Day 2 00:10",
+       "9.5",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Plated at",
+      "Coating, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0506",
+       "Day 4 10:10",
+       "9.8",
+       "OK"
+      ],
+      [
+       "L-0505",
+       "Day 4 09:35",
+       "9.3",
+       "OK"
+      ],
+      [
+       "L-0504",
+       "Day 4 09:00",
+       "9.5",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.3,
+    98.2,
+    98.2
+   ],
+   "scrap": [
+    0.4,
+    0.5,
+    0.4
+   ],
+   "copq": [
+    8,
+    7,
+    8
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thin coating",
+        "pct": 48
+       },
+       {
+        "name": "Blister",
+        "pct": 34
+       },
+       {
+        "name": "Bare patch",
+        "pct": 17
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thin coating",
+        "pct": 47
+       },
+       {
+        "name": "Blister",
+        "pct": 34
+       },
+       {
+        "name": "Bare patch",
+        "pct": 19
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thin coating",
+        "pct": 49
+       },
+       {
+        "name": "Blister",
+        "pct": 34
+       },
+       {
+        "name": "Bare patch",
+        "pct": 17
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Coating thickness",
+     "unit": "µm",
+     "lo": 8,
+     "hi": 12,
+     "points": [
+      {
+       "x": "L-0373",
+       "y": 9.4,
+       "bad": false
+      },
+      {
+       "x": "L-0374",
+       "y": 9.8,
+       "bad": false
+      },
+      {
+       "x": "L-0375",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0376",
+       "y": 9.3,
+       "bad": false
+      },
+      {
+       "x": "L-0377",
+       "y": 9.3,
+       "bad": false
+      },
+      {
+       "x": "L-0378",
+       "y": 9.9,
+       "bad": false
+      },
+      {
+       "x": "L-0379",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0380",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0381",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0382",
+       "y": 9.2,
+       "bad": false
+      },
+      {
+       "x": "L-0383",
+       "y": 9.4,
+       "bad": false
+      },
+      {
+       "x": "L-0384",
+       "y": 9.4,
+       "bad": false
+      },
+      {
+       "x": "L-0385",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0386",
+       "y": 9.5,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coating thickness",
+     "unit": "µm",
+     "lo": 8,
+     "hi": 12,
+     "points": [
+      {
+       "x": "L-0403",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0404",
+       "y": 9.3,
+       "bad": false
+      },
+      {
+       "x": "L-0405",
+       "y": 10.0,
+       "bad": false
+      },
+      {
+       "x": "L-0406",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0407",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0408",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0409",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0410",
+       "y": 9.4,
+       "bad": false
+      },
+      {
+       "x": "L-0411",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0412",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0413",
+       "y": 9.8,
+       "bad": false
+      },
+      {
+       "x": "L-0414",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0415",
+       "y": 9.7,
+       "bad": false
+      },
+      {
+       "x": "L-0416",
+       "y": 9.6,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coating thickness",
+     "unit": "µm",
+     "lo": 8,
+     "hi": 12,
+     "points": [
+      {
+       "x": "L-0493",
+       "y": 9.3,
+       "bad": false
+      },
+      {
+       "x": "L-0494",
+       "y": 9.8,
+       "bad": false
+      },
+      {
+       "x": "L-0495",
+       "y": 10.1,
+       "bad": false
+      },
+      {
+       "x": "L-0496",
+       "y": 9.4,
+       "bad": false
+      },
+      {
+       "x": "L-0497",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0498",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0499",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0500",
+       "y": 9.8,
+       "bad": false
+      },
+      {
+       "x": "L-0501",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0502",
+       "y": 10.1,
+       "bad": false
+      },
+      {
+       "x": "L-0503",
+       "y": 9.6,
+       "bad": false
+      },
+      {
+       "x": "L-0504",
+       "y": 9.5,
+       "bad": false
+      },
+      {
+       "x": "L-0505",
+       "y": 9.3,
+       "bad": false
+      },
+      {
+       "x": "L-0506",
+       "y": 9.8,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Coating too thin",
+    "effect": "Early corrosion",
+    "cause": "Bath chemistry drift",
+    "control": "Thickness check on every lot",
+    "s": 5,
+    "d": 4,
+    "o": [
+     4,
+     4,
+     4
+    ]
+   },
+   "rule": "Check bath chemistry every shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "oven",
+   "name": "Baking oven",
+   "system": "MES · production",
+   "facts": [
+    [
+     [
+      "Oven",
+      "O-2, hydrogen relief baking"
+     ],
+     [
+      "Cycle",
+      "200 °C for 4 hours"
+     ],
+     [
+      "Waiting area",
+      "Room for 8 lots"
+     ]
+    ],
+    [
+     [
+      "Oven",
+      "O-2, hydrogen relief baking"
+     ],
+     [
+      "Cycle",
+      "200 °C for 4 hours"
+     ],
+     [
+      "Waiting area",
+      "Room for 8 lots"
+     ],
+     [
+      "Maintenance log",
+      "Heater failed Day 1 22:10. Not yet repaired"
+     ]
+    ],
+    [
+     [
+      "Oven",
+      "O-2, hydrogen relief baking"
+     ],
+     [
+      "Cycle",
+      "200 °C for 4 hours"
+     ],
+     [
+      "Waiting area",
+      "Room for 8 lots"
+     ],
+     [
+      "Maintenance log",
+      "Heater failed Day 1 22:10, repaired Day 2 05:40"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Plated",
+      "Baking started",
+      "Wait"
+     ],
+     "rows": [
+      [
+       "L-0385",
+       "Day 1 07:15",
+       "Day 1 08:15",
+       "1 h 00"
+      ],
+      [
+       "L-0384",
+       "Day 1 06:40",
+       "Day 1 07:40",
+       "1 h 00"
+      ],
+      [
+       "L-0383",
+       "Day 1 06:05",
+       "Day 1 07:05",
+       "1 h 00"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Plated",
+      "Baking started",
+      "Wait"
+     ],
+     "badCol": 3,
+     "rows": [
+      [
+       "L-0409",
+       "Day 1 21:15",
+       "Waiting",
+       "8 h 15"
+      ],
+      [
+       "L-0410",
+       "Day 1 21:50",
+       "Waiting",
+       "7 h 40"
+      ],
+      [
+       "L-0411",
+       "Day 1 22:25",
+       "Waiting",
+       "7 h 05"
+      ],
+      [
+       "L-0412",
+       "Day 1 23:00",
+       "Waiting",
+       "6 h 30"
+      ],
+      [
+       "L-0413",
+       "Day 1 23:35",
+       "Waiting",
+       "5 h 55"
+      ],
+      [
+       "L-0414",
+       "Day 2 00:10",
+       "Waiting",
+       "5 h 20"
+      ],
+      [
+       "L-0415",
+       "Day 2 00:45",
+       "Waiting",
+       "4 h 45"
+      ],
+      [
+       "L-0416",
+       "Day 2 01:20",
+       "Waiting",
+       "4 h 10"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Plated",
+      "Baking started",
+      "Wait"
+     ],
+     "badCol": 3,
+     "rows": [
+      [
+       "L-0409",
+       "Day 1 21:15",
+       "Day 2 05:45",
+       "8 h 30"
+      ],
+      [
+       "L-0410",
+       "Day 1 21:50",
+       "Day 2 05:45",
+       "7 h 55"
+      ],
+      [
+       "L-0411",
+       "Day 1 22:25",
+       "Day 2 05:45",
+       "7 h 20"
+      ],
+      [
+       "L-0412",
+       "Day 1 23:00",
+       "Day 2 05:45",
+       "6 h 45"
+      ],
+      [
+       "L-0413",
+       "Day 1 23:35",
+       "Day 2 05:45",
+       "6 h 10"
+      ],
+      [
+       "L-0414",
+       "Day 2 00:10",
+       "Day 2 05:45",
+       "5 h 35"
+      ],
+      [
+       "L-0415",
+       "Day 2 00:45",
+       "Day 2 05:45",
+       "5 h 00"
+      ],
+      [
+       "L-0416",
+       "Day 2 01:20",
+       "Day 2 05:45",
+       "4 h 25"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Rule broken on 8 lots: start baking within 4 hours of plating. The heater failed at 22:10 and plating kept running."
+    },
+    {
+     "tone": "bad",
+     "text": "Rule broken on 8 lots: start baking within 4 hours of plating. The heater failed at 22:10 and plating kept running."
+    }
+   ],
+   "fpy": [
+    99.9,
+    99.9,
+    99.9
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "copq": [
+    1,
+    1,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Handling damage",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Handling damage",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Handling damage",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Wait between plating and baking",
+     "unit": "hours",
+     "lo": null,
+     "hi": 4.0,
+     "points": [
+      {
+       "x": "L-0372",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0373",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0374",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0375",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0376",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0377",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0378",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0379",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0380",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0381",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0382",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0383",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0384",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0385",
+       "y": 1.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Wait between plating and baking",
+     "unit": "hours",
+     "lo": null,
+     "hi": 4.0,
+     "points": [
+      {
+       "x": "L-0405",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0406",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0407",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0408",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0409",
+       "y": 8.25,
+       "bad": true
+      },
+      {
+       "x": "L-0410",
+       "y": 7.667,
+       "bad": true
+      },
+      {
+       "x": "L-0411",
+       "y": 7.083,
+       "bad": true
+      },
+      {
+       "x": "L-0412",
+       "y": 6.5,
+       "bad": true
+      },
+      {
+       "x": "L-0413",
+       "y": 5.917,
+       "bad": true
+      },
+      {
+       "x": "L-0414",
+       "y": 5.333,
+       "bad": true
+      },
+      {
+       "x": "L-0415",
+       "y": 4.75,
+       "bad": true
+      },
+      {
+       "x": "L-0416",
+       "y": 4.167,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Wait between plating and baking",
+     "unit": "hours",
+     "lo": null,
+     "hi": 4.0,
+     "points": [
+      {
+       "x": "L-0405",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0406",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0407",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0408",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0409",
+       "y": 8.5,
+       "bad": true
+      },
+      {
+       "x": "L-0410",
+       "y": 7.917,
+       "bad": true
+      },
+      {
+       "x": "L-0411",
+       "y": 7.333,
+       "bad": true
+      },
+      {
+       "x": "L-0412",
+       "y": 6.75,
+       "bad": true
+      },
+      {
+       "x": "L-0413",
+       "y": 6.167,
+       "bad": true
+      },
+      {
+       "x": "L-0414",
+       "y": 5.583,
+       "bad": true
+      },
+      {
+       "x": "L-0415",
+       "y": 5.0,
+       "bad": true
+      },
+      {
+       "x": "L-0416",
+       "y": 4.417,
+       "bad": true
+      },
+      {
+       "x": "L-0417",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0418",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "L-0419",
+       "y": 1.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Baking delayed or missed after plating",
+    "effect": "Hydrogen embrittlement: delayed cracking at the customer",
+    "cause": "Oven breakdown while plating keeps running",
+    "control": "Operator log only. No release test can detect it",
+    "s": 9,
+    "d": 8,
+    "o": [
+     2,
+     5,
+     5
+    ]
+   },
+   "rule": "Start baking within 4 hours of plating",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 8 lots"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 8 lots"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Heater failed"
+    },
+    null
+   ]
+  },
+  {
+   "id": "inspect",
+   "name": "Final inspection",
+   "system": "QMS · quality",
+   "facts": [
+    [
+     [
+      "Checks",
+      "Hardness, tensile, thread gauge, camera"
+     ],
+     [
+      "Tensile limit",
+      "1,040 MPa minimum"
+     ],
+     [
+      "Gauge calibration",
+      "In date"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Hardness, tensile, thread gauge, camera"
+     ],
+     [
+      "Tensile limit",
+      "1,040 MPa minimum"
+     ],
+     [
+      "Gauge calibration",
+      "In date"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Hardness, tensile, thread gauge, camera"
+     ],
+     [
+      "Tensile limit",
+      "1,040 MPa minimum"
+     ],
+     [
+      "Gauge calibration",
+      "In date"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Hardness, HRC",
+      "Tensile, MPa",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0377",
+       "38",
+       "1,086",
+       "Pass"
+      ],
+      [
+       "L-0376",
+       "36",
+       "1,102",
+       "Pass"
+      ],
+      [
+       "L-0375",
+       "37",
+       "1,093",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Hardness, HRC",
+      "Tensile, MPa",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0408",
+       "37",
+       "1,095",
+       "Pass"
+      ],
+      [
+       "L-0407",
+       "38",
+       "1,102",
+       "Pass"
+      ],
+      [
+       "L-0406",
+       "37",
+       "1,102",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Hardness, HRC",
+      "Tensile, MPa",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0497",
+       "38",
+       "1,104",
+       "Pass"
+      ],
+      [
+       "L-0496",
+       "37",
+       "1,113",
+       "Pass"
+      ],
+      [
+       "L-0495",
+       "36",
+       "1,105",
+       "Pass"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    97.6,
+    97.6,
+    97.6
+   ],
+   "scrap": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "copq": [
+    15,
+    13,
+    15
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thread gauge fail",
+        "pct": 41
+       },
+       {
+        "name": "Head crack (camera)",
+        "pct": 34
+       },
+       {
+        "name": "Coating defect (camera)",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thread gauge fail",
+        "pct": 41
+       },
+       {
+        "name": "Head crack (camera)",
+        "pct": 34
+       },
+       {
+        "name": "Coating defect (camera)",
+        "pct": 24
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thread gauge fail",
+        "pct": 41
+       },
+       {
+        "name": "Head crack (camera)",
+        "pct": 34
+       },
+       {
+        "name": "Coating defect (camera)",
+        "pct": 25
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Tensile strength",
+     "unit": "MPa",
+     "lo": 1040,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0364",
+       "y": 1102,
+       "bad": false
+      },
+      {
+       "x": "L-0365",
+       "y": 1089,
+       "bad": false
+      },
+      {
+       "x": "L-0366",
+       "y": 1111,
+       "bad": false
+      },
+      {
+       "x": "L-0367",
+       "y": 1107,
+       "bad": false
+      },
+      {
+       "x": "L-0368",
+       "y": 1094,
+       "bad": false
+      },
+      {
+       "x": "L-0369",
+       "y": 1110,
+       "bad": false
+      },
+      {
+       "x": "L-0370",
+       "y": 1107,
+       "bad": false
+      },
+      {
+       "x": "L-0371",
+       "y": 1087,
+       "bad": false
+      },
+      {
+       "x": "L-0372",
+       "y": 1097,
+       "bad": false
+      },
+      {
+       "x": "L-0373",
+       "y": 1104,
+       "bad": false
+      },
+      {
+       "x": "L-0374",
+       "y": 1096,
+       "bad": false
+      },
+      {
+       "x": "L-0375",
+       "y": 1093,
+       "bad": false
+      },
+      {
+       "x": "L-0376",
+       "y": 1102,
+       "bad": false
+      },
+      {
+       "x": "L-0377",
+       "y": 1086,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Tensile strength",
+     "unit": "MPa",
+     "lo": 1040,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0395",
+       "y": 1096,
+       "bad": false
+      },
+      {
+       "x": "L-0396",
+       "y": 1099,
+       "bad": false
+      },
+      {
+       "x": "L-0397",
+       "y": 1093,
+       "bad": false
+      },
+      {
+       "x": "L-0398",
+       "y": 1097,
+       "bad": false
+      },
+      {
+       "x": "L-0399",
+       "y": 1094,
+       "bad": false
+      },
+      {
+       "x": "L-0400",
+       "y": 1113,
+       "bad": false
+      },
+      {
+       "x": "L-0401",
+       "y": 1109,
+       "bad": false
+      },
+      {
+       "x": "L-0402",
+       "y": 1096,
+       "bad": false
+      },
+      {
+       "x": "L-0403",
+       "y": 1088,
+       "bad": false
+      },
+      {
+       "x": "L-0404",
+       "y": 1095,
+       "bad": false
+      },
+      {
+       "x": "L-0405",
+       "y": 1111,
+       "bad": false
+      },
+      {
+       "x": "L-0406",
+       "y": 1102,
+       "bad": false
+      },
+      {
+       "x": "L-0407",
+       "y": 1102,
+       "bad": false
+      },
+      {
+       "x": "L-0408",
+       "y": 1095,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Tensile strength",
+     "unit": "MPa",
+     "lo": 1040,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0484",
+       "y": 1095,
+       "bad": false
+      },
+      {
+       "x": "L-0485",
+       "y": 1095,
+       "bad": false
+      },
+      {
+       "x": "L-0486",
+       "y": 1097,
+       "bad": false
+      },
+      {
+       "x": "L-0487",
+       "y": 1123,
+       "bad": false
+      },
+      {
+       "x": "L-0488",
+       "y": 1100,
+       "bad": false
+      },
+      {
+       "x": "L-0489",
+       "y": 1099,
+       "bad": false
+      },
+      {
+       "x": "L-0490",
+       "y": 1109,
+       "bad": false
+      },
+      {
+       "x": "L-0491",
+       "y": 1098,
+       "bad": false
+      },
+      {
+       "x": "L-0492",
+       "y": 1101,
+       "bad": false
+      },
+      {
+       "x": "L-0493",
+       "y": 1085,
+       "bad": false
+      },
+      {
+       "x": "L-0494",
+       "y": 1085,
+       "bad": false
+      },
+      {
+       "x": "L-0495",
+       "y": 1105,
+       "bad": false
+      },
+      {
+       "x": "L-0496",
+       "y": 1113,
+       "bad": false
+      },
+      {
+       "x": "L-0497",
+       "y": 1104,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Defect not detected",
+    "effect": "A defective lot ships",
+    "cause": "Gauge out of calibration or camera miss",
+    "control": "Calibration schedule and camera checks",
+    "s": 7,
+    "d": 5,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Use gauges only inside their calibration date",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dispatch",
+   "name": "Dispatch",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Customers",
+      "A and B daily, C on Tuesday and Friday"
+     ],
+     [
+      "Lot size",
+      "5,000 bolts"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A and B daily, C on Tuesday and Friday"
+     ],
+     [
+      "Lot size",
+      "5,000 bolts"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A and B daily, C on Tuesday and Friday"
+     ],
+     [
+      "Lot size",
+      "5,000 bolts"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Qty"
+     ],
+     "rows": [
+      [
+       "L-0352",
+       "Customer B",
+       "Day 0 17:30",
+       "5,000"
+      ],
+      [
+       "L-0344",
+       "Customer B",
+       "Day 0 17:30",
+       "5,000"
+      ],
+      [
+       "L-0336",
+       "Customer B",
+       "Day 0 17:30",
+       "5,000"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Qty"
+     ],
+     "rows": [
+      [
+       "L-0392",
+       "Customer B",
+       "Day 1 17:30",
+       "5,000"
+      ],
+      [
+       "L-0384",
+       "Customer B",
+       "Day 1 17:30",
+       "5,000"
+      ],
+      [
+       "L-0376",
+       "Customer B",
+       "Day 1 17:30",
+       "5,000"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Lot",
+      "Sent to",
+      "Shipped",
+      "Qty"
+     ],
+     "rows": [
+      [
+       "L-0409 to L-0412",
+       "Customer A",
+       "Day 2 14:00",
+       "20,000"
+      ],
+      [
+       "L-0416",
+       "Customer B",
+       "Day 2 17:30",
+       "5,000"
+      ],
+      [
+       "L-0413 to L-0415",
+       "In our store",
+       "Not shipped",
+       "15,000"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Lots mixed at packing",
+    "effect": "Traceability lost",
+    "cause": "Labels applied by hand",
+    "control": "Scan check at loading",
+    "s": 6,
+    "d": 4,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Scan every lot label at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No lots outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  99,
+  98
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "M10 bolts move from wire to dispatch. Every machine writes records as it works. Tap a machine to read them, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "The baking oven's heater failed at 22:10. Plating ran for another 3 h 10, until the waiting area was full. 8 plated lots are waiting, the oldest for 8 h 15. The limit is 4 hours. Every release test will still pass, so the lots will ship."
+  },
+  {
+   "title": "The customer finds it",
+   "tone": "bad",
+   "text": "Customer A has rejected lot L-0412: 4 of 5,000 bolts cracked a day or two after tightening. They want containment within 24 hours."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "The baking oven shows 99.9%. Delayed baking leaves nothing to see, so the fault does not appear in these numbers."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "The baking oven shows 99.9%. Delayed baking leaves nothing to see, so the fault never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹6.4 lakh for sorting, returns, replacement lots and a line-stoppage claim (assumed costs). That is about 17 days of all internal scrap and rework."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Delayed baking already ranks first at 144. Its severity is high and no release test can detect it."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Delayed baking jumped from 144 to 360. The records show the 4-hour rule broken on 8 lots, so occurrence moved from 2 to 5."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Delayed baking stays at 360 until the corrective action is proven. Occurrence moved from 2 to 5 when the rule was broken on 8 lots."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open actions",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at the baking oven",
+   "open": "oven",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Start baking within 4 hours of plating” is broken on 8 lots. Nobody has raised a deviation. The twin found it from the plating and oven records."
+    }
+   ],
+   "table": {
+    "title": "Lots waiting for the oven",
+    "cols": [
+     "Lot",
+     "Plated",
+     "Waited so far"
+    ],
+    "rows": [
+     [
+      "L-0409",
+      "Day 1 21:15",
+      "8 h 15"
+     ],
+     [
+      "L-0410",
+      "Day 1 21:50",
+      "7 h 40"
+     ],
+     [
+      "L-0411",
+      "Day 1 22:25",
+      "7 h 05"
+     ],
+     [
+      "L-0412",
+      "Day 1 23:00",
+      "6 h 30"
+     ],
+     [
+      "L-0413",
+      "Day 1 23:35",
+      "5 h 55"
+     ],
+     [
+      "L-0414",
+      "Day 2 00:10",
+      "5 h 20"
+     ],
+     [
+      "L-0415",
+      "Day 2 00:45",
+      "4 h 45"
+     ],
+     [
+      "L-0416",
+      "Day 2 01:20",
+      "4 h 10"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-031",
+  "station": "oven",
+  "title": "Baking delayed after plating on 8 lots",
+  "complaint": "Customer A rejected lot L-0412: 4 of 5,000 bolts cracked a day or two after tightening.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "7 of 8 affected lots are held. Lot L-0416 is at Customer B."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "Oven heater failed from 22:10 to 05:40. Plating kept running, so lots waited up to 8 h 30."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Stop plating automatically when the oven is down. Alarm when any lot has waited 2 hours. Block release of any lot that waited over 4 hours."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review every bake wait for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Lot",
+    "Wait",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "L-0409",
+     "8 h 30",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "L-0410",
+     "7 h 55",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "L-0411",
+     "7 h 20",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "L-0412",
+     "6 h 45",
+     "Customer A line (rejected)",
+     "Held"
+    ],
+    [
+     "L-0413",
+     "6 h 10",
+     "Our store",
+     "Held"
+    ],
+    [
+     "L-0414",
+     "5 h 35",
+     "Our store",
+     "Held"
+    ],
+    [
+     "L-0415",
+     "5 h 00",
+     "Our store",
+     "Held"
+    ],
+    [
+     "L-0416",
+     "4 h 25",
+     "Customer B",
+     "Not held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "WC-1182",
+   "lot": "L-0412",
+   "title": "Cracked after tightening",
+   "detail": "Customer A line. 4 of 5,000 bolts cracked 24 to 48 hours after tightening.",
+   "cause": "The lot waited 6 h 45 between plating and baking. The limit is 4 hours.",
+   "stops": [
+    {
+     "station": "wire",
+     "when": "Day 1 18:40",
+     "note": "Coil C-218, heat H-7731, certificate checked"
+    },
+    {
+     "station": "heading",
+     "when": "Day 1 19:05",
+     "note": "Header H-3, head height 6.44 mm"
+    },
+    {
+     "station": "rolling",
+     "when": "Day 1 19:40",
+     "note": "Pitch diameter 8.950 mm"
+    },
+    {
+     "station": "furnace",
+     "when": "Day 1 20:30",
+     "note": "882 °C, 45 min, hardness 35 HRC"
+    },
+    {
+     "station": "plating",
+     "when": "Day 1 23:00",
+     "note": "Zinc 9.6 µm, bath normal"
+    },
+    {
+     "station": "oven",
+     "when": "Day 2 05:45",
+     "note": "Baking started 6 h 45 after plating. The limit is 4 hours",
+     "flag": "bad"
+    },
+    {
+     "station": "inspect",
+     "when": "Day 2 10:10",
+     "note": "Passed. No release test detects embrittlement",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Day 2 14:00",
+     "note": "Shipped to Customer A"
+    }
+   ]
+  },
+  {
+   "id": "WC-1127",
+   "lot": "L-0287",
+   "title": "Thread stripped in the field",
+   "detail": "From the archive. Customer B's end user: thread stripped during service at 310 machine hours, 7 months after build.",
+   "cause": "The rolling die was at 96% of its life and the thread gauge was 12 days past calibration.",
+   "stops": [
+    {
+     "station": "wire",
+     "when": "7 months ago",
+     "note": "Coil C-164, certificate checked"
+    },
+    {
+     "station": "heading",
+     "when": "08:20",
+     "note": "Header H-3, head height 6.40 mm"
+    },
+    {
+     "station": "rolling",
+     "when": "08:55",
+     "note": "Die at 96% of life. Pitch diameter 8.866 mm, limit 8.862",
+     "flag": "bad"
+    },
+    {
+     "station": "furnace",
+     "when": "09:50",
+     "note": "879 °C, 45 min, hardness 36 HRC"
+    },
+    {
+     "station": "plating",
+     "when": "11:30",
+     "note": "Zinc 9.9 µm"
+    },
+    {
+     "station": "oven",
+     "when": "12:30",
+     "note": "Baking started 1 hour after plating"
+    },
+    {
+     "station": "inspect",
+     "when": "16:55",
+     "note": "Passed, but the thread gauge was 12 days past calibration",
+     "flag": "bad"
+    },
+    {
+     "station": "dispatch",
+     "when": "Next day 17:30",
+     "note": "Shipped to Customer B"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 8 affected lots, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "dispatch",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Customer A: cracks appeared 24 to 48 hours after tightening. Delayed cracking."
+   },
+   {
+    "station": "inspect",
+    "system": "QMS",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Hardness 35 HRC, tensile 1,118 MPa. The lot passed at release."
+   },
+   {
+    "station": "wire",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Same supplier and heat number as lots with no complaints."
+   },
+   {
+    "station": "furnace",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "882 °C, 45 min soak. Normal."
+   },
+   {
+    "station": "plating",
+    "system": "MES",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Bath chemistry normal. Plating finished at 23:00."
+   },
+   {
+    "station": "oven",
+    "system": "MES",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "Baking started at 05:45, 6 h 45 after plating. The limit is 4 hours."
+   },
+   {
+    "station": "oven",
+    "system": "Maintenance log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Heater failed at 22:10 and was repaired at 05:40."
+   },
+   {
+    "station": "inspect",
+    "system": "Lab test ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Fracture is intergranular: hydrogen embrittlement. Cost ₹18,000, 1 day.",
+    "keepTag": true
+   },
+   {
+    "station": "dispatch",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "8 lots waited over 4 hours. Held 7. Lot L-0416, sent to Customer B, was missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Baking delayed after plating",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 7 of 8 affected lots. Missed L-0416 at Customer B",
+    "got": 14,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added an alarm and a release block, but no stop on plating when the oven is down",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "9 record pulls, 1 lab test (₹18,000, 1 day)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": {
+  "station": "inspect",
+  "part": "bolt",
+  "samples": [
+   {
+    "lot": "L-0412",
+    "defect": "Thread damage",
+    "conf": 0.93,
+    "zone": "thread"
+   },
+   {
+    "lot": "L-0412",
+    "defect": "No defect",
+    "conf": 0.98,
+    "zone": "none"
+   },
+   {
+    "lot": "L-0416",
+    "defect": "Head crack",
+    "conf": 0.88,
+    "zone": "head"
+   },
+   {
+    "lot": "L-0416",
+    "defect": "No defect",
+    "conf": 0.97,
+    "zone": "none"
+   },
+   {
+    "lot": "L-0409",
+    "defect": "Bare patch",
+    "conf": 0.81,
+    "zone": "shank"
+   },
+   {
+    "lot": "L-0409",
+    "defect": "No defect",
+    "conf": 0.99,
+    "zone": "none"
+   }
+  ]
+ },
+ "marks": [
+  null,
+  {
+   "text": "8 lots waiting for the oven",
+   "held": null,
+   "count": 8
+  },
+  {
+   "text": "3 suspect lots in our store",
+   "held": "3 lots held in our store",
+   "count": 3
+  }
+ ]
+}

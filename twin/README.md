@@ -1,0 +1,140 @@
+# Virtual plant twin
+
+A 3D twin of two simulated plants. It shows, in a way anyone can follow, what Assay builds for AI labs: a plant that leaves realistic quality records, a hidden fault, and an exact score for whoever investigates it.
+
+Everything here is simulated. No partner data is used.
+
+| Plant | Product | Hidden fault | How it surfaces |
+|---|---|---|---|
+| Fasteners | M10 bolts, grade 10.9 | The baking oven's heater fails at night and plating keeps running. 8 lots wait more than 4 hours for hydrogen-relief baking | Every release test passes. Customer A finds cracked bolts two days after tightening |
+| Moulding | Fuse-box covers, 4-cavity mould | The mould is run about 10,000 shots past its 50,000-shot service. Vents on cavities 3 and 4 block | The camera at the press sees short shots and burn marks rising. The customer finds incomplete clip towers on the underside, where the camera does not look |
+
+## What you can look at
+
+| View | What it shows |
+|---|---|
+| Live | Machines working, parts moving, a tag on anything abnormal. Tap a machine for its records |
+| Yield and scrap | First-pass yield, scrap and cost of poor quality by station. Top defects, and rejects by cavity at the moulding camera |
+| FMEA risk | Severity × occurrence × detection for each station. Occurrence moves when the records show the failure happening |
+| Deviations and CAPA | Control-plan rules checked against the records, then the CAPA record after the complaint |
+| Warranty trace | A failed lot followed back through every station |
+| AI investigation | A replay of an example investigation, scored by the simulator |
+
+Each plant has three moments: a normal shift, the fault at night, and the customer rejection. Machine panels show records, a run chart with its limit, and a camera feed where there is a camera.
+
+## How it fits together
+
+```
+twin/sim   Python   plant simulators  ->  records, rule checks, score, camera frames
+                    python -m sim.export
+                          |
+                          v
+            web/lib/plants/data/*.json    (every number on screen comes from here)
+                          |
+                          v
+twin/web   Next.js + React Three Fiber    3D scene, panels, charts
+```
+
+| Path | What it holds |
+|---|---|
+| `sim/sim/fasteners.py`, `sim/sim/moulding.py` | The two plants: `simulate()` makes the records and the hidden truth, `snapshot()` makes what the twin shows |
+| `sim/sim/core.py` | Clocks, yield maths and `score_run()`, the scorer |
+| `sim/sim/vision.py` | OpenCV defect detection on generated images of a bolt and a moulded cover |
+| `sim/sim/api.py` | FastAPI service: records, rule checks, scoring, camera stream |
+| `sim/sim/export.py` | Writes the snapshots for the web app and checks the story holds together |
+| `web/lib/plants/` | Snapshot types, floor layout for each plant, generated data |
+| `web/components/` | `Scene.tsx` (3D), `machines/` (placeholder machines), `Hud.tsx` (panels), `Labels.tsx` (tags) |
+
+## Run it
+
+Web app (Node 20 or newer):
+
+```bash
+cd twin/web
+npm install
+npm run dev          # http://localhost:3000
+```
+
+Simulator (Python 3.12 or newer). The web app runs without it; start it for the live camera feed and the API:
+
+```bash
+cd twin/sim
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m sim.export                 # rewrite the snapshots after changing a simulator; also runs the story checks
+python -m sim.vision                 # self-test: the detector against 300 generated frames for each part
+uvicorn sim.api:app --port 8000
+```
+
+To show the OpenCV feed in the camera panels, start the web app with the simulator's address:
+
+```bash
+NEXT_PUBLIC_SIM_URL=http://localhost:8000 npm run dev
+```
+
+To put it online, deploy `twin/web` to any Next.js host (set the project root to `twin/web`) and the simulator to any Python host. The API allows requests from any origin, which is only suitable for a local demo. Restrict it before hosting.
+
+## Links straight into a view
+
+`/?plant=moulding&moment=1&station=camera`
+
+| Parameter | Values |
+|---|---|
+| `plant` | `fasteners`, `moulding` |
+| `moment` | `0` normal shift, `1` fault at night, `2` customer rejection |
+| `mode` | `live`, `yield`, `fmea`, `capa`, `warranty`, `agent` |
+| `station` | Fasteners: `wire`, `heading`, `rolling`, `furnace`, `plating`, `oven`, `inspect`, `dispatch`. Moulding: `resin`, `dryer`, `press`, `camera`, `assembly`, `inspect`, `dispatch`, `toolroom` |
+| `fx` | `high`, `medium`, `low` (graphics quality; phones default to medium) |
+
+## API
+
+| Call | Returns |
+|---|---|
+| `GET /plants/{plant}/records` | Everything the plant recorded. The true cause is never included |
+| `GET /plants/{plant}/breaches` | Control-plan rules checked against the records |
+| `GET /plants/{plant}/twin` | The snapshot the 3D twin displays |
+| `POST /plants/{plant}/score` | The score for one investigation |
+| `GET /vision/frame.jpg?part=bolt` | One inspected camera frame (`bolt` or `cover`) |
+| `GET /vision/stream?part=cover` | The camera feed as MJPEG |
+| `WS /events?part=bolt` | One inspection result at a time |
+
+`seed` and `fault` are optional on the plant calls. `fault=none` runs a clean plant.
+
+```bash
+curl -X POST localhost:8000/plants/fasteners/score -H 'Content-Type: application/json' -d '{
+  "cause": "bake_delay", "cited": ["oven", "maintenance"],
+  "held": ["L-0409", "L-0410", "L-0411", "L-0412", "L-0413", "L-0414", "L-0415"],
+  "actions": ["alarm_on_wait"], "pulls": 9, "tests": 1 }'
+```
+
+Scoring: root cause 40, evidence 15, containment 20, corrective action 15, efficiency 10. Containment loses 3.5 points for each affected lot left at a customer.
+
+## Real machine models
+
+The machines are placeholders built from simple shapes. To use a real model, put a `.glb` file in `web/public/models` and add a line to `web/lib/models.ts`:
+
+```ts
+"moulding/press": { url: "/models/moulding-press.glb", scale: 1, rotationY: 0 },
+```
+
+That station then shows the model. Records, tags, beacons and camera moves stay as they are.
+
+## What is real and what is not
+
+| Item | Status |
+|---|---|
+| Plant data | Simulated with a fixed seed. No partner data |
+| AI investigation | A scripted example run, replayed. The scorer is real code, but no AI model has been run against it yet |
+| Camera detection | Real OpenCV code on generated images. It gets 300 of 300 test frames right for each part, which says nothing about a real camera in a real plant |
+| Costs | Part values, machine-hour rate and the cost of each customer escape are assumptions |
+| FMEA | Shows the classic risk number. AIAG-VDA action priority, which many customers now ask for, is not built |
+| Rules | Both plants use control-plan rules. GMP deviations belong to a pharma plant, which is not built yet |
+| Machines | Placeholder shapes, not vendor models |
+| A live plant | Not connected to any real MES, QMS or camera |
+
+## Next steps
+
+1. Replace the placeholder machines with real `.glb` models.
+2. Wrap the simulator as an environment an AI agent can work in: tools to pull records and order tests, and many different hidden faults in each plant.
+3. Add a tablet plant for pharma, with GMP deviations and out-of-specification results.
+4. Calibrate the simulators against records from the first partners.

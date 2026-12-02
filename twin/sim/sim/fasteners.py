@@ -69,10 +69,14 @@ SPEC = {s["id"]: s for s in STATIONS}
 STEPS = ["heading", "rolling", "furnace", "plating", "oven", "inspect"]
 
 
-def simulate(seed: int = 7, fault: str = "oven_breakdown", first_lot: int = 330, last_lot: int = 520) -> dict:
-    """Run the plant. fault is "oven_breakdown" or "none"."""
+def simulate(seed: int = 7, fault: str = "oven_breakdown", first_lot: int = 330, last_lot: int = 520, window: tuple | None = None) -> dict:
+    """Run the plant. fault is "oven_breakdown" or "none".
+
+    window is (from, to) for the heater failure. Left out, it is the night the twin shows.
+    """
     rng = random.Random(seed)
     broken = fault == "oven_breakdown"
+    fault_from, fault_to = window or (FAULT_FROM, FAULT_TO)
     now = MOMENTS[2][0]
     lots, coils, queue, resume = [], {}, 0, None
     for n in range(first_lot, last_lot + 1):
@@ -80,12 +84,12 @@ def simulate(seed: int = 7, fault: str = "oven_breakdown", first_lot: int = 330,
         if resume is not None and plated < resume:
             plated, resume = resume, resume + LOT_GAP                 # plating had stopped; it restarts lot by lot
         bake = plated + timedelta(hours=1)
-        if broken and FAULT_FROM <= bake < FAULT_TO:
+        if broken and fault_from <= bake < fault_to:
             if queue < QUEUE_CAPACITY:
                 queue += 1                                            # nobody stopped plating
-                bake = FAULT_TO + timedelta(minutes=5)
+                bake = fault_to + timedelta(minutes=5)
             else:
-                resume = resume or FAULT_TO + LOT_GAP                 # waiting area full: plating stops until the repair
+                resume = resume or fault_to + LOT_GAP                 # waiting area full: plating stops until the repair
                 plated, resume = resume, resume + LOT_GAP
                 bake = plated + timedelta(hours=1)
         t = {"heading": plated - timedelta(minutes=235), "rolling": plated - timedelta(minutes=200), "furnace": plated - timedelta(minutes=150),
@@ -133,7 +137,7 @@ def simulate(seed: int = 7, fault: str = "oven_breakdown", first_lot: int = 330,
                            "issue": f"{lot['latent_cracks']} of {LOT_QTY:,} bolts cracked 24 to 48 hours after tightening"})
     return {
         "plant": PLANT, "seed": seed, "fault": fault, "now": now, "lots": lots, "coils": list(coils.values()),
-        "maintenance": [{"asset": "Oven O-2", "event": "Heater failed", "from": FAULT_FROM, "to": FAULT_TO}] if broken else [],
+        "maintenance": [{"asset": "Oven O-2", "event": "Heater failed", "from": fault_from, "to": fault_to}] if broken else [],
         "complaints": complaints,
         # Never sent to an agent under test. Used only for scoring.
         "truth": {

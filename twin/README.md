@@ -128,7 +128,7 @@ That station then shows the model. Records, tags, beacons and camera moves stay 
 | Item | Status |
 |---|---|
 | Plant data | Simulated with a fixed seed. No partner data |
-| AI investigation | A scripted example run, replayed. The scorer is real code, but no AI model has been run against it yet |
+| AI investigation | A scripted example run, replayed. The scorer is real code, but no AI model has been run against it yet. The fastener plant is now also an environment an agent can work in, with more faults and a stricter scorer: see [environments](../environments/README.md) |
 | Camera detection | Real OpenCV code on generated images. It gets 300 of 300 test frames right for each part, which says nothing about a real camera in a real plant |
 | Costs | Part values, machine-hour rate and the cost of each customer escape are assumptions |
 | FMEA | Shows the classic risk number. AIAG-VDA action priority, which many customers now ask for, is not built |
@@ -139,6 +139,6 @@ That station then shows the model. Records, tags, beacons and camera moves stay 
 ## Next steps
 
 1. Replace the placeholder machines with real `.glb` models.
-2. Wrap the simulator as an environment an AI agent can work in: tools to pull records and order tests, and many different hidden faults in each plant.
+2. Done for the fastener plant in [environments](../environments/README.md): tools to pull records and order tests, and seven hidden faults drawn by seed. Still to do: the same for the moulding plant, which has one fault at a fixed time, and a first run with a real model.
 3. Add a tablet plant for pharma, with GMP deviations and out-of-specification results.
 4. Calibrate the simulators against records from the first partners.

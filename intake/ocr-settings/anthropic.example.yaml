@@ -1,0 +1,8 @@
+# A Claude model through the Messages API. The page images go to the address below, outside the plant:
+# use it only where the plant has agreed to that for its raw records.
+# The key is never written here: put it in an environment variable and name the variable.
+engine: anthropic
+url: https://api.anthropic.com/v1/messages
+model: claude-sonnet-5-5
+key_env: ANTHROPIC_API_KEY
+confirm: all

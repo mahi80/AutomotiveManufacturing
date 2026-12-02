@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% set here = 'queue' %}
+{% block title %}Queue: Assay intake{% endblock %}
+{% block main %}
+{% if not plants %}
+<h1>No files have been read yet</h1>
+<div class="empty">
+  <p>Run the pipeline on a plant's folder, then open this page again.</p>
+  <p class="small soft" style="margin-top:.5rem">To try it on test files: <code>python -m intake demo --serve</code></p>
+</div>
+{% else %}
+<h1>{% if waiting %}{{ waiting|length }} record{{ 's' if waiting|length != 1 }} {{ 'are' if waiting|length != 1 else 'is' }} waiting for a person{% else %}Nothing is waiting for a person{% endif %}</h1>
+<p class="lede">A record waits when a value it needs was not found, a reading is unsure, or the record does not agree with itself.</p>
+
+{% if waiting %}
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>State</th><th>Record</th><th>Plant</th><th>Why it waits</th><th>Read from</th></tr></thead>
+  <tbody>
+  {% for r in waiting %}
+  <tr class="hold">
+    <td><span class="tag hold">On hold</span></td>
+    <td><a class="main" href="/records/{{ r._id }}">{{ NAMES[r.record_type] }} {{ label(r) }}</a></td>
+    <td class="nowrap">{{ r.plant }}</td>
+    <td>{{ r.review_reasons[0] }}.{% if r.review_reasons|length > 1 %} <span class="soft">And {{ r.review_reasons|length - 1 }} more.</span>{% endif %}</td>
+    <td class="small soft">{{ r.source.name }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if ready %}
+<p style="margin-top:1.25rem"><a href="/records?release=ready">{{ ready }} coded cop{{ 'ies are' if ready != 1 else 'y is' }} ready to approve for release</a></p>
+{% endif %}
+
+<h2>Plants</h2>
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>Plant</th><th>Read with the profile</th><th class="num">Files</th><th class="num">Kept, not read</th><th class="num">Records</th><th class="num">On hold</th>
+    <th class="num">Release blocked</th><th class="num">Ready</th><th class="num">Approved</th><th class="num">Cases</th><th>Last run</th></tr></thead>
+  <tbody>
+  {% for p in plants %}
+  <tr>
+    <td class="nowrap"><a class="main" href="/records?plant={{ p.code }}">{{ p.code }}</a></td>
+    <td>{{ p.profile }}</td>
+    <td class="num"><a href="/files?plant={{ p.code }}">{{ p.files }}</a></td>
+    <td class="num">{{ p.parked }}</td>
+    <td class="num">{{ p.records }}</td>
+    <td class="num">{{ p.hold }}</td>
+    <td class="num">{{ p.blocked }}</td>
+    <td class="num">{{ p.ready }}</td>
+    <td class="num">{{ p.approved }}</td>
+    <td class="num">{{ p.cases }}</td>
+    <td class="small soft nowrap">{{ p.at.replace('T', ' ').replace('Z', ' UTC') }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Files kept but not read</h2>
+{% if parked %}
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>File</th><th>Plant</th><th>State</th><th>Why, and what to do</th></tr></thead>
+  <tbody>
+  {% for f in parked %}
+  <tr>
+    <td><a href="/files/{{ f._id }}/original">{{ f.names[0] }}</a></td>
+    <td class="nowrap">{{ f.plant }}</td>
+    <td><span class="tag parked">{{ PARKED.get(f.status, f.status) }}</span></td>
+    <td>{{ f.reason }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="soft" style="margin-top:.9rem">Every file received was read.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

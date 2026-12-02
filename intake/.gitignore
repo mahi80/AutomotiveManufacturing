@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+# what the commands write, in this folder: test files, the originals kept by a run, and what an export wrote
+/demo/
+/data/
+/outbox/

@@ -1,0 +1,8 @@
+# A vision model in the plant's own Azure tenancy. The page images go to that tenancy and nowhere else.
+# The key is never written here: put it in an environment variable and name the variable.
+engine: openai-compatible
+url: https://YOUR-RESOURCE.openai.azure.com/openai/v1/chat/completions
+model: YOUR-DEPLOYMENT-NAME
+key_env: AZURE_OPENAI_API_KEY
+key_header: api-key
+confirm: all

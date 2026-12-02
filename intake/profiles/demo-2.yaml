@@ -1,0 +1,136 @@
+# Profile of demo plant DEMO-2: a plant with formats of its own. The files are written by intake/samples.py.
+# This is what a profile for a real plant looks like: the plant's own labels on the right, the standard fields on the left.
+# See profiles/kit.yaml for what each key means.
+name: Demo plant 2, formats of its own
+dates: day first
+
+references:
+  document: ['\b(?:GRN|MRN|NCR|8D|CC)/\d{2}/\d{3,4}\b']
+  lot: ['\bB\d{2}/\d{4}\b', '\bWR-\d{3}\b']
+  supplier_lot: ['(?i)\bheat\s+(?:no\.?\s*)?(\d{4})\b']
+
+records:
+  incoming_inspection:                       # Goods Receipt Inspection Report, Excel, one sheet a coil
+    cues: [goods receipt inspection report]
+    fields:
+      report_no: GRN No.
+      date: Receipt Date
+      supplier: Vendor
+      material: Item
+      supplier_lot: Heat No.
+      quantity_received: Qty recd.
+      order_no: PO No.
+      our_lot: Coil No.
+      certificate: Mill TC No.
+      decision: Disposition
+      decided_by: Inspected by
+    table:
+      characteristic: Parameter
+      lower: Spec Min
+      upper: Spec Max
+      unit: UOM
+      method: Instrument
+      values: {headings: '^Obs \d$'}
+      result: Result
+      remark: Remarks
+    ignore: [Sr]
+
+  supplier_car:                              # Material Rejection Note, Word
+    cues: [material rejection note]
+    fields:
+      request_no: MRN No.
+      date_issued: Date
+      supplier: Supplier
+      material: Material
+      supplier_lot: Heat No.
+      quantity_affected: Qty rejected
+      found_at: Detected at
+      problem: Nature of defect
+      requirement: Requirement
+      lot_decision: Action on material
+      reply_due: Reply required by
+      containment: Containment at supplier
+      root_cause: Root cause
+      corrective_action: Corrective action
+
+  nonconformance:                            # Non-Conformance Report, PDF
+    cues: [non conformance report]
+    fields:
+      report_no: NCR No
+      date: Date
+      raised_by: Raised by
+      found_at: Detected at
+      part: Part
+      lot: Lot No.
+      station: Stage
+      quantity_affected: Qty affected
+      requirement: Requirement
+      defect: Description of non-conformance
+      how_found: How detected
+      containment: Immediate action
+      shipped: Despatched to customer
+      customer_told: Customer informed
+      decision: Disposition
+      decided_by: Decided by
+      corrective_action_ref: 8D ref
+
+  defect_log:                                # Final Inspection Rejection Register, Excel, one row a lot
+    cues: [final inspection rejection register]
+    above:
+      station: Stage
+      part: Part
+    columns:
+      date: Date
+      lot: Lot No
+      checked: Insp Qty
+      rejected: Rej Qty
+      by_defect:
+        columns:                             # the plant's column heading -> the name the defect gets in the record
+          Thread gauge fail: Thread NG
+          Head crack (camera): Head crack
+          Coating defect (camera): Plating NG
+      remark: Remarks
+
+  warranty_return:                           # Customer Complaint Register, Excel, one row a complaint
+    cues: [customer complaint register]
+    columns:
+      received_on: Date Recd
+      customer: Customer
+      claim_no: Complaint No
+      part: Part
+      quantity: Qty
+      fault_reported: Complaint
+      lot: Lot/Batch
+      safety_effect: Safety (Y/N)
+      analysed_on: Analysis Date
+      result: Conclusion
+      finding: Root Cause
+      eight_d_no: 8D Ref
+      reply_sent_on: Reply Date
+    ignore: [Sl]
+
+  eight_d:                                   # 8D Report, Word
+    cues: [8D report]
+    fields:
+      number: 8D No
+      opened_on: Date Opened
+      customer: Customer
+      part: Part
+      team_leader: Champion
+      problem: D2 Problem Description
+      lots: Lots affected
+      where_found: Found at
+      containment: D3 Containment Action
+      containment_confirmed_on: Containment verified on
+      root_cause: Why it happened
+      escape_cause: Why it was not detected
+      corrective_actions: D5 Corrective Action
+      verification: D6 Verification
+      closed_on: Closed on
+    table:
+      action: Action
+      owner: Resp.
+      due: Target Date
+      done: Completion Date
+      evidence: Evidence
+    ignore: [Sl]

@@ -1,0 +1,13 @@
+<form hx-post="/records/{{ r._id }}/correct" hx-target="#record" hx-swap="outerHTML">
+  <input type="hidden" name="path" value="{{ row.name }}">
+  {% if row.value|length > 60 or '\n' in row.value %}
+  <textarea name="value" aria-label="{{ row.label }}" autofocus>{{ row.value }}</textarea>
+  {% else %}
+  <input type="text" name="value" value="{{ row.value }}" aria-label="{{ row.label }}" autofocus>
+  {% endif %}
+  <div class="row">
+    <button class="btn" type="submit">Save correction</button>
+    <a href="/records/{{ r._id }}">Cancel</a>
+    {% if row.hint %}<span class="small soft">Type {{ row.hint }}. Leave it empty to clear the value.</span>{% endif %}
+  </div>
+</form>

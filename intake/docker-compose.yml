@@ -1,0 +1,18 @@
+# MongoDB for the intake pipeline, on this machine only.
+#
+#   docker compose up -d
+#   python -m intake run FOLDER --plant CODE --profile ... --codebook ...
+#
+# The records are a plant's own records. Keep this on the plant's machine, do not publish the port, and set a user and
+# password before more than one person can reach it.
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - intake-db:/data/db
+
+volumes:
+  intake-db:

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% set here = 'cases' %}
+{% block title %}Cases: Assay intake{% endblock %}
+{% block main %}
+<h1>Cases</h1>
+<p class="lede">Records of one problem, linked by the lot and document numbers they share. The three squares show where a case has records: supplier, in process, customer.</p>
+{% if cases %}
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>Case</th><th>Plant</th><th>Has records at</th><th class="num">Records</th><th>From</th><th>To</th></tr></thead>
+  <tbody>
+  {% for case in cases %}
+  <tr>
+    <td><a class="main" href="/cases/{{ case._id }}">{{ case.title|truncate(110) }}</a></td>
+    <td class="nowrap">{{ case.plant }}</td>
+    <td><span class="chain" role="img" aria-label="{% for key, name in FAMILIES.items() if key in case.families %}{{ name }}{{ ', ' if not loop.last }}{% endfor %}">{% for key in FAMILIES %}<i{% if key in case.families %} class="on"{% endif %}></i>{% endfor %}</span>
+      <span class="small soft">{% for key, name in FAMILIES.items() if key in case.families %}{{ name|lower }}{{ ', ' if not loop.last }}{% endfor %}</span></td>
+    <td class="num">{{ case.records|length }}</td>
+    <td class="nowrap">{{ case.first_date or '' }}</td>
+    <td class="nowrap">{{ case.last_date or '' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty"><p>No case yet. A case appears when a problem record is read: a nonconformance report, a supplier request, a complaint or an 8D.</p></div>
+{% endif %}
+{% endblock %}

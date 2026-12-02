@@ -1,0 +1,168 @@
+# Profile of a plant that keeps its records on the formats of the management system kit (qms-kit/).
+#
+# A profile maps a plant's own labels and column headings to the fields of the standard records.
+#   fields    a form: field of the record -> the label as the plant writes it (a list gives several spellings)
+#   table     the table inside a form: column of a row -> heading
+#   columns   a register, one record a row: field -> heading
+#   above     labels above a register that hold for every row
+#   ignore    labels and headings that carry nothing: counters, and columns the sheet computes
+# A field can also be written as a mapping:
+#   {labels: [...], pattern: 'regex'}            take only the part of the value that the pattern finds
+#   {headings: 'regex'}                          a group of columns chosen by heading; the heading becomes the key
+#   {columns: {key: [headings]}}                 a group of columns with the key each one gets in the record
+# Whatever the plant has and no field takes is kept in the record's extras.
+name: Management system kit formats
+dates: day first
+
+# What a lot number, a document number and a supplier's lot look like at this plant. Records that share one are linked.
+references:
+  document: ['\b(?:NCR|8D|SCAR|IR)-\d{4}-\d{3,4}\b']
+  lot: ['\b[LM]-\d{4}\b', '\bRM-\d{4}\b']
+  supplier_lot: ['(?i)\bheats?\s+(\d{4,6})\b']
+
+records:
+  incoming_inspection:                       # F-47
+    cues: [incoming inspection report]
+    fields:
+      report_no: Report no.
+      date: Date
+      supplier: Supplier and code
+      material: Material or part
+      supplier_lot: Supplier lot or heat
+      quantity_received: Quantity received
+      order_no: Order no.
+      our_lot: Our lot no.
+      certificate: Test certificate checked, no.
+      decision: Decision
+      decided_by: Inspector and date
+    table:
+      characteristic: Characteristic
+      special: Special
+      lower: Lower limit
+      upper: Upper limit
+      unit: Unit
+      method: Gauge no. or method
+      values: {headings: '^[1-9]$'}
+      result: [Verdict on readings, Attribute check]
+      remark: Remarks
+    ignore: [No., Lowest, Highest, Not OK, How to fill]
+
+  supplier_car:                              # F-48
+    cues: [supplier corrective action request]
+    fields:
+      request_no: Request no.
+      date_issued: Date issued
+      supplier: Supplier and code
+      material: Material or part
+      supplier_lot: Supplier lot or heat
+      quantity_affected: Quantity affected
+      found_at: Found at
+      problem: What is wrong, with evidence
+      requirement: Requirement not met
+      effect: Effect on us or our customer
+      lot_decision: What happens to the lot
+      reply_due: Reply required by
+      containment: Stock checked at the supplier, in transit and at our plant; how good material is marked
+      root_cause: Why it occurred, and how this was verified
+      why_not_detected: Why it was not detected
+      corrective_action: Actions, owners and dates
+      accepted: 8D accepted
+      reviewed_by: Reviewed by and date
+      closed_on: Closed on
+    ignore: [How to fill]
+
+  nonconformance:                            # F-18
+    cues: [nonconformance report]
+    fields:
+      report_no: Report no.
+      date: Date and shift
+      shift: {labels: [Date and shift], pattern: 'shift\s+(\w+)'}
+      raised_by: Raised by
+      found_at: Found at
+      part: Part no. and name
+      lot: Lot no.
+      station: Station or process step
+      quantity_affected: Quantity affected
+      requirement: Requirement not met
+      defect: Defect
+      how_found: How it was found
+      containment: Places checked and what was held
+      shipped: Shipped to a customer?
+      customer_told: Customer told on, by whom
+      decision: Decision
+      decided_by: Decided by and date
+      instruction: Sorting, rework or repair instruction; risk check in the PFMEA
+      quantity_accepted: Quantity accepted
+      quantity_scrapped: Quantity scrapped
+      cause: Five-why, or reference to the 8D
+      corrective_action_ref: Corrective action reference
+      closed_by: Closed by and date
+    ignore: [How to fill]
+
+  defect_log:                                # F-78
+    cues: [camera reject record]
+    above:
+      station: Press and mould
+      part: Part no.
+      date: Date and shift
+      shift: {labels: [Date and shift], pattern: 'shift\s+(\w+)'}
+    columns:
+      lot: Lot no.
+      checked: Covers checked
+      rejected: Rejects
+      by_position: {headings: '^Cavity \d+$'}
+      by_defect: {columns: [Short shot, Burn mark, Flash, Other]}
+      remark: Remarks
+    ignore: [Share of the lot, Verdict, Worst cavity, One cavity apart, By defect against by cavity, Bin against counter,
+             Rejects by cavity, Rejects by defect, How to fill]
+
+  warranty_return:                           # F-52
+    cues: [warranty and field return register]
+    columns:
+      received_on: Received on
+      customer: Customer
+      claim_no: Customer's claim no.
+      part: Part no.
+      quantity: Quantity
+      vehicle: Vehicle or build data
+      fault_reported: Fault reported
+      lot: Lot found
+      safety_effect: Safety effect
+      analysed_on: Standard check done on
+      result: Result
+      finding: Finding
+      eight_d_no: 8D no.
+      reply_sent_on: Result sent to the customer on
+    ignore: [No., Days to analyse, How to fill]
+
+  eight_d:                                   # F-21
+    cues: [8D problem-solving report]
+    fields:
+      number: 8D no.
+      opened_on: Opened on
+      source: Source
+      customer: Customer and reference
+      part: Part no. and name
+      team_leader: Team leader
+      problem: What is wrong, in measurable terms
+      lots: Lots and quantity
+      where_found: Where and when found
+      containment: Actions and results
+      containment_confirmed_on: Containment confirmed on
+      root_cause: Why it occurred, and how this was verified
+      escape_cause: Why it escaped, and how this was verified
+      systemic_cause: Systemic cause
+      corrective_actions: Actions for occurrence, escape and system, with risk check
+      verification: Evidence that the defect no longer occurs and would be caught
+      documents_updated: Documents updated
+      lesson: Lesson learned
+      closed_on: Closed by the plant head on
+    table:
+      step: Step
+      action: Action
+      cause: Cause addressed
+      owner: Owner
+      due: Due date
+      done: Done on
+      evidence: Evidence
+    ignore: [No., Status, How to fill]

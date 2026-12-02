@@ -16,6 +16,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 |---|---|---|
 | **Virtual plant twin** | Two simulated plants, fasteners and injection moulding. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
 | **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
+| **Intake pipeline** | Takes a plant's quality files as they come (Excel, Word, PDF, and scans read by a vision model) and turns them into standard records at the plant: supplier quality, in-process defects, complaints and warranty. Keeps the place of every value, codes names, numbers and dates with the plant's code book, links records into cases, and has a review page | [intake/README.md](intake/README.md) |
 | **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 | **Scope documents** | What we ask from automotive and pharma manufacturers, with governance and phases | [docs/SCOPE.md](docs/SCOPE.md), [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) |
 | **Master plan and growth model** | Business, products, market, milestones and the 5-year model | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md), [docs/growth_model.py](docs/growth_model.py) |
@@ -29,6 +30,14 @@ cd twin/web && npm install && npm run dev      # http://localhost:3000
 
 The simulator, its API and the camera feed are optional. See [twin/README.md](twin/README.md).
 
+## Run the intake pipeline
+
+```bash
+cd intake && pip install -r requirements.txt && python -m intake demo --serve      # http://127.0.0.1:8000
+```
+
+This reads the test files of two demo plants into memory and opens the review page. See [intake/README.md](intake/README.md).
+
 ![The moulding plant during a scrap spike](docs/media/assay-overview.gif)
 
 ## Status
@@ -40,6 +49,7 @@ The simulator, its API and the camera feed are optional. See [twin/README.md](tw
 | 3D twin with yield, FMEA, CAPA, warranty-trace and investigation views | Working, with placeholder machine models |
 | Camera inspection with OpenCV | Working, on generated images |
 | Management system kit: manual, 4 policies, 35 system procedures, 32 operating procedures, 83 formats | Written; checked for cross-references and formula errors; not yet reviewed by an auditor |
+| Intake pipeline: six record types, per-plant profiles, checks, coding, cases, review page, MongoDB store, scans read by a vision model | Working on the kit's example files and on generated files of a fictional plant; 187 tests. Not yet run on a real record, against a real MongoDB server, or with a real vision model |
 | Environment for AI agents: tools to pull records, many hidden faults in each plant | Next |
 | Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 
@@ -232,6 +242,7 @@ Full detail and sources: [research/cross-cutting.md](research/cross-cutting.md).
 docs/                  Automotive scope document (current)
 research/              Standards and record-type research per group
 twin/                  Virtual plant twin: web app (twin/web), simulator (twin/sim), overview video (twin/video)
+intake/                Intake pipeline: readers, per-plant profiles, coding, cases, review page
 qms-kit/               Management system kit: documents (Markdown), format specifications, built Word and Excel files
 manufacturing/
   automotive/          to move docs/ here

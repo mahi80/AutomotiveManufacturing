@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set here = 'records' %}
+{% block title %}{{ v.title }} {{ v.label }}: Assay intake{% endblock %}
+{% block main %}
+<p class="small"><a href="/records?plant={{ r.plant }}">Records of {{ r.plant }}</a></p>
+{% include "_record.html" %}
+{% endblock %}

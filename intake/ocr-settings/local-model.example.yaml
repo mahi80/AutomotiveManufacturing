@@ -1,0 +1,9 @@
+# A vision model that runs at the plant, or on a machine the plant controls, behind an OpenAI-compatible address.
+# Ollama and vLLM both offer one. No page leaves the plant's own machines.
+#
+#   python -m intake ocr-check --ocr ocr-settings/local-model.example.yaml     # first: does this model read a known scan correctly?
+#   python -m intake run FOLDER --plant CODE --profile ... --codebook ... --ocr ocr-settings/local-model.example.yaml
+engine: openai-compatible
+url: http://localhost:11434/v1/chat/completions      # Ollama's default. vLLM: http://localhost:8000/v1/chat/completions
+model: qwen3-vl:8b                                   # the name of a vision model as the server knows it
+confirm: all                                         # all: every record read from a scan waits for a person. unsure: only doubtful ones

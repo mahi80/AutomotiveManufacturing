@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set here = 'cases' %}
+{% block title %}Case: Assay intake{% endblock %}
+{% block main %}
+<p class="small"><a href="/cases">Cases</a></p>
+<h1>{{ case.title|truncate(140) }}</h1>
+<p class="lede">{{ case.plant }}. {{ case.records|length }} record{{ 's' if case.records|length != 1 }}{% if case.first_date %}, dated {{ case.first_date }}{% if case.last_date != case.first_date %} to {{ case.last_date }}{% endif %}{% endif %}.</p>
+
+<div class="lanes">
+  {% for key, name in FAMILIES.items() %}
+  <section class="lane{% if not lanes[key] %} empty-lane{% endif %}">
+    <h3>{{ name }}</h3>
+    {% if lanes[key] %}
+    <ol>
+      {% for e in lanes[key] %}
+      <li>
+        <a class="main" href="/records/{{ e.record_id }}">{{ NAMES[e.record_type] }} {{ e.label }}</a>
+        {% set r = full.get(e.record_id) %}
+        {% if r and r.status == 'needs_review' %} <span class="tag hold">On hold</span>{% endif %}
+        <div class="small soft">{{ 'A record of the problem' if e.role == 'problem' else 'A routine record of the same lot' }}{% if e.by %}. Linked by {{ e.by[:3]|join(', ') }}{% if e.by|length > 3 %} and {{ e.by|length - 3 }} more{% endif %}{% endif %}.</div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="small">No record of this kind names the numbers of this case.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<h2>Numbers this case is known by</h2>
+<p style="margin-top:.9rem; max-width:none">{{ case.numbers|join(', ') }}</p>
+{% endblock %}

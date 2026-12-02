@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set here = 'records' %}
+{% block title %}Records: Assay intake{% endblock %}
+{% macro pick(key, value, text) -%}
+{%- set q = dict(chosen) %}{% set _ = q.update({key: value}) -%}
+<a href="/records?{% for k, v in q.items() if v %}{{ k }}={{ v|urlencode }}{{ '&' if not loop.last }}{% endfor %}"{% if chosen[key] == value %} aria-current="true"{% endif %}>{{ text }}</a>
+{%- endmacro %}
+{% block main %}
+<h1>Records</h1>
+<p class="lede">{{ records|length }} record{{ 's' if records|length != 1 }} as read at the plant. Open one to compare it with its file and to see the coded copy.</p>
+<div class="filters">
+  <div><span>Plant</span> {{ pick('plant', '', 'All') }}{% for p in plants %} {{ pick('plant', p, p) }}{% endfor %}</div>
+  <div><span>State</span> {{ pick('status', '', 'All') }}{% for key, (css, text) in STATUS.items() %} {{ pick('status', key, text) }}{% endfor %}</div>
+  <div><span>Release</span> {{ pick('release', '', 'All') }}{% for key, (css, text) in RELEASE.items() %} {{ pick('release', key, text.replace('Release ', '')|capitalize) }}{% endfor %}</div>
+  <div><span>Kind</span> {{ pick('kind', '', 'All') }}{% for key, text in NAMES.items() %} {{ pick('kind', key, text) }}{% endfor %}</div>
+</div>
+{% if records %}
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>State</th><th>Record</th><th>Plant</th><th>Read from</th><th>Coded copy</th></tr></thead>
+  <tbody>
+  {% for r in records %}
+  <tr{% if r.status == 'needs_review' %} class="hold"{% endif %}>
+    <td><span class="tag {{ state(r)[0] }}">{{ state(r)[1] }}</span></td>
+    <td><a class="main" href="/records/{{ r._id }}">{{ NAMES[r.record_type] }} {{ label(r) }}</a></td>
+    <td class="nowrap">{{ r.plant }}</td>
+    <td class="small soft">{{ r.source.name }}, {{ r.source.place }}</td>
+    <td>{% set s = states.get(r._id) %}{% if s %}<span class="tag {{ RELEASE[s][0] }}">{{ RELEASE[s][1] }}</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty"><p>No record matches these choices. <a href="/records">Show all records</a></p></div>
+{% endif %}
+{% endblock %}

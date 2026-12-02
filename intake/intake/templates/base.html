@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Assay intake{% endblock %}</title>
+<link rel="icon" href="/static/tag.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/">Assay intake</a>
+  <nav aria-label="Sections">
+    <a href="/"{% if here == 'queue' %} aria-current="page"{% endif %}>Queue</a>
+    <a href="/records"{% if here == 'records' %} aria-current="page"{% endif %}>Records</a>
+    <a href="/cases"{% if here == 'cases' %} aria-current="page"{% endif %}>Cases</a>
+    <a href="/files"{% if here == 'files' %} aria-current="page"{% endif %}>Files</a>
+  </nav>
+  <p class="who">Reviewing as {{ reviewer }}</p>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer>This page runs at the plant. Records stay on this machine until a coded copy is approved and exported.</footer>
+</body>
+</html>

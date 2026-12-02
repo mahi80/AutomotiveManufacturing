@@ -1,0 +1,113 @@
+<div id="record">
+<div class="heading">
+  <h1>{{ v.title }} {{ v.label }}</h1>
+  <span class="tag {{ v.status[0] }}">{{ v.status[1] }}</span>
+  {% if v.release %}<span class="tag {{ v.release[0] }}">{{ v.release[1] }}</span>{% endif %}
+</div>
+<p class="lede">{{ r.plant }}, {{ v.family|lower }} record. Read from <a href="/files/{{ r.source.sha }}/original">{{ r.source.name }}</a>{% if r.source.place != 'document' %}, {{ r.source.place }}{% endif %}{% if r.source.model %}, an image, by the model {{ r.source.model }}{% endif %}.</p>
+
+{% if message %}<p class="note" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="note error" role="alert">{{ error }}</p>{% endif %}
+
+{% if r.status == 'needs_review' %}
+<div class="reasons">
+  <h3>Why it is on hold</h3>
+  <ul>{% for reason in r.review_reasons %}<li>{{ reason }}.</li>{% endfor %}</ul>
+  <p class="small" style="margin-top:.5rem">While a record is on hold, its coded copy cannot be approved.</p>
+</div>
+{% endif %}
+{% if c and c.left_behind %}
+<div class="reasons red">
+  <h3>Why the coded copy cannot leave yet</h3>
+  <ul>{% for item in c.left_behind %}<li>“{{ item.text }}” in {{ item.path.replace('_', ' ') }}: {{ item.kind }}.</li>{% endfor %}</ul>
+  <p class="small" style="margin-top:.5rem">Correct the text below, or add the name or pattern to the plant's code book and run the plant's folder again.</p>
+</div>
+{% endif %}
+
+<div class="actions">
+{% if r.status == 'needs_review' %}
+  <button class="btn" hx-post="/records/{{ r._id }}/confirm" hx-target="#record" hx-swap="outerHTML">Confirm as read</button>
+  <span class="small soft">Open the file and compare. Correct what was read wrongly, then confirm.</span>
+{% elif c and c.release == 'ready' %}
+  <button class="btn" hx-post="/records/{{ r._id }}/approve" hx-target="#record" hx-swap="outerHTML">Approve for release</button>
+  <span class="small soft">The coded copy in the right-hand column is what would leave the plant.</span>
+{% elif c and c.release == 'approved' %}
+  <span class="soft">Approved for release by {{ c.approved_by }} on {{ c.approved_at.replace('T', ' ').replace('Z', ' UTC') }}. It is written out at the next export.</span>
+{% endif %}
+</div>
+
+<h2>What was read, and what would leave</h2>
+<div class="fields">
+  <div class="field head"><div>Field</div><div>As read at the plant</div><div>Coded copy</div></div>
+  {% for row in v.rows %}
+  <div class="field{% if row.unsure or row.needed %} attn{% endif %}{% if changed == row.name %} saved{% endif %}" id="f-{{ row.name }}">
+    <div class="name">{{ row.label|capitalize }}</div>
+    <div class="plant">
+      {% if row.value %}<div class="value">{{ row.value }}</div>{% else %}<div class="value none">{{ 'Not found' if row.needed else 'Empty' }}</div>{% endif %}
+      <div class="source small soft">
+        {% if row.note %}
+        <span>{{ row.note.where }}{% if row.note.label %}: {{ row.note.how }} “{{ row.note.label }}”{% endif %}</span>
+        <span{% if row.unsure %} class="unsure"{% endif %}>{{ 'unsure, ' if row.unsure }}{{ '%.2f'|format(row.note.confidence) }}</span>
+        {% endif %}
+        {% if row.editable %}<button class="link" hx-get="/records/{{ r._id }}/edit?path={{ row.name }}" hx-target="#f-{{ row.name }} .plant" hx-swap="innerHTML">Correct</button>{% endif %}
+      </div>
+    </div>
+    <div class="out{% if not row.differs %} same{% endif %}">
+      <div class="value{% if not row.coded %} none{% endif %}">{{ row.coded if row.coded else 'Empty' }}</div>
+      {% for item in row.left %}<div class="small" style="color:var(--reject)">Left behind: {{ item.kind }}</div>{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% for t in v.tables %}{% if t.rows %}
+<h2>{{ t.name|capitalize }}</h2>
+<div class="scroll">
+<table class="ledger">
+  <thead><tr>{% for col in t.columns %}<th>{{ col|capitalize }}</th>{% endfor %}<th>Read from</th></tr></thead>
+  <tbody>
+  {% for row in t.rows %}
+  <tr>{% for cell in row.cells %}<td{% if cell.unsure %} class="unsure"{% endif %}>{{ cell.plant }}{% if cell.differs %}<div class="small soft">leaves as {{ cell.coded }}</div>{% endif %}</td>{% endfor %}
+    <td class="small soft nowrap">{{ row.where.split(':')[0] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}{% endfor %}
+
+<h2>Does the record agree with itself</h2>
+{% if r.checks %}
+<ul class="checks">
+  {% for check in r.checks %}
+  <li class="{{ 'pass' if check.ok and check.level == 'fail' else 'aside' if check.ok or check.level == 'note' else 'fail' }}">
+    <span class="mark">{{ 'Yes' if check.ok else 'No' }}</span><span class="what">{{ check.name[0]|upper }}{{ check.name[1:] }}</span><span class="detail soft">{{ check.detail }}{% if not check.ok and check.level == 'note' %} (a note; it does not hold the record){% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="soft" style="margin-top:.9rem">No check applies to what this record holds.</p>
+{% endif %}
+
+{% if v.extras %}
+<h2>Also on the file</h2>
+<p class="soft" style="margin-top:.6rem">Labels and columns the plant uses that the standard record has no field for. They are kept with the record.</p>
+<div class="scroll">
+<table class="ledger extras">
+  <thead><tr><th>Label on the file</th><th>As read at the plant</th><th>Coded copy</th><th>Read from</th></tr></thead>
+  <tbody>
+  {% for e in v.extras %}
+  <tr><td>{{ e.label }}{% if e.coded_label != e.label %}<div class="small soft">leaves as {{ e.coded_label }}</div>{% endif %}</td><td>{{ e.value }}</td><td>{{ e.coded }}</td><td class="small soft nowrap">{{ e.where }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<h2>History</h2>
+<ul class="plain" style="margin-top:.9rem">
+  <li>Read on {{ r.extracted_at.replace('T', ' ').replace('Z', ' UTC') }} {% if r.source.model %}from the image, by the model {{ r.source.model }}{% else %}with {{ r.source.reader }}{% endif %}{% if file and file.names|length > 1 %}. The same file arrived {{ file.names|length }} times: {{ file.names|join(', ') }}{% endif %}.</li>
+  {% for h in history %}
+  <li>{{ h.at.replace('T', ' ').replace('Z', ' UTC') }}: {{ h.by }} {{ h.action }}{% if h.path %} {{ h.path.replace('_', ' ') }}, from “{{ h.old if h.old is not none else 'empty' }}” to “{{ h.new if h.new is not none else 'empty' }}”{% endif %}.</li>
+  {% endfor %}
+</ul>
+</div>

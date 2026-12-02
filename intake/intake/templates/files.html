@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set here = 'files' %}
+{% block title %}Files: Assay intake{% endblock %}
+{% block main %}
+<h1>Files</h1>
+<p class="lede">Every file received is kept as it arrived, read or not. The same content sent twice is one file.</p>
+<div class="filters">
+  <div><span>Plant</span> <a href="/files"{% if not chosen %} aria-current="true"{% endif %}>All</a>{% for p in plants %} <a href="/files?plant={{ p }}"{% if chosen == p %} aria-current="true"{% endif %}>{{ p }}</a>{% endfor %}</div>
+</div>
+{% if files %}
+<div class="scroll">
+<table class="ledger">
+  <thead><tr><th>File</th><th>Plant</th><th>What it was taken to be</th><th class="num">Records</th></tr></thead>
+  <tbody>
+  {% for f in files %}
+  <tr>
+    <td><a class="main" href="/files/{{ f._id }}/original">{{ f.names[0] }}</a>{% for other in f.names[1:] %}<div class="small soft">also received as {{ other }}</div>{% endfor %}
+      {% if f.model %}<div class="small soft">An image, read by the model {{ f.model }}.</div>{% endif %}
+      {% for note in f.notes %}<div class="small soft">{{ note }}</div>{% endfor %}</td>
+    <td class="nowrap">{{ f.plant }}</td>
+    <td>
+      {% if f.status == 'read' or f.status == 'unclassified' %}
+        {% for p in f.parts %}<div>{% if f.parts|length > 1 or p.part != 'document' %}<span class="soft">{{ p.part }}:</span> {% endif %}{% if p.record_type %}{{ NAMES[p.record_type] }}{% elif p.rows_of %}rows of the {{ NAMES[p.rows_of]|lower if p.rows_of != 'eight_d' else NAMES[p.rows_of] }}{% else %}<span class="tag parked">{{ PARKED['unclassified'] }}</span>{% endif %}
+          <div class="small soft">{{ p.why }}</div></div>{% endfor %}
+      {% else %}
+        <span class="tag parked">{{ PARKED.get(f.status, f.status) }}</span><div class="small soft" style="margin-top:.25rem">{{ f.reason }}</div>
+      {% endif %}
+    </td>
+    <td class="num">{{ f.records if f.records else '' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty"><p>No file has been received{% if chosen %} for {{ chosen }}{% endif %}.</p></div>
+{% endif %}
+{% endblock %}

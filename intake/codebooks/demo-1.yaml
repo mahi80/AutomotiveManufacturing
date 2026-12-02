@@ -1,0 +1,25 @@
+# Code book of demo plant DEMO-1, the plant that keeps its records on the kit's formats.
+#
+# A code book belongs to the plant and stays at the plant. This one is a demo: its secret is published here, so it
+# protects nothing. A real code book is written with the plant, kept on the plant's machine and never committed.
+plant: DEMO-1
+secret: demo-1-published-secret-protects-nothing
+dates: day first
+
+# Names and words to code. The heading becomes the first part of the code: CUST-3fa9c1.
+terms:
+  CUST: [Customer A, Customer B, Customer C]
+  SUP: ["[Supplier name]", S-031]
+  PART: [B-1050-109, FC-22]
+
+# Numbers to code.
+#   as: code       a code made from the number and the secret. Use it for document numbers: they carry the year.
+#   as: sequence   every number moves by the same secret amount, so order and ranges stay. Use it for lot numbers.
+# The prefix is what the coded number starts with; \1 stands for the first bracket of the pattern.
+patterns:
+  - {name: document numbers, regex: '\b(NCR|8D|SCAR|IR|CR|LL|PO|TC|SI|W)-(?:\d{2,4}-)?\d{2,6}\b', as: code, prefix: '\1'}
+  - {name: production lots, regex: '\b([LM])-(\d{4})\b', as: sequence, prefix: '\1'}
+  - {name: material lots, regex: '\b(RM)-(\d{4})\b', as: sequence, prefix: '\1'}
+
+# Text the scan for leftovers should not report, as patterns. Use it for a number that only looks like a year.
+allow: []

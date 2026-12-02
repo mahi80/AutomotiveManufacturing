@@ -1,0 +1,20 @@
+# Code book of demo plant DEMO-2, the plant with formats of its own. See codebooks/demo-1.yaml for what each key means.
+#
+# A demo: the secret is published here, so it protects nothing. A real code book stays at the plant and is never committed.
+plant: DEMO-2
+secret: demo-2-published-secret-protects-nothing
+dates: day first
+
+terms:
+  PLANT: [Example Fasteners]
+  CUST: [Customer A, Customer B, Customer C]
+  SUP: [Wire mill S-02]
+  PER: [Asha Demo, Ravi Sample, Meena Placeholder, Vikram Example]
+
+patterns:
+  - {name: document numbers, regex: '\b(GRN|MRN|NCR|8D|CC|PO)/\d{2}/\d{3,4}\b', as: code, prefix: '\1'}
+  - {name: mill certificates, regex: '\b(TC) \d{4}\b', as: code, prefix: '\1'}
+  - {name: production lots, regex: '\b(B)\d{2}/(\d{4})\b', as: sequence, prefix: '\1'}
+  - {name: coils, regex: '\b(WR)-(\d{3})\b', as: sequence, prefix: '\1'}
+
+allow: []

@@ -55,7 +55,7 @@ The register lists obligations by subject. The entries that depend on country an
 
 ### 5.3 Meeting obligations
 
-Obligations are built into daily work: operational controls and monitoring plans, maintenance of pollution control equipment, waste handling through authorised parties only, supplier declarations, and a calendar of returns. Relevant obligations are explained to the people whose work affects them, under P-04.
+Obligations are built into daily work: operational controls under P-33 and P-34, the monitoring plan under P-35, maintenance of pollution control equipment, waste handling through authorised parties only, supplier declarations, and a calendar of returns. Relevant obligations are explained to the people whose work affects them, under P-04.
 
 ### 5.4 Evaluating compliance
 

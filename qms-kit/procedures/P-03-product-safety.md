@@ -48,7 +48,7 @@ All products with safety-related or regulatory characteristics, and the manufact
 | 10 | Approve changes before they are made | Every change request is screened for safety effect under P-08 | F-16 |
 | 11 | Pass requirements down the supply chain | Drawings, symbols and controls are given to suppliers, including sources the customer has directed us to use | Purchase order, F-14 |
 | 12 | Keep traceability by manufactured lot, as a minimum, through the whole chain | Lot numbers link raw material, process records, inspection results and dispatch | Lot records |
-| 13 | Use lessons learned for new products | Safety lessons are reviewed at the first gate of every new project | F-09 |
+| 13 | Use lessons learned for new products | Safety lessons in F-57 are reviewed at the first gate of every new project | F-09, F-57 |
 
 ### 5.2 Escalation when a safety concern arises
 

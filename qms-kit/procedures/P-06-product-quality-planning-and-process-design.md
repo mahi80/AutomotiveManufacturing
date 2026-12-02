@@ -37,11 +37,11 @@ Every new part, and every change large enough to need a new customer approval. T
 
 | Gate | Phase that ends here | Must be complete to pass |
 |---|-----|-----|
-| G1 | Plan and define | Customer requirements and customer-specific requirements reviewed; feasibility confirmed by the team; special characteristics listed; lessons learned checked; timing plan, targets and risk list agreed |
-| G2 | Process design | Process flow chart; floor layout; PFMEA with actions on high priorities; pre-launch control plan; list of tools, machines and gauges; capacity analysis; error-proofing chosen; packaging and work instruction drafts |
+| G1 | Plan and define | Customer requirements and customer-specific requirements reviewed; feasibility confirmed by the team under P-19, F-30; special characteristics listed; lessons learned checked in F-57; timing plan, targets and risk list agreed |
+| G2 | Process design | Process flow chart; floor layout and capacity analysis under P-31, F-55; PFMEA with actions on high priorities; pre-launch control plan; list of tools, machines and gauges; error-proofing chosen; packaging and work instruction drafts |
 | G3 | Tools and equipment ready | Tools, machines and gauges on site and verified; measurement studies acceptable; operators trained; suppliers' parts approved; preventive maintenance plan |
 | G4 | Product and process validation | Significant production run at the planned rate; capability of special characteristics; full dimensional and material results; production control plan; PPAP submitted and approved |
-| G5 | Launch review | Early production results, customer feedback, open actions closed, lessons learned recorded, hand-over to production |
+| G5 | Launch review | Early production results, customer feedback, open actions closed, lessons learned recorded in F-57, hand-over to production |
 
 The team records each gate review in F-09. A gate is passed only with the plant head's signature. Open points carry an owner and a date. Gate status, quality risks, costs and timing are reported to management review.
 

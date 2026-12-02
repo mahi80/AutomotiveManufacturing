@@ -1,4 +1,4 @@
-"""Builds the Excel formats of the kit from the specifications in formats/formats.py.
+"""Builds the Excel formats of the kit from the specifications in formats/formats.py and formats/formats_2.py.
 
 Every workbook follows one layout so that a user who has seen one format can use them all:
 a title band, a line saying which procedure the format belongs to, a legend, cream cells to
@@ -17,7 +17,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 FONT = "Arial"
 NAVY, BAND, LABEL, INPUT, CALC, GREY, LINE = "1F3A5F", "D5DEE9", "E8EEF5", "FFF8E1", "F2F2F2", "6B7280", "9AA5B1"
 DATE_FMT = "DD-MMM-YYYY"
-NUMBER_FMT = {"date": DATE_FMT, "int": "0", "num": "0.0", "pct": "0%"}
+NUMBER_FMT = {"date": DATE_FMT, "int": "0", "big": "#,##0", "num": "0.0", "num2": "0.00", "num3": "0.000", "pct": "0%", "pct1": "0.0%"}
 SHADE = {"red": "F8CBAD", "amber": "FFE699", "green": "C6E0B4"}
 RED = {"High", "Red", "Overdue", "Does not comply", "Not effective", "NG", "Not approved", "Major", "Expired", "Fail",
        "Renew now", "Bypassed with approval", "Under repair", "Lapsed", "Not passed", "On hold", "Removed", "Not accepted"}
@@ -79,10 +79,9 @@ class _Sheet:
         for i, w in enumerate(self.w, 1):
             ws.column_dimensions[letter(i)].width = w
         self.names = {c["key"]: letter(i) for i, c in enumerate(self.cols, 1)}
-        footer_names = {entry[2] for entry in spec.get("footer", []) if len(entry) > 2}
-        clash = set(self.names) & ({"r", "col", "first", "last"} | footer_names)
-        assert not clash, f"{fmt['no']} {spec['name']}: column keys {clash} are reserved for formulas"
         self.addr = {}
+        self.named, self.first, self.last = {}, 0, 0
+        self.pending = []                          # formulas are filled in at the end, when every address is known
         self.zones = self._zones()
         self.r = 1
         self.header_row = None
@@ -163,8 +162,12 @@ class _Sheet:
 
     def _input(self, r, c1, c2, example, kind="text", key=None, lines=1):
         number = NUMBER_FMT.get(kind) if isinstance(kind, str) else None
-        cell = self._cell(r, c1, c2, example, font=_font(10, italic=True, colour=GREY), fill=INPUT, number=number, height=13.5 * lines + 5)
-        self._validate(kind, f"{letter(c1)}{r}")
+        if isinstance(example, str) and example.startswith("="):      # a calculated field
+            cell = self._cell(r, c1, c2, "=0", font=_font(10, True), fill=CALC, number=number, height=13.5 * lines + 5)
+            self.pending.append((cell, example, r, letter(c1)))
+        else:
+            cell = self._cell(r, c1, c2, example, font=_font(10, italic=True, colour=GREY), fill=INPUT, number=number, height=13.5 * lines + 5)
+            self._validate(kind, f"{letter(c1)}{r}")
         if key:
             self.addr[key] = f"${letter(c1)}${r}"
         return cell
@@ -217,6 +220,9 @@ class _Sheet:
         spec, ws = self.spec, self.ws
         if not spec.get("table"):
             return
+        if spec.get("chart"):                      # summary, data and chart each print on a page of their own
+            from openpyxl.worksheet.pagebreak import Break
+            ws.row_breaks.append(Break(id=self.r - 1))
         if spec.get("table_title"):
             self._cell(self.r, 1, self.n, spec["table_title"], font=_font(10, True, colour=NAVY), fill=BAND)
             self.r += 1
@@ -250,7 +256,7 @@ class _Sheet:
                 shown_as_example = is_example or hasattr(value, "example")
                 value = getattr(value, "example", value)
                 if col.get("f"):
-                    self._cell(r, i, i, self._formula(col["f"], r, i), font=_font(9, True), fill=CALC, number=number, align=align)
+                    self.pending.append((self._cell(r, i, i, "=0", font=_font(9, True), fill=CALC, number=number, align=align), col["f"], r, letter(i)))
                 elif shown_as_example:
                     self._cell(r, i, i, value, font=_font(9, italic=True, colour=GREY), number=number, align=align)
                 elif value is not None:
@@ -275,9 +281,11 @@ class _Sheet:
                 if col["key"] in formulas:
                     f = formulas[col["key"]]
                     is_formula = isinstance(f, str) and f.startswith("=")
-                    self._cell(self.r, i, i, self._formula(f, self.r, i) if is_formula else f,
-                               font=_font(9, True) if is_formula else _font(9, italic=True, colour=GREY),
-                               fill=CALC if is_formula else INPUT, number=number)
+                    cell = self._cell(self.r, i, i, "=0" if is_formula else f,
+                                      font=_font(9, True) if is_formula else _font(9, italic=True, colour=GREY),
+                                      fill=CALC if is_formula else INPUT, number=number)
+                    if is_formula:
+                        self.pending.append((cell, f, self.r, letter(i)))
                 else:
                     self._cell(self.r, i, i, label if i == 1 else None, font=_font(9, True), fill=LABEL)
             self._grow(self.r, 1, 9, least=20)
@@ -285,13 +293,64 @@ class _Sheet:
         self.r += 1
         if hr <= 14:
             ws.freeze_panes = f"A{hr + 1}"
-        if not spec.get("after"):
+        if not spec.get("after") and not spec.get("chart"):
             ws.print_title_rows = f"{hr}:{hr}"
 
-    def _formula(self, template, r, i):
-        ctx = dict(self.names, **self.addr, **getattr(self, "named", {}), r=r, col=letter(i),
-                   first=getattr(self, "first", r), last=getattr(self, "last", r))
-        return template.format_map(ctx)
+    def finish(self):
+        """Fills in every formula. {name} is a column letter, a field address or a footer row; {r}, {col}, {first}, {last} as documented."""
+        keys = list(self.names) + list(self.addr) + list(self.named)
+        clash = {k for k in keys if keys.count(k) > 1 or k in ("r", "col", "first", "last")}
+        assert not clash, f"{self.fmt['no']} {self.spec['name']}: names used twice or reserved: {clash}"
+        base = dict(self.names, **self.addr, **self.named, first=self.first, last=self.last)
+        for cell, template, r, col in self.pending:
+            cell.value = template.format_map(dict(base, r=r, col=col))
+
+    def chart(self, spec):
+        """A line chart of table columns on a page of its own, under what has been written so far.
+
+        spec: title, cols (column keys), optional x and y axis titles, height, width, and "roles", one per column:
+        "data" (the measured series: blue, with markers), "centre" (neutral reference line) or "limit" (red, dashed).
+        The blue and the red pass the colour-blind separation check of the chart guidelines used in this repository;
+        the dashes and the legend carry the difference as well, so nothing depends on colour alone.
+        """
+        if not spec:
+            return
+        from openpyxl.chart import LineChart, Reference
+        from openpyxl.chart.axis import ChartLines
+        from openpyxl.chart.data_source import NumFmt
+        from openpyxl.chart.shapes import GraphicalProperties
+        from openpyxl.drawing.line import LineProperties
+        from openpyxl.worksheet.pagebreak import Break
+        self.ws.row_breaks.append(Break(id=self.r - 1))          # the chart starts a new printed page
+        chart = LineChart()
+        chart.title, chart.height, chart.width = spec["title"], spec.get("height", 9), spec.get("width", 27)
+        chart.y_axis.title, chart.x_axis.title = spec.get("y"), spec.get("x")
+        for key in spec["cols"]:
+            column = list(self.names).index(key) + 1
+            chart.add_data(Reference(self.ws, min_col=column, min_row=self.header_row, max_row=self.last), titles_from_data=True)
+        chart.set_categories(Reference(self.ws, min_col=1, min_row=self.first, max_row=self.last))
+        chart.roundedCorners = False
+        chart.legend.position, chart.legend.overlay = "b", False
+        chart.x_axis.delete = chart.y_axis.delete = False
+        chart.y_axis.numFmt = NumFmt(formatCode=spec.get("y_format", "0.0"), sourceLinked=False)
+        chart.y_axis.majorGridlines = ChartLines(spPr=GraphicalProperties(ln=LineProperties(solidFill="D9D9D9", w=6350)))
+        for title in (chart.title, chart.x_axis.title, chart.y_axis.title):
+            if title is not None:
+                title.overlay = False
+        look = {"data": ("257DE0", 19050, None), "centre": ("3D3D3D", 9525, None), "limit": ("DC3C3D", 15875, "dash")}
+        for series, role in zip(chart.series, spec.get("roles") or ["data"] * len(chart.series)):
+            colour, width, dash = look[role]
+            series.smooth = False
+            line = series.graphicalProperties.line
+            line.solidFill, line.width = colour, width
+            if dash:
+                line.dashStyle = dash
+            series.marker.symbol = "circle" if role == "data" else "none"
+            if role == "data":
+                series.marker.size = 6
+                series.marker.graphicalProperties = GraphicalProperties(solidFill=colour, ln=LineProperties(solidFill="FFFFFF", w=9525))
+        self.ws.add_chart(chart, f"A{self.r + 1}")              # one row down, so that the frame stays clear of the page break
+        self.r += int(chart.height * 2) + 3
 
     def notes(self, notes):
         if not notes:
@@ -343,8 +402,10 @@ def build_workbook(fmt, path, company="[Company]", stamp=datetime(2026, 12, 2)):
         sheet.sections(spec.get("sections", []))
         sheet.table()
         sheet.sections(spec.get("after", []))
+        sheet.chart(spec.get("chart"))
         sheet.sign(spec.get("sign", []))
         sheet.notes(spec.get("notes", []))
+        sheet.finish()
         sheet.page(company)
     if lists.ws is not None:                       # keep the hidden lists sheet last
         wb.move_sheet(lists.ws, offset=len(wb.sheetnames))
@@ -361,7 +422,7 @@ def file_name(fmt):
 
 def index_markdown(formats):
     out = ["# Formats and registers", "",
-           "Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py`. "
+           "Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py` (F-01 to F-29) and `formats_2.py` (F-30 to F-61). "
            "Cream cells are for typing, grey italic entries are examples from the simulated plants, and light grey cells hold formulas.", "",
            "| No. | Format | Procedure | What it records | Sheets | Kept for |", "|---|---|---|-----|---|---|"]
     for f in formats:

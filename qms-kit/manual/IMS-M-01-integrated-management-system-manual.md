@@ -65,23 +65,23 @@ An order flows through the customer-oriented processes in this sequence: C1 cust
 
 | No. | Process | Owner | Main inputs | Main outputs | Measures | Documents |
 |---|---|---|-----|-----|-----|---|
-| M1 | Business planning and management review | Plant head | Context, customer scorecards, process results | Objectives, decisions, resources | Objectives met, actions closed on time | P-14, F-25 |
+| M1 | Business planning and management review | Plant head | Context, customer scorecards, process results | Objectives, decisions, resources | Objectives met, actions closed on time | P-14, P-29, P-30, F-25, F-49, F-53, F-54 |
 | M2 | Risk, opportunity and compliance | IMS coordinator | Context, law, lessons learned | Risk register, compliance register, contingency plans | Actions on time, compliance evaluation result | P-02, P-16, P-18 |
 | M3 | Internal audit | IMS coordinator | Audit programme, past results | Audit reports, findings | Programme adherence, findings closed on time | P-10, F-19, F-20 |
 | M4 | Corrective action and improvement | Quality head | Complaints, rejections, audit findings, ideas | Root causes removed, improvement projects | Repeat problems, savings, cost of poor quality | P-11, P-12, P-13 |
-| C1 | Customer requirements and order review | Sales head | Enquiries, drawings, customer-specific requirements | Feasibility review, quotation, accepted order | Quotations on time, orders accepted without later deviation | Annex A; procedure P-19 in batch 2 |
-| C2 | New product and process development | Engineering head | Order, drawings, special characteristics | Process flow, PFMEA, control plan, approved PPAP | Gates on time, first-time PPAP approval | P-06, F-09 to F-13 |
-| C3 | Production planning | Planning head | Customer schedules, capacity, stock | Production plan, material plan | Schedule adherence, premium freight | Procedure P-20 in batch 2 |
-| C4 | Manufacturing | Production head | Plan, material, control plan, work instructions | Conforming parts, production records | Output, first-pass yield, internal rejection, OEE | F-12; plant SOPs in batch 3 |
-| C5 | Inspection and release | Quality head | Control plan, parts, gauges | Released lots, inspection records | Customer rejection in parts per million, escapes | P-09, F-18; procedure P-25 in batch 2 |
-| C6 | Storage, packing and dispatch | Logistics head | Released lots, packing standard, dispatch schedule | Deliveries, dispatch records | On-time delivery, transit damage | Procedure P-24 in batch 2 |
-| C7 | Customer feedback, complaints and warranty | Customer representative | Complaints, returns, scorecards | 8D reports, replies, lessons learned | Complaints, response time, repeat complaints | P-11, F-21, F-22 |
-| S1 | Purchasing and supplier management | Purchase head | Material plan, specifications | Approved suppliers, purchase orders, conforming material | Supplier rejection, supplier delivery, disruptions | P-07, F-14, F-15 |
+| C1 | Customer requirements and order review | Sales head | Enquiries, drawings, customer-specific requirements | Feasibility review, quotation, accepted order | Quotations on time, orders accepted without later deviation | P-19, F-30, F-31, Annex A |
+| C2 | New product and process development | Engineering head | Order, drawings, special characteristics | Process flow, PFMEA, control plan, approved PPAP | Gates on time, first-time PPAP approval | P-06, P-31, P-32, F-09 to F-13, F-55, F-57 |
+| C3 | Production planning | Planning head | Customer schedules, capacity, stock | Production plan, material plan | Schedule adherence, premium freight | P-20, F-32 |
+| C4 | Manufacturing | Production head | Plan, material, control plan, work instructions | Conforming parts, production records | Output, first-pass yield, internal rejection, OEE | P-20, P-22, F-12, F-33 to F-35, F-40, F-56; operating procedures of the plant, SOP series |
+| C5 | Inspection and release | Quality head | Control plan, parts, gauges | Released lots, inspection records | Customer rejection in parts per million, escapes | P-25, P-09, F-45, F-46, F-18 |
+| C6 | Storage, packing and dispatch | Logistics head | Released lots, packing standard, dispatch schedule | Deliveries, dispatch records | On-time delivery, transit damage | P-24, F-43, F-44 |
+| C7 | Customer feedback, complaints and warranty | Customer representative | Complaints, returns, scorecards | 8D reports, replies, lessons learned | Complaints, response time, repeat complaints | P-11, P-27, P-28, F-21, F-22, F-51, F-52 |
+| S1 | Purchasing and supplier management | Purchase head | Material plan, specifications | Approved suppliers, purchase orders, conforming material | Supplier rejection, supplier delivery, disruptions | P-07, P-26, F-14, F-15, F-47, F-48 |
 | S2 | People: competence, training, motivation | HR head | Skill needs, new joiners, changes | Skilled people, training records | Skill coverage, training plan adherence, suggestions | P-04, F-06, F-07 |
-| S3 | Maintenance and tooling | Maintenance head | Machine list, preventive plan, breakdown calls | Available machines and tools | Breakdown hours, plan adherence, time between failures | Procedure P-21 in batch 2 |
+| S3 | Maintenance and tooling | Maintenance head | Machine list, preventive plan, breakdown calls | Available machines and tools | Breakdown hours, plan adherence, time between failures | P-21, P-23, F-36 to F-39, F-42 |
 | S4 | Calibration and laboratory | Quality head | Gauge list, calibration plan | Calibrated gauges, measurement studies | Calibration on time, gauge studies within limits | P-05, F-08 |
 | S5 | Documents, records and engineering specifications | IMS coordinator | New and changed documents, customer standards | Current documents at point of use, retrievable records | Documents reviewed on time, specification changes reviewed in 10 working days | P-01, F-01, F-02 |
-| S6 | Environmental management | EHS officer | Aspects, obligations, monitoring data | Controlled operations, drills, returns filed | Energy, water and waste per tonne, compliance | P-15, P-16, P-17 |
+| S6 | Environmental management | EHS officer | Aspects, obligations, monitoring data | Controlled operations, drills, returns filed | Energy, water and waste per tonne, compliance | P-15 to P-17, P-33 to P-35, F-58 to F-61 |
 | S7 | Change management | Engineering head | Change requests from any source | Validated, approved changes | Changes without a later defect, approvals before implementation | P-08, F-16, F-17 |
 
 Processes done for the company by others, such as [plating, heat treatment, calibration, transport, waste disposal], stay the company's responsibility. They are controlled through P-07.
@@ -149,7 +149,7 @@ Objectives are set each year for the site and passed down to the processes in se
 | Send less waste to landfill | Kilograms of hazardous waste per tonne produced | 5 percent below last year | EHS officer | Quarterly |
 | Stay within the law | Compliance obligations evaluated and met | 100 percent | EHS officer | Half-yearly |
 
-For each objective the plan states what will be done, with what resources, by whom, by when and how the result will be judged.
+Objectives are set, passed down and followed under P-29. For each objective the plan in F-53 states what will be done, with what resources, by whom, by when and how the result will be judged. The targets of each process are followed month by month in F-49.
 
 ### 7.3 Changes, contingencies and emergencies
 
@@ -159,7 +159,7 @@ Changes to products, processes, the site or this system are planned and approved
 
 ### 8.1 People, plant and work environment
 
-The plant head provides the people, buildings, machines, utilities, software and transport the processes need. Plant layouts and new equipment are planned by a team from several departments, with attention to material flow, floor space, capacity and manufacturing feasibility. The work environment is kept safe, clean and orderly.
+The plant head provides the people, buildings, machines, utilities, software and transport the processes need. Plant layouts and new equipment are planned under P-31 by a team from several departments, with attention to material flow, floor space, capacity and manufacturing feasibility; the review and the capacity study are recorded in F-55. The work environment is kept safe, clean and orderly, and each area is audited every month with F-56.
 
 ### 8.2 Measuring equipment and laboratory
 
@@ -167,7 +167,7 @@ Gauges and test equipment are controlled under P-05. What the site's laboratory 
 
 ### 8.3 Knowledge
 
-What the company learns from complaints, launches, breakdowns and audits is kept as lessons learned, checked when a new part or process is planned, and shared with the people who need it.
+What the company learns from complaints, launches, breakdowns and audits is kept as lessons learned in F-57 under P-32, checked when a new part or process is planned, and shared with the people who need it. P-32 also covers knowledge that sits with one person only, and its hand-over.
 
 ### 8.4 Competence, awareness and motivation
 
@@ -184,6 +184,8 @@ Covered by P-04. Every person knows the policies, the objectives for their area,
 | Requirements to suppliers and contractors | Purchase head | Suppliers, contractors | With each order and each change | Purchase order, supplier manual |
 | Environmental information to regulators and neighbours | EHS officer | Regulators, community | As the law requires, and on request | Returns, letters, meetings |
 
+Communication follows P-30. The full matrix, and the log of environmental enquiries and complaints from outside with the replies given, are kept in F-54.
+
 ### 8.6 Documented information
 
 Documents and records are controlled under P-01. How long records are kept is set in IMS-POL-04.
@@ -192,7 +194,7 @@ Documents and records are controlled under P-01. How long records are kept is se
 
 ### 9.1 Customer requirements
 
-Before a quotation or an order is accepted, a team from sales, engineering, quality, production and purchasing reviews the requirements, including customer-specific requirements and special characteristics, and confirms that the part can be made at the required rate and capability.
+Before a quotation or an order is accepted, a team from sales, engineering, quality, production and purchasing reviews the requirements under P-19, including customer-specific requirements and special characteristics, and confirms that the part can be made at the required rate and capability. The feasibility review is recorded in F-30 and the order review in F-31.
 
 ### 9.2 Product and process development
 
@@ -200,15 +202,15 @@ New and changed parts follow P-06: planning in gates, process flow, PFMEA, contr
 
 ### 9.3 Purchasing
 
-Suppliers and outsourced processes are selected, controlled and monitored under P-07.
+Suppliers and outsourced processes are selected, controlled and monitored under P-07. Orders, receiving inspection and supplier corrective action requests follow P-26.
 
 ### 9.4 Production
 
-Production runs to the control plan. Each workstation has standard work that the operator can read and understand. Set-ups are verified, including first-off and last-off parts where the control plan says so. After a planned or unplanned shutdown, the checks needed before restart are carried out. Machines and tools are maintained under a preventive maintenance system. Every lot is identified and traceable from raw material to dispatch, and stock is used first in, first out.
+Production is planned and run under P-20, to the control plan. Each workstation has standard work that the operator can read and understand. Set-ups are verified, including first-off and last-off parts where the control plan says so, and recorded in F-33. After a planned or unplanned shutdown, the checks in F-35 are completed before product is accepted. Machines and tools are maintained under the preventive and predictive maintenance system of P-21. Every lot is identified and traceable from raw material to dispatch under P-22. Property that belongs to customers and suppliers is looked after under P-23. Product is preserved, stored and dispatched under P-24, and stock is used first in, first out.
 
 ### 9.5 Inspection and release
 
-No lot is released until the checks in the control plan are complete and passed. Full dimensional checks and functional tests are repeated at the frequency in the control plan.
+Inspection and release follow P-25. No lot is released until the checks in the control plan are complete and passed, with actual values recorded in F-45. Full dimensional checks and functional tests are repeated at the frequency in the control plan and planned in F-46.
 
 ### 9.6 Nonconforming product and changes
 
@@ -216,22 +218,23 @@ Suspect and nonconforming product is controlled under P-09. Changes are controll
 
 ### 9.7 Environmental operational control
 
-Activities linked to significant environmental aspects are run under defined controls: waste segregation and disposal, storage and handling of chemicals, effluent and emissions, energy and water use. Environmental requirements are passed to suppliers and contractors. The effect of packaging, transport and end of life is considered when processes and products are planned.
+Activities linked to significant environmental aspects are run under defined controls: waste segregation and disposal under P-33, storage and handling of chemicals under P-34, and effluent, emissions, energy and water use under P-35. Environmental requirements are passed to suppliers and contractors. The effect of packaging, transport and end of life is considered when processes and products are planned.
 
 ## 10. Checking performance
 
 | What is checked | How | Document |
 |---|-----|---|
-| Process results | The measures in section 5, reviewed monthly by each process owner | F-25 |
-| Process capability of special characteristics | Statistical studies and control charts, to the customer's targets. Where the customer gives none: 1.67 for initial studies and 1.33 for ongoing production | F-12 |
-| Customer satisfaction | Customer scorecards, rejections, line disruptions, field returns, delivery performance, premium freight, customer notifications | F-22, F-25 |
+| Process results | The measures in section 5, defined and followed month by month, reviewed by each process owner | P-27, F-49 |
+| Process capability of special characteristics | Statistical studies and control charts, to the customer's targets. Where the customer gives none: 1.67 for initial studies and 1.33 for ongoing production | P-27, F-12, F-50 |
+| Customer satisfaction | Customer scorecards, rejections, line disruptions, field returns, delivery performance, premium freight, customer notifications | P-27, P-28, F-22, F-51, F-52 |
+| Environmental performance | Monitoring to a plan against legal and internal limits; energy and water per tonne produced; waste quantities | P-35, F-58, F-60, F-61 |
 | Compliance with environmental and product law | Evaluation at planned intervals | P-16, F-27 |
 | The system itself | Internal system, process and product audits | P-10 |
-| Overall | Management review | P-14 |
+| Overall | Management review | P-14, F-25 |
 
 ## 11. Improvement
 
-Problems are solved and their causes removed under P-11. Error-proofing is chosen and verified under P-12. Improvement projects that reduce variation and waste run under P-13.
+Problems are solved and their causes removed under P-11. Error-proofing is chosen and verified under P-12. Improvement projects that reduce variation and waste run under P-13. Warranty and field returns are analysed under P-28. What is learned is kept and reused under P-32.
 
 ## Annex A. Customer-specific requirements matrix
 

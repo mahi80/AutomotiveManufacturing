@@ -83,8 +83,8 @@ A site plan shows drains, stores of chemicals and waste, shut-off points, emerge
 | 4 | Call outside help early | Incident controller |
 | 5 | Prevent or limit the environmental effect: close drains, contain run-off, stop the source | Emergency response team |
 | 6 | Inform the plant head. Notify authorities and neighbours where the law or the situation requires | Incident controller, plant head |
-| 7 | Clean up. Collect contaminated material and dispose of it through an authorised handler | EHS officer |
-| 8 | Before restart, check that controls and pollution control equipment work. For product and supply, follow P-18 | Maintenance head, quality head |
+| 7 | Clean up. Collect contaminated material and dispose of it through an authorised handler, under P-33 | EHS officer |
+| 8 | Before restart, check that controls and pollution control equipment work, with the checklist F-35. For product and supply, follow P-18 | Maintenance head, quality head |
 
 ### 5.5 Learning
 

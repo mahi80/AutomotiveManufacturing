@@ -103,7 +103,7 @@ Priority, type and timing of development actions are set from scorecards, audit 
 
 ### 5.8 Incoming verification
 
-Purchased product is accepted by one or more of: statistical data from the supplier; incoming inspection or test, with sampling based on performance; audits at the supplier combined with a record of conforming deliveries; evaluation by a designated laboratory; another method agreed with the customer. Material is not used before it is accepted. Rejections follow P-09.
+Purchased product is accepted by one or more of: statistical data from the supplier; incoming inspection or test, with sampling based on performance; audits at the supplier combined with a record of conforming deliveries; evaluation by a designated laboratory; another method agreed with the customer. Material is not used before it is accepted. Receiving inspection is carried out under P-26 and recorded in F-47. Rejections follow P-09, and the supplier answers a corrective action request, F-48.
 
 ## 6. Records
 

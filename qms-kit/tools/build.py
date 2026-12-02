@@ -7,7 +7,7 @@
     python3 qms-kit/tools/build.py --zip kit.zip      also pack the office folder into one file
 
 Needs pandoc on the path and the Python packages python-docx and openpyxl.
-The Markdown files and formats/formats.py are the source. Never edit the files in office/ by hand: they are overwritten.
+The Markdown files and the specifications in formats/ are the source. Never edit the files in office/ by hand: they are overwritten.
 """
 import argparse
 import json
@@ -26,7 +26,7 @@ sys.path[:0] = [os.path.join(KIT, "tools"), os.path.join(KIT, "formats")]
 FOLDERS = ["manual", "policies", "procedures"]
 STAMP = datetime(2026, 12, 2)                     # fixed dates inside the files, so that a rebuild changes nothing
 NAVY, PALE, LINE = "1F3A5F", "E8EEF5", "9AA5B1"
-PLANNED = {f"P-{n}" for n in range(19, 36)}       # procedures of batch 2, referred to before they exist
+PLANNED = set()                                   # document numbers that may be referred to before they exist; empty since batch 2
 ID = re.compile(r"\b(IMS-M-\d\d|IMS-POL-\d\d|P-\d\d|F-\d\d)\b")
 
 
@@ -78,6 +78,8 @@ def check(docs, formats):
         users = [d["no"] for d in docs if re.search(rf"\b{f['no']}\b", d["text"])]
         if not users:
             problems.append(f"{f['no']}: no document refers to it")
+        elif f["parent"] in known and f["parent"] not in users:
+            problems.append(f"{f['no']}: its parent procedure {f['parent']} does not mention it")
     numbers = [d["no"] for d in docs] + [f["no"] for f in formats]
     problems += [f"{n}: number used twice" for n in sorted(set(numbers)) if numbers.count(n) > 1]
     return problems
@@ -326,7 +328,8 @@ def index(docs, formats):
                    f"| [docx](office/{d['folder']}/{stem}.docx) |")
     import forms
     for f in formats:
-        out.append(f"| {f['no']} | {f['title']} | 4 | 00 | Owner of {f['parent']} | [formats.py](formats/formats.py) | [xlsx](office/formats/{forms.file_name(f)}) |")
+        source = f.get("source", "formats.py")
+        out.append(f"| {f['no']} | {f['title']} | 4 | 00 | Owner of {f['parent']} | [{source}](formats/{source}) | [xlsx](office/formats/{forms.file_name(f)}) |")
     return "\n".join(out) + "\n"
 
 

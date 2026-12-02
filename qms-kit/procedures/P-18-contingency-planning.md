@@ -83,10 +83,10 @@ When production was stopped by an emergency and the normal shut-down steps were 
 | Step | What is done | Who | Record |
 |---|-----|---|---|
 | 1 | Treat work in progress that was in the process when it stopped as suspect, under P-09 | Shift supervisor | F-18 |
-| 2 | Check machines, tools, gauges, process parameters, error-proofing devices and material condition before restart | Maintenance head, quality head | Restart checklist |
-| 3 | Verify the set-up and inspect the first parts in full, as for a new set-up in the control plan | Quality head | Inspection record |
-| 4 | Apply any additional checks the PFMEA calls for after an abnormal stop | Quality head | Inspection record |
-| 5 | Release for shipment | Quality head | Release record |
+| 2 | Check machines, tools, gauges, process parameters, error-proofing devices and material condition before restart, under P-20, section 5.6 | Maintenance head, quality head | F-35 |
+| 3 | Verify the set-up and inspect the first parts in full, as for a new set-up in the control plan | Quality head | F-33, F-45 |
+| 4 | Apply any additional checks the PFMEA calls for after an abnormal stop | Quality head | F-35, F-45 |
+| 5 | Release for shipment under P-25 | Quality head | F-45 |
 
 ### 5.6 After an activation
 

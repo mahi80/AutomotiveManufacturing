@@ -80,9 +80,9 @@ For every significant aspect the register names at least one control and its own
 
 | Type of control | Example |
 |---|-----|
-| Operational control | Work instruction for chemical handling, waste segregation, secondary containment, maintenance of treatment and extraction equipment |
-| Monitoring | Stack and effluent tests, energy and water meters, waste records |
-| Objective and project | A reduction target under IMS-M-01 section 7.2 and a project under P-13 |
+| Operational control | Waste segregation and disposal under P-33; chemical handling and secondary containment under P-34; running and maintenance of treatment and extraction equipment under P-35 |
+| Monitoring | Stack and effluent tests, energy and water meters and waste records under P-35 and P-33: F-60, F-61, F-58 |
+| Objective and project | A reduction target under P-29 and a project under P-13 |
 | Emergency plan | A response plan and drills under P-17 |
 | Requirement on others | Conditions in orders and contracts for suppliers, transporters and waste handlers under P-07 |
 | Training and awareness | Under P-04 |

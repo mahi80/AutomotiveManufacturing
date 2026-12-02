@@ -26,20 +26,31 @@ The first row is the minimum that IATF 16949:2016 sets. The other periods are st
 | Production part approvals, tooling records including maintenance and ownership, product and process design records, purchase orders, contracts and their amendments | As long as the part is active for production and service, plus one calendar year, unless the customer or a regulator specifies otherwise | Engineering, purchase, sales |
 | Records for parts with product safety or regulatory characteristics | [Period required by the customer and by product liability law] | Quality |
 | PFMEA, control plans and process flow charts, superseded versions | As the first row | Engineering |
-| Inspection and test records, control charts, lot traceability records | 3 years after the year of manufacture, or longer where the customer requires | Quality |
+| Customer enquiries, feasibility reviews and order reviews; customer and supplier property records | As the first row | Sales, engineering |
+| Inspection and test records, incoming inspection reports, control charts, lot traceability and dispatch records | 3 years after the year of manufacture or receipt, or longer where the customer requires | Quality, logistics |
+| Layout inspection and functional test results; process capability studies | As the first row | Quality |
+| Production records: set-up approvals, daily production reports, restart checklists | 3 years | Production |
+| Production plans | 1 year | Planning |
+| Machine maintenance plans and breakdown history | 5 years | Maintenance |
 | Nonconformance, rework, repair and concession records | 3 years after closure | Quality |
 | Customer complaints, 8D reports, warranty and field failure analysis | 5 years after closure | Quality |
 | Calibration and measurement study records | 3 years, and at least until the next two calibrations are complete | Quality |
 | Supplier approval, performance and audit records | While the supplier is active, plus 3 years | Purchase |
+| Supplier corrective action requests and supplier 8D reports | 5 years after closure | Purchase |
 | Training and competence records | Employment plus 3 years | HR |
 | Internal audit programme, reports and corrective actions | 3 years, covering at least one full certification cycle | IMS coordinator |
 | Management review records | 3 years, covering at least one full certification cycle | IMS coordinator |
+| Objectives and action plans, process measures, customer scorecard tracking, stock checks, workplace audits, traceability exercises | 3 years | IMS coordinator and process owners |
+| Plant and equipment planning reviews, with capacity studies | Life of the equipment | Engineering |
+| Lessons learned | Permanent | Engineering |
 | Change requests, trial run results, customer approvals of changes | As the first row | Engineering |
 | Contingency plans, tests and their revisions | 3 years after being superseded | IMS coordinator |
 | Environmental aspects registers, superseded versions | 3 years after being superseded | EHS officer |
 | Consents, authorisations, returns filed with regulators, compliance evaluations | [Period required by law], and not less than 5 years | EHS officer |
 | Environmental monitoring results and waste disposal records | [Period required by law], and not less than 5 years | EHS officer |
 | Emergency drills and incident investigations | 5 years | EHS officer |
+| Energy and water logs; logs of pollution control equipment; external environmental communications and replies | 5 years | EHS officer |
+| Chemical register, superseded versions; safety data sheets | While the chemical is in use, plus 5 years | EHS officer |
 | Concerns raised under IMS-POL-03 and their outcomes | 5 years after closure | HR head |
 
 ## Requirements this policy answers

@@ -73,7 +73,7 @@ Risk score = severity x likelihood.
 | 3 | Clear gain for one process or one customer | Possible with a planned project |
 | 5 | Lasting gain for the whole business | Possible now with existing people and equipment |
 
-Use 2 and 4 for cases in between. Opportunity score = benefit x ease. Scores of 12 and above are taken up as projects under P-13 or as objectives. Lower scores are kept in the register and looked at again each year.
+Use 2 and 4 for cases in between. Opportunity score = benefit x ease. Scores of 12 and above are taken up as projects under P-13 or as objectives under P-29. Lower scores are kept in the register and looked at again each year.
 
 ### 5.4 Planning and taking action
 

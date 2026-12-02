@@ -74,7 +74,7 @@ Time limits are starting values. A customer's limits replace them.
 | 3 | Obtain the returned parts. Analyse them: confirm the defect, compare with drawing and with retained samples, test where needed | Quality head | Analysis attached to F-21 |
 | 4 | Where no fault is found, say so, look at how the part is used in the customer's process, and agree next steps with the customer | Quality head | F-21 |
 | 5 | Give the results of the analysis to the customer and to the people concerned inside the company | Customer representative | F-21 |
-| 6 | Where the company gives a warranty, analyse warranty parts in the same way, using the customer's warranty process where specified | Quality head | F-22 |
+| 6 | Analyse warranty and field returns under P-28, using the customer's warranty process where specified | Quality head | F-52 |
 
 ### 5.4 Checking effectiveness
 

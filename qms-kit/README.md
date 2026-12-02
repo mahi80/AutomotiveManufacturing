@@ -4,31 +4,31 @@ A documentation kit for an automotive parts plant that wants one management syst
 
 It has two uses. It is the documented system behind the two simulated plants in [`twin/`](../twin/README.md), and it is a free starter kit for partner manufacturers that do not yet have a complete system of their own.
 
-**Status: batch 1 of 3.** A kit is a starting point. It is not a certificate, and it has not been reviewed by a certification auditor.
+**Status: batch 2 of 3.** The system level is complete: manual, policies, 35 procedures and 61 formats. The operating procedures for the two simulated plants come in batch 3. A kit is a starting point. It is not a certificate, and it has not been reviewed by a certification auditor.
 
 ## What is in it
 
-| Level | Contents | In batch 1 | Still to come |
-|---|-----|---|-----|
+| Level | Contents | In the kit now | Still to come |
+|---|-----|-----|---|
 | 1 | Manual with process map, customer-requirement matrix and laboratory scope; clause cross-reference; four policies | 6 documents | Complete |
-| 2 | System procedures | 18: every documented process IATF 16949:2016 asks for by name, plus document control, risk, management review, contingency planning and the three core environmental procedures | 17 in batch 2: customer requirements, production control, maintenance and tooling, traceability, preservation, release, monitoring, communication, waste, chemicals, energy and others |
-| 3 | Operating procedures for the two simulated plants | None | About 30 in batch 3 |
-| 4 | Formats and registers | 29 Excel workbooks, 45 sheets | About 60 in batches 2 and 3 |
+| 2 | System procedures | 35. P-01 to P-18: every documented process IATF 16949:2016 asks for by name, plus document control, risk, management review, contingency planning and the three core environmental procedures. P-19 to P-35: customer requirements and order review, production control, maintenance and tooling, traceability, customer property, storage and dispatch, inspection and release, purchasing and receiving inspection, monitoring and customer satisfaction, warranty, objectives, communication, plant layout, knowledge, waste, chemicals, energy and environmental monitoring | Complete |
+| 3 | Operating procedures for the two simulated plants | None | About 30 in batch 3, with their check sheets and a work-instruction template |
+| 4 | Formats and registers | 61 Excel workbooks, 85 sheets | Check sheets for the operating procedures, in batch 3 |
 
-The full list with links is in [INDEX.md](INDEX.md). The formats are described in [formats/README.md](formats/README.md). [IMS-M-02](manual/IMS-M-02-clause-cross-reference.md) shows which document answers which clause, and which clauses wait for a later batch.
+The full list with links is in [INDEX.md](INDEX.md). The formats are described in [formats/README.md](formats/README.md). [IMS-M-02](manual/IMS-M-02-clause-cross-reference.md) shows which document answers which clause; one row, control of production, still waits for the operating procedures.
 
 ## How it is organised
 
 | Folder | Holds |
 |---|-----|
 | `manual/`, `policies/`, `procedures/` | The documents, as Markdown. These are the source |
-| `formats/formats.py` | The specification of every format: fields, columns, drop-down lists, formulas and example entries |
+| `formats/` | The specification of every format: fields, columns, drop-down lists, formulas and example entries. `formats.py` holds F-01 to F-29, `formats_2.py` F-30 to F-61, `spec.py` the building blocks |
 | `office/` | The same documents as Word files and the formats as Excel files, built from the sources. Do not edit these by hand |
 | `tools/` | The build script and the Word reference styles |
 
 Every document has the same sections: purpose, scope, who does what, the procedure as numbered steps with the record each step leaves, records with retention, measures, and the clauses it answers. Every workbook has the same layout: cream cells to type in, grey italic example entries to overwrite, light grey cells that hold formulas.
 
-The example entries tell one story from each simulated plant, so that the formats show how real records connect. In the fastener plant, plated bolts were baked late after an oven failed, and the complaint runs through the 8D report, the risk register, the PFMEA, the control plan, the change request, the error-proofing list and the contingency plan. In the moulding plant, a skipped mould service appears in the nonconformance report and the improvement register. All of it is simulated.
+The example entries tell one story from each simulated plant, so that the formats show how real records connect. In the fastener plant, plated bolts were baked late after an oven failed, and the complaint runs through the 8D report, the risk register, the PFMEA, the control plan, the change request, the error-proofing list and the contingency plan, and on into the breakdown history, the customer scorecard, the warranty register, the lessons learned and the planning review for another oven. A good lot is followed the other way: travel card, inspection report, dispatch checklist and a timed traceability exercise. In the moulding plant, a mould service that was put off appears in the nonconformance report, the improvement register, the tool life record, the set-up approval after the service and the capacity study. Shot counts, limits, times and cycle times are those of the simulation in `twin/`. All of it is simulated.
 
 ## Using it in a plant
 
@@ -67,7 +67,8 @@ Sources: [ISO, ISO 9001:2026](https://www.iso.org/standard/9001) · [ANSI, ISO 1
 | The legal register is a form, not legal advice | Example rows show how an entry looks. Complete the register for your country and state with a legal adviser |
 | Numbers are starting values | Time limits, retention periods, targets and thresholds are reasonable defaults, not requirements of the standards, except where a document says so |
 | Occupational health and safety is out of scope | ISO 45001 is not covered |
-| Not yet reviewed by an auditor | No certification auditor or practising quality head has reviewed this batch. That review is the next step before it is given to partners |
+| Calculations are simple and visible | Equipment effectiveness, capability indices, control limits, parts per million, capacity and due dates are ordinary spreadsheet formulas that you can read in the cells. They follow the usual textbook definitions. Where a customer defines a measure differently, change the formula |
+| Not yet reviewed by an auditor | No certification auditor or practising quality head has reviewed the kit. That review is the next step before it is given to partners |
 
 ## Building the Word and Excel files
 
@@ -76,6 +77,7 @@ pip install python-docx openpyxl          # pandoc must also be installed
 python3 qms-kit/tools/build.py            # checks cross-references, then writes qms-kit/office/, INDEX.md and formats/README.md
 python3 qms-kit/tools/build.py --check    # only the cross-reference check
 python3 qms-kit/tools/build.py --config my-plant.json --out my-plant-kit --zip my-plant-kit.zip
+python3 qms-kit/tools/build.py --recalc recalc.py    # optional: also store formula results, for viewers that do not calculate
 ```
 
 `my-plant.json` maps placeholders to your values:
@@ -84,4 +86,4 @@ python3 qms-kit/tools/build.py --config my-plant.json --out my-plant-kit --zip m
 { "Company": "Example Fasteners Ltd", "Site address": "Plot 12, Industrial Area, Example City", "Plant head": "A. Sharma", "Effective date": "1 April 2027" }
 ```
 
-The build refuses to run if a document refers to a document, format or section that does not exist. Excel formulas calculate when a workbook is opened; some depend on today's date, so due dates and overdue flags change from day to day.
+The build refuses to run if a document refers to a document, format or section that does not exist, or if a format is not mentioned in its own procedure. Excel formulas calculate when a workbook is opened; some depend on today's date, so due dates and overdue flags change from day to day. With `--recalc`, the build runs the given script as `python SCRIPT workbook.xlsx` on every workbook; the script is expected to open the workbook in LibreOffice and save the calculated values into it, which is how the files in `office/` were made.

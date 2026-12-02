@@ -1,8 +1,8 @@
 # Assay – Verified Industrial Know-How
 
-https://github.com/user-attachments/assets/59b5c83d-770c-4cb3-abe1-d1ce2d952bca
+https://github.com/user-attachments/assets/07aff382-2565-4af2-a34f-6526ec6d5147
 
-*Overview, 1 min 44 s, no sound: what is built, and what partners get. If the player does not load, open [the video file](docs/media/assay-overview.mp4).*
+*Overview, 1 min 44 s, with voice-over: what is built, and what partners get. Turn the sound on. If the player does not load, open [the video file](docs/media/assay-overview.mp4).*
 
 ![Status: pre-launch](https://img.shields.io/badge/status-pre--launch-f59e0b) ![Simulator: Python 3.12+](https://img.shields.io/badge/simulator-Python%203.12%2B-3776ab) ![Twin: Next.js and Three.js](https://img.shields.io/badge/twin-Next.js%20%2B%20Three.js-111827) ![Data in this repository: simulated](https://img.shields.io/badge/data%20in%20this%20repository-simulated-64748b)
 

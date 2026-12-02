@@ -88,7 +88,7 @@ When a drawing or specification changes, the quality head checks whether gauges,
 
 | Record | Format | Kept by | Kept for |
 |---|---|---|---|
-| Gauge master list and calibration plan | F-08 | Quality head | Current, plus history of each gauge |
+| Gauge master list and calibration plan | F-08 | Quality head | Current, plus the history of each gauge |
 | Calibration certificates, as-received readings | Certificate | Quality head | As IMS-POL-04 |
 | Out-of-calibration assessments | F-18 | Quality head | As IMS-POL-04 |
 | Measurement system studies | Study sheet | Quality head | As IMS-POL-04 |

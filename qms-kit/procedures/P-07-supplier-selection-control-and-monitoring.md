@@ -109,7 +109,7 @@ Purchased product is accepted by one or more of: statistical data from the suppl
 
 | Record | Format | Kept by | Kept for |
 |---|---|---|---|
-| Supplier evaluation and approved supplier list | F-14 | Purchase head | While active, plus 3 years |
+| Supplier evaluation and approved supplier list | F-14 | Purchase head | While the supplier is active, plus 3 years |
 | Supplier scorecards | F-15 | Purchase head | 3 years |
 | Second-party audit reports | F-20 | Quality head | While active, plus 3 years |
 | Supplier PPAP and declarations | F-13 | Engineering head | Life of the part plus one calendar year |

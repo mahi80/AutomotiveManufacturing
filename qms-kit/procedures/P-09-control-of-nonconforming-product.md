@@ -54,7 +54,7 @@ Within the shift, the supervisor and the quality head check every place where th
 | Disposition | Who may decide | Condition |
 |---|-----|-----|
 | Scrap | Quality engineer | Section 5.6 |
-| Sort, then return good parts to the process | Quality head | Written sorting instruction and criteria; sorted lots identified |
+| Sort, then return good parts to the process | Quality head | Written sorting instruction and criteria, on F-83; sorted lots identified |
 | Rework | Quality head | Section 5.4 |
 | Repair | Quality head, only with the customer's approval | Section 5.5 |
 | Use as is | Quality head, only with a customer concession | Section 5.7 |
@@ -68,7 +68,7 @@ The decision, the person who took it and the date are recorded on F-18.
 |---|-----|---|---|
 | 1 | Check the risk of the rework in the PFMEA before deciding. If the rework is not in the PFMEA, analyse it first | Quality head, engineering head | F-11 |
 | 2 | Obtain the customer's approval where the customer requires it | Customer representative | Approval attached to F-18 |
-| 3 | Issue a rework instruction: steps, tools, re-inspection, identification and traceability. Make it available at the rework station | Quality head | Rework instruction |
+| 3 | Issue a rework instruction: steps, tools, re-inspection, identification and traceability. Make it available at the rework station | Quality head | Rework instruction, F-83 |
 | 4 | Rework away from the normal flow, by trained people | Production head | F-18 |
 | 5 | Re-inspect every reworked part to the original specification, as the control plan requires | Inspector | F-18 |
 | 6 | Record quantity reworked, quantity accepted and scrapped, disposition, date and lot traceability | Inspector | F-18 |
@@ -104,7 +104,7 @@ Each month the quality head analyses the reports by part, defect, process and ca
 | Record | Format | Kept by | Kept for |
 |---|---|---|---|
 | Nonconformance reports with containment, disposition, rework and scrap details | F-18 | Quality head | 3 years after closure |
-| Rework and repair instructions | Instruction | Quality head | 3 years after last use |
+| Sorting, rework and repair instructions | F-83 | Quality head | 3 years after last use |
 | Concessions and customer notifications | Attached to F-18 | Quality head | Life of the part plus one calendar year |
 
 ## 7. Measures

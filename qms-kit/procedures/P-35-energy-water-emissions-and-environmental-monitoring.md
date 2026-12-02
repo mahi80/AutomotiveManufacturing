@@ -50,7 +50,7 @@ The plan, F-60, covers every parameter that a consent or law requires, every sig
 | Rule | Detail |
 |---|-----|
 | Operating instructions | Each unit has a written instruction with its settings, daily checks and dosing |
-| Daily log | The operator records the checks, for example pH, flow, pressure drop, chemical levels |
+| Daily log | The operator records the checks, for example pH, flow, pressure drop, chemical levels. The effluent treatment plant uses F-74 |
 | Maintenance | In the preventive maintenance plan under P-21, with critical spares |
 | No bypass | Pollution control equipment is never bypassed or switched off while the process it serves is running |
 | Failure | A failure stops the process it serves, or starts the emergency plan under P-17. It is recorded and investigated under P-11 |
@@ -87,7 +87,7 @@ Inside the company, results are shown on area boards and reported monthly. Outsi
 | Environmental monitoring plan and results | F-60 | EHS officer | As IMS-POL-04 |
 | Energy and water log | F-61 | EHS officer | 5 years |
 | Laboratory reports | Report | EHS officer | As IMS-POL-04 |
-| Daily logs of pollution control equipment | Log sheet | Maintenance head | 5 years |
+| Daily logs of pollution control equipment | F-74 for the effluent treatment plant; log sheets for other equipment | Maintenance head | 5 years |
 
 ## 7. Measures
 

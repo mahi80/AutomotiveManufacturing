@@ -15,7 +15,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 | Area | What it is | Start here |
 |---|---|---|
 | **Virtual plant twin** | Two simulated plants, fasteners and injection moulding. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
-| **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, procedures and Excel formats. Batch 2 of 3: the system level is complete | [qms-kit/README.md](qms-kit/README.md) |
+| **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
 | **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 | **Scope documents** | What we ask from automotive and pharma manufacturers, with governance and phases | [docs/SCOPE.md](docs/SCOPE.md), [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) |
 | **Master plan and growth model** | Business, products, market, milestones and the 5-year model | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md), [docs/growth_model.py](docs/growth_model.py) |
@@ -39,7 +39,7 @@ The simulator, its API and the camera feed are optional. See [twin/README.md](tw
 | Investigation scorer and HTTP API | Working |
 | 3D twin with yield, FMEA, CAPA, warranty-trace and investigation views | Working, with placeholder machine models |
 | Camera inspection with OpenCV | Working, on generated images |
-| Management system kit: manual, 4 policies, 35 procedures, 61 formats | System level written in batches 1 and 2; not yet reviewed by an auditor. Operating procedures for the two plants to come in batch 3 |
+| Management system kit: manual, 4 policies, 35 system procedures, 32 operating procedures, 83 formats | Written; checked for cross-references and formula errors; not yet reviewed by an auditor |
 | Environment for AI agents: tools to pull records, many hidden faults in each plant | Next |
 | Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 

@@ -1,6 +1,6 @@
 # Formats and registers
 
-Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py` (F-01 to F-29) and `formats_2.py` (F-30 to F-61). Cream cells are for typing, grey italic entries are examples from the simulated plants, and light grey cells hold formulas.
+Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py` (F-01 to F-29), `formats_2.py` (F-30 to F-61) and `formats_3.py` (F-62 to F-83, the check sheets of the operating procedures). Cream cells are for typing, grey italic entries are examples from the simulated plants, and light grey cells hold formulas.
 
 | No. | Format | Procedure | What it records | Sheets | Kept for |
 |---|---|---|-----|---|---|
@@ -65,3 +65,25 @@ Each format is an Excel workbook in `office/formats/`, built from the specificat
 | F-59 | Chemical register | P-34 | Every chemical approved for the site: its hazards, storage, protective equipment, safety data sheet date and restricted-substance check | Chemicals | Current, plus superseded versions for 5 years |
 | F-60 | Environmental monitoring plan and results | P-35 | What is measured, where, how often and against which limit; and every result with its verdict | Plan, Results | As IMS-POL-04 |
 | F-61 | Energy and water log | P-35 | Electricity, fuel and water used each month, related to production, against target and against the same month of last year | Log | 5 years |
+| F-62 | Daily machine check sheet | SOP-G-01 | The operator's checks of one machine at the start of a shift, day by day for one month | Month | 1 year |
+| F-63 | Shift hand-over log | SOP-G-01 | What one shift tells the next: the state of machines and jobs, anything not normal, holds, temporary changes and what to watch | Log | 1 year |
+| F-64 | Hold area register | SOP-G-02 | Everything that enters the hold area under a red tag: what, why, who decided, and when it left | Register | 3 years |
+| F-65 | Heading check sheet | SOP-B-03 | The checks at the header for every lot: head height, cracks and burrs, lubricant, and the count of the die | Checks | 3 years after the year of manufacture, or longer where the customer requires |
+| F-66 | Thread rolling check sheet | SOP-B-04 | The checks at the thread roller for every lot: both gauges, pitch diameter, thread surface, and the count of the dies | Checks | 3 years after the year of manufacture, or longer where the customer requires |
+| F-67 | Heat treatment log | SOP-B-05 | Every lot through the furnace with its hardness results, and the furnace readings hour by hour | Lots, Hourly readings | 3 years after the year of manufacture, or longer where the customer requires |
+| F-68 | Plating line log | SOP-B-06 | Every lot through the plating line: barrels, time in the acid, coating thickness, the end of plating, and passivation after baking | Lots | 3 years after the year of manufacture, or longer where the customer requires |
+| F-69 | Baking log | SOP-B-07 | Every lot through the oven: the wait since plating against the 4-hour limit, the time at temperature, and the supervisor's check of the chart | Lots | As IMS-POL-04 for safety characteristics |
+| F-70 | Oven and furnace temperature survey | SOP-B-08 | A survey of the temperature at nine points of a loaded oven or furnace, against the set-point and its tolerance | Survey | 3 years |
+| F-71 | Back-up sheet for the lot timer | SOP-B-09 | The 4-hour limit kept by hand while the lot timer is out of service: plating end, alarm time, latest loading time and the supervisor's check before each load | Lots, Rounds | As IMS-POL-04 for safety characteristics |
+| F-72 | Plating bath analysis and additions | SOP-B-10 | The analysis of the plating bath on every shift against its limits, with the additions worked out from the tank volume; and the checks of the other baths | Plating bath, Other baths | 3 years after the year of manufacture, or longer where the customer requires |
+| F-73 | Hardness tester daily verification | SOP-B-11 | The check of the hardness tester on its reference block at the start of every shift | Verification | 3 years |
+| F-74 | Effluent treatment plant log | SOP-B-14 | The readings of the effluent treatment plant on every shift against the legal and the internal limits | Log | 5 years |
+| F-75 | Dryer and regrind log | SOP-M-02 | Every charge loaded into the dryer and every hourly check: resin lot, share of regrind, dryer temperature, hopper level and the earliest time of use | Log | 3 years after the year of manufacture, or longer where the customer requires |
+| F-76 | Process setting sheet | SOP-M-03 | The approved settings of one mould on one press, each with its window; the check of the actual values at the start of every shift; and the hourly checks at the press | Settings, Hourly checks | 3 years |
+| F-77 | Mould change and set-up checklist | SOP-M-04 | The checks from lifting a mould into the press to the approved first shot | Checklist | 3 years |
+| F-78 | Camera reject record by lot and cavity | SOP-M-06 | The camera's rejects of every lot, by cavity and by defect, against the limit at which the press stops | Lots | 3 years after the year of manufacture, or longer where the customer requires |
+| F-79 | Clip fitting record | SOP-M-07 | The result of clip fitting for every lot: failures of the force check by cavity, retries and scrap | Lots | 3 years after the year of manufacture, or longer where the customer requires |
+| F-80 | Cover inspection by cavity | SOP-M-08 | The final inspection of one lot of covers, two covers of each cavity, 24 hours after moulding | Inspection | 3 years after the year of manufacture, or longer where the customer requires |
+| F-81 | Mould service check sheet | SOP-M-10 | One service of a mould in the tool room: what was found on each cavity, what was done, and the release | Service | Life of the part plus one calendar year |
+| F-82 | One-point lesson | SOP-00 | One page for one point: a piece of basic knowledge, a problem that happened, or an improvement, shown at the station for a limited time | Lesson | 3 years |
+| F-83 | Work instruction sheet | SOP-00 | The one-page layout for a single task at one station, and for a sorting or rework instruction: steps, key points, reasons and pictures | Instruction | Current, plus superseded versions for 3 years |

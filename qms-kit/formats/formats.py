@@ -249,6 +249,8 @@ FORMATS = [
                   ["40", "Operation", "Heat treatment: harden and temper", "Furnace line HT-1", "Furnace atmosphere, loading rate", "Core hardness 32 to 39 HRC, tensile strength", "Temperatures, belt speed, quench oil temperature", "[SC]", "40", "40"],
                   ["50", "Operation", "Pickling and zinc plating", "Plating line P-1", "Bath chemistry, time in acid", "Coating thickness, appearance", "Bath concentration, current, time", "", "50", "50"],
                   ["60", "Operation", "Hydrogen relief baking", "Oven O-2", "Waiting time after plating, oven availability", "No hydrogen embrittlement", "Time from plating to baking 4 h maximum; 200 °C for 4 h", "[S]", "60", "60"],
+                  ["65", "Operation", "Passivation", "Plating line P-1, passivation station", "Bath condition, parts cooled after baking", "Passivation film, appearance",
+                   "Bath pH, immersion time", "", "65", "65"],
                   ["70", "Inspection", "Final inspection and release", "Final inspection", "Sampling, gauges", "All drawing characteristics", "Sampling plan", "", "70", "70"],
                   ["80", "Storage", "Packing, labelling and dispatch", "Dispatch", "Label data, packing standard", "Count, label, packing", "First in, first out", "", "80", "80"]],
               rows=15,
@@ -480,28 +482,30 @@ FORMATS = [
     fmt("F-18", "Nonconformance report", "P-09", "3 years after closure",
         "One nonconformity: what was found, how it was contained, what was decided, the result, and the cause",
         sheet("Report", portrait=True,
-              fields=[("Report no.", "NCR-2026-041"), ("Date and shift", "6 Jan 2026, shift C"), ("Raised by", "Shift supervisor, moulding"),
-                      ("Found at", "In process", L("Incoming", "In process", "Final inspection", "Stores", "Customer", "Supplier"))],
+              fields=[("Report no.", "NCR-2026-041"), ("Date and shift", "7 Jan 2026, shift B"), ("Raised by", "Quality head"),
+                      ("Found at", "Customer", L("Incoming", "In process", "Final inspection", "Stores", "Customer", "Supplier"))],
               sections=[("1. What was found", [
-                            P(("Part no. and name", "FC-22 Fuse-box cover, PP with 20% talc"), ("Lot no.", "M-2233")),
-                            P(("Station or process step", "Press IM-4, mould T-118, cavities 3 and 4"), ("Quantity affected", "171 covers")),
-                            P(("Suspect or confirmed", "Confirmed", L("Suspect", "Confirmed")), ("Requirement not met", "Control plan step 30: complete filling, no burn marks")),
-                            W("Defect", "Short shots and burn marks at the clip towers. Camera rejects on the running lot are 6.4 percent against a limit of 3 percent.", 2),
-                            W("How it was found", "Camera check C-1 after the press", 1)]),
+                            P(("Part no. and name", "FC-22 Fuse-box cover, PP with 20% talc"), ("Lot no.", "M-2228")),
+                            P(("Station or process step", "Press IM-4, mould T-118, cavity 3"), ("Quantity affected", "4 of 885 covers; nine lots suspect")),
+                            P(("Suspect or confirmed", "Confirmed", L("Suspect", "Confirmed")), ("Requirement not met", "Control plan step 30: complete filling of the clip towers")),
+                            W("Defect", "Covers do not latch: clip towers on the underside are incomplete. The camera looks at the top face and does not see the towers.", 2),
+                            W("How it was found", "At Customer A's assembly line, 7 Jan 2026 15:00", 1)]),
                         ("2. Containment", [
-                            W("Places checked and what was held", "Lots M-2227 to M-2235 made since the rejects began: 5 lots held in store, 2 lots at Customer A and 2 at Customer B blocked. "
-                              "Other cavities and other presses checked: not affected.", 3),
-                            P(("Shipped to a customer?", "Yes", YN), ("Customer told on, by whom", "6 Jan 2026 07:10, customer representative"))]),
+                            W("Places checked and what was held", "All nine lots moulded while the vents were blocking, M-2227 to M-2235, 7,183 covers: 5 lots held in our store, "
+                              "2 lots at Customer A and 2 at Customer B blocked. Lots made before and after, and the other presses, checked: not affected.", 3),
+                            P(("Shipped to a customer?", "Yes", YN), ("Customer told on, by whom", "Customer B: 7 Jan 2026 15:40, customer representative"))]),
                         ("3. Disposition", [
-                            P(("Decision", "Sort", L("Scrap", "Sort", "Rework", "Repair", "Use as is", "Return to supplier")), ("Decided by and date", "Quality head, 6 Jan 2026")),
+                            P(("Decision", "Sort", L("Scrap", "Sort", "Rework", "Repair", "Use as is", "Return to supplier")), ("Decided by and date", "Quality head, 7 Jan 2026")),
                             P(("Customer approval or concession no.", "Not needed"), ("Concession valid until, or quantity", "")),
-                            W("Sorting, rework or repair instruction; risk check in the PFMEA", "Sorting instruction SI-041: 100 percent check of clip towers with the go gauge. Covers from cavities 3 and 4 scrapped.", 2)]),
+                            W("Sorting, rework or repair instruction; risk check in the PFMEA", "Sorting instruction SI-041, on F-83: every cover, all four clip towers, with the go gauge. "
+                              "A cover with an incomplete tower is scrapped.", 2)]),
                         ("4. Result", [
-                            P(("Quantity accepted", "6,240"), ("Quantity scrapped", "1,860")),
-                            P(("Re-inspected by and date", "Inspector B, 7 Jan 2026"), ("Scrap made unusable: verified by", "Stores in-charge; granulated")),
+                            P(("Quantity accepted", "7,125"), ("Quantity scrapped", "58")),
+                            P(("Re-inspected by and date", "Inspector B, 8 Jan 2026"), ("Scrap made unusable: verified by", "Stores in-charge; cut and sent to waste")),
                             W("Traceability of sorted, reworked or conceded product", "Sorted lots labelled 'Sorted SI-041' with the original lot numbers", 1)]),
                         ("5. Cause and corrective action", [
-                            W("Five-why, or reference to the 8D", "Mould T-118 ran 61,740 shots since its last service, against an interval of 50,000. Vents of cavities 3 and 4 were blocked. See 8D-2026-006.", 3),
+                            W("Five-why, or reference to the 8D", "Mould T-118 ran 61,740 shots since its last service, against an interval of 50,000. Vents of cavities 3 and 4 were blocked. "
+                              "The lots made that night were not held when the mould was pulled on 6 Jan. See 8D-2026-006.", 3),
                             P(("Corrective action reference", "8D-2026-006"), ("Closed by and date", "Quality head, 20 Jan 2026"))])],
               notes=["Suspect product is treated as nonconforming. If nonconforming product has been shipped, tell the customer immediately.",
                      "Repair and 'use as is' always need the customer's approval or concession before the product moves on."])),
@@ -629,7 +633,9 @@ FORMATS = [
                      c("st", "Status", 9, f='=IF({open}{r}="","",IF({closed}{r}<>"","Closed","Open"))', hl=["Open", "Closed"]),
                      c("days", "Days open", 8, "int", '=IF({open}{r}="","",IF({closed}{r}<>"",{closed}{r}-{open}{r},TODAY()-{open}{r}))'),
                      c("rep", "Repeat problem", 9, YN, hl={"Yes": "red"})],
-              ex=[[1, D(2026, 1, 8), "Customer complaint", "Customer A", "Bolt M10 x 50, grade 10.9", "4 of 5,000 bolts fractured after tightening, lot L-0412", "8D", "8D-2026-003",
+              ex=[[1, D(2026, 1, 7), "Customer complaint", "Customer A", "Fuse-box cover FC-22", "4 of 885 covers did not latch, lot M-2228: clip towers incomplete", "8D", "8D-2026-006",
+                   D(2026, 1, 8), D(2026, 1, 9), D(2026, 2, 2), D(2026, 4, 10), D(2026, 4, 13), "Quality head", None, None, "No"],
+                  [2, D(2026, 1, 8), "Customer complaint", "Customer A", "Bolt M10 x 50, grade 10.9", "4 of 5,000 bolts fractured after tightening, lot L-0412", "8D", "8D-2026-003",
                    D(2026, 1, 9), D(2026, 1, 16), D(2026, 2, 10), D(2026, 4, 13), D(2026, 4, 15), "Quality head", None, None, "No"]],
               rows=50, a3=True,
               notes=["Register every complaint on the day it is received, whatever the channel. A repeat problem is the same defect from the same cause."])),
@@ -860,6 +866,10 @@ FORMATS = [
 
 from formats_2 import MORE  # noqa: E402  (batch 2: F-30 onwards)
 
+from formats_3 import EVEN_MORE  # noqa: E402  (batch 3: F-62 onwards, the check sheets of the operating procedures)
+
 for _format in MORE:
     _format["source"] = "formats_2.py"
-FORMATS += MORE
+for _format in EVEN_MORE:
+    _format["source"] = "formats_3.py"
+FORMATS += MORE + EVEN_MORE

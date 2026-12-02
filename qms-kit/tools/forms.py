@@ -1,4 +1,4 @@
-"""Builds the Excel formats of the kit from the specifications in formats/formats.py and formats/formats_2.py.
+"""Builds the Excel formats of the kit from the specifications in formats/formats.py, formats_2.py and formats_3.py.
 
 Every workbook follows one layout so that a user who has seen one format can use them all:
 a title band, a line saying which procedure the format belongs to, a legend, cream cells to
@@ -17,7 +17,9 @@ from openpyxl.worksheet.datavalidation import DataValidation
 FONT = "Arial"
 NAVY, BAND, LABEL, INPUT, CALC, GREY, LINE = "1F3A5F", "D5DEE9", "E8EEF5", "FFF8E1", "F2F2F2", "6B7280", "9AA5B1"
 DATE_FMT = "DD-MMM-YYYY"
-NUMBER_FMT = {"date": DATE_FMT, "int": "0", "big": "#,##0", "num": "0.0", "num2": "0.00", "num3": "0.000", "pct": "0%", "pct1": "0.0%"}
+NUMBER_FMT = {"date": DATE_FMT, "int": "0", "big": "#,##0", "num": "0.0", "num2": "0.00", "num3": "0.000", "pct": "0%", "pct1": "0.0%",
+              "time": "hh:mm", "dur": "[h]:mm",          # a time of day, and a duration in hours and minutes
+              "mark": "@"}                               # a short mark such as OK or initials: text, centred
 SHADE = {"red": "F8CBAD", "amber": "FFE699", "green": "C6E0B4"}
 RED = {"High", "Red", "Overdue", "Does not comply", "Not effective", "NG", "Not approved", "Major", "Expired", "Fail",
        "Renew now", "Bypassed with approval", "Under repair", "Lapsed", "Not passed", "On hold", "Removed", "Not accepted"}
@@ -378,7 +380,7 @@ class _Sheet:
         ws, fmt = self.ws, self.fmt
         ws.page_setup.orientation = "portrait" if self.spec.get("portrait") else "landscape"
         ws.page_setup.paperSize = ws.PAPERSIZE_A3 if self.spec.get("a3") else ws.PAPERSIZE_A4
-        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, (1 if self.spec.get("one_page") else 0)     # one_page: a sheet that must stay on one page
         ws.sheet_properties.pageSetUpPr.fitToPage = True
         ws.page_margins.left = ws.page_margins.right = 0.4
         ws.page_margins.top, ws.page_margins.bottom, ws.page_margins.footer = 0.5, 0.75, 0.35
@@ -422,7 +424,8 @@ def file_name(fmt):
 
 def index_markdown(formats):
     out = ["# Formats and registers", "",
-           "Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py` (F-01 to F-29) and `formats_2.py` (F-30 to F-61). "
+           "Each format is an Excel workbook in `office/formats/`, built from the specifications in `formats.py` (F-01 to F-29), `formats_2.py` (F-30 to F-61) "
+           "and `formats_3.py` (F-62 to F-83, the check sheets of the operating procedures). "
            "Cream cells are for typing, grey italic entries are examples from the simulated plants, and light grey cells hold formulas.", "",
            "| No. | Format | Procedure | What it records | Sheets | Kept for |", "|---|---|---|-----|---|---|"]
     for f in formats:

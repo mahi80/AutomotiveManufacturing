@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Assay overview: cards</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #0a0f14; color: #f1f5f9;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .bg { position: absolute; inset: -24px; background-size: cover; background-position: center; filter: blur(7px) brightness(.5) saturate(.9); }
+  .veil { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8,12,17,.94) 0%, rgba(8,12,17,.78) 55%, rgba(8,12,17,.55) 100%); }
+  section { position: absolute; inset: 0; padding: 62px 86px; display: none; flex-direction: column; justify-content: center; }
+  .eyebrow { font-size: 21px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #38bdf8; }
+  h1 { font-size: 58px; line-height: 1.1; font-weight: 700; letter-spacing: -.022em; margin-top: 12px; max-width: 1060px; }
+  h2 { font-size: 44px; line-height: 1.14; font-weight: 700; letter-spacing: -.02em; margin-top: 12px; max-width: 1060px; }
+  .amber { color: #fbbf24; }
+  p.lead { font-size: 31px; line-height: 1.35; color: #cbd5e1; margin-top: 22px; max-width: 1000px; }
+  p.foot { font-size: 23px; line-height: 1.35; color: #94a3b8; margin-top: 30px; max-width: 1040px; }
+  .rows { margin-top: 30px; display: grid; gap: 18px; }
+  .row { display: grid; grid-template-columns: 58px 1fr; gap: 20px; align-items: start; }
+  .num { width: 58px; height: 58px; border-radius: 12px; background: #fbbf24; color: #0a0f14; font-size: 30px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .row b { display: block; font-size: 33px; line-height: 1.2; font-weight: 650; }
+  .row span { display: block; font-size: 24px; line-height: 1.3; color: #a8b6c7; margin-top: 4px; }
+  .tiles { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .tile { background: rgba(15,23,42,.82); border: 1px solid #334155; border-left: 5px solid #fbbf24; border-radius: 12px; padding: 18px 22px; }
+  .tile b { display: block; font-size: 29px; line-height: 1.2; font-weight: 650; }
+  .tile span { display: block; font-size: 22.5px; line-height: 1.32; color: #b6c2d1; margin-top: 7px; }
+  .checks { margin-top: 30px; display: grid; gap: 17px; }
+  .check { display: grid; grid-template-columns: 46px 1fr; gap: 18px; align-items: center; font-size: 33px; line-height: 1.22; font-weight: 600; }
+  .tick { width: 46px; height: 46px; border-radius: 50%; background: #34d399; color: #04130d; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .shot { display: grid; grid-template-columns: 1fr 640px; gap: 40px; align-items: center; }
+  .shot img { width: 640px; height: 360px; border-radius: 12px; border: 1px solid #334155; display: block; }
+  .list { margin-top: 26px; display: grid; gap: 12px; font-size: 30px; font-weight: 600; }
+  .list i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #ef4444; margin-right: 14px; }
+  .mark { font-size: 96px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .mark::after { content: ""; display: block; width: 92px; height: 7px; background: #fbbf24; border-radius: 4px; margin-top: 18px; }
+  .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .chip { border: 1.5px solid #fbbf24; color: #fde68a; border-radius: 999px; padding: 10px 22px; font-size: 26px; font-weight: 600; }
+  .url { margin-top: 34px; font-size: 30px; font-weight: 600; color: #7dd3fc; }
+  .fine { margin-top: 18px; font-size: 19px; color: #7c8a9c; }
+  #fade { position: absolute; inset: 0; background: #000; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<section data-scene="problem">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">The gap</div>
+    <h1 data-at="0.5">AI models have read every quality textbook.</h1>
+    <h1 class="amber" data-at="2.2">They have never investigated a real failure.</h1>
+    <p class="lead" data-at="3.9">That skill lives inside plants: in 8D reports, CAPAs, FMEAs and deviation files that no model has seen.</p>
+  </div>
+</section>
+
+<section data-scene="opencv">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div class="shot" style="position:relative">
+    <div>
+      <div class="eyebrow" data-at="0.2">Camera check</div>
+      <h2 data-at="0.4">OpenCV compares each part with a good one and outlines what differs</h2>
+      <div class="list" data-at="1.2">
+        <div><i></i>Short shot</div><div><i></i>Burn mark</div><div><i></i>Flash</div>
+      </div>
+      <p class="foot" data-at="1.8">Shown on generated images. Real camera frames come with the first partners.</p>
+    </div>
+    <img src="opencv.jpg" alt="" data-at="0.7">
+  </div>
+</section>
+
+<section data-scene="labs">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">For AI labs</div>
+    <h2 data-at="0.4">A plant an AI can investigate, and be scored on</h2>
+    <div class="rows">
+      <div class="row" data-at="1.3"><div class="num">1</div><div><b>Records through an API</b><span>Production, quality, maintenance, shipping and camera frames</span></div></div>
+      <div class="row" data-at="2.5"><div class="num">2</div><div><b>A hidden fault with a known true cause</b><span>Planted by the simulator and never shown to the AI</span></div></div>
+      <div class="row" data-at="3.7"><div class="num">3</div><div><b>An exact score for every investigation</b><span>Root cause, evidence, containment, corrective action, efficiency</span></div></div>
+    </div>
+    <p class="foot" data-at="4.9">Built today: two simulated plants. Next: plants calibrated on partner records.</p>
+  </div>
+</section>
+
+<section data-scene="partners">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">For manufacturers</div>
+    <h2 data-at="0.4" style="font-size:40px;max-width:1108px">Your closed investigations become exercises like these.<br><span class="amber">Each time an AI lab licenses them, you earn.</span></h2>
+    <div class="tiles">
+      <div class="tile" data-at="2.6"><b>Revenue from records you already have</b><span>A share of licence revenue, paid quarterly. 20% standard, 25–30% for founding partners.</span></div>
+      <div class="tile" data-at="4.5"><b>Free AI copilots</b><span>Draft 8Ds, CAPAs and deviation investigations from your own past cases.</span></div>
+      <div class="tile" data-at="6.4"><b>Audit readiness</b><span>Records digitised and structured. Gap reviews against IATF 16949 and GMP.</span></div>
+      <div class="tile" data-at="8.3"><b>Know-how that stays</b><span>Senior engineers' reasoning captured before they retire or move.</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="xray">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">The first step is free</div>
+    <h2 data-at="0.4">A Quality X-ray of your own records</h2>
+    <p class="lead" data-at="1.2">Share 50 to 100 closed 8Ds or deviations under NDA. Within two weeks you see:</p>
+    <div class="checks">
+      <div class="check" data-at="2.6"><div class="tick">✓</div><div>Recurring root causes you had not connected</div></div>
+      <div class="check" data-at="3.6"><div class="tick">✓</div><div>What poor quality is costing you</div></div>
+      <div class="check" data-at="4.6"><div class="tick">✓</div><div>How today's AI models score on your own cases</div></div>
+    </div>
+    <p class="foot" data-at="5.8">If you stop there, the records are deleted and the deletion is certified in writing.</p>
+  </div>
+</section>
+
+<section data-scene="share">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">No reformatting</div>
+    <h2 data-at="0.4">Share your records as they are</h2>
+    <div class="chips" data-at="1.2">
+      <div class="chip">PDF</div><div class="chip">Word</div><div class="chip">Excel</div><div class="chip">Scans and paper</div><div class="chip">Photos</div><div class="chip">System exports</div>
+    </div>
+    <div class="checks">
+      <div class="check" data-at="2.4"><div class="tick">✓</div><div>We extract, structure and anonymise them on your site</div></div>
+      <div class="check" data-at="3.5"><div class="tick">✓</div><div>The pilot takes a few hours of your team's time</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="protect">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What you never give up</div>
+    <h2 data-at="0.4">Your data stays yours</h2>
+    <div class="checks">
+      <div class="check" data-at="1.2"><div class="tick">✓</div><div>Ownership of your records</div></div>
+      <div class="check" data-at="2.1"><div class="tick">✓</div><div>Control: you approve every batch before it leaves your site</div></div>
+      <div class="check" data-at="3.0"><div class="tick">✓</div><div>Your identity: records are anonymised</div></div>
+      <div class="check" data-at="3.9"><div class="tick">✓</div><div>The right to withdraw any record</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="closing">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="mark" data-at="0.2">Assay</div>
+    <h2 data-at="0.7" style="margin-top:26px">Founding partner programme: the first 15 partners</h2>
+    <div class="chips" data-at="1.5">
+      <div class="chip">25–30% revenue share</div><div class="chip">Advisory board seat</div><div class="chip">Free copilots for three years</div>
+    </div>
+    <div class="url" data-at="2.4">github.com/mahi80/AutomotiveManufacturing</div>
+    <div class="fine" data-at="2.4">Plants shown are simulated. Partner terms as set out in docs/PARTNER_PROFILES.md. Assay is a working name.</div>
+  </div>
+</section>
+
+<div id="fade"></div>
+
+<script>
+  const ease = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+  // Draw one scene at time t (seconds). Everything is a function of t, so frames can be taken one by one.
+  window.renderCard = (scene, t, dur) => {
+    for (const s of document.querySelectorAll("section")) {
+      const on = s.dataset.scene === scene;
+      s.style.display = on ? "flex" : "none";
+      if (!on) continue;
+      for (const el of s.querySelectorAll("[data-at]")) {
+        const k = ease((t - Number(el.dataset.at)) / 0.55);
+        el.style.opacity = k;
+        el.style.transform = `translateY(${(1 - k) * 16}px)`;
+      }
+      const bg = s.querySelector(".bg");
+      if (bg) bg.style.transform = `scale(${1.04 + 0.03 * (t / dur)})`;   // slow push-in
+    }
+    document.getElementById("fade").style.opacity = 1 - Math.min(1, t / 0.35, (dur - t) / 0.35);
+  };
+</script>
+</body>
+</html>

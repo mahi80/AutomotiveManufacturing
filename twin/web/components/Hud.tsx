@@ -438,10 +438,10 @@ function AgentPanel() {
               {score.map((r) => (
                 <tr key={r.what}>
                   <td className="border-b border-slate-800 py-1.5 pr-3"><span className="font-medium text-slate-100">{r.what}</span><span className="block text-xs text-slate-400">{r.note}</span></td>
-                  <td className={`border-b border-slate-800 py-1.5 text-right align-top ${r.got < r.of * 0.75 ? "font-semibold text-red-400" : "text-slate-200"}`}>{r.got} / {r.of}</td>
+                  <td className={`whitespace-nowrap border-b border-slate-800 py-1.5 text-right align-top ${r.got < r.of * 0.75 ? "font-semibold text-red-400" : "text-slate-200"}`}>{r.got} / {r.of}</td>
                 </tr>
               ))}
-              <tr><td className="py-2 font-semibold text-slate-50">Total</td><td className="py-2 text-right font-semibold text-slate-50">{total} / 100</td></tr>
+              <tr><td className="py-2 font-semibold text-slate-50">Total</td><td className="whitespace-nowrap py-2 text-right font-semibold text-slate-50">{total} / 100</td></tr>
             </tbody>
           </table>
           <P>Each scored run is one training example. The next run hides a different fault.</P>

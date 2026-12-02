@@ -44,6 +44,7 @@ twin/web   Next.js + React Three Fiber    3D scene, panels, charts
 | `sim/sim/export.py` | Writes the snapshots for the web app and checks the story holds together |
 | `web/lib/plants/` | Snapshot types, floor layout for each plant, generated data |
 | `web/components/` | `Scene.tsx` (3D), `machines/` (placeholder machines), `Hud.tsx` (panels), `Labels.tsx` (tags) |
+| `video/` | The overview video: scene script and text cards, filmed from the running twin. See [video/README.md](video/README.md) |
 
 ## Run it
 
@@ -85,6 +86,9 @@ To put it online, deploy `twin/web` to any Next.js host (set the project root to
 | `mode` | `live`, `yield`, `fmea`, `capa`, `warranty`, `agent` |
 | `station` | Fasteners: `wire`, `heading`, `rolling`, `furnace`, `plating`, `oven`, `inspect`, `dispatch`. Moulding: `resin`, `dryer`, `press`, `camera`, `assembly`, `inspect`, `dispatch`, `toolroom` |
 | `fx` | `high`, `medium`, `low` (graphics quality; phones default to medium) |
+| `drift` | `1` turns on a slow camera orbit, for screen recordings |
+
+For scripted recordings and browser tests the app's state is reachable as `window.__twin`, for example `window.__twin.getState().select("oven")`.
 
 ## API
 

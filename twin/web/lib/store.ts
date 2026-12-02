@@ -12,6 +12,7 @@ interface TwinState {
   agentStep: number; // -1 before the run starts
   agentPlaying: boolean;
   fx: Fx;
+  drift: boolean; // slow camera orbit, for screen recordings
   setPlant: (plant: PlantId) => void;
   setMode: (mode: Mode) => void;
   setMoment: (moment: Moment) => void;
@@ -20,6 +21,7 @@ interface TwinState {
   playAgent: () => void;
   stepAgent: () => void;
   setFx: (fx: Fx) => void;
+  setDrift: (drift: boolean) => void;
 }
 
 export const useTwin = create<TwinState>((set, get) => ({
@@ -31,6 +33,7 @@ export const useTwin = create<TwinState>((set, get) => ({
   agentStep: -1,
   agentPlaying: false,
   fx: "high",
+  drift: false,
   setPlant: (plant) => set({ plant, mode: "live", moment: 0, selected: null, claimId: null, agentStep: -1, agentPlaying: false }),
   setMode: (mode) =>
     set((s) => ({
@@ -53,6 +56,7 @@ export const useTwin = create<TwinState>((set, get) => ({
     else set({ agentStep: agentStep + 1 });
   },
   setFx: (fx) => set({ fx }),
+  setDrift: (drift) => set({ drift }),
 }));
 
 export const usePlant = () => PLANTS[useTwin((s) => s.plant)];

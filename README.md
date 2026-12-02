@@ -1,8 +1,43 @@
 # Assay – Verified Industrial Know-How
 
-*Assay is a working name, pending trademark and domain checks.*
+![Status: pre-launch](https://img.shields.io/badge/status-pre--launch-f59e0b) ![Simulator: Python 3.12+](https://img.shields.io/badge/simulator-Python%203.12%2B-3776ab) ![Twin: Next.js and Three.js](https://img.shields.io/badge/twin-Next.js%20%2B%20Three.js-111827) ![Data in this repository: simulated](https://img.shields.io/badge/data%20in%20this%20repository-simulated-64748b)
+
+[![Assay overview: the virtual plant, a scored investigation and what partners get](docs/media/assay-overview.gif)](docs/media/assay-overview.mp4)
+
+*[Watch the overview](docs/media/assay-overview.mp4) (1 min 44 s, no sound): what is built, and what partners get.*
 
 Assay turns the real work records of manufacturers and regulated operators (quality investigations, corrective actions, audits, deviations and change controls) into expert-verified datasets, simulated work environments and evaluations for AI labs. It then sells AI copilots built on the same knowledge back to the manufacturers who supply the records.
+
+*Assay is a working name, pending trademark and domain checks.*
+
+## What is in this repository
+
+| Area | What it is | Start here |
+|---|---|---|
+| **Virtual plant twin** | Two simulated plants, fasteners and injection moulding. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
+| **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
+| **Scope documents** | What we ask from automotive and pharma manufacturers, with governance and phases | [docs/SCOPE.md](docs/SCOPE.md), [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) |
+| **Master plan and growth model** | Business, products, market, milestones and the 5-year model | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md), [docs/growth_model.py](docs/growth_model.py) |
+| **Research** | Standards and record types, sector by sector | [research/](research/) |
+
+## Run the twin
+
+```bash
+cd twin/web && npm install && npm run dev      # http://localhost:3000
+```
+
+The simulator, its API and the camera feed are optional. See [twin/README.md](twin/README.md).
+
+## Status
+
+| Piece | State |
+|---|---|
+| Plant simulators (fasteners, moulding): records, hidden fault, rule checks | Working, on simulated data |
+| Investigation scorer and HTTP API | Working |
+| 3D twin with yield, FMEA, CAPA, warranty-trace and investigation views | Working, with placeholder machine models |
+| Camera inspection with OpenCV | Working, on generated images |
+| Environment for AI agents: tools to pull records, many hidden faults in each plant | Next |
+| Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 
 ## Why we are doing this
 
@@ -41,12 +76,6 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 | [docs/Investor_Brief.docx](docs/Investor_Brief.docx) | Word version for investors |
 | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) | Partner types and value proposition (anonymised): the "cost centre to profit centre" offer; automotive OEMs, Tier-1/2/3 and vendors; tractor, construction and heavy-machinery makers, heavy fabrication suppliers and vendors; pharma companies, API, packaging, CDMO, labs and vendors; what each supplies, gets and why it partners; benefits menu with evidence, founding-partner terms, illustrative value and partner protections ([Word](docs/Partner_Profiles.docx)) |
 | [docs/growth_model.py](docs/growth_model.py) | 5-year, 3-scenario growth model with lab and copilot revenue, total vs recurring (edit assumptions and re-run) |
-
-## Demo
-
-| Item | Purpose |
-|---|---|
-| [twin/](twin/README.md) | 3D twin of two simulated plants (fasteners and injection moulding) with quality views, a camera feed and a scored AI-investigation replay. Next.js and React Three Fiber front end; Python simulator with FastAPI and OpenCV. All data is simulated |
 
 ## Programme map
 
@@ -198,7 +227,7 @@ Full detail and sources: [research/cross-cutting.md](research/cross-cutting.md).
 ```
 docs/                  Automotive scope document (current)
 research/              Standards and record-type research per group
-twin/                  Virtual plant twin: web app (twin/web) and simulator (twin/sim)
+twin/                  Virtual plant twin: web app (twin/web), simulator (twin/sim), overview video (twin/video)
 manufacturing/
   automotive/          to move docs/ here
   fasteners/

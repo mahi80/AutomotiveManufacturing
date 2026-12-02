@@ -341,6 +341,7 @@ function Rig() {
   const mode = useTwin((s) => s.mode);
   const moment = useTwin((s) => s.moment);
   const agentStep = useTwin((s) => s.agentStep);
+  const drift = useTwin((s) => s.drift);
   const tall = size.width / Math.max(1, size.height) < 1.05;
   const wide = size.width >= 1000;
 
@@ -381,6 +382,8 @@ function Rig() {
     cc.setFocalOffset(-(panel / 2) * 2 * view.dist * tanV * aspect, lift * 2 * view.dist * tanV, 0, animate);
     cc.setLookAt(...view.v, animate);
   }, [plant, selected, mode, moment, agentStep, tall, wide, size.width, size.height]);
+
+  useFrame((_, dt) => { if (drift) ref.current?.rotate(dt * 0.028, 0, true); });
 
   return <CameraControls ref={ref} makeDefault minDistance={7} maxDistance={95} maxPolarAngle={1.45} smoothTime={0.55} />;
 }

@@ -1,0 +1,86 @@
+# The plant's rules, as shapes.
+# None of these shapes holds a number. Limits, expected answers, tool lives, calibration dates
+# and waiting times are data in the graph, written once in the plant's operations definition.
+# Each shape reads them from there and reports every record that breaks them.
+
+@prefix shape: <https://assay.example/shapes#> .
+@prefix plant: <https://assay.example/plant#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+shape:rules a owl:Ontology ;
+    rdfs:label "Plant rules read from the specifications in the graph" ;
+    sh:declare [ sh:prefix "plant" ; sh:namespace "https://assay.example/plant#"^^xsd:anyURI ] .
+
+shape:WithinLimits a sh:NodeShape ; sh:targetClass plant:ParameterSpecification ;
+    rdfs:label "A recorded number is inside its parameter's limits" ;
+    sh:sparql [
+        sh:message "Recorded outside the parameter's limits." ;
+        sh:prefixes shape:rules ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:ofParameter $this ; plant:value ?number .
+                OPTIONAL { $this plant:lowerLimit ?low }
+                OPTIONAL { $this plant:upperLimit ?high }
+                FILTER((BOUND(?low) && ?number < ?low) || (BOUND(?high) && ?number > ?high))
+            }""" ] .
+
+shape:ExpectedAnswer a sh:NodeShape ; sh:targetClass plant:ParameterSpecification ;
+    rdfs:label "A check recorded in words has the answer the plant requires" ;
+    sh:sparql [
+        sh:message "The check does not have the required answer." ;
+        sh:prefixes shape:rules ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:expectedText ?required .
+                ?value plant:ofParameter $this ; plant:text ?recorded .
+                FILTER(?recorded != ?required)
+            }""" ] .
+
+shape:ToolLife a sh:NodeShape ; sh:targetClass plant:Tool ;
+    rdfs:label "A tool is changed or serviced before its usage limit" ;
+    sh:sparql [
+        sh:message "The tool had passed its usage limit when this was logged." ;
+        sh:prefixes shape:rules ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:usageLimit ?limit .
+                ?value plant:ofAsset $this ; plant:usageAtEvent ?used .
+                FILTER(?used > ?limit)
+            }""" ] .
+
+shape:CalibrationInDate a sh:NodeShape ; sh:targetClass plant:Instrument ;
+    rdfs:label "An instrument is inside its calibration date" ;
+    sh:sparql [
+        sh:message "The instrument's calibration had run out when the extract was taken." ;
+        sh:prefixes shape:rules ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:calibrationDue ?value .
+                ?extract plant:asOf ?taken .
+                FILTER(?value < ?taken)
+            }""" ] .
+
+shape:FoundInTolerance a sh:NodeShape ; sh:targetClass plant:Instrument ;
+    rdfs:label "An instrument was within tolerance when last calibrated" ;
+    sh:property [ sh:path plant:asFound ; sh:pattern "^Within tolerance" ; sh:severity sh:Warning ;      # a warning: it casts doubt, it does not itself break a rule
+                  sh:message "The last calibration found the instrument out of tolerance. Everything measured with it since the calibration before is in doubt." ] .
+
+shape:WaitBetweenSteps a sh:NodeShape ; sh:targetClass plant:TimingRule ;
+    rdfs:label "One step starts within the allowed time of another ending" ;
+    sh:sparql [
+        sh:message "The step started later than the timing rule allows." ;
+        sh:prefixes shape:rules ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:fromSegment ?first ; plant:toSegment ?second ; plant:maxWait ?allowed .
+                ?done plant:ofSegment ?first ; plant:forLot ?lot ; plant:at ?ended .
+                ?value plant:ofSegment ?second ; plant:forLot ?lot ; plant:startedAt ?started .
+                FILTER(?started > ?ended + ?allowed)
+            }""" ] .
+
+shape:ChangeApproved a sh:NodeShape ; sh:targetClass plant:Event ;
+    rdfs:label "A change is approved before it is made" ;
+    sh:property [ sh:path plant:approved ; sh:in ( true ) ; sh:message "The change was made without approval." ] .

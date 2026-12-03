@@ -1,0 +1,7 @@
+# Assay plant graph. Python 3.12 or newer: it reads the simulators in twin/sim and the agent environment, which need 3.12.
+# Tested with rdflib 7.6.0 and pySHACL 0.40.2.
+rdflib>=7.3
+pyshacl>=0.40
+
+# to run the tests
+pytest>=8

@@ -1,0 +1,24 @@
+# What happened to this lot at each step, and was each value inside its limits?
+# Give: ?lotId, the lot's number.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?sequence ?step ?at ?equipment ?parameter ?value ?unit ?text ?low ?high ?outside WHERE {
+    ?lot a plant:MaterialLot ; dcterms:identifier ?lotId .
+    ?response plant:forLot ?lot ; plant:ofSegment ?segment ; plant:at ?at ; plant:onEquipment ?machine .
+    ?segment plant:sequence ?sequence ; rdfs:label ?step .
+    ?machine rdfs:label ?equipment .
+    OPTIONAL {
+        ?observation plant:about ?response ; plant:ofParameter ?spec .
+        ?spec rdfs:label ?parameter .
+        OPTIONAL { ?observation plant:value ?value ; plant:valueUnit ?unit }
+        OPTIONAL { ?observation plant:text ?text }
+        OPTIONAL { ?spec plant:lowerLimit ?low }
+        OPTIONAL { ?spec plant:upperLimit ?high }
+        OPTIONAL { ?spec plant:expectedText ?required }
+        BIND((BOUND(?value) && ((BOUND(?low) && ?value < ?low) || (BOUND(?high) && ?value > ?high)))
+             || (BOUND(?text) && BOUND(?required) && ?text != ?required) AS ?outside)
+    }
+}
+ORDER BY ?sequence ?parameter

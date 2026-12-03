@@ -1,0 +1,13 @@
+# What went into this lot, all the way back to what was bought in?
+# Give: ?lotId, the lot's number.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?input ?material ?supplier ?received WHERE {
+    ?lot a plant:MaterialLot ; dcterms:identifier ?lotId ; plant:derivedFrom+ ?source .
+    ?source dcterms:identifier ?input ; plant:ofMaterial/rdfs:label ?material .
+    OPTIONAL { ?source plant:suppliedBy/rdfs:label ?supplier }
+    OPTIONAL { ?source plant:receivedAt ?received }
+}
+ORDER BY ?material ?input

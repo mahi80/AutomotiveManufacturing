@@ -1,0 +1,815 @@
+@prefix d: <https://assay.example/id/tablets-0008/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix plant: <https://assay.example/plant#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+d:event_001 a plant:Event ;
+    rdfs:label "Tool change: Punch set PS-09 returned to the tool store before batch B-0311" ;
+    dcterms:identifier "001" ;
+    plant:affects d:equipment_TP-2 ;
+    plant:at "2026-01-08T22:30:00"^^xsd:dateTime ;
+    plant:description "Punch set PS-09 returned to the tool store before batch B-0311" ;
+    plant:eventKind "Tool change" ;
+    plant:finding "Within limits" ;
+    plant:ofAsset d:asset_PS-09 ;
+    plant:usageAtEvent 13.4 .
+
+d:event_002 a plant:Event ;
+    rdfs:label "Planned work: Spray guns cleaned and checked" ;
+    dcterms:identifier "002" ;
+    plant:affects d:equipment_AC-1 ;
+    plant:at "2026-01-09T10:20:00"^^xsd:dateTime ;
+    plant:description "Spray guns cleaned and checked" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-09T10:00:00"^^xsd:dateTime .
+
+d:event_003 a plant:Event ;
+    rdfs:label "Planned work: Sealing roller cleaned" ;
+    dcterms:identifier "003" ;
+    plant:affects d:equipment_BP-1 ;
+    plant:at "2026-01-15T22:00:00"^^xsd:dateTime ;
+    plant:description "Sealing roller cleaned" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-15T21:15:00"^^xsd:dateTime .
+
+d:event_004 a plant:Event ;
+    rdfs:label "Planned work: Filter bags changed" ;
+    dcterms:identifier "004" ;
+    plant:affects d:equipment_FBD-1 ;
+    plant:at "2026-01-16T18:45:00"^^xsd:dateTime ;
+    plant:description "Filter bags changed" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-16T18:30:00"^^xsd:dateTime .
+
+d:event_005 a plant:Event ;
+    rdfs:label "Tool change: Punch set PS-10 returned to the tool store before batch B-0338" ;
+    dcterms:identifier "005" ;
+    plant:affects d:equipment_TP-2 ;
+    plant:at "2026-01-17T22:30:00"^^xsd:dateTime ;
+    plant:description "Punch set PS-10 returned to the tool store before batch B-0338" ;
+    plant:eventKind "Tool change" ;
+    plant:finding "Within limits" ;
+    plant:ofAsset d:asset_PS-10 ;
+    plant:usageAtEvent 13.5 .
+
+d:event_006 a plant:Event ;
+    rdfs:label "Planned work: Timer checked and adjusted" ;
+    dcterms:identifier "006" ;
+    plant:affects d:equipment_BL-1 ;
+    plant:at "2026-01-20T22:50:00"^^xsd:dateTime ;
+    plant:description "Timer checked and adjusted" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-20T22:20:00"^^xsd:dateTime .
+
+d:event_007 a plant:Event ;
+    rdfs:label "Planned work: Turret lubricated" ;
+    dcterms:identifier "007" ;
+    plant:affects d:equipment_TP-2 ;
+    plant:at "2026-01-25T23:30:00"^^xsd:dateTime ;
+    plant:description "Turret lubricated" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-25T23:00:00"^^xsd:dateTime .
+
+d:event_008 a plant:Event ;
+    rdfs:label "Breakdown: Timer card fault. Kneading was timed by hand until the card was replaced" ;
+    dcterms:identifier "008" ;
+    plant:affects d:equipment_RMG-1 ;
+    plant:at "2026-01-26T01:40:00"^^xsd:dateTime ;
+    plant:description "Timer card fault. Kneading was timed by hand until the card was replaced" ;
+    plant:eventKind "Breakdown" ;
+    plant:startedAt "2026-01-22T14:00:00"^^xsd:dateTime .
+
+d:event_009 a plant:Event ;
+    rdfs:label "Tool change: Punch set PS-11 returned to the tool store before batch B-0366" ;
+    dcterms:identifier "009" ;
+    plant:affects d:equipment_TP-2 ;
+    plant:at "2026-01-27T06:30:00"^^xsd:dateTime ;
+    plant:description "Punch set PS-11 returned to the tool store before batch B-0366" ;
+    plant:eventKind "Tool change" ;
+    plant:finding "Within limits" ;
+    plant:ofAsset d:asset_PS-11 ;
+    plant:usageAtEvent 14.0 .
+
+d:event_010 a plant:Event ;
+    rdfs:label "Planned work: Lamp hours checked" ;
+    dcterms:identifier "010" ;
+    plant:affects d:equipment_HPLC-03 ;
+    plant:at "2026-01-27T23:40:00"^^xsd:dateTime ;
+    plant:description "Lamp hours checked" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-27T23:20:00"^^xsd:dateTime .
+
+d:extract_tablets-0008 a plant:Extract ;
+    rdfs:label "Virtual tablet plant, records as of 2026-01-28 00:45" ;
+    dcterms:identifier "tablets-0008" ;
+    plant:asOf "2026-01-28T00:45:00"^^xsd:dateTime ;
+    plant:ofSite d:equipment_site ;
+    plant:simulated true .
+
+d:notification_1 a plant:Notification ;
+    rdfs:label "Out-of-specification result, B-0360" ;
+    dcterms:identifier "1" ;
+    plant:aboutLot d:lot_B-0360 ;
+    plant:at "2026-01-28T00:45:00"^^xsd:dateTime ;
+    plant:issue "Dissolution 74% at 30 minutes at release testing (limit: not less than 80%)" ;
+    plant:notificationKind "Out-of-specification result" ;
+    plant:raisedBy d:party_Quality-control-laboratory .
+
+d:observation_B-0360.blending.blend_min a plant:Observation ;
+    dcterms:identifier "B-0360.blending.blend_min" ;
+    plant:about d:response_B-0360.blending ;
+    plant:ofParameter d:parameter_blending.blend_min ;
+    plant:value 19.0 ;
+    plant:valueUnit "min" .
+
+d:observation_B-0360.blending.blend_yield_pct a plant:Observation ;
+    dcterms:identifier "B-0360.blending.blend_yield_pct" ;
+    plant:about d:response_B-0360.blending ;
+    plant:ofParameter d:parameter_blending.blend_yield_pct ;
+    plant:value 99.0 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.blending.lubrication_min a plant:Observation ;
+    dcterms:identifier "B-0360.blending.lubrication_min" ;
+    plant:about d:response_B-0360.blending ;
+    plant:ofParameter d:parameter_blending.lubrication_min ;
+    plant:value 4.0 ;
+    plant:valueUnit "min" .
+
+d:observation_B-0360.coating.weight_gain_pct a plant:Observation ;
+    dcterms:identifier "B-0360.coating.weight_gain_pct" ;
+    plant:about d:response_B-0360.coating ;
+    plant:ofParameter d:parameter_coating.weight_gain_pct ;
+    plant:value 2.45 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.compression.avg_weight_mg a plant:Observation ;
+    dcterms:identifier "B-0360.compression.avg_weight_mg" ;
+    plant:about d:response_B-0360.compression ;
+    plant:ofParameter d:parameter_compression.avg_weight_mg ;
+    plant:value 609.3 ;
+    plant:valueUnit "mg" .
+
+d:observation_B-0360.compression.friability_pct a plant:Observation ;
+    dcterms:identifier "B-0360.compression.friability_pct" ;
+    plant:about d:response_B-0360.compression ;
+    plant:ofParameter d:parameter_compression.friability_pct ;
+    plant:value 0.16 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.compression.hardness_n a plant:Observation ;
+    dcterms:identifier "B-0360.compression.hardness_n" ;
+    plant:about d:response_B-0360.compression ;
+    plant:ofParameter d:parameter_compression.hardness_n ;
+    plant:value 112.0 ;
+    plant:valueUnit "N" .
+
+d:observation_B-0360.compression.main_force_kn a plant:Observation ;
+    dcterms:identifier "B-0360.compression.main_force_kn" ;
+    plant:about d:response_B-0360.compression ;
+    plant:ofParameter d:parameter_compression.main_force_kn ;
+    plant:value 21.8 ;
+    plant:valueUnit "kN" .
+
+d:observation_B-0360.compression.punch_set_tablets_m a plant:Observation ;
+    dcterms:identifier "B-0360.compression.punch_set_tablets_m" ;
+    plant:about d:response_B-0360.compression ;
+    plant:ofParameter d:parameter_compression.punch_set_tablets_m ;
+    plant:value 11.5 ;
+    plant:valueUnit "10*6{tablets}" .
+
+d:observation_B-0360.dispensing.api_kg a plant:Observation ;
+    dcterms:identifier "B-0360.dispensing.api_kg" ;
+    plant:about d:response_B-0360.dispensing ;
+    plant:ofParameter d:parameter_dispensing.api_kg ;
+    plant:value 249.82 ;
+    plant:valueUnit "kg" .
+
+d:observation_B-0360.dispensing.balance_check a plant:Observation ;
+    dcterms:identifier "B-0360.dispensing.balance_check" ;
+    plant:about d:response_B-0360.dispensing ;
+    plant:ofParameter d:parameter_dispensing.balance_check ;
+    plant:text "Done" .
+
+d:observation_B-0360.drying.drying_min a plant:Observation ;
+    dcterms:identifier "B-0360.drying.drying_min" ;
+    plant:about d:response_B-0360.drying ;
+    plant:ofParameter d:parameter_drying.drying_min ;
+    plant:value 43.0 ;
+    plant:valueUnit "min" .
+
+d:observation_B-0360.drying.inlet_c a plant:Observation ;
+    dcterms:identifier "B-0360.drying.inlet_c" ;
+    plant:about d:response_B-0360.drying ;
+    plant:ofParameter d:parameter_drying.inlet_c ;
+    plant:value 62.0 ;
+    plant:valueUnit "Cel" .
+
+d:observation_B-0360.drying.lod_pct a plant:Observation ;
+    dcterms:identifier "B-0360.drying.lod_pct" ;
+    plant:about d:response_B-0360.drying ;
+    plant:ofParameter d:parameter_drying.lod_pct ;
+    plant:value 2.15 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.granulation.binder_kg a plant:Observation ;
+    dcterms:identifier "B-0360.granulation.binder_kg" ;
+    plant:about d:response_B-0360.granulation ;
+    plant:ofParameter d:parameter_granulation.binder_kg ;
+    plant:value 21.95 ;
+    plant:valueUnit "kg" .
+
+d:observation_B-0360.granulation.kneading_s a plant:Observation ;
+    dcterms:identifier "B-0360.granulation.kneading_s" ;
+    plant:about d:response_B-0360.granulation ;
+    plant:ofParameter d:parameter_granulation.kneading_s ;
+    plant:value 343.0 ;
+    plant:valueUnit "s" .
+
+d:observation_B-0360.qc.assay_pct a plant:Observation ;
+    dcterms:identifier "B-0360.qc.assay_pct" ;
+    plant:about d:response_B-0360.qc ;
+    plant:ofParameter d:parameter_qc.assay_pct ;
+    plant:value 100.9 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.qc.cu_av a plant:Observation ;
+    dcterms:identifier "B-0360.qc.cu_av" ;
+    plant:about d:response_B-0360.qc ;
+    plant:ofParameter d:parameter_qc.cu_av ;
+    plant:value 3.7 ;
+    plant:valueUnit "1" .
+
+d:observation_B-0360.qc.dissolution_pct a plant:Observation ;
+    dcterms:identifier "B-0360.qc.dissolution_pct" ;
+    plant:about d:response_B-0360.qc ;
+    plant:ofParameter d:parameter_qc.dissolution_pct ;
+    plant:value 74.0 ;
+    plant:valueUnit "%" .
+
+d:observation_B-0360.qc.result a plant:Observation ;
+    dcterms:identifier "B-0360.qc.result" ;
+    plant:about d:response_B-0360.qc ;
+    plant:ofParameter d:parameter_qc.result ;
+    plant:text "Out of specification" .
+
+d:observation_B-0360.qc.sst_rsd_pct a plant:Observation ;
+    dcterms:identifier "B-0360.qc.sst_rsd_pct" ;
+    plant:about d:response_B-0360.qc ;
+    plant:ofParameter d:parameter_qc.sst_rsd_pct ;
+    plant:value 0.36 ;
+    plant:valueUnit "%" .
+
+d:parameter_drug-substance.assay_pct a plant:ParameterSpecification ;
+    rdfs:label "Assay on the supplier's certificate" ;
+    dcterms:identifier "drug-substance.assay_pct" ;
+    plant:forMaterial d:material_drug-substance ;
+    plant:parameterKind "test" ;
+    plant:unit "%" .
+
+d:parameter_drug-substance.loss_on_drying_pct a plant:ParameterSpecification ;
+    rdfs:label "Loss on drying on the supplier's certificate" ;
+    dcterms:identifier "drug-substance.loss_on_drying_pct" ;
+    plant:forMaterial d:material_drug-substance ;
+    plant:parameterKind "test" ;
+    plant:unit "%" .
+
+d:parameter_drug-substance.result a plant:ParameterSpecification ;
+    rdfs:label "Incoming result" ;
+    dcterms:identifier "drug-substance.result" ;
+    plant:expectedText "Released" ;
+    plant:forMaterial d:material_drug-substance ;
+    plant:parameterKind "check" .
+
+d:reject_B-0360.coating.Broken a plant:RejectCount ;
+    dcterms:identifier "B-0360.coating.Broken" ;
+    plant:count 43 ;
+    plant:reason "Broken" ;
+    plant:rejectedAt d:segment_coating ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.coating.Coating-defect a plant:RejectCount ;
+    dcterms:identifier "B-0360.coating.Coating defect" ;
+    plant:count 428 ;
+    plant:reason "Coating defect" ;
+    plant:rejectedAt d:segment_coating ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.compression.Black-spot a plant:RejectCount ;
+    dcterms:identifier "B-0360.compression.Black spot" ;
+    plant:count 47 ;
+    plant:reason "Black spot" ;
+    plant:rejectedAt d:segment_compression ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.compression.Capping a plant:RejectCount ;
+    dcterms:identifier "B-0360.compression.Capping" ;
+    plant:count 109 ;
+    plant:reason "Capping" ;
+    plant:rejectedAt d:segment_compression ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.compression.Sticking-or-picking a plant:RejectCount ;
+    dcterms:identifier "B-0360.compression.Sticking or picking" ;
+    plant:count 105 ;
+    plant:reason "Sticking or picking" ;
+    plant:rejectedAt d:segment_compression ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.compression.Weight-out-of-limit a plant:RejectCount ;
+    dcterms:identifier "B-0360.compression.Weight out of limit" ;
+    plant:count 302 ;
+    plant:reason "Weight out of limit" ;
+    plant:rejectedAt d:segment_compression ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.packing.Broken-tablet a plant:RejectCount ;
+    dcterms:identifier "B-0360.packing.Broken tablet" ;
+    plant:count 94 ;
+    plant:reason "Broken tablet" ;
+    plant:rejectedAt d:segment_packing ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.packing.Empty-pocket a plant:RejectCount ;
+    dcterms:identifier "B-0360.packing.Empty pocket" ;
+    plant:count 159 ;
+    plant:reason "Empty pocket" ;
+    plant:rejectedAt d:segment_packing ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:reject_B-0360.packing.Seal-defect a plant:RejectCount ;
+    dcterms:identifier "B-0360.packing.Seal defect" ;
+    plant:count 123 ;
+    plant:reason "Seal defect" ;
+    plant:rejectedAt d:segment_packing ;
+    plant:rejectedFrom d:lot_B-0360 .
+
+d:segment_release a plant:OperationsSegment ;
+    rdfs:label "Release and distribution" ;
+    dcterms:identifier "release" ;
+    plant:doneOn d:equipment_warehouse ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Quality assurance releases a batch only when every result is within specification. Depots are supplied on Monday, Wednesday and Friday" ;
+    plant:sequence 9 .
+
+d:asset_BAL-02 a plant:Instrument ;
+    rdfs:label "Platform balance, 600 kg" ;
+    dcterms:identifier "BAL-02" ;
+    plant:asFound "Within tolerance" ;
+    plant:calibrationDue "2026-04-22T00:45:00"^^xsd:dateTime ;
+    plant:calibrationIntervalDays 180 ;
+    plant:installedOn d:equipment_BOOTH-1 ;
+    plant:lastCalibrated "2025-10-24T00:45:00"^^xsd:dateTime ;
+    plant:usedIn d:segment_dispensing .
+
+d:asset_HPLC-03 a plant:Instrument ;
+    rdfs:label "Chromatograph" ;
+    dcterms:identifier "HPLC-03" ;
+    plant:asFound "Within tolerance" ;
+    plant:calibrationDue "2026-02-08T00:45:00"^^xsd:dateTime ;
+    plant:calibrationIntervalDays 180 ;
+    plant:installedOn d:equipment_HPLC-03 ;
+    plant:lastCalibrated "2025-08-12T00:45:00"^^xsd:dateTime ;
+    plant:usedIn d:segment_qc .
+
+d:asset_PS-09 a plant:Tool ;
+    rdfs:label "Punch set PS-09" ;
+    dcterms:identifier "PS-09" ;
+    plant:installedOn d:equipment_TP-2 ;
+    plant:usageLimit 15.0 ;
+    plant:usageUnit "10*6{tablets}" .
+
+d:asset_PS-10 a plant:Tool ;
+    rdfs:label "Punch set PS-10" ;
+    dcterms:identifier "PS-10" ;
+    plant:installedOn d:equipment_TP-2 ;
+    plant:usageLimit 15.0 ;
+    plant:usageUnit "10*6{tablets}" .
+
+d:equipment_enterprise a plant:Enterprise ;
+    rdfs:label "Simulated enterprise" ;
+    dcterms:identifier "enterprise" .
+
+d:equipment_laboratory a plant:WorkCenter ;
+    rdfs:label "Quality control laboratory" ;
+    dcterms:identifier "laboratory" ;
+    plant:partOf d:equipment_quality .
+
+d:equipment_packing a plant:ProductionLine ;
+    rdfs:label "Packing" ;
+    dcterms:identifier "packing" ;
+    plant:partOf d:equipment_production .
+
+d:equipment_quality a plant:Area ;
+    rdfs:label "Quality control" ;
+    dcterms:identifier "quality" ;
+    plant:partOf d:equipment_site .
+
+d:equipment_stores a plant:Area ;
+    rdfs:label "Stores" ;
+    dcterms:identifier "stores" ;
+    plant:partOf d:equipment_site .
+
+d:equipment_warehouse a plant:StorageZone ;
+    rdfs:label "Finished goods warehouse" ;
+    dcterms:identifier "warehouse" ;
+    plant:partOf d:equipment_stores .
+
+d:parameter_blending.blend_min a plant:ParameterSpecification ;
+    rdfs:label "Blending time" ;
+    dcterms:identifier "blending.blend_min" ;
+    plant:forSegment d:segment_blending ;
+    plant:lowerLimit 15.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "min" ;
+    plant:upperLimit 20.0 .
+
+d:parameter_blending.blend_yield_pct a plant:ParameterSpecification ;
+    rdfs:label "Blend yield" ;
+    dcterms:identifier "blending.blend_yield_pct" ;
+    plant:forSegment d:segment_blending ;
+    plant:lowerLimit 98.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "%" ;
+    plant:upperLimit 101.0 .
+
+d:parameter_blending.lubrication_min a plant:ParameterSpecification ;
+    rdfs:label "Lubrication time" ;
+    dcterms:identifier "blending.lubrication_min" ;
+    plant:forSegment d:segment_blending ;
+    plant:lowerLimit 3.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "min" ;
+    plant:upperLimit 5.0 .
+
+d:parameter_coating.weight_gain_pct a plant:ParameterSpecification ;
+    rdfs:label "Coating weight gain" ;
+    dcterms:identifier "coating.weight_gain_pct" ;
+    plant:forSegment d:segment_coating ;
+    plant:lowerLimit 2.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "%" ;
+    plant:upperLimit 3.0 .
+
+d:parameter_compression.avg_weight_mg a plant:ParameterSpecification ;
+    rdfs:label "Average tablet weight" ;
+    dcterms:identifier "compression.avg_weight_mg" ;
+    plant:forSegment d:segment_compression ;
+    plant:lowerLimit 592.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "mg" ;
+    plant:upperLimit 628.0 .
+
+d:parameter_compression.friability_pct a plant:ParameterSpecification ;
+    rdfs:label "Friability" ;
+    dcterms:identifier "compression.friability_pct" ;
+    plant:forSegment d:segment_compression ;
+    plant:parameterKind "measurement" ;
+    plant:unit "%" ;
+    plant:upperLimit 1.0 .
+
+d:parameter_compression.hardness_n a plant:ParameterSpecification ;
+    rdfs:label "Tablet hardness" ;
+    dcterms:identifier "compression.hardness_n" ;
+    plant:forSegment d:segment_compression ;
+    plant:lowerLimit 80.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "N" ;
+    plant:upperLimit 140.0 .
+
+d:parameter_compression.main_force_kn a plant:ParameterSpecification ;
+    rdfs:label "Main compression force" ;
+    dcterms:identifier "compression.main_force_kn" ;
+    plant:forSegment d:segment_compression ;
+    plant:lowerLimit 18.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "kN" ;
+    plant:upperLimit 26.0 .
+
+d:parameter_compression.punch_set_tablets_m a plant:ParameterSpecification ;
+    rdfs:label "Tablets made on the punch set" ;
+    dcterms:identifier "compression.punch_set_tablets_m" ;
+    plant:forSegment d:segment_compression ;
+    plant:parameterKind "measurement" ;
+    plant:unit "10*6{tablets}" ;
+    plant:upperLimit 15.0 .
+
+d:parameter_dispensing.api_kg a plant:ParameterSpecification ;
+    rdfs:label "Drug substance weighed" ;
+    dcterms:identifier "dispensing.api_kg" ;
+    plant:forSegment d:segment_dispensing ;
+    plant:lowerLimit 248.75 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "kg" ;
+    plant:upperLimit 251.25 .
+
+d:parameter_dispensing.balance_check a plant:ParameterSpecification ;
+    rdfs:label "Balance checked with weights before use" ;
+    dcterms:identifier "dispensing.balance_check" ;
+    plant:expectedText "Done" ;
+    plant:forSegment d:segment_dispensing ;
+    plant:parameterKind "check" .
+
+d:parameter_drying.drying_min a plant:ParameterSpecification ;
+    rdfs:label "Drying time" ;
+    dcterms:identifier "drying.drying_min" ;
+    plant:forSegment d:segment_drying ;
+    plant:parameterKind "measurement" ;
+    plant:unit "min" .
+
+d:parameter_drying.inlet_c a plant:ParameterSpecification ;
+    rdfs:label "Inlet air temperature" ;
+    dcterms:identifier "drying.inlet_c" ;
+    plant:forSegment d:segment_drying ;
+    plant:lowerLimit 55.0 ;
+    plant:parameterKind "setting" ;
+    plant:unit "Cel" ;
+    plant:upperLimit 65.0 .
+
+d:parameter_drying.lod_pct a plant:ParameterSpecification ;
+    rdfs:label "Loss on drying" ;
+    dcterms:identifier "drying.lod_pct" ;
+    plant:forSegment d:segment_drying ;
+    plant:lowerLimit 1.5 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "%" ;
+    plant:upperLimit 2.5 .
+
+d:parameter_granulation.binder_kg a plant:ParameterSpecification ;
+    rdfs:label "Binder solution added" ;
+    dcterms:identifier "granulation.binder_kg" ;
+    plant:forSegment d:segment_granulation ;
+    plant:parameterKind "measurement" ;
+    plant:unit "kg" .
+
+d:parameter_granulation.kneading_s a plant:ParameterSpecification ;
+    rdfs:label "Kneading time" ;
+    dcterms:identifier "granulation.kneading_s" ;
+    plant:forSegment d:segment_granulation ;
+    plant:lowerLimit 180.0 ;
+    plant:parameterKind "measurement" ;
+    plant:unit "s" ;
+    plant:upperLimit 240.0 .
+
+d:parameter_qc.assay_pct a plant:ParameterSpecification ;
+    rdfs:label "Assay, of label claim" ;
+    dcterms:identifier "qc.assay_pct" ;
+    plant:forSegment d:segment_qc ;
+    plant:lowerLimit 95.0 ;
+    plant:parameterKind "test" ;
+    plant:unit "%" ;
+    plant:upperLimit 105.0 .
+
+d:parameter_qc.cu_av a plant:ParameterSpecification ;
+    rdfs:label "Content uniformity, acceptance value" ;
+    dcterms:identifier "qc.cu_av" ;
+    plant:forSegment d:segment_qc ;
+    plant:parameterKind "test" ;
+    plant:unit "1" ;
+    plant:upperLimit 15.0 .
+
+d:parameter_qc.dissolution_pct a plant:ParameterSpecification ;
+    rdfs:label "Dissolved at 30 minutes" ;
+    dcterms:identifier "qc.dissolution_pct" ;
+    plant:forSegment d:segment_qc ;
+    plant:lowerLimit 80.0 ;
+    plant:parameterKind "test" ;
+    plant:unit "%" .
+
+d:parameter_qc.result a plant:ParameterSpecification ;
+    rdfs:label "Result" ;
+    dcterms:identifier "qc.result" ;
+    plant:expectedText "Pass" ;
+    plant:forSegment d:segment_qc ;
+    plant:parameterKind "test" .
+
+d:parameter_qc.sst_rsd_pct a plant:ParameterSpecification ;
+    rdfs:label "System suitability, relative standard deviation" ;
+    dcterms:identifier "qc.sst_rsd_pct" ;
+    plant:forSegment d:segment_qc ;
+    plant:parameterKind "check" ;
+    plant:unit "%" ;
+    plant:upperLimit 2.0 .
+
+d:party_Drug-substance-supplier-S-11 a plant:Party ;
+    rdfs:label "Drug substance supplier S-11" ;
+    dcterms:identifier "Drug substance supplier S-11" ;
+    plant:partyKind "Supplier" .
+
+d:party_Quality-control-laboratory a plant:Party ;
+    rdfs:label "Quality control laboratory" ;
+    dcterms:identifier "Quality control laboratory" ;
+    plant:partyKind "Laboratory" .
+
+d:response_B-0360.coating a plant:SegmentResponse ;
+    rdfs:label "Film coating, B-0360" ;
+    dcterms:identifier "B-0360.coating" ;
+    plant:at "2026-01-25T20:00:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_coating ;
+    plant:onEquipment d:equipment_AC-1 .
+
+d:asset_PS-11 a plant:Tool ;
+    rdfs:label "Punch set PS-11" ;
+    dcterms:identifier "PS-11" ;
+    plant:installedOn d:equipment_TP-2 ;
+    plant:usageLimit 15.0 ;
+    plant:usageUnit "10*6{tablets}" .
+
+d:equipment_BP-1 a plant:WorkCell ;
+    rdfs:label "Blister line BP-1" ;
+    dcterms:identifier "BP-1" ;
+    plant:partOf d:equipment_packing .
+
+d:equipment_production a plant:Area ;
+    rdfs:label "Solid dose production" ;
+    dcterms:identifier "production" ;
+    plant:partOf d:equipment_site .
+
+d:lot_API-0468 a plant:MaterialLot ;
+    rdfs:label "API-0468" ;
+    dcterms:identifier "API-0468" ;
+    plant:ofMaterial d:material_drug-substance ;
+    plant:suppliedBy d:party_Drug-substance-supplier-S-11 .
+
+d:material_tablets a plant:MaterialDefinition ;
+    rdfs:label "Metformin 500 mg film-coated tablets" ;
+    dcterms:identifier "tablets" .
+
+d:response_B-0360.dispensing a plant:SegmentResponse ;
+    rdfs:label "Dispensing, B-0360" ;
+    dcterms:identifier "B-0360.dispensing" ;
+    plant:at "2026-01-24T23:30:00"^^xsd:dateTime ;
+    plant:consumed d:lot_API-0468 ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_dispensing ;
+    plant:onEquipment d:equipment_BOOTH-1 ;
+    plant:usedAsset d:asset_BAL-02 .
+
+d:response_B-0360.granulation a plant:SegmentResponse ;
+    rdfs:label "Wet granulation, B-0360" ;
+    dcterms:identifier "B-0360.granulation" ;
+    plant:at "2026-01-25T01:00:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_granulation ;
+    plant:onEquipment d:equipment_RMG-1 .
+
+d:equipment_AC-1 a plant:Unit ;
+    rdfs:label "Coater AC-1" ;
+    dcterms:identifier "AC-1" ;
+    plant:partOf d:equipment_line-1 .
+
+d:equipment_BL-1 a plant:Unit ;
+    rdfs:label "Blender BL-1" ;
+    dcterms:identifier "BL-1" ;
+    plant:partOf d:equipment_line-1 .
+
+d:equipment_BOOTH-1 a plant:Unit ;
+    rdfs:label "Dispensing booth" ;
+    dcterms:identifier "BOOTH-1" ;
+    plant:partOf d:equipment_line-1 .
+
+d:equipment_FBD-1 a plant:Unit ;
+    rdfs:label "Dryer FBD-1" ;
+    dcterms:identifier "FBD-1" ;
+    plant:partOf d:equipment_line-1 .
+
+d:equipment_RMG-1 a plant:Unit ;
+    rdfs:label "Granulator RMG-1" ;
+    dcterms:identifier "RMG-1" ;
+    plant:partOf d:equipment_line-1 .
+
+d:response_B-0360.blending a plant:SegmentResponse ;
+    rdfs:label "Blending and lubrication, B-0360" ;
+    dcterms:identifier "B-0360.blending" ;
+    plant:at "2026-01-25T06:00:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_blending ;
+    plant:onEquipment d:equipment_BL-1 .
+
+d:response_B-0360.drying a plant:SegmentResponse ;
+    rdfs:label "Fluid bed drying, B-0360" ;
+    dcterms:identifier "B-0360.drying" ;
+    plant:at "2026-01-25T03:30:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_drying ;
+    plant:onEquipment d:equipment_FBD-1 .
+
+d:segment_granulation a plant:OperationsSegment ;
+    rdfs:label "Wet granulation" ;
+    dcterms:identifier "granulation" ;
+    plant:doneOn d:equipment_RMG-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Knead for the validated time" ;
+    plant:sequence 2 .
+
+d:segment_packing a plant:OperationsSegment ;
+    rdfs:label "Blister packing" ;
+    dcterms:identifier "packing" ;
+    plant:doneOn d:equipment_BP-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:sequence 7 .
+
+d:equipment_HPLC-03 a plant:WorkUnit ;
+    rdfs:label "Chromatograph HPLC-03" ;
+    dcterms:identifier "HPLC-03" ;
+    plant:partOf d:equipment_laboratory .
+
+d:equipment_site a plant:Site ;
+    rdfs:label "Virtual tablet plant" ;
+    dcterms:identifier "site" ;
+    plant:partOf d:equipment_enterprise .
+
+d:material_drug-substance a plant:MaterialDefinition ;
+    rdfs:label "Metformin hydrochloride" ;
+    dcterms:identifier "drug-substance" .
+
+d:segment_blending a plant:OperationsSegment ;
+    rdfs:label "Blending and lubrication" ;
+    dcterms:identifier "blending" ;
+    plant:doneOn d:equipment_BL-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Blend and lubricate for the validated times, then reconcile the yield" ;
+    plant:sequence 4 .
+
+d:segment_coating a plant:OperationsSegment ;
+    rdfs:label "Film coating" ;
+    dcterms:identifier "coating" ;
+    plant:doneOn d:equipment_AC-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Coat to the validated weight gain" ;
+    plant:sequence 6 .
+
+d:segment_dispensing a plant:OperationsSegment ;
+    rdfs:label "Dispensing" ;
+    dcterms:identifier "dispensing" ;
+    plant:doneOn d:equipment_BOOTH-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Verify the balance with check weights before each day's use" ;
+    plant:sequence 1 .
+
+d:segment_drying a plant:OperationsSegment ;
+    rdfs:label "Fluid bed drying" ;
+    dcterms:identifier "drying" ;
+    plant:doneOn d:equipment_FBD-1 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Dry to the validated loss on drying" ;
+    plant:sequence 3 .
+
+d:response_B-0360.compression a plant:SegmentResponse ;
+    rdfs:label "Compression, B-0360" ;
+    dcterms:identifier "B-0360.compression" ;
+    plant:at "2026-01-25T13:30:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_compression ;
+    plant:onEquipment d:equipment_TP-2 ;
+    plant:usedAsset d:asset_PS-11 .
+
+d:response_B-0360.qc a plant:SegmentResponse ;
+    rdfs:label "Release testing, B-0360" ;
+    dcterms:identifier "B-0360.qc" ;
+    plant:at "2026-01-27T22:45:00"^^xsd:dateTime ;
+    plant:forLot d:lot_B-0360 ;
+    plant:ofSegment d:segment_qc ;
+    plant:onEquipment d:equipment_HPLC-03 ;
+    plant:usedAsset d:asset_HPLC-03 .
+
+d:equipment_line-1 a plant:ProcessCell ;
+    rdfs:label "Tablet line 1" ;
+    dcterms:identifier "line-1" ;
+    plant:partOf d:equipment_production .
+
+d:segment_qc a plant:OperationsSegment ;
+    rdfs:label "Release testing" ;
+    dcterms:identifier "qc" ;
+    plant:doneOn d:equipment_HPLC-03 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Report results only from a run that met system suitability" ;
+    plant:sequence 8 .
+
+d:definition_tablets a plant:OperationsDefinition ;
+    rdfs:label "How Metformin 500 mg film-coated tablets is made" ;
+    dcterms:identifier "tablets" ;
+    plant:makes d:material_tablets .
+
+d:equipment_TP-2 a plant:Unit ;
+    rdfs:label "Tablet press TP-2" ;
+    dcterms:identifier "TP-2" ;
+    plant:partOf d:equipment_line-1 .
+
+d:segment_compression a plant:OperationsSegment ;
+    rdfs:label "Compression" ;
+    dcterms:identifier "compression" ;
+    plant:doneOn d:equipment_TP-2 ;
+    plant:partOfDefinition d:definition_tablets ;
+    plant:rule "Return a punch set at 15 million tablets. Check weight, hardness and friability through the run" ;
+    plant:sequence 5 .
+
+d:lot_B-0360 a plant:MaterialLot ;
+    rdfs:label "B-0360" ;
+    dcterms:identifier "B-0360" ;
+    plant:derivedFrom d:lot_API-0468 ;
+    plant:ofMaterial d:material_tablets ;
+    plant:status "On hold: out of specification" .
+

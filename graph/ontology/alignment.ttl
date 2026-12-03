@@ -1,0 +1,36 @@
+# How the plant ontology lines up with two W3C vocabularies. Optional: nothing else here needs it.
+# Load it beside plant.ttl and run RDFS inference, and a plant graph can also be read as
+# PROV-O (who made what from what, and when) and as SOSA (what was observed about what).
+
+@prefix plant: <https://assay.example/plant#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov:  <http://www.w3.org/ns/prov#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://assay.example/plant/alignment> a owl:Ontology ;
+    dcterms:title "Assay plant ontology: alignment with PROV-O and SOSA" ;
+    owl:imports <https://assay.example/plant> .
+
+# PROV-O: a step carried out is an activity, a lot is an entity
+plant:SegmentResponse rdfs:subClassOf prov:Activity .
+plant:Event           rdfs:subClassOf prov:Activity .
+plant:MaterialLot     rdfs:subClassOf prov:Entity .
+plant:PhysicalAsset   rdfs:subClassOf prov:Entity .
+plant:Party           rdfs:subClassOf prov:Agent .
+plant:consumed        rdfs:subPropertyOf prov:used .
+plant:usedAsset       rdfs:subPropertyOf prov:used .
+plant:derivedFrom     rdfs:subPropertyOf prov:wasDerivedFrom .
+plant:onEquipment     rdfs:subPropertyOf prov:atLocation .
+plant:startedAt       rdfs:subPropertyOf prov:startedAtTime .
+plant:at              rdfs:subPropertyOf prov:endedAtTime .
+
+# SOSA: a recorded value is an observation of a property of something
+plant:Observation            rdfs:subClassOf sosa:Observation .
+plant:ParameterSpecification rdfs:subClassOf sosa:ObservableProperty .
+plant:Instrument             rdfs:subClassOf sosa:Sensor .
+plant:ofParameter            rdfs:subPropertyOf sosa:observedProperty .
+plant:about                  rdfs:subPropertyOf sosa:hasFeatureOfInterest .
+plant:value                  rdfs:subPropertyOf sosa:hasSimpleResult .
+plant:text                   rdfs:subPropertyOf sosa:hasSimpleResult .

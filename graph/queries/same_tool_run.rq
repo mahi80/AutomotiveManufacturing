@@ -1,0 +1,29 @@
+# Which lots ran on the same equipment between the same two changes of a tool as this lot? Where are they now?
+# This is the containment list when a worn tool explains the failure and the records do not name the tool on each lot.
+# Give: ?lotId, the number of the lot that failed.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?tool ?toolName ?step ?lot ?at ?changedAfter ?usageAtChange ?status ?sentTo WHERE {
+    ?failed a plant:MaterialLot ; dcterms:identifier ?lotId .
+    ?own plant:forLot ?failed ; plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:at ?ownAt .
+    ?thing a plant:Tool ; plant:installedOn ?machine ; dcterms:identifier ?tool ; rdfs:label ?toolName .
+    FILTER NOT EXISTS { ?own plant:usedAsset ?named . ?named a plant:Tool }        # a record that names its tool is a case for same_asset
+    ?other plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:forLot ?made ; plant:at ?at .
+    FILTER NOT EXISTS {                                                            # no change of the tool between the two lots
+        ?change plant:ofAsset ?thing ; plant:eventKind "Tool change" ; plant:at ?changed .
+        FILTER((?ownAt < ?changed && ?changed <= ?at) || (?at < ?changed && ?changed <= ?ownAt))
+    }
+    ?made dcterms:identifier ?lot .
+    ?segment rdfs:label ?step .
+    OPTIONAL { ?made plant:status ?status }
+    OPTIONAL { ?shipment plant:ofLot ?made ; plant:toParty/rdfs:label ?sentTo }
+    OPTIONAL {                                                                     # the change that ended the run, and the tool's usage by then
+        ?next plant:ofAsset ?thing ; plant:eventKind "Tool change" ; plant:at ?changedAfter .
+        FILTER(?changedAfter > ?ownAt)
+        FILTER NOT EXISTS { ?sooner plant:ofAsset ?thing ; plant:eventKind "Tool change" ; plant:at ?t . FILTER(?t > ?ownAt && ?t < ?changedAfter) }
+        OPTIONAL { ?next plant:usageAtEvent ?usageAtChange }
+    }
+}
+ORDER BY ?tool ?at

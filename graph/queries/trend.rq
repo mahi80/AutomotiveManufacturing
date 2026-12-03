@@ -1,0 +1,13 @@
+# How did one parameter move from lot to lot, against its limits?
+# Give: ?parameterId, such as granulation.kneading_s.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?lot ?at ?value ?unit ?low ?high WHERE {
+    ?spec a plant:ParameterSpecification ; dcterms:identifier ?parameterId .
+    ?observation plant:ofParameter ?spec ; plant:value ?value ; plant:valueUnit ?unit ; plant:about ?response .
+    ?response plant:forLot/dcterms:identifier ?lot ; plant:at ?at .
+    OPTIONAL { ?spec plant:lowerLimit ?low }
+    OPTIONAL { ?spec plant:upperLimit ?high }
+}
+ORDER BY ?at

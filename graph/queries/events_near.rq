@@ -1,0 +1,18 @@
+# What happened to the equipment this lot ran on, while it ran or shortly before?
+# Give: ?lotId, the lot's number, and ?window, how far back to look after an event ended (a duration such as PT12H).
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?step ?equipment ?stepAt ?kind ?what ?from ?to ?open WHERE {
+    ?lot a plant:MaterialLot ; dcterms:identifier ?lotId .
+    ?response plant:forLot ?lot ; plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:at ?stepAt .
+    ?segment plant:sequence ?sequence ; rdfs:label ?step .
+    ?machine rdfs:label ?equipment .
+    ?event plant:affects ?machine ; plant:eventKind ?kind ; plant:description ?what ; plant:at ?to .
+    OPTIONAL { ?event plant:startedAt ?began }
+    BIND(COALESCE(?began, ?to) AS ?from)
+    FILTER(?from <= ?stepAt && ?stepAt <= ?to + ?window)
+    BIND(?stepAt <= ?to AS ?open)
+}
+ORDER BY ?sequence ?from

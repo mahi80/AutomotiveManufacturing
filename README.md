@@ -18,6 +18,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 | **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated automotive plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
 | **Intake pipeline** | Takes a plant's quality files as they come (Excel, Word, PDF, and scans read by a vision model) and turns them into standard records at the plant: supplier quality, in-process defects, complaints and warranty. Keeps the place of every value, codes names, numbers and dates with the plant's code book, links records into cases, and has a review page | [intake/README.md](intake/README.md) |
 | **Environments for AI agents** | Two simulated plants as tasks a model can be trained and tested on: a fastener plant (customer complaints) and a pharma tablet plant (out-of-specification results and market complaints). 15 hidden faults drawn by seed, tools to pull records and order laboratory tests, a scorer built to resist shortcuts, 450 tasks, baseline agents and a runner for any OpenAI-style model endpoint | [environments/README.md](environments/README.md) |
+| **Plant graph** | One model for the records of any plant, in the terms of ISA-95, written as RDF. The three simulated plants are mapped into it. SHACL shapes act as a data-quality gate and check each plant's rules from limits held in the graph. SPARQL questions trace a lot, walk its genealogy and list the lots that share its conditions | [graph/README.md](graph/README.md) |
 | **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 | **Scope documents** | What we ask from automotive and pharma manufacturers, with governance and phases | [docs/SCOPE.md](docs/SCOPE.md), [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) |
 | **Master plan and growth model** | Business, products, market, milestones and the 5-year model | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md), [docs/growth_model.py](docs/growth_model.py) |
@@ -47,6 +48,15 @@ cd environments && python -m assay_env brief --plant tablets --task 8 && python 
 
 The first command shows what an agent is told and the tools it has, here for an out-of-specification result in the tablet plant. The second runs the reference solvers and the cheats over all 450 tasks of both plants. Nothing to install. See [environments/README.md](environments/README.md).
 
+## Run the plant graph
+
+```bash
+cd graph && pip install -r requirements.txt
+python -m assay_graph check --plant tablets --task 8 && python -m assay_graph contain --plant tablets --task 8
+```
+
+The first command builds the graph of the same tablet investigation, runs the data-quality gate over it and lists the records that break one of the plant's rules. The second lists the batches that went through the granulator while its timer card was faulty, and where each one is now. See [graph/README.md](graph/README.md).
+
 ![The moulding plant during a scrap spike](docs/media/assay-overview.gif)
 
 ## Status
@@ -60,6 +70,7 @@ The first command shows what an agent is told and the tools it has, here for an 
 | Management system kit: manual, 4 policies, 35 system procedures, 32 operating procedures, 83 formats | Written; checked for cross-references and formula errors; not yet reviewed by an auditor |
 | Intake pipeline: six record types, per-plant profiles, checks, coding, cases, review page, MongoDB store, scans read by a vision model | Working on the kit's example files and on generated files of a fictional plant; 187 tests. Not yet run on a real record, against a real MongoDB server, or with a real vision model |
 | Environments for AI agents: fastener plant (7 hidden faults, 210 tasks) and tablet plant (8 hidden faults, 240 tasks), tools, scorer, baseline agents, model runner | Working on simulated data; 316 tests, 15 of them on the twin's data. A scripted solver solves every task from the tools alone and five scripted cheats solve none. No AI model has been run on it yet, and it is not yet packaged in a format labs load. The tablet plant's specification and ranges are made up and no pharmacist has reviewed them. The moulding plant is not in it |
+| Plant graph: an ontology in ISA-95 terms, the three plants mapped into it, a data-quality gate and the plants' rules in SHACL, ten SPARQL questions | Working on simulated data; 115 tests. On the first task of 13 of the environment's 15 hidden faults, the lots with a record that breaks a rule are exactly the lots the fault touched. Written from public summaries of ISA-95, not the standard's text, and not reviewed by anyone who implements it. No agent uses the graph yet, and no real record has been through it |
 | Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 
 ## Why we are doing this

@@ -1,0 +1,14 @@
+# What is the plant's equipment hierarchy, from the enterprise down?
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?id ?name ?level ?parent (COUNT(DISTINCT ?above) AS ?depth) WHERE {
+    ?top a plant:Enterprise .
+    ?element plant:partOf* ?top ; plant:partOf* ?above ; dcterms:identifier ?id ; rdfs:label ?name ; rdf:type ?class .
+    BIND(STRAFTER(STR(?class), "#") AS ?level)
+    OPTIONAL { ?element plant:partOf/dcterms:identifier ?parent }
+}
+GROUP BY ?id ?name ?level ?parent
+ORDER BY ?depth ?parent ?id

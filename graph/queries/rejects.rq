@@ -1,0 +1,10 @@
+# How many pieces did one step reject on each lot, by reason?
+# Give: ?stepId, such as compression.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?lot ?reason ?count WHERE {
+    ?segment a plant:OperationsSegment ; dcterms:identifier ?stepId .
+    ?reject plant:rejectedAt ?segment ; plant:rejectedFrom/dcterms:identifier ?lot ; plant:reason ?reason ; plant:count ?count .
+}
+ORDER BY ?lot ?reason

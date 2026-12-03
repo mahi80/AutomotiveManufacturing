@@ -1,0 +1,17 @@
+# Which lots were made with the same tool or measured with the same instrument as this lot? Where are they now?
+# This is the containment list when a worn tool or a faulty instrument explains the failure.
+# Give: ?lotId, the number of the lot that failed.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?asset ?assetName ?lot ?step ?at ?status ?sentTo WHERE {
+    ?failed a plant:MaterialLot ; dcterms:identifier ?lotId .
+    ?own plant:forLot ?failed ; plant:usedAsset ?thing .
+    ?thing dcterms:identifier ?asset ; rdfs:label ?assetName .
+    ?other plant:usedAsset ?thing ; plant:forLot ?made ; plant:ofSegment/rdfs:label ?step ; plant:at ?at .
+    ?made dcterms:identifier ?lot .
+    OPTIONAL { ?made plant:status ?status }
+    OPTIONAL { ?shipment plant:ofLot ?made ; plant:toParty/rdfs:label ?sentTo }
+}
+ORDER BY ?asset ?at

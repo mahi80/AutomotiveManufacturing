@@ -1,0 +1,21 @@
+# Which lots went through the same step, on the same equipment, while the same event was open? Where are they now?
+# This is the containment list when a breakdown or a change explains the failure.
+# Give: ?lotId, the number of the lot that failed.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT DISTINCT ?lot ?step ?equipment ?at ?what ?status ?sentTo ?sentAt WHERE {
+    ?failed a plant:MaterialLot ; dcterms:identifier ?lotId .
+    ?own plant:forLot ?failed ; plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:at ?ownAt .
+    ?event plant:affects ?machine ; plant:startedAt ?from ; plant:at ?to ; plant:description ?what .
+    FILTER(?from <= ?ownAt && ?ownAt <= ?to)
+    ?other plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:forLot ?made ; plant:at ?at .
+    FILTER(?from <= ?at && ?at <= ?to)
+    ?made dcterms:identifier ?lot .
+    ?segment rdfs:label ?step .
+    ?machine rdfs:label ?equipment .
+    OPTIONAL { ?made plant:status ?status }
+    OPTIONAL { ?shipment plant:ofLot ?made ; plant:toParty/rdfs:label ?sentTo ; plant:at ?sentAt }
+}
+ORDER BY ?step ?lot

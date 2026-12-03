@@ -1,0 +1,535 @@
+# Assay plant ontology.
+# One small model for the records of any plant, discrete or batch. Names follow ISA-95 Part 2
+# (ANSI/ISA-95.00.02, IEC 62264-2) where that standard has the object; plant:isa95 says which.
+# Every class has a label and a definition, one parent at most, and every property one domain
+# and one range, so the file loads cleanly into tools that expect that (OntologyBuilder's
+# importer among them).
+
+@prefix plant:   <https://assay.example/plant#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://assay.example/plant> a owl:Ontology ;
+    dcterms:title "Assay plant ontology" ;
+    dcterms:description "Equipment, materials, steps with their limits, what each step recorded, events, and what happened to each lot. For quality records from discrete and batch plants." ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:created "2026-12-03"^^xsd:date .
+
+plant:isa95 a owl:AnnotationProperty ;
+    rdfs:label "ISA-95 term" ;
+    skos:definition "The ISA-95 Part 2 object this class stands for, in the standard's own words." .
+
+plant:isa88 a owl:AnnotationProperty ;
+    rdfs:label "ISA-88 term" ;
+    skos:definition "The closest term in ISA-88 (IEC 61512), the batch control standard." .
+
+
+#################################################################
+# Equipment: where work is done
+#################################################################
+
+plant:EquipmentElement a owl:Class ;
+    rdfs:label "Equipment element" ;
+    skos:definition "A place in a plant's equipment hierarchy: an enterprise, a site, an area, a work centre or a work unit." ;
+    plant:isa95 "Equipment, in the role-based equipment hierarchy" .
+
+plant:Enterprise a owl:Class ; rdfs:subClassOf plant:EquipmentElement ;
+    rdfs:label "Enterprise" ;
+    skos:definition "The company. The top of the equipment hierarchy." ;
+    plant:isa95 "Enterprise" .
+
+plant:Site a owl:Class ; rdfs:subClassOf plant:EquipmentElement ;
+    rdfs:label "Site" ;
+    skos:definition "One location of the enterprise, such as a plant." ;
+    plant:isa95 "Site" .
+
+plant:Area a owl:Class ; rdfs:subClassOf plant:EquipmentElement ;
+    rdfs:label "Area" ;
+    skos:definition "A part of a site, such as a production hall, a laboratory or a warehouse." ;
+    plant:isa95 "Area" .
+
+plant:WorkCenter a owl:Class ; rdfs:subClassOf plant:EquipmentElement ;
+    rdfs:label "Work centre" ;
+    skos:definition "A group of equipment inside an area that does one kind of work: a line, a process cell, a store, a laboratory." ;
+    plant:isa95 "Work center" .
+
+plant:ProcessCell a owl:Class ; rdfs:subClassOf plant:WorkCenter ;
+    rdfs:label "Process cell" ;
+    skos:definition "A work centre that makes batches." ;
+    plant:isa95 "Process cell" ; plant:isa88 "Process cell" .
+
+plant:ProductionLine a owl:Class ; rdfs:subClassOf plant:WorkCenter ;
+    rdfs:label "Production line" ;
+    skos:definition "A work centre that makes discrete parts." ;
+    plant:isa95 "Production line" .
+
+plant:ProductionUnit a owl:Class ; rdfs:subClassOf plant:WorkCenter ;
+    rdfs:label "Production unit" ;
+    skos:definition "A work centre that runs a continuous process." ;
+    plant:isa95 "Production unit" .
+
+plant:StorageZone a owl:Class ; rdfs:subClassOf plant:WorkCenter ;
+    rdfs:label "Storage zone" ;
+    skos:definition "A work centre where material is kept." ;
+    plant:isa95 "Storage zone" .
+
+plant:WorkUnit a owl:Class ; rdfs:subClassOf plant:EquipmentElement ;
+    rdfs:label "Work unit" ;
+    skos:definition "One machine or position inside a work centre. The lowest level that work is planned on." ;
+    plant:isa95 "Work unit" .
+
+plant:Unit a owl:Class ; rdfs:subClassOf plant:WorkUnit ;
+    rdfs:label "Unit" ;
+    skos:definition "A work unit of a process cell, such as a granulator or a tablet press." ;
+    plant:isa95 "Unit" ; plant:isa88 "Unit" .
+
+plant:WorkCell a owl:Class ; rdfs:subClassOf plant:WorkUnit ;
+    rdfs:label "Work cell" ;
+    skos:definition "A work unit of a production line, such as a heading machine or a moulding press." ;
+    plant:isa95 "Work cell" .
+
+plant:StorageUnit a owl:Class ; rdfs:subClassOf plant:WorkUnit ;
+    rdfs:label "Storage unit" ;
+    skos:definition "A work unit of a storage zone." ;
+    plant:isa95 "Storage unit" .
+
+plant:partOf a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "part of" ;
+    skos:definition "The element one level up in the equipment hierarchy." ;
+    rdfs:domain plant:EquipmentElement ; rdfs:range plant:EquipmentElement ;
+    owl:inverseOf plant:hasPart .
+
+plant:hasPart a owl:ObjectProperty ;
+    rdfs:label "has part" ;
+    skos:definition "An element one level down in the equipment hierarchy." ;
+    rdfs:domain plant:EquipmentElement ; rdfs:range plant:EquipmentElement .
+
+
+#################################################################
+# Physical assets: things with their own identity
+#################################################################
+
+plant:PhysicalAsset a owl:Class ;
+    rdfs:label "Physical asset" ;
+    skos:definition "A physical thing with its own identity, whatever job it is doing: a tool or an instrument." ;
+    plant:isa95 "Physical asset" .
+
+plant:Tool a owl:Class ; rdfs:subClassOf plant:PhysicalAsset ;
+    rdfs:label "Tool" ;
+    skos:definition "A physical asset that wears and is changed or serviced: a punch set, a die, a mould." .
+
+plant:Instrument a owl:Class ; rdfs:subClassOf plant:PhysicalAsset ;
+    rdfs:label "Instrument" ;
+    skos:definition "A measuring device that must be kept in calibration: a balance, a gauge, a chromatograph." .
+
+plant:installedOn a owl:ObjectProperty ;
+    rdfs:label "installed on" ;
+    skos:definition "The equipment a tool is fitted to." ;
+    rdfs:domain plant:PhysicalAsset ; rdfs:range plant:EquipmentElement ;
+    plant:isa95 "Equipment asset mapping" .
+
+plant:usedIn a owl:ObjectProperty ;
+    rdfs:label "used in" ;
+    skos:definition "A step that takes its readings with this instrument." ;
+    rdfs:domain plant:Instrument ; rdfs:range plant:OperationsSegment .
+
+plant:usageLimit a owl:DatatypeProperty ;
+    rdfs:label "usage limit" ;
+    skos:definition "How much use a tool may see before it is changed or serviced, in the tool's usage unit." ;
+    rdfs:domain plant:Tool ; rdfs:range xsd:decimal .
+
+plant:usageUnit a owl:DatatypeProperty ;
+    rdfs:label "usage unit" ;
+    skos:definition "What a tool's use is counted in, as a UCUM code or a plain word." ;
+    rdfs:domain plant:Tool ; rdfs:range xsd:string .
+
+plant:calibrationDue a owl:DatatypeProperty ;
+    rdfs:label "calibration due" ;
+    skos:definition "When the instrument's calibration runs out." ;
+    rdfs:domain plant:Instrument ; rdfs:range xsd:dateTime .
+
+plant:lastCalibrated a owl:DatatypeProperty ;
+    rdfs:label "last calibrated" ;
+    skos:definition "When the instrument was last calibrated." ;
+    rdfs:domain plant:Instrument ; rdfs:range xsd:dateTime .
+
+plant:calibrationIntervalDays a owl:DatatypeProperty ;
+    rdfs:label "calibration interval, days" ;
+    skos:definition "How often the instrument is calibrated." ;
+    rdfs:domain plant:Instrument ; rdfs:range xsd:integer .
+
+plant:asFound a owl:DatatypeProperty ;
+    rdfs:label "as found" ;
+    skos:definition "What the last calibration found before any adjustment, in the calibrator's words." ;
+    rdfs:domain plant:Instrument ; rdfs:range xsd:string .
+
+
+#################################################################
+# Material: what is made and what goes into it
+#################################################################
+
+plant:MaterialDefinition a owl:Class ;
+    rdfs:label "Material definition" ;
+    skos:definition "A kind of material: a product, a raw material or an intermediate." ;
+    plant:isa95 "Material definition" .
+
+plant:MaterialLot a owl:Class ;
+    rdfs:label "Material lot" ;
+    skos:definition "An identified quantity of one material: a batch of tablets, a lot of bolts, a coil of wire, a lot of drug substance." ;
+    plant:isa95 "Material lot" .
+
+plant:Party a owl:Class ;
+    rdfs:label "Party" ;
+    skos:definition "An organisation outside the line that receives, supplies or reports on material: a customer, a depot, a supplier, a laboratory." .
+
+plant:ofMaterial a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "of material" ;
+    skos:definition "The kind of material a lot is." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range plant:MaterialDefinition .
+
+plant:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derived from" ;
+    skos:definition "A lot that went into this lot, one step back in its genealogy." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range plant:MaterialLot .
+
+plant:suppliedBy a owl:ObjectProperty ;
+    rdfs:label "supplied by" ;
+    skos:definition "The party a bought-in lot came from." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range plant:Party .
+
+plant:madeFor a owl:ObjectProperty ;
+    rdfs:label "made for" ;
+    skos:definition "The party whose order a lot was made against." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range plant:Party .
+
+plant:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    skos:definition "Where a lot stands, in the plant's own words: under test, released, distributed, on hold." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range xsd:string .
+
+plant:receivedAt a owl:DatatypeProperty ;
+    rdfs:label "received at" ;
+    skos:definition "When a bought-in lot arrived." ;
+    rdfs:domain plant:MaterialLot ; rdfs:range xsd:dateTime .
+
+plant:partyKind a owl:DatatypeProperty ;
+    rdfs:label "kind of party" ;
+    skos:definition "Customer, depot, supplier or laboratory." ;
+    rdfs:domain plant:Party ; rdfs:range xsd:string .
+
+
+#################################################################
+# How a product is made: steps, and what each step must hold to
+#################################################################
+
+plant:OperationsDefinition a owl:Class ;
+    rdfs:label "Operations definition" ;
+    skos:definition "How one product is made: its steps in order, and what each step must hold to." ;
+    plant:isa95 "Operations definition" ; plant:isa88 "Master recipe (closest term)" .
+
+plant:OperationsSegment a owl:Class ;
+    rdfs:label "Operations segment" ;
+    skos:definition "One step of an operations definition, such as granulation or heat treatment." ;
+    plant:isa95 "Operations segment. It also stands in for the process segment the step uses" ;
+    plant:isa88 "Unit procedure or operation (closest terms)" .
+
+plant:ParameterSpecification a owl:Class ;
+    rdfs:label "Parameter specification" ;
+    skos:definition "One thing that is set, measured, tested or checked, at a step or on a lot of material, with its unit and its limits." ;
+    plant:isa95 "Parameter specification. For a laboratory test: material test specification" .
+
+plant:TimingRule a owl:Class ;
+    rdfs:label "Timing rule" ;
+    skos:definition "The longest time allowed between the end of one step and the start of another, on the same lot." .
+
+plant:makes a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "makes" ;
+    skos:definition "The product an operations definition makes." ;
+    rdfs:domain plant:OperationsDefinition ; rdfs:range plant:MaterialDefinition .
+
+plant:partOfDefinition a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "part of definition" ;
+    skos:definition "The operations definition a step belongs to." ;
+    rdfs:domain plant:OperationsSegment ; rdfs:range plant:OperationsDefinition .
+
+plant:doneOn a owl:ObjectProperty ;
+    rdfs:label "done on" ;
+    skos:definition "The equipment a step is normally done on." ;
+    rdfs:domain plant:OperationsSegment ; rdfs:range plant:EquipmentElement ;
+    plant:isa95 "Equipment specification" .
+
+plant:forSegment a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "for segment" ;
+    skos:definition "The step a parameter specification belongs to." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range plant:OperationsSegment .
+
+plant:forMaterial a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "for material" ;
+    skos:definition "The material a parameter specification belongs to, when it is recorded about a lot and not about a step: a certificate check, a supplier's test result." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range plant:MaterialDefinition ;
+    plant:isa95 "Material test specification" .
+
+plant:fromSegment a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "from segment" ;
+    skos:definition "The step whose end starts the clock of a timing rule." ;
+    rdfs:domain plant:TimingRule ; rdfs:range plant:OperationsSegment .
+
+plant:toSegment a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "to segment" ;
+    skos:definition "The step that must start before a timing rule's time is up." ;
+    rdfs:domain plant:TimingRule ; rdfs:range plant:OperationsSegment .
+
+plant:sequence a owl:DatatypeProperty ;
+    rdfs:label "sequence" ;
+    skos:definition "A step's place in the order of its operations definition, counting from 1." ;
+    rdfs:domain plant:OperationsSegment ; rdfs:range xsd:integer .
+
+plant:unit a owl:DatatypeProperty ;
+    rdfs:label "unit" ;
+    skos:definition "The unit of a parameter, as a UCUM code: s, min, h, Cel, %, N, kN, mg, kg, mm, um, MPa." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range xsd:string .
+
+plant:lowerLimit a owl:DatatypeProperty ;
+    rdfs:label "lower limit" ;
+    skos:definition "The lowest value allowed, itself included." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range xsd:decimal .
+
+plant:upperLimit a owl:DatatypeProperty ;
+    rdfs:label "upper limit" ;
+    skos:definition "The highest value allowed, itself included." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range xsd:decimal .
+
+plant:expectedText a owl:DatatypeProperty ;
+    rdfs:label "expected text" ;
+    skos:definition "For a check recorded in words, the answer that must be recorded, such as Done." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range xsd:string .
+
+plant:parameterKind a owl:DatatypeProperty ;
+    rdfs:label "kind of parameter" ;
+    skos:definition "Setting, measurement, test or check." ;
+    rdfs:domain plant:ParameterSpecification ; rdfs:range xsd:string .
+
+plant:rule a owl:DatatypeProperty ;
+    rdfs:label "rule" ;
+    skos:definition "The plant's rule for a step, in the words of its control plan or batch record." ;
+    rdfs:domain plant:OperationsSegment ; rdfs:range xsd:string .
+
+plant:maxWait a owl:DatatypeProperty ;
+    rdfs:label "longest wait" ;
+    skos:definition "The time a timing rule allows." ;
+    rdfs:domain plant:TimingRule ; rdfs:range xsd:dayTimeDuration .
+
+
+#################################################################
+# What happened: steps carried out, values recorded, events
+#################################################################
+
+plant:Occurrence a owl:Class ;
+    rdfs:label "Occurrence" ;
+    skos:definition "Something that happened at a known time." .
+
+plant:SegmentResponse a owl:Class ; rdfs:subClassOf plant:Occurrence ;
+    rdfs:label "Segment response" ;
+    skos:definition "One step as it was carried out on one lot: on which equipment, when, and what went in." ;
+    plant:isa95 "Segment response, in operations performance" .
+
+plant:Observation a owl:Class ; rdfs:subClassOf plant:Occurrence ;
+    rdfs:label "Observation" ;
+    skos:definition "One recorded value: a process value, a test result or a check." ;
+    plant:isa95 "Segment data. For a laboratory test: QA test result" .
+
+plant:Event a owl:Class ; rdfs:subClassOf plant:Occurrence ;
+    rdfs:label "Event" ;
+    skos:definition "Something that happened to equipment or to a physical asset: a breakdown, planned work, a tool change, a service, a change of settings." .
+
+plant:Notification a owl:Class ; rdfs:subClassOf plant:Occurrence ;
+    rdfs:label "Notification" ;
+    skos:definition "What starts an investigation: a customer complaint, a market complaint or a result out of specification." .
+
+plant:Shipment a owl:Class ; rdfs:subClassOf plant:Occurrence ;
+    rdfs:label "Shipment" ;
+    skos:definition "A lot sent to a party." .
+
+plant:RejectCount a owl:Class ;
+    rdfs:label "Reject count" ;
+    skos:definition "How many pieces a step rejected on one lot, for one reason." .
+
+plant:at a owl:DatatypeProperty ;
+    rdfs:label "at" ;
+    skos:definition "When it happened. For something that took time, when it ended or its record was complete." ;
+    rdfs:domain plant:Occurrence ; rdfs:range xsd:dateTime .
+
+plant:startedAt a owl:DatatypeProperty ;
+    rdfs:label "started at" ;
+    skos:definition "When it started, where the records say." ;
+    rdfs:domain plant:Occurrence ; rdfs:range xsd:dateTime .
+
+plant:ofSegment a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "of segment" ;
+    skos:definition "The step that was carried out." ;
+    rdfs:domain plant:SegmentResponse ; rdfs:range plant:OperationsSegment .
+
+plant:forLot a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "for lot" ;
+    skos:definition "The lot the step was carried out on." ;
+    rdfs:domain plant:SegmentResponse ; rdfs:range plant:MaterialLot .
+
+plant:onEquipment a owl:ObjectProperty ;
+    rdfs:label "on equipment" ;
+    skos:definition "The equipment the step was carried out on." ;
+    rdfs:domain plant:SegmentResponse ; rdfs:range plant:EquipmentElement ;
+    plant:isa95 "Equipment actual" .
+
+plant:consumed a owl:ObjectProperty ;
+    rdfs:label "consumed" ;
+    skos:definition "A lot that went into the step." ;
+    rdfs:domain plant:SegmentResponse ; rdfs:range plant:MaterialLot ;
+    plant:isa95 "Material actual, consumed" .
+
+plant:usedAsset a owl:ObjectProperty ;
+    rdfs:label "used asset" ;
+    skos:definition "A tool or instrument the step was carried out with." ;
+    rdfs:domain plant:SegmentResponse ; rdfs:range plant:PhysicalAsset ;
+    plant:isa95 "Physical asset actual" .
+
+plant:ofParameter a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "of parameter" ;
+    skos:definition "The parameter specification a value was recorded against." ;
+    rdfs:domain plant:Observation ; rdfs:range plant:ParameterSpecification .
+
+plant:about a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "about" ;
+    skos:definition "What a value was recorded on: a step carried out on a lot, a piece of equipment, or a material lot." ;
+    rdfs:domain plant:Observation .
+
+plant:value a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    skos:definition "The number recorded." ;
+    rdfs:domain plant:Observation ; rdfs:range xsd:decimal .
+
+plant:valueUnit a owl:DatatypeProperty ;
+    rdfs:label "unit of the value" ;
+    skos:definition "The unit the number was recorded in, as a UCUM code." ;
+    rdfs:domain plant:Observation ; rdfs:range xsd:string .
+
+plant:text a owl:DatatypeProperty ;
+    rdfs:label "text" ;
+    skos:definition "The words recorded, for a check or a result that is not a number." ;
+    rdfs:domain plant:Observation ; rdfs:range xsd:string .
+
+plant:rejectedFrom a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "rejected from" ;
+    skos:definition "The lot the pieces were rejected from." ;
+    rdfs:domain plant:RejectCount ; rdfs:range plant:MaterialLot .
+
+plant:rejectedAt a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "rejected at" ;
+    skos:definition "The step that rejected the pieces." ;
+    rdfs:domain plant:RejectCount ; rdfs:range plant:OperationsSegment .
+
+plant:reason a owl:DatatypeProperty ;
+    rdfs:label "reason" ;
+    skos:definition "Why the pieces were rejected." ;
+    rdfs:domain plant:RejectCount ; rdfs:range xsd:string .
+
+plant:count a owl:DatatypeProperty ;
+    rdfs:label "count" ;
+    skos:definition "How many pieces." ;
+    rdfs:domain plant:RejectCount ; rdfs:range xsd:integer .
+
+plant:affects a owl:ObjectProperty ;
+    rdfs:label "affects" ;
+    skos:definition "The equipment an event happened to." ;
+    rdfs:domain plant:Event ; rdfs:range plant:EquipmentElement .
+
+plant:ofAsset a owl:ObjectProperty ;
+    rdfs:label "of asset" ;
+    skos:definition "The physical asset an event happened to." ;
+    rdfs:domain plant:Event ; rdfs:range plant:PhysicalAsset .
+
+plant:eventKind a owl:DatatypeProperty ;
+    rdfs:label "kind of event" ;
+    skos:definition "Breakdown, planned work, tool change, service or change of settings." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:string .
+
+plant:description a owl:DatatypeProperty ;
+    rdfs:label "description" ;
+    skos:definition "What the log says happened." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:string .
+
+plant:usageAtEvent a owl:DatatypeProperty ;
+    rdfs:label "usage at the event" ;
+    skos:definition "How much use the asset had seen when the event was logged, in the asset's usage unit." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:decimal .
+
+plant:finding a owl:DatatypeProperty ;
+    rdfs:label "finding" ;
+    skos:definition "What an inspection made at the event found." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:string .
+
+plant:approved a owl:DatatypeProperty ;
+    rdfs:label "approved" ;
+    skos:definition "Whether a change was approved before it was made." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:boolean .
+
+plant:doneBy a owl:DatatypeProperty ;
+    rdfs:label "done by" ;
+    skos:definition "The role of whoever did it, never a person's name." ;
+    rdfs:domain plant:Event ; rdfs:range xsd:string .
+
+plant:aboutLot a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "about lot" ;
+    skos:definition "The lot a notification names." ;
+    rdfs:domain plant:Notification ; rdfs:range plant:MaterialLot .
+
+plant:raisedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "raised by" ;
+    skos:definition "The party that raised a notification." ;
+    rdfs:domain plant:Notification ; rdfs:range plant:Party .
+
+plant:notificationKind a owl:DatatypeProperty ;
+    rdfs:label "kind of notification" ;
+    skos:definition "Customer complaint, market complaint or out-of-specification result." ;
+    rdfs:domain plant:Notification ; rdfs:range xsd:string .
+
+plant:issue a owl:DatatypeProperty ;
+    rdfs:label "issue" ;
+    skos:definition "What the notification reports, in its own words." ;
+    rdfs:domain plant:Notification ; rdfs:range xsd:string .
+
+plant:ofLot a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "of lot" ;
+    skos:definition "The lot that was sent." ;
+    rdfs:domain plant:Shipment ; rdfs:range plant:MaterialLot .
+
+plant:toParty a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "to party" ;
+    skos:definition "The party a lot was sent to." ;
+    rdfs:domain plant:Shipment ; rdfs:range plant:Party .
+
+
+#################################################################
+# The extract: one set of records, taken at one moment
+#################################################################
+
+plant:Extract a owl:Class ;
+    rdfs:label "Extract" ;
+    skos:definition "One set of records taken from a plant at one moment. Nothing in it is dated later than that moment." .
+
+plant:ofSite a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "of site" ;
+    skos:definition "The site an extract was taken from." ;
+    rdfs:domain plant:Extract ; rdfs:range plant:Site .
+
+plant:asOf a owl:DatatypeProperty ;
+    rdfs:label "as of" ;
+    skos:definition "The moment an extract was taken." ;
+    rdfs:domain plant:Extract ; rdfs:range xsd:dateTime .
+
+plant:simulated a owl:DatatypeProperty ;
+    rdfs:label "simulated" ;
+    skos:definition "True when the records come from a simulator and not from a real plant." ;
+    rdfs:domain plant:Extract ; rdfs:range xsd:boolean .

@@ -1,0 +1,13 @@
+# Which lots were made from this lot of material, directly or through another lot, and where are they now?
+# Give: ?inputId, the number of the bought-in lot, coil or heat.
+PREFIX plant:   <https://assay.example/plant#>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+
+SELECT ?lot ?material ?status ?sentTo ?sentAt WHERE {
+    ?source a plant:MaterialLot ; dcterms:identifier ?inputId .
+    ?made plant:derivedFrom+ ?source ; dcterms:identifier ?lot ; plant:ofMaterial/rdfs:label ?material .
+    OPTIONAL { ?made plant:status ?status }
+    OPTIONAL { ?shipment plant:ofLot ?made ; plant:toParty/rdfs:label ?sentTo ; plant:at ?sentAt }
+}
+ORDER BY ?lot

@@ -1,0 +1,270 @@
+# The data-quality gate: is this set of records well formed?
+# A graph that fails here is not ready to become a task, a dataset or an answer to anyone's
+# question. Nothing in this file says whether the plant ran well; shapes/rules.ttl does that.
+
+@prefix shape:   <https://assay.example/shapes#> .
+@prefix plant:   <https://assay.example/plant#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+shape:structure a owl:Ontology ;
+    rdfs:label "Data-quality gate for a plant extract" ;
+    sh:declare [ sh:prefix "plant" ; sh:namespace "https://assay.example/plant#"^^xsd:anyURI ] .
+
+
+# ---------- the extract itself ----------
+
+shape:Extract a sh:NodeShape ; sh:targetClass plant:Extract ;
+    rdfs:label "An extract says when it was taken, from where, and whether it is simulated" ;
+    sh:property [ sh:path plant:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "An extract states one moment it was taken." ] ;
+    sh:property [ sh:path plant:ofSite ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Site ; sh:message "An extract names one site." ] ;
+    sh:property [ sh:path plant:simulated ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "An extract says whether its records are simulated." ] .
+
+shape:NothingFromTheFuture a sh:NodeShape ; sh:targetClass plant:Extract ;
+    rdfs:label "Nothing in an extract is dated after the extract was taken" ;
+    sh:sparql [
+        sh:message "This record is dated after the moment the extract was taken." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:asOf ?taken .
+                { ?value plant:at ?when } UNION { ?value plant:startedAt ?when } UNION { ?value plant:receivedAt ?when }
+                FILTER(?when > ?taken)
+            }""" ] .
+
+shape:GenealogyAgrees a sh:NodeShape ; sh:targetClass plant:Extract ;
+    rdfs:label "A lot is derived from every lot its steps consumed" ;
+    sh:sparql [
+        sh:message "A step consumed a lot that the finished lot is not derived from." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this a plant:Extract .
+                ?value plant:consumed ?input ; plant:forLot ?lot .
+                FILTER NOT EXISTS { ?lot plant:derivedFrom ?input }
+            }""" ] .
+
+
+# ---------- equipment: every element hangs one level below the right kind of element ----------
+
+shape:Named a sh:NodeShape ;
+    sh:targetClass plant:EquipmentElement , plant:PhysicalAsset , plant:MaterialDefinition , plant:MaterialLot , plant:OperationsDefinition ,
+                   plant:OperationsSegment , plant:ParameterSpecification , plant:Party ;
+    rdfs:label "Things people refer to have one identifier and one label" ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "One identifier is needed." ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "One label is needed." ] .
+
+shape:Enterprise a sh:NodeShape ; sh:targetClass plant:Enterprise ;
+    rdfs:label "An enterprise is the top of the hierarchy" ;
+    sh:property [ sh:path plant:partOf ; sh:maxCount 0 ; sh:message "An enterprise is not part of anything." ] .
+
+shape:Site a sh:NodeShape ; sh:targetClass plant:Site ;
+    rdfs:label "A site is part of one enterprise" ;
+    sh:property [ sh:path plant:partOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Enterprise ; sh:message "A site is part of exactly one enterprise." ] .
+
+shape:Area a sh:NodeShape ; sh:targetClass plant:Area ;
+    rdfs:label "An area is part of one site" ;
+    sh:property [ sh:path plant:partOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Site ; sh:message "An area is part of exactly one site." ] .
+
+shape:WorkCenter a sh:NodeShape ; sh:targetClass plant:WorkCenter ;
+    rdfs:label "A work centre is part of one area" ;
+    sh:property [ sh:path plant:partOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Area ; sh:message "A work centre is part of exactly one area." ] .
+
+shape:WorkUnit a sh:NodeShape ; sh:targetClass plant:WorkUnit ;
+    rdfs:label "A work unit is part of one work centre" ;
+    sh:property [ sh:path plant:partOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:WorkCenter ; sh:message "A work unit is part of exactly one work centre." ] .
+
+shape:Tool a sh:NodeShape ; sh:targetClass plant:Tool ;
+    rdfs:label "A tool is fitted to equipment, and a usage limit comes with its unit" ;
+    sh:property [ sh:path plant:installedOn ; sh:minCount 1 ; sh:class plant:EquipmentElement ; sh:message "A tool names the equipment it is fitted to." ] ;
+    sh:property [ sh:path plant:usageLimit ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:message "A usage limit is one decimal number." ] ;
+    sh:or ( [ sh:property [ sh:path plant:usageLimit ; sh:maxCount 0 ] ] [ sh:property [ sh:path plant:usageUnit ; sh:minCount 1 ; sh:maxCount 1 ] ] ) ;
+    sh:message "A tool with a usage limit says what its use is counted in." .
+
+shape:Instrument a sh:NodeShape ; sh:targetClass plant:Instrument ;
+    rdfs:label "An instrument has a calibration due date and at least one step that uses it" ;
+    sh:property [ sh:path plant:calibrationDue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "An instrument has one calibration due date." ] ;
+    sh:property [ sh:path plant:lastCalibrated ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:lessThan plant:calibrationDue ; sh:message "An instrument was last calibrated before its calibration runs out." ] ;
+    sh:property [ sh:path plant:usedIn ; sh:minCount 1 ; sh:class plant:OperationsSegment ; sh:message "An instrument names at least one step that uses it." ] .
+
+
+# ---------- material ----------
+
+shape:MaterialLot a sh:NodeShape ; sh:targetClass plant:MaterialLot ;
+    rdfs:label "A lot is of one material, and its genealogy points at lots" ;
+    sh:property [ sh:path plant:ofMaterial ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialDefinition ; sh:message "A lot is of exactly one material." ] ;
+    sh:property [ sh:path plant:derivedFrom ; sh:class plant:MaterialLot ; sh:message "A lot can only be derived from lots that are in the extract." ] ;
+    sh:property [ sh:path plant:madeFor ; sh:maxCount 1 ; sh:class plant:Party ; sh:message "A lot is made for at most one party, which is in the extract." ] ;
+    sh:property [ sh:path plant:suppliedBy ; sh:maxCount 1 ; sh:class plant:Party ; sh:message "A lot has at most one supplier, which is in the extract." ] ;
+    sh:property [ sh:path plant:status ; sh:maxCount 1 ; sh:message "A lot has at most one status." ] .
+
+
+# ---------- how the product is made ----------
+
+shape:OperationsDefinition a sh:NodeShape ; sh:targetClass plant:OperationsDefinition ;
+    rdfs:label "An operations definition makes one product and has steps numbered without gaps or repeats" ;
+    sh:property [ sh:path plant:makes ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialDefinition ; sh:message "An operations definition makes exactly one material." ] ;
+    sh:property [ sh:path [ sh:inversePath plant:partOfDefinition ] ; sh:minCount 1 ; sh:message "An operations definition has at least one step." ] ;
+    sh:sparql [
+        sh:message "Two steps of this operations definition have the same sequence number." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:partOfDefinition $this ; plant:sequence ?n .
+                ?other plant:partOfDefinition $this ; plant:sequence ?n .
+                FILTER(?value != ?other)
+            }""" ] ;
+    sh:sparql [
+        sh:message "The steps of this operations definition are not numbered 1, 2, 3 and so on: the number before this step's is missing." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:partOfDefinition $this ; plant:sequence ?n .
+                FILTER(?n > 1)
+                FILTER NOT EXISTS { ?before plant:partOfDefinition $this ; plant:sequence ?m . FILTER(?m = ?n - 1) }
+            }""" ] ;
+    sh:sparql [
+        sh:message "On one lot, a later step is dated before an earlier step." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?step plant:partOfDefinition $this ; plant:sequence ?n .
+                ?value plant:ofSegment ?step ; plant:forLot ?lot ; plant:at ?when .
+                FILTER EXISTS {
+                    ?earlier plant:forLot ?lot ; plant:at ?before ; plant:ofSegment/plant:sequence ?m .
+                    FILTER(?m < ?n && ?before > ?when)
+                }
+            }""" ] .
+
+shape:OperationsSegment a sh:NodeShape ; sh:targetClass plant:OperationsSegment ;
+    rdfs:label "A step belongs to one operations definition, has a place in its order and equipment to be done on" ;
+    sh:property [ sh:path plant:partOfDefinition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsDefinition ; sh:message "A step belongs to exactly one operations definition." ] ;
+    sh:property [ sh:path plant:sequence ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:message "A step has one sequence number, 1 or more." ] ;
+    sh:property [ sh:path plant:doneOn ; sh:minCount 1 ; sh:class plant:EquipmentElement ; sh:message "A step names the equipment it is done on." ] ;
+    sh:sparql [
+        sh:message "This step was carried out twice on the same lot." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:ofSegment $this ; plant:forLot ?lot .
+                ?other plant:ofSegment $this ; plant:forLot ?lot .
+                FILTER(?value != ?other)
+            }""" ] ;
+    sh:sparql [
+        sh:message "This step was carried out on equipment its definition does not name." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:ofSegment $this ; plant:onEquipment ?used .
+                FILTER NOT EXISTS { $this plant:doneOn ?used }
+            }""" ] .
+
+shape:ParameterSpecification a sh:NodeShape ; sh:targetClass plant:ParameterSpecification ;
+    rdfs:label "A parameter belongs to one step or one material, and its limits make sense" ;
+    sh:xone ( [ sh:property [ sh:path plant:forSegment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsSegment ] ; sh:property [ sh:path plant:forMaterial ; sh:maxCount 0 ] ]
+              [ sh:property [ sh:path plant:forMaterial ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialDefinition ] ; sh:property [ sh:path plant:forSegment ; sh:maxCount 0 ] ] ) ;
+    sh:message "A parameter belongs to exactly one step or exactly one material." ;
+    sh:property [ sh:path plant:unit ; sh:maxCount 1 ; sh:message "A parameter has at most one unit." ] ;
+    sh:property [ sh:path plant:lowerLimit ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:lessThanOrEquals plant:upperLimit ; sh:message "A lower limit is one decimal number, not above the upper limit." ] ;
+    sh:property [ sh:path plant:upperLimit ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:message "An upper limit is one decimal number." ] ;
+    sh:property [ sh:path plant:expectedText ; sh:maxCount 1 ; sh:message "A check in words has at most one expected answer." ] ;
+    sh:sparql [
+        sh:message "This value is recorded in a different unit from its parameter's." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this plant:unit ?expected .
+                ?value plant:ofParameter $this ; plant:valueUnit ?used .
+                FILTER(?used != ?expected)
+            }""" ] ;
+    sh:sparql [
+        sh:message "This value is recorded against a parameter of another step, of another material, or of a step done on other equipment." ;
+        sh:prefixes shape:structure ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                ?value plant:ofParameter $this ; plant:about ?subject .
+                { ?subject plant:ofSegment ?step . FILTER NOT EXISTS { $this plant:forSegment ?step } }
+                UNION
+                { ?subject plant:ofMaterial ?material . FILTER NOT EXISTS { $this plant:forMaterial ?material } }
+                UNION
+                { ?subject plant:partOf ?above . FILTER NOT EXISTS { $this plant:forSegment/plant:doneOn ?subject } }
+            }""" ] .
+
+shape:TimingRule a sh:NodeShape ; sh:targetClass plant:TimingRule ;
+    rdfs:label "A timing rule names two steps and a time" ;
+    sh:property [ sh:path plant:fromSegment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsSegment ; sh:message "A timing rule starts from exactly one step." ] ;
+    sh:property [ sh:path plant:toSegment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsSegment ; sh:message "A timing rule ends at exactly one step." ] ;
+    sh:property [ sh:path plant:maxWait ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dayTimeDuration ; sh:message "A timing rule allows one length of time." ] .
+
+
+# ---------- what happened ----------
+
+shape:SegmentResponse a sh:NodeShape ; sh:targetClass plant:SegmentResponse ;
+    rdfs:label "A step carried out names its step, its lot, its equipment and its time, and nothing else" ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type rdfs:label dcterms:identifier ) ;
+    sh:property [ sh:path plant:ofSegment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsSegment ; sh:message "A step carried out names exactly one step of an operations definition." ] ;
+    sh:property [ sh:path plant:forLot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialLot ; sh:message "A step carried out names exactly one lot." ] ;
+    sh:property [ sh:path plant:onEquipment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:EquipmentElement ; sh:message "A step carried out names exactly one piece of equipment." ] ;
+    sh:property [ sh:path plant:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "A step carried out has exactly one time." ] ;
+    sh:property [ sh:path plant:startedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:lessThanOrEquals plant:at ; sh:message "A step starts no later than it ends." ] ;
+    sh:property [ sh:path plant:consumed ; sh:class plant:MaterialLot ; sh:message "A step can only consume lots that are in the extract." ] ;
+    sh:property [ sh:path plant:usedAsset ; sh:class plant:PhysicalAsset ; sh:message "A step can only use tools and instruments that are in the extract." ] .
+
+shape:Observation a sh:NodeShape ; sh:targetClass plant:Observation ;
+    rdfs:label "A recorded value has one parameter, one subject, and either a number with a unit or words" ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type rdfs:label dcterms:identifier ) ;
+    sh:property [ sh:path plant:ofParameter ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:ParameterSpecification ; sh:message "A recorded value names exactly one parameter." ] ;
+    sh:property [ sh:path plant:about ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:or ( [ sh:class plant:SegmentResponse ] [ sh:class plant:EquipmentElement ] [ sh:class plant:MaterialLot ] ) ;
+                  sh:message "A recorded value is about exactly one step carried out, piece of equipment or lot." ] ;
+    sh:property [ sh:path plant:value ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:message "A number is recorded once, as a decimal." ] ;
+    sh:property [ sh:path plant:valueUnit ; sh:maxCount 1 ] ;
+    sh:property [ sh:path plant:text ; sh:maxCount 1 ] ;
+    sh:property [ sh:path plant:at ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "A recorded value has at most one time of its own." ] ;
+    sh:xone ( [ sh:property [ sh:path plant:value ; sh:minCount 1 ] ; sh:property [ sh:path plant:valueUnit ; sh:minCount 1 ] ; sh:property [ sh:path plant:text ; sh:maxCount 0 ] ]
+              [ sh:property [ sh:path plant:text ; sh:minCount 1 ] ; sh:property [ sh:path plant:value ; sh:maxCount 0 ] ; sh:property [ sh:path plant:valueUnit ; sh:maxCount 0 ] ] ) ;
+    sh:message "A recorded value is either a number with its unit or words, never both and never neither." .
+
+shape:RejectCount a sh:NodeShape ; sh:targetClass plant:RejectCount ;
+    rdfs:label "A reject count names its lot, its step, its reason and a number that is not negative" ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type rdfs:label dcterms:identifier ) ;
+    sh:property [ sh:path plant:rejectedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialLot ; sh:message "A reject count names exactly one lot." ] ;
+    sh:property [ sh:path plant:rejectedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:OperationsSegment ; sh:message "A reject count names exactly one step." ] ;
+    sh:property [ sh:path plant:reason ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A reject count gives exactly one reason." ] ;
+    sh:property [ sh:path plant:count ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "A reject count is one whole number, 0 or more." ] .
+
+shape:Event a sh:NodeShape ; sh:targetClass plant:Event ;
+    rdfs:label "An event says what kind it is, when, and what it happened to" ;
+    sh:property [ sh:path plant:eventKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "Breakdown" "Planned work" "Tool change" "Service" "Change of settings" ) ;
+                  sh:message "An event is a Breakdown, Planned work, a Tool change, a Service or a Change of settings." ] ;
+    sh:property [ sh:path plant:description ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "An event has one description." ] ;
+    sh:property [ sh:path plant:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "An event has exactly one time." ] ;
+    sh:property [ sh:path plant:startedAt ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:lessThanOrEquals plant:at ; sh:message "An event starts no later than it ends." ] ;
+    sh:property [ sh:path plant:affects ; sh:class plant:EquipmentElement ; sh:message "An event can only affect equipment that is in the extract." ] ;
+    sh:property [ sh:path plant:ofAsset ; sh:maxCount 1 ; sh:class plant:PhysicalAsset ; sh:message "An event can only be about an asset that is in the extract." ] ;
+    sh:property [ sh:path plant:usageAtEvent ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "Usage at an event is one decimal number, 0 or more." ] ;
+    sh:property [ sh:path plant:approved ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:or ( [ sh:property [ sh:path plant:affects ; sh:minCount 1 ] ] [ sh:property [ sh:path plant:ofAsset ; sh:minCount 1 ] ] ) ;
+    sh:message "An event happened to a piece of equipment or to an asset." .
+
+shape:Notification a sh:NodeShape ; sh:targetClass plant:Notification ;
+    rdfs:label "A notification names its lot, who raised it and when" ;
+    sh:property [ sh:path plant:aboutLot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialLot ; sh:message "A notification names exactly one lot, which is in the extract." ] ;
+    sh:property [ sh:path plant:raisedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Party ; sh:message "A notification names exactly one party that raised it." ] ;
+    sh:property [ sh:path plant:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "A notification has exactly one time." ] ;
+    sh:property [ sh:path plant:notificationKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A notification says what kind it is." ] ;
+    sh:property [ sh:path plant:issue ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "A notification states its issue." ] .
+
+shape:Shipment a sh:NodeShape ; sh:targetClass plant:Shipment ;
+    rdfs:label "A shipment names its lot, where it went and when" ;
+    sh:property [ sh:path plant:ofLot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:MaterialLot ; sh:message "A shipment names exactly one lot, which is in the extract." ] ;
+    sh:property [ sh:path plant:toParty ; sh:minCount 1 ; sh:maxCount 1 ; sh:class plant:Party ; sh:message "A shipment names exactly one party." ] ;
+    sh:property [ sh:path plant:at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "A shipment has exactly one time." ] .
+
+shape:OneShipmentALot a sh:NodeShape ; sh:targetClass plant:MaterialLot ;
+    rdfs:label "A lot is shipped at most once" ;
+    sh:property [ sh:path [ sh:inversePath plant:ofLot ] ; sh:maxCount 1 ; sh:message "This lot has more than one shipment." ] .

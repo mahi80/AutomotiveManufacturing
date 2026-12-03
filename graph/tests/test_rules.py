@@ -1,0 +1,153 @@
+"""The plant's rules as shapes: each fires on the record that breaks it, and on real tasks they find what the simulator planted."""
+from datetime import timedelta
+
+import pytest
+from rdflib import URIRef
+
+from assay_env import tasks
+from assay_env.episode import Episode
+from sim import moulding as moulding_sim
+
+from assay_graph import PLANT as P, build, check, model
+from assay_graph.model import limits_page, number
+from assay_graph.reading import ask, episode, ranges
+from conftest import T0, TINY, tiny_records
+from test_gate import drop, n, put, swap
+
+TEMP_1, CHECK_1, STRENGTH_1 = (URIRef(n(f"observation_W-1.{x}")) for x in ("make.temp_c", "make.check", "test.strength_n"))
+TEST_1, MADE_1 = T0 + timedelta(hours=2), T0 + timedelta(hours=1)          # when W-1's test starts in the tiny plant, and when its making ends
+
+
+def test_a_sound_plant_breaks_no_rule(tiny):
+    assert check.rules(tiny) == []
+
+
+BREACH = {
+    "a value above its upper limit": (lambda g: swap(g, TEMP_1, P.value, number(220.1)), {"WithinLimits"}),
+    "a value below its lower limit": (lambda g: swap(g, TEMP_1, P.value, number(179.9)), {"WithinLimits"}),
+    "a value below a limit that has no upper side": (lambda g: swap(g, STRENGTH_1, P.value, number(49)), {"WithinLimits"}),
+    "a check with the wrong answer": (lambda g: swap(g, CHECK_1, P.text, "Not done"), {"ExpectedAnswer"}),
+    "a check on a bought-in lot with the wrong answer": (lambda g: swap(g, n("observation_R-1.certificate"), P.text, "Missing"), {"ExpectedAnswer"}),
+    "a tool changed after its usage limit": (lambda g: swap(g, n("event_002"), P.usageAtEvent, number(1000.5)), {"ToolLife"}),
+    "an instrument past its calibration date": (lambda g: swap(g, n("asset_G-1"), P.calibrationDue, T0 + timedelta(days=1)), {"CalibrationInDate"}),
+    "an instrument found out of tolerance": (lambda g: swap(g, n("asset_G-1"), P.asFound, "Read 4% high. Out of tolerance. Adjusted"), {"FoundInTolerance"}),
+    "a step started later than its timing rule allows": (lambda g: swap(g, n("response_W-1.test"), P.startedAt, MADE_1 + timedelta(hours=2, minutes=1)), {"WaitBetweenSteps"}),
+    "a change made without approval": (lambda g: put(g, n("event_001"), P.approved, False), {"ChangeApproved"}),
+}
+
+WITHIN = {
+    "a value exactly on its upper limit": lambda g: swap(g, TEMP_1, P.value, number(220)),
+    "a value exactly on its lower limit": lambda g: swap(g, STRENGTH_1, P.value, number(50)),
+    "a tool changed exactly at its usage limit": lambda g: swap(g, n("event_002"), P.usageAtEvent, number(1000)),
+    "a step started exactly when its timing rule runs out": lambda g: swap(g, n("response_W-1.test"), P.startedAt, MADE_1 + timedelta(hours=2)),
+    "a change made with approval": lambda g: put(g, n("event_001"), P.approved, True),
+    "an instrument with no record of how it was found": lambda g: drop(g, n("asset_G-1"), P.asFound),
+    "a parameter with no limits": lambda g: (drop(g, n("parameter_make.temp_c"), P.lowerLimit), drop(g, n("parameter_make.temp_c"), P.upperLimit), swap(g, TEMP_1, P.value, number(999))),
+}
+
+
+@pytest.mark.parametrize("case", BREACH)
+def test_a_rule_fires_on_the_record_that_breaks_it(tiny, case):
+    break_it, expected = BREACH[case]
+    break_it(tiny)
+    found = check.rules(tiny)
+    assert {f.shape for f in found} == expected and len(found) == 1, [f.line() for f in found]
+    assert found[0].severity == ("Warning" if expected == {"FoundInTolerance"} else "Violation")
+
+
+@pytest.mark.parametrize("case", WITHIN)
+def test_a_rule_does_not_fire_on_the_limit_itself(tiny, case):
+    WITHIN[case](tiny)
+    assert check.rules(tiny) == []
+
+
+def test_no_shape_holds_a_number(tiny):
+    """Limits are data. Changing one in the graph changes what the same shapes report."""
+    assert check.rules(tiny) == []
+    swap(tiny, n("parameter_make.temp_c"), P.upperLimit, number(199))
+    assert sorted(f.subject for f in check.rules(tiny)) == ["W-1.make.temp_c", "W-2.make.temp_c"]
+    records = tiny_records()
+    records.limits = {"make": {"temp_c": (150, 190)}}                       # a plant's own page of limits wins over the description
+    assert [f.detail for f in check.rules(model.graph(TINY, records))] == ["Temperature: 200 Cel, limit 150 to 190"] * 2
+
+
+# ---------- real tasks ----------
+
+def outside_limits(task) -> set:
+    """Every station value outside its limits, worked out from the tools' rows without the graph."""
+    ep = episode(task)
+    page = ask(ep, "control_plan" if task.plant == "fasteners" else "process_limits")
+    limits, _ = limits_page(page, "station" if task.plant == "fasteners" else "step")
+    found = set()
+    for first, last in ranges(ep):
+        for step in ep.kit.W.STATIONS:
+            for row in ask(ep, "station_records", station=step, first=first, last=last):
+                for key, (low, high) in limits.get(step, {}).items():
+                    value = row.get(key)
+                    if value is not None and ((low is not None and value < low) or (high is not None and value > high)):
+                        found.add(f"{row.get('lot') or row['batch']}.{step}.{key}")
+    return found
+
+
+def test_the_limit_rule_agrees_with_a_plain_check_of_the_tools_rows(tablets, fasteners):
+    for extract in (tablets, fasteners):
+        by_shape = {f.subject for f in extract.rules if f.shape == "WithinLimits"}
+        die_life = {s for s in by_shape if s.endswith(".die_life_pct")}                    # this limit is in the control plan's words, not its limits table
+        plain = outside_limits(tasks.task(extract.task, extract.plant))
+        assert plain and by_shape - die_life == plain
+
+
+def test_the_tablet_task_shows_the_kneading_fault(tablets):
+    truth = Episode(tasks.task(8, "tablets"))._scn["truth"]
+    kneading = [f for f in tablets.rules if f.subject.endswith(".granulation.kneading_s")]
+    assert truth["cause"] == "over_granulation" and [f.lot for f in kneading] == truth["affected"] and len(kneading) == 11
+    assert kneading[0].detail == "Kneading time: 360 s, limit 180 to 240" and kneading[0].step == "Wet granulation"
+    rest = [f for f in tablets.rules if f not in kneading]
+    assert sorted(f.detail for f in rest) == ["Dissolved at 30 minutes: 74 %, limit at least 80", "Result: recorded Out of specification, required Pass"]
+    assert {f.lot for f in rest} == {tablets.records.notice.lot}
+
+
+def test_the_fastener_task_shows_the_worn_die_and_the_overdue_gauge(fasteners):
+    truth = Episode(tasks.task(3, "fasteners"))._scn["truth"]
+    shapes = {f.shape for f in fasteners.rules}
+    assert truth["cause"] == "thread_die_worn" and shapes == {"WithinLimits", "ToolLife", "CalibrationInDate"}
+    pitch = [f.lot for f in fasteners.rules if f.subject.endswith(".rolling.pitch_dia_mm")]
+    assert pitch == truth["affected"] and len(pitch) == 9
+    (tool,) = [f for f in fasteners.rules if f.shape == "ToolLife"]
+    assert "108 against a limit of 90 %" in tool.detail and tool.step == "Roller R-2"
+    (gauge,) = [f for f in fasteners.rules if f.shape == "CalibrationInDate"]
+    assert gauge.detail.startswith("TG-2, Thread ring gauge")
+
+
+def test_the_moulding_run_matches_the_twins_own_rule_check(moulding):
+    twin = moulding_sim.rule_breaches(moulding_sim.simulate())
+    rejects = sorted(b["lot"] for b in twin if "rejects_pct" in b)
+    assert sorted(f.lot for f in moulding.rules if f.shape == "WithinLimits") == rejects and len(rejects) == 5
+    assert [f.detail for f in moulding.rules if f.shape == "ChangeApproved"] == [f"Change of settings: {b['change']}" for b in twin if "change" in b]
+    over = [f.detail for f in moulding.rules if f.shape == "ToolLife"]
+    (service,) = [b for b in twin if "mould" in b]
+    assert len(over) == 2 and any(f"({service['shots_at_service']} against a limit of 50000" in d for d in over)
+    assert len(moulding.rules) == 8
+    # The fault is a slow drift: the first lots it touched, the one in the complaint among them, were still inside the reject limit.
+    touched, flagged = moulding_sim.simulate()["truth"]["affected"], {f.lot for f in moulding.rules if f.lot}
+    assert sorted(set(touched) - flagged) == ["M-2227", "M-2228", "M-2229", "M-2230"] and flagged < set(touched) and len(touched) == 9
+    assert moulding.records.notice.lot == "M-2228"
+
+
+FIRST_BLOCK = [(plant, i) for plant in build.IN_ENVIRONMENT for i in range(tasks.count(plant) // tasks.BLOCKS)]          # one task for each fault, level 1
+
+
+@pytest.mark.parametrize("plant,number_", FIRST_BLOCK + [("fasteners", 8), ("tablets", 11)], ids=lambda v: str(v))
+def test_what_the_rules_flag_is_what_the_simulator_planted(plant, number_):
+    """On every fault but one, the lots with a record that breaks a rule are the lots the fault touched.
+
+    The exception is a seam in the wire: it breaks no rule, and shows only in an incoming note and in reject counts.
+    Lots the simulator calls tolerated broke a rule without making bad parts, so they may be flagged too.
+    """
+    task = tasks.task(number_, plant)
+    truth = Episode(task)._scn["truth"]
+    flagged = {f.lot for f in check.rules(build.extract(plant, number_)) if f.lot}
+    if task.fault == "wire_seam":
+        assert flagged == set()
+    else:
+        assert set(truth["affected"]) <= flagged <= set(truth["affected"]) | set(truth.get("tolerated", []))

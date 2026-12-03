@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  LEVEL_COLOR, MODES, PLANT_LIST, levelFor, rpn, tagLine,
+  LEVEL_COLOR, MODES, PLANT_LIST, levelFor, modeLabel, rpn, tagLine,
   type Moment, type Note, type Table, type Trend, type VisionSample,
 } from "@/lib/plants";
 import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
@@ -76,7 +76,7 @@ function TrendChart({ t }: { t: Trend }) {
   const out = t.points.filter((p) => p.bad).length;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="mt-2 w-full" role="img"
-      aria-label={`${t.title}, ${t.points.length} lots from ${first.x} to ${last.x}. Latest ${short(last.y, t.unit)} ${t.unit}. ${out} outside the limit.`}>
+      aria-label={`${t.title}, ${t.points.length} readings from ${first.x} to ${last.x}. Latest ${short(last.y, t.unit)} ${t.unit}. ${out} outside the limit.`}>
       {limits.map((v) => (
         <g key={v}>
           <line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#ef4444" strokeWidth="1" strokeDasharray="4 3" />
@@ -99,39 +99,48 @@ const ghost = "rounded-md border border-slate-600 px-3 py-2 text-sm font-medium 
 
 /* ---------- top bar ---------- */
 
-function MomentSwitch() {
+/** Desktop: the three moments of the story side by side. */
+function MomentTabs() {
   const plant = usePlant();
   const moment = useTwin((s) => s.moment);
   const setMoment = useTwin((s) => s.setMoment);
-  const moments = plant.data.moments;
   return (
-    <>
-      <div className="pointer-events-auto hidden rounded-lg border border-slate-700 bg-slate-950/80 p-1 backdrop-blur lg:flex" role="group" aria-label="Moment in the story">
-        {moments.map((m, i) => (
-          <button
-            key={m.name} type="button" onClick={() => setMoment(i as Moment)} aria-pressed={i === moment}
-            className={`rounded-md px-3 py-1.5 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${i === moment ? "bg-slate-200 text-slate-950" : "text-slate-300 hover:text-white"}`}
-          >
-            {m.name}
-          </button>
-        ))}
-      </div>
-      <div className="pointer-events-auto flex items-center rounded-lg border border-slate-700 bg-slate-950 lg:hidden" role="group" aria-label="Moment in the story">
-        <button type="button" className="px-2.5 py-2 text-lg leading-none text-slate-200 disabled:opacity-30" disabled={moment === 0} onClick={() => setMoment((moment - 1) as Moment)} aria-label="Earlier moment">‹</button>
-        <span className="w-[6.4rem] text-center text-[13px] font-medium leading-tight text-slate-100">{moments[moment].name}</span>
-        <button type="button" className="px-2.5 py-2 text-lg leading-none text-slate-200 disabled:opacity-30" disabled={moment === 2} onClick={() => setMoment((moment + 1) as Moment)} aria-label="Later moment">›</button>
-      </div>
-    </>
+    <div className="pointer-events-auto flex rounded-lg border border-slate-700 bg-slate-950/80 p-1 backdrop-blur" role="group" aria-label="Moment in the story">
+      {plant.data.moments.map((m, i) => (
+        <button
+          key={m.name} type="button" onClick={() => setMoment(i as Moment)} aria-pressed={i === moment}
+          className={`rounded-md px-3 py-1.5 text-[13px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${i === moment ? "bg-slate-200 text-slate-950" : "text-slate-300 hover:text-white"}`}
+        >
+          {m.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Phone: one moment at a time, with a button each way. */
+function MomentStepper() {
+  const plant = usePlant();
+  const moment = useTwin((s) => s.moment);
+  const setMoment = useTwin((s) => s.setMoment);
+  const arrow = "px-3 py-2 text-lg leading-none text-slate-200 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400";
+  return (
+    <div className="flex shrink-0 items-center rounded-md bg-slate-800/70 lg:hidden" role="group" aria-label="Moment in the story">
+      <button type="button" className={arrow} disabled={moment === 0} onClick={() => setMoment((moment - 1) as Moment)} aria-label="Earlier moment">‹</button>
+      <span className="w-24 text-center text-xs font-medium leading-tight text-slate-100" aria-live="polite">{plant.data.moments[moment].name}</span>
+      <button type="button" className={arrow} disabled={moment === 2} onClick={() => setMoment((moment + 1) as Moment)} aria-label="Later moment">›</button>
+    </div>
   );
 }
 
 function ModePills({ className }: { className: string }) {
+  const plant = usePlant();
   const mode = useTwin((s) => s.mode);
   const setMode = useTwin((s) => s.setMode);
   return (
     <nav className={className} aria-label="Views">
       {MODES.map((m) => (
-        <button key={m.id} type="button" onClick={() => setMode(m.id)} aria-pressed={m.id === mode} className={pill(m.id === mode)}>{m.label}</button>
+        <button key={m.id} type="button" onClick={() => setMode(m.id)} aria-pressed={m.id === mode} className={pill(m.id === mode)}>{modeLabel(plant, m)}</button>
       ))}
     </nav>
   );
@@ -143,24 +152,27 @@ function TopBar() {
   const setPlant = useTwin((s) => s.setPlant);
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 lg:p-4">
-      <div className="pointer-events-auto flex flex-col rounded-lg border border-slate-700 border-l-[3px] border-l-amber-400 bg-slate-950/90 px-3 py-2 backdrop-blur">
-        {/* on a phone the plant switch stands in for the title, to leave room for the scene */}
+      {/* on a phone this box is the whole bar: the plant switch stands in for the title, and the moment stepper shares the clock's row */}
+      <div className="pointer-events-auto flex w-full flex-col rounded-lg border border-slate-700 border-l-[3px] border-l-amber-400 bg-slate-950/90 px-3 py-2 backdrop-blur lg:w-auto">
         <h1 className="sr-only lg:not-sr-only lg:text-xl lg:font-semibold lg:leading-tight lg:tracking-tight lg:text-slate-50">{plant.data.name}</h1>
-        <p className="mt-1 text-xs tabular-nums text-slate-400 lg:mt-0">{plant.data.moments[moment].clock} · simulated</p>
+        <div className="mt-1.5 flex items-center justify-between gap-2 lg:mt-0">
+          <p className="min-w-0 text-xs leading-tight tabular-nums text-slate-400">{plant.data.moments[moment].clock} · simulated</p>
+          <MomentStepper />
+        </div>
         <div className="order-first flex gap-1 lg:order-last lg:mt-1.5" role="group" aria-label="Plant">
           {PLANT_LIST.map((p) => (
             <button
               key={p.id} type="button" onClick={() => setPlant(p.id)} aria-pressed={p.id === plant.id}
-              className={`rounded px-2.5 py-1.5 text-[13px] font-semibold lg:px-2 lg:py-1 lg:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${p.id === plant.id ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-300 hover:text-white"}`}
+              className={`flex-1 rounded px-2.5 py-1.5 text-[13px] font-semibold lg:flex-none lg:px-2 lg:py-1 lg:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${p.id === plant.id ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-300 hover:text-white"}`}
             >
               {p.label}
             </button>
           ))}
         </div>
       </div>
-      <div className="flex flex-col items-end gap-2">
-        <MomentSwitch />
-        <ModePills className="pointer-events-auto hidden max-w-[60vw] flex-wrap justify-end gap-2 lg:flex" />
+      <div className="hidden flex-col items-end gap-2 lg:flex">
+        <MomentTabs />
+        <ModePills className="pointer-events-auto flex max-w-[60vw] flex-wrap justify-end gap-2" />
       </div>
     </header>
   );
@@ -223,9 +235,9 @@ function YieldPanel() {
           <thead>
             <tr className="text-slate-400">
               <th className="border-b border-slate-700 py-1.5 font-medium">Station</th>
-              <th className="border-b border-slate-700 py-1.5 text-right font-medium">Yield</th>
-              <th className="border-b border-slate-700 py-1.5 text-right font-medium">Scrap</th>
-              <th className="border-b border-slate-700 py-1.5 text-right font-medium">₹ thousand a day</th>
+              <th className="border-b border-slate-700 py-1.5 pl-2 text-right font-medium">Yield</th>
+              <th className="border-b border-slate-700 py-1.5 pl-2 text-right font-medium">Scrap</th>
+              <th className="border-b border-slate-700 py-1.5 pl-2 text-right font-medium leading-tight">₹ thousand a day</th>
             </tr>
           </thead>
           <tbody>
@@ -235,9 +247,9 @@ function YieldPanel() {
               return (
                 <tr key={s.id} className="cursor-pointer hover:bg-slate-900" onClick={() => select(s.id)}>
                   <td className="border-b border-slate-800 py-1.5"><span className="flex items-center gap-2"><Dot color={LEVEL_COLOR[level]} />{s.name}</span></td>
-                  <td className="border-b border-slate-800 py-1.5 text-right">{fpy == null ? "–" : `${fpy.toFixed(1)}%`}</td>
-                  <td className="border-b border-slate-800 py-1.5 text-right">{scrap == null ? "–" : `${scrap.toFixed(1)}%`}</td>
-                  <td className="border-b border-slate-800 py-1.5 text-right">{fpy == null ? "–" : s.copq[moment]}</td>
+                  <td className="border-b border-slate-800 py-1.5 pl-2 text-right">{fpy == null ? "–" : `${fpy.toFixed(1)}%`}</td>
+                  <td className="border-b border-slate-800 py-1.5 pl-2 text-right">{scrap == null ? "–" : `${scrap.toFixed(1)}%`}</td>
+                  <td className="border-b border-slate-800 py-1.5 pl-2 text-right">{fpy == null ? "–" : s.copq[moment]}</td>
                 </tr>
               );
             })}
@@ -280,7 +292,7 @@ function FmeaPanel() {
         })}
       </ul>
       <Notes notes={plant.data.fmeaView[moment].notes} />
-      <p className="mt-3 text-xs text-slate-500">Many customers now use AIAG-VDA action priority in place of the risk number. It can be added per customer.</p>
+      <p className="mt-3 text-xs text-slate-500">{plant.fmeaNote}</p>
     </>
   );
 }
@@ -351,8 +363,8 @@ function WarrantyPanel() {
   const select = useTwin((s) => s.select);
   return (
     <>
-      <Eyebrow>Warranty trace</Eyebrow>
-      <H2>Follow a failed lot back through the plant</H2>
+      <Eyebrow>{plant.traceLabel}</Eyebrow>
+      <H2>Follow a failed {plant.unit} back through the plant</H2>
       <div className="mt-3 flex flex-wrap gap-2">
         {plant.data.claims.map((c) => (
           <button key={c.id} type="button" onClick={() => setClaim(c.id)} aria-pressed={claim?.id === c.id} className={pill(claim?.id === c.id)}>
@@ -411,7 +423,7 @@ function AgentPanel() {
   return (
     <>
       <Eyebrow>AI investigation</Eyebrow>
-      <H2>{done ? `The run scored ${total} out of 100` : "An AI agent gets the complaint and nothing else"}</H2>
+      <H2>{done ? `The run scored ${total} out of 100` : `An AI agent gets ${plant.trigger} and nothing else`}</H2>
       {step < 0 && <P>{intro}</P>}
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={play} disabled={playing} className="rounded-md bg-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50">
@@ -533,7 +545,7 @@ function drawCover(g: CanvasRenderingContext2D, w: number, h: number, s: VisionS
 
 function VisionFeed() {
   const url = process.env.NEXT_PUBLIC_SIM_URL;
-  const { part, samples } = usePlant().data.vision;
+  const { part, samples } = usePlant().data.vision!; // shown only at a plant's camera station
   const ref = useRef<HTMLCanvasElement>(null);
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -606,7 +618,7 @@ function StationPanel({ id }: { id: string }) {
               )}
             </section>
           ))}
-          {fpy != null && scrap != null ? <P>Yield {fpy.toFixed(1)}%, scrap {scrap.toFixed(1)}%, about ₹{s.copq[moment]} thousand a day.</P> : <P>No parts are counted at this station.</P>}
+          {fpy != null && scrap != null ? <P>Yield {fpy.toFixed(1)}%, scrap {scrap.toFixed(1)}%, about ₹{s.copq[moment]} thousand a day.</P> : <P>No rejects are counted at this station.</P>}
         </>
       )}
 
@@ -635,7 +647,7 @@ function StationPanel({ id }: { id: string }) {
 
       {trend && trend.points.length > 1 ? (<><H3>{trend.title}, {trend.unit}</H3><TrendChart t={trend} /></>) : null}
 
-      {plant.data.vision.station === id && <VisionFeed />}
+      {plant.data.vision?.station === id && <VisionFeed />}
     </>
   );
 }

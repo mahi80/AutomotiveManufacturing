@@ -13,9 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 
-from . import core, fasteners, moulding, vision
+from . import core, fasteners, moulding, tablets, vision
 
-PLANTS = {"fasteners": fasteners, "moulding": moulding}
+PLANTS = {"fasteners": fasteners, "moulding": moulding, "tablets": tablets}
 PART = {"fasteners": "bolt", "moulding": "cover"}
 
 app = FastAPI(title="Virtual plant simulator")
@@ -23,12 +23,19 @@ app = FastAPI(title="Virtual plant simulator")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
-@lru_cache(maxsize=16)
-def _world(plant: str, seed: int, fault: str | None):
+def _module(plant: str):
     if plant not in PLANTS:
         raise HTTPException(404, f"Unknown plant. Choose one of: {', '.join(PLANTS)}")
-    module = PLANTS[plant]
-    return module.simulate(seed=seed, fault=fault) if fault else module.simulate(seed=seed)
+    return PLANTS[plant]
+
+
+@lru_cache(maxsize=16)
+def _world(plant: str, seed: int, fault: str | None):
+    module = _module(plant)
+    try:
+        return module.simulate(seed=seed, fault=fault) if fault else module.simulate(seed=seed)
+    except ValueError as error:      # a fault this plant does not have
+        raise HTTPException(400, str(error)) from error
 
 
 class Run(BaseModel):
@@ -49,20 +56,19 @@ def health() -> dict:
 @app.get("/plants/{plant}/records")
 def records(plant: str, seed: int = 7, fault: str | None = None) -> dict:
     """Everything the plant recorded. The true cause is never included."""
-    return PLANTS[plant].records(_world(plant, seed, fault)) if plant in PLANTS else _world(plant, seed, fault)
+    return _module(plant).records(_world(plant, seed, fault))
 
 
 @app.get("/plants/{plant}/breaches")
 def breaches(plant: str, seed: int = 7, fault: str | None = None) -> list[dict]:
     """Control-plan rules checked against the records."""
-    world = _world(plant, seed, fault)
-    return PLANTS[plant].rule_breaches(world)
+    return _module(plant).rule_breaches(_world(plant, seed, fault))
 
 
 @app.get("/plants/{plant}/twin")
 def twin(plant: str, seed: int = 7) -> dict:
     """The snapshot the 3D twin displays (the same content as web/lib/plants/data/*.json)."""
-    return PLANTS[plant].snapshot(_world(plant, seed, None))
+    return _module(plant).snapshot(_world(plant, seed, None))
 
 
 @app.post("/plants/{plant}/score")

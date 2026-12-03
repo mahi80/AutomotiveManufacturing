@@ -16,14 +16,14 @@ function StationTag({ plant, id }: { plant: Plant; id: string }) {
   const line = tagLine(plant, id, mode, moment, claim, agentStep);
   return (
     <button
-      ref={bindLabel(`${plant.id}/${id}`, [spot.x + (spot.tagX ?? 0), spot.tagY, spot.z])}
+      ref={bindLabel(`${plant.id}/${id}`, [spot.x + (spot.tagX ?? 0), spot.tagY, spot.z + (spot.tagZ ?? 0)])}
       type="button"
       onClick={() => select(id)}
       className={`twin-tag${selected ? " is-selected" : ""}`}
       style={line ? { borderColor: LEVEL_COLOR[level] } : undefined}
       aria-label={`Open ${s.name}`}
     >
-      <span>{s.name}</span>
+      <span>{s.tag ?? s.name}</span>
       {line ? <span className="twin-tag-line" style={{ color: LEVEL_COLOR[level] }}>{line}</span> : null}
     </button>
   );

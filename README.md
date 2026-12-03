@@ -14,8 +14,8 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 
 | Area | What it is | Start here |
 |---|---|---|
-| **Virtual plant twin** | Two simulated plants, fasteners and injection moulding. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
-| **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
+| **Virtual plant twin** | Three simulated plants: fasteners, injection moulding and pharma tablets. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
+| **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated automotive plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
 | **Intake pipeline** | Takes a plant's quality files as they come (Excel, Word, PDF, and scans read by a vision model) and turns them into standard records at the plant: supplier quality, in-process defects, complaints and warranty. Keeps the place of every value, codes names, numbers and dates with the plant's code book, links records into cases, and has a review page | [intake/README.md](intake/README.md) |
 | **Environments for AI agents** | Two simulated plants as tasks a model can be trained and tested on: a fastener plant (customer complaints) and a pharma tablet plant (out-of-specification results and market complaints). 15 hidden faults drawn by seed, tools to pull records and order laboratory tests, a scorer built to resist shortcuts, 450 tasks, baseline agents and a runner for any OpenAI-style model endpoint | [environments/README.md](environments/README.md) |
 | **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
@@ -53,13 +53,13 @@ The first command shows what an agent is told and the tools it has, here for an 
 
 | Piece | State |
 |---|---|
-| Plant simulators (fasteners, moulding): records, hidden fault, rule checks | Working, on simulated data |
+| Plant simulators (fasteners, moulding, tablets): records, hidden fault, rule checks | Working, on simulated data. The tablet plant's specification and validated ranges are made up |
 | Investigation scorer and HTTP API | Working |
-| 3D twin with yield, FMEA, CAPA, warranty-trace and investigation views | Working, with placeholder machine models |
+| 3D twin of the three plants with yield, FMEA, CAPA, trace and investigation views | Working, with placeholder machine models |
 | Camera inspection with OpenCV | Working, on generated images |
 | Management system kit: manual, 4 policies, 35 system procedures, 32 operating procedures, 83 formats | Written; checked for cross-references and formula errors; not yet reviewed by an auditor |
 | Intake pipeline: six record types, per-plant profiles, checks, coding, cases, review page, MongoDB store, scans read by a vision model | Working on the kit's example files and on generated files of a fictional plant; 187 tests. Not yet run on a real record, against a real MongoDB server, or with a real vision model |
-| Environments for AI agents: fastener plant (7 hidden faults, 210 tasks) and tablet plant (8 hidden faults, 240 tasks), tools, scorer, baseline agents, model runner | Working on simulated data; 294 tests. A scripted solver solves every task from the tools alone and five scripted cheats solve none. No AI model has been run on it yet, and it is not yet packaged in a format labs load. The tablet plant's specification and ranges are made up and no pharmacist has reviewed them. The moulding plant is not in it |
+| Environments for AI agents: fastener plant (7 hidden faults, 210 tasks) and tablet plant (8 hidden faults, 240 tasks), tools, scorer, baseline agents, model runner | Working on simulated data; 309 tests, 15 of them on the twin's data. A scripted solver solves every task from the tools alone and five scripted cheats solve none. No AI model has been run on it yet, and it is not yet packaged in a format labs load. The tablet plant's specification and ranges are made up and no pharmacist has reviewed them. The moulding plant is not in it |
 | Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 
 ## Why we are doing this

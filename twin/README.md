@@ -1,6 +1,6 @@
 # Virtual plant twin
 
-A 3D twin of two simulated plants. It shows, in a way anyone can follow, what Assay builds for AI labs: a plant that leaves realistic quality records, a hidden fault, and an exact score for whoever investigates it.
+A 3D twin of three simulated plants: two automotive, one pharma. It shows, in a way anyone can follow, what Assay builds for AI labs: a plant that leaves realistic quality records, a hidden fault, and an exact score for whoever investigates it.
 
 Everything here is simulated. No partner data is used.
 
@@ -8,6 +8,9 @@ Everything here is simulated. No partner data is used.
 |---|---|---|---|
 | Fasteners | M10 bolts, grade 10.9 | The baking oven's heater fails at night and plating keeps running. 8 lots wait more than 4 hours for hydrogen-relief baking | Every release test passes. Customer A finds cracked bolts two days after tightening |
 | Moulding | Fuse-box covers, 4-cavity mould | The mould is run about 10,000 shots past its 50,000-shot service. Vents on cavities 3 and 4 block | The camera at the press sees short shots and burn marks rising. The customer finds incomplete clip towers on the underside, where the camera does not look |
+| Tablets | Metformin 500 mg film-coated tablets | The granulator's timer card fails and operators time the kneading by hand. 11 batches are kneaded for 338 to 404 seconds against a validated 180 to 240 | Every in-process check passes. Three days later the quality control laboratory reports one batch out of specification: 74% dissolved at 30 minutes against a limit of not less than 80%. By then 4 of the 11 batches are at depots |
+
+The tablet plant's specification and validated ranges are made up for this model. They are not a pharmacopoeial monograph and not any company's process.
 
 ## What you can look at
 
@@ -16,11 +19,13 @@ Everything here is simulated. No partner data is used.
 | Live | Machines working, parts moving, a tag on anything abnormal. Tap a machine for its records |
 | Yield and scrap | First-pass yield, scrap and cost of poor quality by station. Top defects, and rejects by cavity at the moulding camera |
 | FMEA risk | Severity × occurrence × detection for each station. Occurrence moves when the records show the failure happening |
-| Deviations and CAPA | Control-plan rules checked against the records, then the CAPA record after the complaint |
-| Warranty trace | A failed lot followed back through every station |
+| Deviations and CAPA | The plant's rules checked against the records (control-plan rules, or validated ranges in the tablet plant), then the CAPA record after the complaint or the failed result |
+| Warranty trace | A failed lot followed back through every station. The tablet plant calls it Batch trace |
 | AI investigation | A replay of an example investigation, scored by the simulator |
 
-Each plant has three moments: a normal shift, the fault at night, and the customer rejection. Machine panels show records, a run chart with its limit, and a camera feed where there is a camera.
+Each plant has three moments: a normal shift, the fault at night, and the moment it comes to light. That is a customer rejection in the two automotive plants and a result out of specification in the tablet plant. Machine panels show records, a run chart with its limit, and a camera feed where there is a camera.
+
+The tablet plant's laboratory stands off the line, beside the aisle: samples go to it, batches do not.
 
 ## How it fits together
 
@@ -37,14 +42,23 @@ twin/web   Next.js + React Three Fiber    3D scene, panels, charts
 
 | Path | What it holds |
 |---|---|
-| `sim/sim/fasteners.py`, `sim/sim/moulding.py` | The two plants: `simulate()` makes the records and the hidden truth, `snapshot()` makes what the twin shows |
+| `sim/sim/fasteners.py`, `sim/sim/moulding.py`, `sim/sim/tablets.py` | The three plants: `simulate()` makes the records and the hidden truth, `snapshot()` makes what the twin shows. The fastener and tablet simulators are also what the [environments for agents](../environments/README.md) are built on |
 | `sim/sim/core.py` | Clocks, yield maths and `score_run()`, the scorer |
 | `sim/sim/vision.py` | OpenCV defect detection on generated images of a bolt and a moulded cover |
 | `sim/sim/api.py` | FastAPI service: records, rule checks, scoring, camera stream |
 | `sim/sim/export.py` | Writes the snapshots for the web app and checks the story holds together |
 | `web/lib/plants/` | Snapshot types, floor layout for each plant, generated data |
-| `web/components/` | `Scene.tsx` (3D), `machines/` (placeholder machines), `Hud.tsx` (panels), `Labels.tsx` (tags) |
-| `video/` | The overview video: scene script and text cards, filmed from the running twin. See [video/README.md](video/README.md) |
+| `web/components/` | `Scene.tsx` (3D), `machines/` (placeholder machines, one file a plant), `Hud.tsx` (panels), `Labels.tsx` (tags) |
+| `video/` | The overview video: scene script and text cards, filmed from the running twin. It was made before the tablet plant and shows the first two plants. See [video/README.md](video/README.md) |
+
+### Adding a plant
+
+1. Write `sim/sim/<plant>.py` with `simulate()`, `records()`, `rule_breaches()` and `snapshot()`, and add it to `export.py` and `api.py`.
+2. Run `python -m sim.export`. It writes `web/lib/plants/data/<plant>.json` and checks the story.
+3. In `web/lib/plants/`, add the plant's name to `PlantId` in `types.ts` and its floor positions to `index.ts`. A station without a position stops the app with a clear message.
+4. Draw its machines in `web/components/machines/<plant>.tsx` and list them in `Scene.tsx`.
+
+The panels, charts, tags and camera moves need no change: they read the snapshot.
 
 ## Run it
 
@@ -81,10 +95,10 @@ To put it online, deploy `twin/web` to any Next.js host (set the project root to
 
 | Parameter | Values |
 |---|---|
-| `plant` | `fasteners`, `moulding` |
-| `moment` | `0` normal shift, `1` fault at night, `2` customer rejection |
+| `plant` | `fasteners`, `moulding`, `tablets` |
+| `moment` | `0` normal shift, `1` fault at night, `2` customer rejection (tablets: result out of specification) |
 | `mode` | `live`, `yield`, `fmea`, `capa`, `warranty`, `agent` |
-| `station` | Fasteners: `wire`, `heading`, `rolling`, `furnace`, `plating`, `oven`, `inspect`, `dispatch`. Moulding: `resin`, `dryer`, `press`, `camera`, `assembly`, `inspect`, `dispatch`, `toolroom` |
+| `station` | Fasteners: `wire`, `heading`, `rolling`, `furnace`, `plating`, `oven`, `inspect`, `dispatch`. Moulding: `resin`, `dryer`, `press`, `camera`, `assembly`, `inspect`, `dispatch`, `toolroom`. Tablets: `dispensing`, `granulation`, `drying`, `blending`, `compression`, `coating`, `packing`, `qc`, `warehouse` |
 | `fx` | `high`, `medium`, `low` (graphics quality; phones default to medium) |
 | `drift` | `1` turns on a slow camera orbit, for screen recordings |
 
@@ -102,7 +116,7 @@ For scripted recordings and browser tests the app's state is reachable as `windo
 | `GET /vision/stream?part=cover` | The camera feed as MJPEG |
 | `WS /events?part=bolt` | One inspection result at a time |
 
-`seed` and `fault` are optional on the plant calls. `fault=none` runs a clean plant.
+`seed` and `fault` are optional on the plant calls. `fault=none` runs a clean plant. A plant the service does not have answers 404.
 
 ```bash
 curl -X POST localhost:8000/plants/fasteners/score -H 'Content-Type: application/json' -d '{
@@ -128,17 +142,18 @@ That station then shows the model. Records, tags, beacons and camera moves stay 
 | Item | Status |
 |---|---|
 | Plant data | Simulated with a fixed seed. No partner data |
-| AI investigation | A scripted example run, replayed. The scorer is real code, but no AI model has been run against it yet. The fastener plant is now also an environment an agent can work in, with more faults and a stricter scorer: see [environments](../environments/README.md) |
-| Camera detection | Real OpenCV code on generated images. It gets 300 of 300 test frames right for each part, which says nothing about a real camera in a real plant |
+| AI investigation | A scripted example run, replayed. The scorer is real code, but no AI model has been run against it yet. The fastener and tablet plants are also environments an agent can work in, with more faults and a stricter scorer: see [environments](../environments/README.md) |
+| Camera detection | Real OpenCV code on generated images. It gets 300 of 300 test frames right for each part, which says nothing about a real camera in a real plant. The tablet plant has no camera station |
 | Costs | Part values, machine-hour rate and the cost of each customer escape are assumptions |
-| FMEA | Shows the classic risk number. AIAG-VDA action priority, which many customers now ask for, is not built |
-| Rules | Both plants use control-plan rules. GMP deviations belong to a pharma plant. A tablet plant exists as an [environment for agents](../environments/README.md), but it has no view in this twin yet |
+| FMEA | Shows the classic risk number. AIAG-VDA action priority, which many customers now ask for, is not built. The tablet plant shows the same number with a note on [ICH Q9(R1)](https://fda.gov/media/167721/download), the quality risk management guideline, whose 2023 revision asks for less subjective risk scores |
+| Rules | The two automotive plants use control-plan rules. The tablet plant checks its batch records against validated ranges and raises a deviation. Its ranges and its specification are made up, as said above. Nothing here is a validated GMP system: there is no audit trail, electronic signature or access control |
 | Machines | Placeholder shapes, not vendor models |
 | A live plant | Not connected to any real MES, QMS or camera |
 
 ## Next steps
 
 1. Replace the placeholder machines with real `.glb` models.
-2. Done for the fastener plant in [environments](../environments/README.md): tools to pull records and order tests, and seven hidden faults drawn by seed. Still to do: the same for the moulding plant, which has one fault at a fixed time, and a first run with a real model.
-3. Give the tablet plant a view here. It exists as an [environment for agents](../environments/README.md), with out-of-specification results, market complaints and eight hidden faults, but it has no 3D line, no records page and no replayed investigation in this twin.
-4. Calibrate the simulators against records from the first partners.
+2. Done for the fastener and tablet plants in [environments](../environments/README.md): tools to pull records and order tests, and seven and eight hidden faults drawn by seed. Still to do: the same for the moulding plant, which has one fault at a fixed time, and a first run with a real model.
+3. Show more of the tablet plant's faults here. The twin tells one story, kneading beyond the validated time. The environment has seven more, among them a market complaint about capped tablets and a laboratory error.
+4. Give the tablet plant a camera station, as the other two plants have.
+5. Calibrate the simulators against records from the first partners.

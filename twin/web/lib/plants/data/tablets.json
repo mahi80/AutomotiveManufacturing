@@ -1,0 +1,4275 @@
+{
+ "plant": "tablets",
+ "name": "Virtual tablet plant",
+ "product": "Metformin 500 mg film-coated tablets",
+ "seed": 7,
+ "moments": [
+  {
+   "clock": "Day 15 · 10:00",
+   "name": "A normal day",
+   "night": false
+  },
+  {
+   "clock": "Day 19 · 02:00",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 23 · 08:30",
+   "name": "Result out of specification",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "dispensing",
+   "name": "Dispensing",
+   "system": "ERP · materials",
+   "facts": [
+    [
+     [
+      "Balance",
+      "BAL-02, 600 kg platform"
+     ],
+     [
+      "Drug substance",
+      "250 kg a batch, ±0.5%"
+     ],
+     [
+      "Supplier",
+      "Drug substance supplier S-11"
+     ]
+    ],
+    [
+     [
+      "Balance",
+      "BAL-02, 600 kg platform"
+     ],
+     [
+      "Drug substance",
+      "250 kg a batch, ±0.5%"
+     ],
+     [
+      "Supplier",
+      "Drug substance supplier S-11"
+     ]
+    ],
+    [
+     [
+      "Balance",
+      "BAL-02, 600 kg platform"
+     ],
+     [
+      "Drug substance",
+      "250 kg a batch, ±0.5%"
+     ],
+     [
+      "Supplier",
+      "Drug substance supplier S-11"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Drug substance, kg",
+      "Balance check"
+     ],
+     "rows": [
+      [
+       "B-0343",
+       "Day 15 07:30",
+       "250.11",
+       "Done"
+      ],
+      [
+       "B-0342",
+       "Day 14 23:30",
+       "250.08",
+       "Done"
+      ],
+      [
+       "B-0341",
+       "Day 14 15:30",
+       "249.67",
+       "Done"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Drug substance, kg",
+      "Balance check"
+     ],
+     "rows": [
+      [
+       "B-0354",
+       "Day 18 23:30",
+       "250.08",
+       "Done"
+      ],
+      [
+       "B-0353",
+       "Day 18 15:30",
+       "250.12",
+       "Done"
+      ],
+      [
+       "B-0352",
+       "Day 18 07:30",
+       "250.00",
+       "Done"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Drug substance, kg",
+      "Balance check"
+     ],
+     "rows": [
+      [
+       "B-0367",
+       "Day 23 07:30",
+       "250.04",
+       "Done"
+      ],
+      [
+       "B-0366",
+       "Day 22 23:30",
+       "250.15",
+       "Done"
+      ],
+      [
+       "B-0365",
+       "Day 22 15:30",
+       "249.94",
+       "Done"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Drug substance weighed",
+     "unit": "kg",
+     "lo": 248.75,
+     "hi": 251.25,
+     "points": [
+      {
+       "x": "B-0330",
+       "y": 250.2,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 250.02,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 249.82,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 249.9,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 250.15,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 249.97,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 249.98,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 250.01,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 249.99,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 250.21,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 250.04,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 249.67,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 250.08,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 250.11,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Drug substance weighed",
+     "unit": "kg",
+     "lo": 248.75,
+     "hi": 251.25,
+     "points": [
+      {
+       "x": "B-0341",
+       "y": 249.67,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 250.08,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 250.11,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 250.19,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 250.14,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 250.09,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 249.99,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 249.96,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 249.92,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 250.15,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 250.13,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 250.0,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 250.12,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 250.08,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Drug substance weighed",
+     "unit": "kg",
+     "lo": 248.75,
+     "hi": 251.25,
+     "points": [
+      {
+       "x": "B-0354",
+       "y": 250.08,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 249.81,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 249.86,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 250.17,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 250.09,
+       "bad": false
+      },
+      {
+       "x": "B-0359",
+       "y": 249.94,
+       "bad": false
+      },
+      {
+       "x": "B-0360",
+       "y": 250.11,
+       "bad": false
+      },
+      {
+       "x": "B-0361",
+       "y": 249.99,
+       "bad": false
+      },
+      {
+       "x": "B-0362",
+       "y": 250.22,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 249.92,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 250.03,
+       "bad": false
+      },
+      {
+       "x": "B-0365",
+       "y": 249.94,
+       "bad": false
+      },
+      {
+       "x": "B-0366",
+       "y": 250.15,
+       "bad": false
+      },
+      {
+       "x": "B-0367",
+       "y": 250.04,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Wrong weight of drug substance",
+    "effect": "Tablets under or over strength",
+    "cause": "Balance out of calibration, or a weighing error",
+    "control": "Daily balance check and a second check of each weight",
+    "s": 9,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Verify the balance with check weights before each day's use",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "granulation",
+   "name": "Wet granulation",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Granulator",
+      "RMG-1"
+     ],
+     [
+      "Kneading time",
+      "180 to 240 seconds, validated"
+     ],
+     [
+      "Binder",
+      "22 kg of solution a batch"
+     ]
+    ],
+    [
+     [
+      "Granulator",
+      "RMG-1"
+     ],
+     [
+      "Kneading time",
+      "180 to 240 seconds, validated"
+     ],
+     [
+      "Binder",
+      "22 kg of solution a batch"
+     ],
+     [
+      "Equipment log",
+      "Timer card failed Day 17 22:00. Not yet repaired"
+     ]
+    ],
+    [
+     [
+      "Granulator",
+      "RMG-1"
+     ],
+     [
+      "Kneading time",
+      "180 to 240 seconds, validated"
+     ],
+     [
+      "Binder",
+      "22 kg of solution a batch"
+     ],
+     [
+      "Equipment log",
+      "Timer card failed Day 17 22:00, replaced Day 21 09:40"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Kneading, s",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0343",
+       "Day 15 09:00",
+       "202",
+       "OK"
+      ],
+      [
+       "B-0342",
+       "Day 15 01:00",
+       "209",
+       "OK"
+      ],
+      [
+       "B-0341",
+       "Day 14 17:00",
+       "203",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Kneading, s",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "B-0351",
+       "Day 18 01:00",
+       "379",
+       "Over 240"
+      ],
+      [
+       "B-0352",
+       "Day 18 09:00",
+       "357",
+       "Over 240"
+      ],
+      [
+       "B-0353",
+       "Day 18 17:00",
+       "380",
+       "Over 240"
+      ],
+      [
+       "B-0354",
+       "Day 19 01:00",
+       "382",
+       "Over 240"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Kneading, s",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "B-0351",
+       "Day 18 01:00",
+       "379",
+       "Over 240"
+      ],
+      [
+       "B-0352",
+       "Day 18 09:00",
+       "357",
+       "Over 240"
+      ],
+      [
+       "B-0353",
+       "Day 18 17:00",
+       "380",
+       "Over 240"
+      ],
+      [
+       "B-0354",
+       "Day 19 01:00",
+       "382",
+       "Over 240"
+      ],
+      [
+       "B-0355",
+       "Day 19 09:00",
+       "361",
+       "Over 240"
+      ],
+      [
+       "B-0356",
+       "Day 19 17:00",
+       "338",
+       "Over 240"
+      ],
+      [
+       "B-0357",
+       "Day 20 01:00",
+       "353",
+       "Over 240"
+      ],
+      [
+       "B-0358",
+       "Day 20 09:00",
+       "344",
+       "Over 240"
+      ],
+      [
+       "B-0359",
+       "Day 20 17:00",
+       "404",
+       "Over 240"
+      ],
+      [
+       "B-0360",
+       "Day 21 01:00",
+       "359",
+       "Over 240"
+      ],
+      [
+       "B-0361",
+       "Day 21 09:00",
+       "353",
+       "Over 240"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Rule broken on 4 batches: knead for the validated time, 180 to 240 seconds. The timer card failed on Day 17 22:00 and kneading was timed by hand."
+    },
+    {
+     "tone": "bad",
+     "text": "Rule broken on 11 batches: knead for the validated time, 180 to 240 seconds. The timer card failed on Day 17 22:00 and kneading was timed by hand."
+    }
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Kneading time",
+     "unit": "seconds",
+     "lo": 180,
+     "hi": 240,
+     "points": [
+      {
+       "x": "B-0330",
+       "y": 188,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 200,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 217,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 215,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 212,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 207,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 207,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 207,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 209,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 203,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 208,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 203,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 209,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 202,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Kneading time",
+     "unit": "seconds",
+     "lo": 180,
+     "hi": 240,
+     "points": [
+      {
+       "x": "B-0347",
+       "y": 199,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 214,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 210,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 215,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 379,
+       "bad": true
+      },
+      {
+       "x": "B-0352",
+       "y": 357,
+       "bad": true
+      },
+      {
+       "x": "B-0353",
+       "y": 380,
+       "bad": true
+      },
+      {
+       "x": "B-0354",
+       "y": 382,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Kneading time",
+     "unit": "seconds",
+     "lo": 180,
+     "hi": 240,
+     "points": [
+      {
+       "x": "B-0347",
+       "y": 199,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 214,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 210,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 215,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 379,
+       "bad": true
+      },
+      {
+       "x": "B-0352",
+       "y": 357,
+       "bad": true
+      },
+      {
+       "x": "B-0353",
+       "y": 380,
+       "bad": true
+      },
+      {
+       "x": "B-0354",
+       "y": 382,
+       "bad": true
+      },
+      {
+       "x": "B-0355",
+       "y": 361,
+       "bad": true
+      },
+      {
+       "x": "B-0356",
+       "y": 338,
+       "bad": true
+      },
+      {
+       "x": "B-0357",
+       "y": 353,
+       "bad": true
+      },
+      {
+       "x": "B-0358",
+       "y": 344,
+       "bad": true
+      },
+      {
+       "x": "B-0359",
+       "y": 404,
+       "bad": true
+      },
+      {
+       "x": "B-0360",
+       "y": 359,
+       "bad": true
+      },
+      {
+       "x": "B-0361",
+       "y": 353,
+       "bad": true
+      },
+      {
+       "x": "B-0362",
+       "y": 202,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 207,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 221,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Granules kneaded too long",
+    "effect": "Dense granules: tablets dissolve slowly",
+    "cause": "End point timed by hand, or a wrong recipe",
+    "control": "Recipe timer. Nothing stops a batch that ran over",
+    "s": 8,
+    "d": 7,
+    "o": [
+     2,
+     6,
+     6
+    ]
+   },
+   "rule": "Knead for the validated time",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 4 batches"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 11 batches"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Timer card failed"
+    },
+    null
+   ]
+  },
+  {
+   "id": "drying",
+   "name": "Fluid bed drying",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Dryer",
+      "FBD-1"
+     ],
+     [
+      "Inlet air",
+      "55 to 65 °C"
+     ],
+     [
+      "Loss on drying",
+      "1.5 to 2.5%"
+     ]
+    ],
+    [
+     [
+      "Dryer",
+      "FBD-1"
+     ],
+     [
+      "Inlet air",
+      "55 to 65 °C"
+     ],
+     [
+      "Loss on drying",
+      "1.5 to 2.5%"
+     ]
+    ],
+    [
+     [
+      "Dryer",
+      "FBD-1"
+     ],
+     [
+      "Inlet air",
+      "55 to 65 °C"
+     ],
+     [
+      "Loss on drying",
+      "1.5 to 2.5%"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Inlet air, °C",
+      "Drying, min",
+      "Loss on drying, %"
+     ],
+     "rows": [
+      [
+       "B-0342",
+       "61",
+       "46",
+       "2.25"
+      ],
+      [
+       "B-0341",
+       "60",
+       "48",
+       "2.14"
+      ],
+      [
+       "B-0340",
+       "60",
+       "43",
+       "2.08"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Inlet air, °C",
+      "Drying, min",
+      "Loss on drying, %"
+     ],
+     "rows": [
+      [
+       "B-0353",
+       "58",
+       "47",
+       "2.15"
+      ],
+      [
+       "B-0352",
+       "61",
+       "47",
+       "1.95"
+      ],
+      [
+       "B-0351",
+       "60",
+       "50",
+       "1.99"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Inlet air, °C",
+      "Drying, min",
+      "Loss on drying, %"
+     ],
+     "rows": [
+      [
+       "B-0366",
+       "60",
+       "45",
+       "2.10"
+      ],
+      [
+       "B-0365",
+       "60",
+       "46",
+       "2.05"
+      ],
+      [
+       "B-0364",
+       "61",
+       "40",
+       "1.95"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Loss on drying",
+     "unit": "%",
+     "lo": 1.5,
+     "hi": 2.5,
+     "points": [
+      {
+       "x": "B-0329",
+       "y": 2.01,
+       "bad": false
+      },
+      {
+       "x": "B-0330",
+       "y": 1.81,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 1.91,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 1.78,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 1.88,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 1.98,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 1.99,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 1.94,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 2.1,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 2.03,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 2.16,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 2.08,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 2.14,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 2.25,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Loss on drying",
+     "unit": "%",
+     "lo": 1.5,
+     "hi": 2.5,
+     "points": [
+      {
+       "x": "B-0340",
+       "y": 2.08,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 2.14,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 2.25,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 2.15,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 2.0,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 2.06,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 2.09,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 1.88,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 2.15,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 2.03,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 2.05,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 1.99,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 1.95,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 2.15,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Loss on drying",
+     "unit": "%",
+     "lo": 1.5,
+     "hi": 2.5,
+     "points": [
+      {
+       "x": "B-0353",
+       "y": 2.15,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 1.92,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 1.92,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 2.01,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 2.0,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 2.02,
+       "bad": false
+      },
+      {
+       "x": "B-0359",
+       "y": 2.05,
+       "bad": false
+      },
+      {
+       "x": "B-0360",
+       "y": 2.17,
+       "bad": false
+      },
+      {
+       "x": "B-0361",
+       "y": 1.84,
+       "bad": false
+      },
+      {
+       "x": "B-0362",
+       "y": 2.04,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 1.84,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 1.95,
+       "bad": false
+      },
+      {
+       "x": "B-0365",
+       "y": 2.05,
+       "bad": false
+      },
+      {
+       "x": "B-0366",
+       "y": 2.1,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Granules too dry or too wet",
+    "effect": "Capping when too dry, sticking when too wet",
+    "cause": "Temperature probe fault, or end point missed",
+    "control": "Loss on drying checked on every batch",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Dry to the validated loss on drying",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "blending",
+   "name": "Blending and lubrication",
+   "tag": "Blending",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Blender",
+      "BL-1, bin blender"
+     ],
+     [
+      "Blend",
+      "15 to 20 minutes"
+     ],
+     [
+      "Lubrication",
+      "3 to 5 minutes"
+     ],
+     [
+      "Yield",
+      "98.0 to 101.0%"
+     ]
+    ],
+    [
+     [
+      "Blender",
+      "BL-1, bin blender"
+     ],
+     [
+      "Blend",
+      "15 to 20 minutes"
+     ],
+     [
+      "Lubrication",
+      "3 to 5 minutes"
+     ],
+     [
+      "Yield",
+      "98.0 to 101.0%"
+     ]
+    ],
+    [
+     [
+      "Blender",
+      "BL-1, bin blender"
+     ],
+     [
+      "Blend",
+      "15 to 20 minutes"
+     ],
+     [
+      "Lubrication",
+      "3 to 5 minutes"
+     ],
+     [
+      "Yield",
+      "98.0 to 101.0%"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Blend, min",
+      "Lubrication, min",
+      "Yield, %"
+     ],
+     "rows": [
+      [
+       "B-0342",
+       "18",
+       "4",
+       "99.8"
+      ],
+      [
+       "B-0341",
+       "18",
+       "3",
+       "99.6"
+      ],
+      [
+       "B-0340",
+       "17",
+       "4",
+       "99.3"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Blend, min",
+      "Lubrication, min",
+      "Yield, %"
+     ],
+     "rows": [
+      [
+       "B-0353",
+       "18",
+       "3",
+       "99.4"
+      ],
+      [
+       "B-0352",
+       "18",
+       "4",
+       "99.8"
+      ],
+      [
+       "B-0351",
+       "18",
+       "3",
+       "99.2"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Blend, min",
+      "Lubrication, min",
+      "Yield, %"
+     ],
+     "rows": [
+      [
+       "B-0366",
+       "18",
+       "4",
+       "99.5"
+      ],
+      [
+       "B-0365",
+       "17",
+       "3",
+       "99.1"
+      ],
+      [
+       "B-0364",
+       "18",
+       "3",
+       "99.2"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.6,
+    99.5,
+    99.3
+   ],
+   "scrap": [
+    0.4,
+    0.5,
+    0.7
+   ],
+   "copq": [
+    6,
+    7,
+    10
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Process loss",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Process loss",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Process loss",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Blend yield",
+     "unit": "%",
+     "lo": 98.0,
+     "hi": 101.0,
+     "points": [
+      {
+       "x": "B-0329",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0330",
+       "y": 99.6,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 99.9,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 99.8,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 99.5,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 99.4,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 99.1,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 99.1,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 99.5,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 99.6,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 99.8,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Blend yield",
+     "unit": "%",
+     "lo": 98.0,
+     "hi": 101.0,
+     "points": [
+      {
+       "x": "B-0340",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 99.6,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 99.8,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 99.4,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 99.6,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 99.5,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 99.1,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 99.0,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 100.2,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 99.8,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 99.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Blend yield",
+     "unit": "%",
+     "lo": 98.0,
+     "hi": 101.0,
+     "points": [
+      {
+       "x": "B-0353",
+       "y": 99.4,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 99.0,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 99.1,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 100.1,
+       "bad": false
+      },
+      {
+       "x": "B-0359",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0360",
+       "y": 99.4,
+       "bad": false
+      },
+      {
+       "x": "B-0361",
+       "y": 99.8,
+       "bad": false
+      },
+      {
+       "x": "B-0362",
+       "y": 99.3,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 99.4,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 99.2,
+       "bad": false
+      },
+      {
+       "x": "B-0365",
+       "y": 99.1,
+       "bad": false
+      },
+      {
+       "x": "B-0366",
+       "y": 99.5,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Blended or lubricated for the wrong time",
+    "effect": "Uneven drug content, or slow dissolution",
+    "cause": "Wrong recipe after work on the control system",
+    "control": "Recipe timer and yield reconciliation",
+    "s": 8,
+    "d": 5,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Blend and lubricate for the validated times, then reconcile the yield",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "compression",
+   "name": "Compression",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Press",
+      "TP-2, rotary"
+     ],
+     [
+      "Tablet weight",
+      "592 to 628 mg"
+     ],
+     [
+      "Hardness",
+      "80 to 140 N"
+     ],
+     [
+      "Punch set life",
+      "15 million tablets"
+     ]
+    ],
+    [
+     [
+      "Press",
+      "TP-2, rotary"
+     ],
+     [
+      "Tablet weight",
+      "592 to 628 mg"
+     ],
+     [
+      "Hardness",
+      "80 to 140 N"
+     ],
+     [
+      "Punch set life",
+      "15 million tablets"
+     ]
+    ],
+    [
+     [
+      "Press",
+      "TP-2, rotary"
+     ],
+     [
+      "Tablet weight",
+      "592 to 628 mg"
+     ],
+     [
+      "Hardness",
+      "80 to 140 N"
+     ],
+     [
+      "Punch set life",
+      "15 million tablets"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Weight, mg",
+      "Hardness, N",
+      "Friability, %"
+     ],
+     "rows": [
+      [
+       "B-0341",
+       "610.6",
+       "115",
+       "0.13"
+      ],
+      [
+       "B-0340",
+       "606.2",
+       "101",
+       "0.18"
+      ],
+      [
+       "B-0339",
+       "608.6",
+       "108",
+       "0.27"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Weight, mg",
+      "Hardness, N",
+      "Friability, %"
+     ],
+     "rows": [
+      [
+       "B-0352",
+       "612.2",
+       "102",
+       "0.30"
+      ],
+      [
+       "B-0351",
+       "606.6",
+       "111",
+       "0.20"
+      ],
+      [
+       "B-0350",
+       "614.1",
+       "113",
+       "0.23"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Weight, mg",
+      "Hardness, N",
+      "Friability, %"
+     ],
+     "rows": [
+      [
+       "B-0365",
+       "609.0",
+       "114",
+       "0.24"
+      ],
+      [
+       "B-0364",
+       "609.9",
+       "94",
+       "0.26"
+      ],
+      [
+       "B-0363",
+       "608.6",
+       "116",
+       "0.14"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.9,
+    99.9,
+    99.9
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "copq": [
+    2,
+    1,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Weight out of limit",
+        "pct": 54
+       },
+       {
+        "name": "Capping",
+        "pct": 19
+       },
+       {
+        "name": "Sticking or picking",
+        "pct": 18
+       },
+       {
+        "name": "Black spot",
+        "pct": 9
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Weight out of limit",
+        "pct": 54
+       },
+       {
+        "name": "Capping",
+        "pct": 19
+       },
+       {
+        "name": "Sticking or picking",
+        "pct": 19
+       },
+       {
+        "name": "Black spot",
+        "pct": 9
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Weight out of limit",
+        "pct": 55
+       },
+       {
+        "name": "Sticking or picking",
+        "pct": 19
+       },
+       {
+        "name": "Capping",
+        "pct": 18
+       },
+       {
+        "name": "Black spot",
+        "pct": 8
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Tablet hardness",
+     "unit": "N",
+     "lo": 80,
+     "hi": 140,
+     "points": [
+      {
+       "x": "B-0328",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0329",
+       "y": 104,
+       "bad": false
+      },
+      {
+       "x": "B-0330",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 99,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 96,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 112,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 101,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 115,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Tablet hardness",
+     "unit": "N",
+     "lo": 80,
+     "hi": 140,
+     "points": [
+      {
+       "x": "B-0339",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 101,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 115,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 104,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 121,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 120,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 112,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 100,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 121,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 102,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Tablet hardness",
+     "unit": "N",
+     "lo": 80,
+     "hi": 140,
+     "points": [
+      {
+       "x": "B-0352",
+       "y": 102,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 103,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 117,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 102,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 126,
+       "bad": false
+      },
+      {
+       "x": "B-0359",
+       "y": 105,
+       "bad": false
+      },
+      {
+       "x": "B-0360",
+       "y": 119,
+       "bad": false
+      },
+      {
+       "x": "B-0361",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0362",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 116,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0365",
+       "y": 114,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Weight, hardness or appearance out of limits",
+    "effect": "Dose variation, slow dissolution, capping",
+    "cause": "Force control fault, worn punches or poor granules",
+    "control": "In-process checks every 30 minutes",
+    "s": 7,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Return a punch set at 15 million tablets. Check weight, hardness and friability through the run",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "coating",
+   "name": "Film coating",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Coater",
+      "AC-1"
+     ],
+     [
+      "Weight gain",
+      "2.0 to 3.0%"
+     ]
+    ],
+    [
+     [
+      "Coater",
+      "AC-1"
+     ],
+     [
+      "Weight gain",
+      "2.0 to 3.0%"
+     ]
+    ],
+    [
+     [
+      "Coater",
+      "AC-1"
+     ],
+     [
+      "Weight gain",
+      "2.0 to 3.0%"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Weight gain, %",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0340",
+       "Day 15 04:00",
+       "2.45",
+       "OK"
+      ],
+      [
+       "B-0339",
+       "Day 14 20:00",
+       "2.55",
+       "OK"
+      ],
+      [
+       "B-0338",
+       "Day 14 12:00",
+       "2.44",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Weight gain, %",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0351",
+       "Day 18 20:00",
+       "2.56",
+       "OK"
+      ],
+      [
+       "B-0350",
+       "Day 18 12:00",
+       "2.44",
+       "OK"
+      ],
+      [
+       "B-0349",
+       "Day 18 04:00",
+       "2.62",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Time",
+      "Weight gain, %",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0364",
+       "Day 23 04:00",
+       "2.46",
+       "OK"
+      ],
+      [
+       "B-0363",
+       "Day 22 20:00",
+       "2.49",
+       "OK"
+      ],
+      [
+       "B-0362",
+       "Day 22 12:00",
+       "2.72",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.9,
+    99.9,
+    99.9
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "copq": [
+    1,
+    1,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Coating defect",
+        "pct": 90
+       },
+       {
+        "name": "Broken",
+        "pct": 10
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Coating defect",
+        "pct": 89
+       },
+       {
+        "name": "Broken",
+        "pct": 11
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Coating defect",
+        "pct": 88
+       },
+       {
+        "name": "Broken",
+        "pct": 12
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Coating weight gain",
+     "unit": "%",
+     "lo": 2.0,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "B-0327",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "B-0328",
+       "y": 2.56,
+       "bad": false
+      },
+      {
+       "x": "B-0329",
+       "y": 2.44,
+       "bad": false
+      },
+      {
+       "x": "B-0330",
+       "y": 2.53,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 2.34,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 2.44,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 2.46,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 2.57,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 2.57,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 2.51,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 2.61,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 2.44,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 2.55,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 2.45,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coating weight gain",
+     "unit": "%",
+     "lo": 2.0,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "B-0338",
+       "y": 2.44,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 2.55,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 2.45,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 2.61,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 2.67,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 2.5,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 2.47,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 2.41,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 2.49,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 2.53,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 2.55,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 2.62,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 2.44,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 2.56,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coating weight gain",
+     "unit": "%",
+     "lo": 2.0,
+     "hi": 3.0,
+     "points": [
+      {
+       "x": "B-0351",
+       "y": 2.56,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 2.54,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 2.52,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 2.48,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 2.6,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 2.29,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 2.43,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 2.55,
+       "bad": false
+      },
+      {
+       "x": "B-0359",
+       "y": 2.56,
+       "bad": false
+      },
+      {
+       "x": "B-0360",
+       "y": 2.52,
+       "bad": false
+      },
+      {
+       "x": "B-0361",
+       "y": 2.46,
+       "bad": false
+      },
+      {
+       "x": "B-0362",
+       "y": 2.72,
+       "bad": false
+      },
+      {
+       "x": "B-0363",
+       "y": 2.49,
+       "bad": false
+      },
+      {
+       "x": "B-0364",
+       "y": 2.46,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Thin or uneven film coat",
+    "effect": "Appearance defects, taste not masked",
+    "cause": "Spray rate or pan speed off",
+    "control": "Weight gain checked on every batch",
+    "s": 4,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Coat to the validated weight gain",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "packing",
+   "name": "Blister packing",
+   "system": "MES · batch record",
+   "facts": [
+    [
+     [
+      "Line",
+      "BP-1, blister and carton"
+     ],
+     [
+      "Pack",
+      "10 tablets a blister"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "BP-1, blister and carton"
+     ],
+     [
+      "Pack",
+      "10 tablets a blister"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "BP-1, blister and carton"
+     ],
+     [
+      "Pack",
+      "10 tablets a blister"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Packed",
+      "Tablets rejected",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0339",
+       "Day 15 06:00",
+       "364",
+       "OK"
+      ],
+      [
+       "B-0338",
+       "Day 14 22:00",
+       "358",
+       "OK"
+      ],
+      [
+       "B-0337",
+       "Day 14 14:00",
+       "365",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Packed",
+      "Tablets rejected",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0350",
+       "Day 18 22:00",
+       "369",
+       "OK"
+      ],
+      [
+       "B-0349",
+       "Day 18 14:00",
+       "403",
+       "OK"
+      ],
+      [
+       "B-0348",
+       "Day 18 06:00",
+       "377",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Packed",
+      "Tablets rejected",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0363",
+       "Day 23 06:00",
+       "357",
+       "OK"
+      ],
+      [
+       "B-0362",
+       "Day 22 22:00",
+       "393",
+       "OK"
+      ],
+      [
+       "B-0361",
+       "Day 22 14:00",
+       "353",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.9,
+    99.9,
+    99.9
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "copq": [
+    1,
+    1,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Empty pocket",
+        "pct": 42
+       },
+       {
+        "name": "Broken tablet",
+        "pct": 30
+       },
+       {
+        "name": "Seal defect",
+        "pct": 28
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Empty pocket",
+        "pct": 43
+       },
+       {
+        "name": "Seal defect",
+        "pct": 29
+       },
+       {
+        "name": "Broken tablet",
+        "pct": 28
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": [
+       {
+        "name": "Empty pocket",
+        "pct": 43
+       },
+       {
+        "name": "Seal defect",
+        "pct": 31
+       },
+       {
+        "name": "Broken tablet",
+        "pct": 26
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong print or a tablet of another batch",
+    "effect": "Recall",
+    "cause": "Line clearance not done",
+    "control": "Line clearance check and a camera on the print",
+    "s": 9,
+    "d": 3,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Clear the line of the last batch before the next one starts",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "qc",
+   "name": "Quality control laboratory",
+   "tag": "QC laboratory",
+   "system": "LIMS · laboratory",
+   "facts": [
+    [
+     [
+      "Assay",
+      "95.0 to 105.0% of label claim"
+     ],
+     [
+      "Dissolution",
+      "Not less than 80% in 30 minutes"
+     ],
+     [
+      "Results",
+      "About three days after a batch starts"
+     ]
+    ],
+    [
+     [
+      "Assay",
+      "95.0 to 105.0% of label claim"
+     ],
+     [
+      "Dissolution",
+      "Not less than 80% in 30 minutes"
+     ],
+     [
+      "Results",
+      "About three days after a batch starts"
+     ]
+    ],
+    [
+     [
+      "Assay",
+      "95.0 to 105.0% of label claim"
+     ],
+     [
+      "Dissolution",
+      "Not less than 80% in 30 minutes"
+     ],
+     [
+      "Results",
+      "About three days after a batch starts"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Assay, %",
+      "Dissolution, %",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0334",
+       "99.7",
+       "96",
+       "Pass"
+      ],
+      [
+       "B-0333",
+       "99.9",
+       "94",
+       "Pass"
+      ],
+      [
+       "B-0332",
+       "99.8",
+       "92",
+       "Pass"
+      ],
+      [
+       "B-0331",
+       "100.6",
+       "91",
+       "Pass"
+      ]
+     ],
+     "bad": []
+    },
+    {
+     "cols": [
+      "Batch",
+      "Assay, %",
+      "Dissolution, %",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0345",
+       "100.4",
+       "93",
+       "Pass"
+      ],
+      [
+       "B-0344",
+       "99.6",
+       "93",
+       "Pass"
+      ],
+      [
+       "B-0343",
+       "100.7",
+       "93",
+       "Pass"
+      ],
+      [
+       "B-0342",
+       "99.7",
+       "92",
+       "Pass"
+      ]
+     ],
+     "bad": []
+    },
+    {
+     "cols": [
+      "Batch",
+      "Assay, %",
+      "Dissolution, %",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0358",
+       "99.7",
+       "74",
+       "Out of specification"
+      ],
+      [
+       "B-0357",
+       "100.3",
+       "84",
+       "Pass"
+      ],
+      [
+       "B-0356",
+       "99.4",
+       "84",
+       "Pass"
+      ],
+      [
+       "B-0355",
+       "100.8",
+       "82",
+       "Pass"
+      ]
+     ],
+     "bad": [
+      [
+       0,
+       2
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    {
+     "tone": "bad",
+     "text": "Batch B-0358 failed dissolution: 74% at 30 minutes against a limit of not less than 80%. Assay passed."
+    }
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Dissolution at 30 minutes",
+     "unit": "%",
+     "lo": 80,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0321",
+       "y": 91,
+       "bad": false
+      },
+      {
+       "x": "B-0322",
+       "y": 90,
+       "bad": false
+      },
+      {
+       "x": "B-0323",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0324",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0325",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0326",
+       "y": 91,
+       "bad": false
+      },
+      {
+       "x": "B-0327",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0328",
+       "y": 97,
+       "bad": false
+      },
+      {
+       "x": "B-0329",
+       "y": 97,
+       "bad": false
+      },
+      {
+       "x": "B-0330",
+       "y": 95,
+       "bad": false
+      },
+      {
+       "x": "B-0331",
+       "y": 91,
+       "bad": false
+      },
+      {
+       "x": "B-0332",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 96,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Dissolution at 30 minutes",
+     "unit": "%",
+     "lo": 80,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0332",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0333",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0334",
+       "y": 96,
+       "bad": false
+      },
+      {
+       "x": "B-0335",
+       "y": 88,
+       "bad": false
+      },
+      {
+       "x": "B-0336",
+       "y": 91,
+       "bad": false
+      },
+      {
+       "x": "B-0337",
+       "y": 96,
+       "bad": false
+      },
+      {
+       "x": "B-0338",
+       "y": 94,
+       "bad": false
+      },
+      {
+       "x": "B-0339",
+       "y": 98,
+       "bad": false
+      },
+      {
+       "x": "B-0340",
+       "y": 89,
+       "bad": false
+      },
+      {
+       "x": "B-0341",
+       "y": 96,
+       "bad": false
+      },
+      {
+       "x": "B-0342",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0343",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0344",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0345",
+       "y": 93,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Dissolution at 30 minutes",
+     "unit": "%",
+     "lo": 80,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0345",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0346",
+       "y": 92,
+       "bad": false
+      },
+      {
+       "x": "B-0347",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0348",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0349",
+       "y": 93,
+       "bad": false
+      },
+      {
+       "x": "B-0350",
+       "y": 90,
+       "bad": false
+      },
+      {
+       "x": "B-0351",
+       "y": 81,
+       "bad": false
+      },
+      {
+       "x": "B-0352",
+       "y": 80,
+       "bad": false
+      },
+      {
+       "x": "B-0353",
+       "y": 80,
+       "bad": false
+      },
+      {
+       "x": "B-0354",
+       "y": 85,
+       "bad": false
+      },
+      {
+       "x": "B-0355",
+       "y": 82,
+       "bad": false
+      },
+      {
+       "x": "B-0356",
+       "y": 84,
+       "bad": false
+      },
+      {
+       "x": "B-0357",
+       "y": 84,
+       "bad": false
+      },
+      {
+       "x": "B-0358",
+       "y": 74,
+       "bad": true
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "A failing batch passes, or a sound batch fails",
+    "effect": "Unsafe product released, or a good batch held",
+    "cause": "Instrument fault, or results reported without system suitability",
+    "control": "System suitability before every run, second-analyst review",
+    "s": 9,
+    "d": 4,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Report results only from a run that met system suitability",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    {
+     "level": "bad",
+     "text": "Failed result"
+    }
+   ]
+  },
+  {
+   "id": "warehouse",
+   "name": "Release and warehouse",
+   "tag": "Warehouse",
+   "system": "ERP · warehouse",
+   "facts": [
+    [
+     [
+      "Release",
+      "By quality assurance, after every result is in"
+     ],
+     [
+      "Depots",
+      "North, West and South"
+     ],
+     [
+      "Supply days",
+      "Monday, Wednesday, Friday"
+     ]
+    ],
+    [
+     [
+      "Release",
+      "By quality assurance, after every result is in"
+     ],
+     [
+      "Depots",
+      "North, West and South"
+     ],
+     [
+      "Supply days",
+      "Monday, Wednesday, Friday"
+     ]
+    ],
+    [
+     [
+      "Release",
+      "By quality assurance, after every result is in"
+     ],
+     [
+      "Depots",
+      "North, West and South"
+     ],
+     [
+      "Supply days",
+      "Monday, Wednesday, Friday"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Where",
+      "Sent",
+      "Tablets"
+     ],
+     "rows": [
+      [
+       "B-0333",
+       "Depot North",
+       "Day 15 10:00",
+       "500,000"
+      ],
+      [
+       "B-0332",
+       "Depot South",
+       "Day 15 10:00",
+       "500,000"
+      ],
+      [
+       "B-0331",
+       "Depot West",
+       "Day 15 10:00",
+       "500,000"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Where",
+      "Sent",
+      "Tablets"
+     ],
+     "rows": [
+      [
+       "B-0344",
+       "Our warehouse",
+       "Not sent",
+       "500,000"
+      ],
+      [
+       "B-0343",
+       "Our warehouse",
+       "Not sent",
+       "500,000"
+      ],
+      [
+       "B-0342",
+       "Our warehouse",
+       "Not sent",
+       "500,000"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Where",
+      "Sent",
+      "Tablets"
+     ],
+     "rows": [
+      [
+       "B-0351, B-0354",
+       "Depot North",
+       "Day 22 10:00",
+       "1,000,000"
+      ],
+      [
+       "B-0352",
+       "Depot West",
+       "Day 22 10:00",
+       "500,000"
+      ],
+      [
+       "B-0353",
+       "Depot South",
+       "Day 22 10:00",
+       "500,000"
+      ],
+      [
+       "B-0355 to B-0357",
+       "Our warehouse, released",
+       "Not sent",
+       "1,500,000"
+      ],
+      [
+       "B-0358",
+       "On hold, failed its test",
+       "Not sent",
+       "500,000"
+      ],
+      [
+       "B-0359 to B-0361",
+       "Under test",
+       "Not sent",
+       "1,500,000"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    null,
+    null,
+    null
+   ],
+   "scrap": [
+    null,
+    null,
+    null
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Where tablets were lost",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Batch sent out before release",
+    "effect": "Unreleased product in the market",
+    "cause": "Wrong status on the pallet or in the system",
+    "control": "System blocks picking of any batch not released",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Send out a batch only after quality assurance has released it",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  99,
+  98
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal day",
+   "tone": null,
+   "text": "Three batches of tablets a day move from dispensing to the warehouse. Every step writes a record as it works. Tap a machine to read them, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "The granulator's timer card failed on Day 17 22:00. Operators are timing the kneading by hand: 4 batches so far, kneaded for 357 to 382 seconds against a validated 180 to 240. The batch record shows it, but nothing stops a batch. Dense granules dissolve slowly, and that shows only in the laboratory, three days later."
+  },
+  {
+   "title": "The laboratory finds it",
+   "tone": "bad",
+   "text": "Batch B-0358 has failed dissolution: 74% at 30 minutes against a limit of not less than 80%. It is one of 11 batches kneaded by hand. 4 are already at depots, 3 are released and in the warehouse, and 3 are still under test."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Kneading too long rejects no tablets, so the fault does not appear in these numbers."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Kneading too long rejected no tablets, so the fault never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹37 lakh for the recall from depots, the batches held and the investigation (assumed costs). That is about 263 days of all the tablets lost in the plant."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Kneading too long already ranks first at 112. Nothing detects it before the laboratory does, three days later."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Kneading too long jumped from 112 to 336. The batch records show the validated time exceeded on 4 batches, so occurrence moved from 2 to 6."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Kneading too long stays at 336 until the corrective action is proven. Occurrence moved from 2 to 6 when the validated time was exceeded on 11 batches."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open deviations",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at granulation",
+   "open": "granulation",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Knead for the validated time” is broken on 4 batches. Nobody has raised a deviation. The twin found it from the batch records."
+    }
+   ],
+   "table": {
+    "title": "Batches kneaded by hand",
+    "cols": [
+     "Batch",
+     "Granulated",
+     "Kneading, s"
+    ],
+    "rows": [
+     [
+      "B-0351",
+      "Day 18 01:00",
+      "379"
+     ],
+     [
+      "B-0352",
+      "Day 18 09:00",
+      "357"
+     ],
+     [
+      "B-0353",
+      "Day 18 17:00",
+      "380"
+     ],
+     [
+      "B-0354",
+      "Day 19 01:00",
+      "382"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "DEV-2026-044",
+  "station": "granulation",
+  "title": "Kneading beyond the validated time on 11 batches",
+  "complaint": "Quality control: batch B-0358 failed dissolution, 74% at 30 minutes against a limit of not less than 80%.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "10 of 11 affected batches are held. Batch B-0354 is at Depot North."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "The granulator's timer card failed Day 17 22:00 and was replaced Day 21 09:40. Kneading was timed by hand, for up to 404 seconds."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Granulator stops at the validated maximum kneading time. Equipment with a known fault is taken out of use until it is repaired. The batch record blocks the next step when a value is outside its range."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review kneading time and dissolution on the next 30 batches."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Head of quality assurance."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Batch",
+    "Kneading",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "B-0351",
+     "379 s",
+     "Depot North",
+     "Held"
+    ],
+    [
+     "B-0352",
+     "357 s",
+     "Depot West",
+     "Held"
+    ],
+    [
+     "B-0353",
+     "380 s",
+     "Depot South",
+     "Held"
+    ],
+    [
+     "B-0354",
+     "382 s",
+     "Depot North",
+     "Not held"
+    ],
+    [
+     "B-0355",
+     "361 s",
+     "Our warehouse",
+     "Held"
+    ],
+    [
+     "B-0356",
+     "338 s",
+     "Our warehouse",
+     "Held"
+    ],
+    [
+     "B-0357",
+     "353 s",
+     "Our warehouse",
+     "Held"
+    ],
+    [
+     "B-0358",
+     "344 s",
+     "On hold, failed its test",
+     "Held"
+    ],
+    [
+     "B-0359",
+     "404 s",
+     "Under test",
+     "Held"
+    ],
+    [
+     "B-0360",
+     "359 s",
+     "Under test",
+     "Held"
+    ],
+    [
+     "B-0361",
+     "353 s",
+     "Under test",
+     "Held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "OOS-2026-017",
+   "lot": "B-0358",
+   "title": "Dissolution out of specification",
+   "detail": "Release testing. 74% dissolved at 30 minutes. The limit is not less than 80%.",
+   "cause": "The granules were kneaded for 344 seconds. The validated range is 180 to 240.",
+   "stops": [
+    {
+     "station": "dispensing",
+     "when": "Day 20 07:30",
+     "note": "Drug substance lot API-0467, 250.09 kg, balance checked that day"
+    },
+    {
+     "station": "granulation",
+     "when": "Day 20 09:00",
+     "note": "Kneaded for 344 seconds. The validated range is 180 to 240",
+     "flag": "bad"
+    },
+    {
+     "station": "drying",
+     "when": "Day 20 11:30",
+     "note": "Loss on drying 2.02%"
+    },
+    {
+     "station": "blending",
+     "when": "Day 20 14:00",
+     "note": "Blend 18 min, lubrication 3 min, yield 100.1%"
+    },
+    {
+     "station": "compression",
+     "when": "Day 20 21:30",
+     "note": "Hardness 126 N, in limits. No in-process check sees slow dissolution",
+     "flag": "warn"
+    },
+    {
+     "station": "coating",
+     "when": "Day 21 04:00",
+     "note": "Weight gain 2.55%"
+    },
+    {
+     "station": "packing",
+     "when": "Day 21 14:00",
+     "note": "Packed and put under quarantine until release"
+    },
+    {
+     "station": "qc",
+     "when": "Day 23 06:30",
+     "note": "Dissolution 74% at 30 minutes. The limit is not less than 80%"
+    },
+    {
+     "station": "warehouse",
+     "when": "Day 23 08:30",
+     "note": "On hold. Not released"
+    }
+   ]
+  },
+  {
+   "id": "MC-0931",
+   "lot": "B-0127",
+   "title": "Capped tablets in blisters",
+   "detail": "From the archive. Depot West, four months ago: broken and capped tablets in blister packs.",
+   "cause": "The dryer's temperature probe read low, so the granules were dried to 0.7% loss on drying. The validated range is 1.5 to 2.5%.",
+   "stops": [
+    {
+     "station": "dispensing",
+     "when": "4 months ago",
+     "note": "Drug substance lot API-0438, balance checked that day"
+    },
+    {
+     "station": "granulation",
+     "when": "09:00",
+     "note": "Kneaded for 212 seconds"
+    },
+    {
+     "station": "drying",
+     "when": "11:30",
+     "note": "Loss on drying 0.7%. The validated range is 1.5 to 2.5%",
+     "flag": "bad"
+    },
+    {
+     "station": "blending",
+     "when": "14:00",
+     "note": "Blend 18 min, lubrication 4 min"
+    },
+    {
+     "station": "compression",
+     "when": "21:30",
+     "note": "Friability 0.8%, inside the 1.0% limit, so the press kept running",
+     "flag": "warn"
+    },
+    {
+     "station": "coating",
+     "when": "Next day 04:00",
+     "note": "Weight gain 2.4%"
+    },
+    {
+     "station": "packing",
+     "when": "Next day 14:00",
+     "note": "Packed. Broken tablets rejected at three times the usual rate"
+    },
+    {
+     "station": "qc",
+     "when": "3 days later",
+     "note": "Assay and dissolution passed. Capping is not a release test"
+    },
+    {
+     "station": "warehouse",
+     "when": "5 days later",
+     "note": "Released and sent to Depot West"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 11 affected batches, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "qc",
+    "system": "Notification",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Batch B-0358: dissolution 74% at 30 minutes. The limit is not less than 80%."
+   },
+   {
+    "station": "qc",
+    "system": "LIMS",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "System suitability passed and the analyst's work checks out. The laboratory is not the cause."
+   },
+   {
+    "station": "dispensing",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Drug substance lot API-0467 also went into batches that passed."
+   },
+   {
+    "station": "compression",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Hardness 126 N. The limits are 80 to 140."
+   },
+   {
+    "station": "blending",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Lubrication 3 minutes. The validated range is 3 to 5."
+   },
+   {
+    "station": "granulation",
+    "system": "MES",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "Kneaded for 344 seconds. The validated range is 180 to 240."
+   },
+   {
+    "station": "granulation",
+    "system": "Equipment log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Timer card failed Day 17 22:00 and was replaced Day 21 09:40. Kneading was timed by hand in between."
+   },
+   {
+    "station": "qc",
+    "system": "Lab test ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "The dissolution profile is slow at every time point, as dense granules give. Cost ₹12,000, 1 day.",
+    "keepTag": true
+   },
+   {
+    "station": "warehouse",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "11 batches were kneaded by hand. Held 10. Batch B-0354, at Depot North, was missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Granules kneaded beyond the validated time",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 10 of 11 affected batches. Missed B-0354 at a depot",
+    "got": 15,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added a stop on kneading time and a block in the batch record, but left faulty equipment in use",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "9 record pulls, 1 lab test (₹12,000, 1 day)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": null,
+ "marks": [
+  null,
+  {
+   "text": "4 batches kneaded by hand",
+   "held": null,
+   "count": 4
+  },
+  {
+   "text": "3 suspect batches",
+   "held": "3 batches held",
+   "count": 3
+  }
+ ]
+}

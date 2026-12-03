@@ -1,5 +1,6 @@
 import fastenersJson from "./data/fasteners.json";
 import mouldingJson from "./data/moulding.json";
+import tabletsJson from "./data/tablets.json";
 import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, StationData, V3 } from "./types";
 
 export * from "./types";
@@ -12,6 +13,8 @@ export const MODES: { id: Mode; label: string }[] = [
   { id: "warranty", label: "Warranty trace" },
   { id: "agent", label: "AI investigation" },
 ];
+
+export const modeLabel = (p: Plant, m: { id: Mode; label: string }) => (m.id === "warranty" ? p.traceLabel : m.label);
 
 export const LEVEL_COLOR: Record<Level, string> = {
   ok: "#34d399",
@@ -62,6 +65,9 @@ export const PLANTS: Record<PlantId, Plant> = {
       { at: (i) => [5.65 + 0.9 * (i % 4), 0.25, 2.2 + 0.8 * Math.floor(i / 4)], note: [7, 1.9, 2.6], zone: { cx: 7, cz: 2.6, w: 4.2, d: 2.1 } },
       { at: hold, note: [-7.5, 1.7, 8.3], zone: { cx: -7.5, cz: 8.3, w: 3.6, d: 1.6 } },
     ],
+    unit: "lot", traceLabel: "Warranty trace", trigger: "the complaint",
+    fmeaNote: "Many customers now use AIAG-VDA action priority in place of the risk number. It can be added per customer.",
+    carrier: { count: 22, size: [0.95, 0.5, 0.7], y: 1.06, color: "#2f79b3", metal: 0.5, rough: 0.38 },
   }),
   moulding: build("moulding", "Moulding", mouldingJson, {
     spots: {
@@ -84,9 +90,40 @@ export const PLANTS: Record<PlantId, Plant> = {
       { at: (i) => [7.7 + 0.9 * (i % 3), 0.25, -3.2 + 0.72 * Math.floor(i / 3)], note: [8.6, 1.15, -1.9], zone: { cx: 8.6, cz: -2.85, w: 3.3, d: 1.75 } },
       { at: hold, note: [-6.6, 1.7, 8.3], zone: { cx: -6.6, cz: 8.3, w: 5.4, d: 1.6 } },
     ],
+    unit: "lot", traceLabel: "Warranty trace", trigger: "the complaint",
+    fmeaNote: "Many customers now use AIAG-VDA action priority in place of the risk number. It can be added per customer.",
+    carrier: { count: 30, size: [0.62, 0.07, 0.36], y: 0.845, color: "#7f8a96", metal: 0.1, rough: 0.6 },
+  }),
+  tablets: build("tablets", "Tablets", tabletsJson, {
+    // Label heights and offsets were chosen so that no two labels overlap in the opening view, on a desktop or a phone.
+    spots: {
+      dispensing: { x: -10.5, z: -5, tagY: 3.4, beacon: [0, 3.05, -1.2] },
+      granulation: { x: -3.5, z: -5, tagY: 4.3, tagX: -1.2, beacon: [0.55, 2.75, -2.3] },
+      drying: { x: 3.5, z: -5, tagY: 4.2, tagX: -1.0, beacon: [-1.8, 1.4, -2.5] },
+      blending: { x: 10, z: -5, tagY: 3.5, tagX: 0.4, beacon: [1.25, 2.5, -2.4] },
+      compression: { x: 10.2, z: 5, tagY: 5.2, tagX: -0.4, tagZ: 2.2, beacon: [-0.8, 2.78, 3.0] },
+      coating: { x: 4.2, z: 5, tagY: 4.4, tagZ: 2.4, beacon: [-0.9, 2.7, 3.0] },
+      packing: { x: -2.8, z: 5, tagY: 3.2, tagZ: 2.5, beacon: [-0.8, 2.2, 2.1] },
+      // The laboratory stands off the line, beside the aisle: samples go to it, batches do not.
+      qc: { x: 1.0, z: 1.4, tagY: 2.7, beacon: [-1.25, 2.25, -0.35], offPath: true, el: 34 },
+      warehouse: { x: -10.2, z: 5, tagY: 4.7, tagX: 1.2, tagZ: 2.2, beacon: [-0.6, 3.2, 1.7] },
+    },
+    beltFrom: 0,
+    hideAfter: null,
+    rejectAt: null,
+    nightView: { target: [-3.4, 0.8, -6.0], az: 14, el: 50, need: 18 },
+    nightLights: [[-3.6, 6.5, -2.4]],
+    marks: [
+      null,
+      { at: (i) => [-4.85 + 0.9 * (i % 4), 0.33, -3.45 + 0.9 * Math.floor(i / 4)], note: [-3.5, 1.5, -3.45], zone: { cx: -3.5, cz: -3.45, w: 4.2, d: 1.5 } },
+      { at: (i) => [-8.3 + 0.9 * i, 0.33, 9.4], note: [-7.4, 1.25, 9.4], zone: { cx: -7.4, cz: 9.4, w: 3.6, d: 1.6 } },
+    ],
+    unit: "batch", traceLabel: "Batch trace", trigger: "the failed result",
+    fmeaNote: "In pharma this view sits under ICH Q9(R1), quality risk management. Its 2023 revision asks plants to limit subjectivity in risk scores by using their own data.",
+    carrier: { count: 16, size: [0.78, 0.66, 0.78], y: 1.14, color: "#c6ced6", metal: 0.45, rough: 0.4 },
   }),
 };
-export const PLANT_LIST: Plant[] = [PLANTS.fasteners, PLANTS.moulding];
+export const PLANT_LIST: Plant[] = [PLANTS.fasteners, PLANTS.moulding, PLANTS.tablets];
 
 export const rpn = (s: StationData, m: Moment) => s.fmea.s * s.fmea.o[m] * s.fmea.d;
 

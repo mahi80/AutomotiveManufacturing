@@ -13,8 +13,9 @@ import { useClaim, usePlant, useTwin } from "@/lib/store";
 import { FASTENER_MACHINES } from "./machines/fasteners";
 import { C, Part, Rod, glow } from "./machines/kit";
 import { MOULDING_MACHINES, MouldingPipes } from "./machines/moulding";
+import { TABLET_MACHINES } from "./machines/tablets";
 
-const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES };
+const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES };
 
 /* ---------- station state shown in the scene ---------- */
 
@@ -188,14 +189,14 @@ function Conveyor({ from }: { from: number }) {
   );
 }
 
-/** Bins of bolts, or single covers, riding the belt. */
+/** Bins of bolts, single covers, or bins of tablets, riding the belt. */
 function Carriers({ plant }: { plant: Plant }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const moment = useTwin((s) => s.moment);
   const covers = plant.id === "moulding";
-  const count = covers ? 30 : 22;
+  const { count, size, y, color, metal, rough } = plant.carrier;
   const dummy = useMemo(() => new THREE.Object3D(), []);
-  const tint = useMemo(() => ({ good: new THREE.Color(covers ? C.cover : C.bin), bad: new THREE.Color("#e5484d") }), [covers]);
+  const tint = useMemo(() => ({ good: new THREE.Color(color), bad: new THREE.Color("#e5484d") }), [color]);
   const travelled = useRef(0);
   useFrame((_, dt) => {
     const mesh = ref.current;
@@ -207,7 +208,7 @@ function Carriers({ plant }: { plant: Plant }) {
       const [x, z, r] = pathAt(d);
       const reject = covers && moment === 1 && i % 5 === 0; // during the scrap spike the camera takes these off the belt
       const hidden = (plant.hideAfter !== null && moment === plant.hideAfter.moment && d > plant.hideAfter.d) || (reject && plant.rejectAt !== null && d > plant.rejectAt);
-      dummy.position.set(x, covers ? 0.845 : 1.06, z);
+      dummy.position.set(x, y, z);
       dummy.rotation.set(0, r, 0);
       dummy.scale.setScalar(hidden ? 0.0001 : 1);
       dummy.updateMatrix();
@@ -219,8 +220,8 @@ function Carriers({ plant }: { plant: Plant }) {
   });
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, count]} castShadow receiveShadow frustumCulled={false}>
-      <boxGeometry args={covers ? [0.62, 0.07, 0.36] : [0.95, 0.5, 0.7]} />
-      <meshStandardMaterial color="#ffffff" metalness={covers ? 0.1 : 0.5} roughness={covers ? 0.6 : 0.38} />
+      <boxGeometry args={size} />
+      <meshStandardMaterial color="#ffffff" metalness={metal} roughness={rough} />
     </instancedMesh>
   );
 }
@@ -235,17 +236,18 @@ function Marks({ plant }: { plant: Plant }) {
   const held = moment === 2 && (mode === "capa" || (mode === "agent" && agentStep >= plant.data.agent.steps.length - 1));
   const scrap = plant.id === "moulding" && moment === 1;
   const color = held ? LEVEL_COLOR.info : scrap ? LEVEL_COLOR.bad : LEVEL_COLOR.warn;
-  const body = plant.id === "fasteners" ? C.bin : scrap ? C.red : C.carton;
+  const body = plant.id === "moulding" ? (scrap ? C.red : C.carton) : plant.carrier.color;
+  const [w, h, d] = plant.id === "tablets" ? plant.carrier.size : [0.8, 0.5, 0.62];
   return (
     <group>
       {Array.from({ length: info.count }, (_, i) => (
         <group key={i} position={spot.at(i)}>
           <mesh castShadow receiveShadow>
-            <boxGeometry args={[0.8, 0.5, 0.62]} />
-            <meshStandardMaterial color={body} metalness={plant.id === "fasteners" ? 0.5 : 0.15} roughness={0.5} emissive={color} emissiveIntensity={0.45} />
+            <boxGeometry args={[w, h, d]} />
+            <meshStandardMaterial color={body} metalness={plant.id === "moulding" ? 0.15 : 0.5} roughness={0.5} emissive={color} emissiveIntensity={0.45} />
           </mesh>
           {scrap ? null : (
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.235, 0]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015 - h / 2, 0]}>
               <ringGeometry args={[0.58, 0.7, 36]} />
               <meshBasicMaterial color={glow(color, 2.2)} toneMapped={false} />
             </mesh>
@@ -359,7 +361,7 @@ function Rig() {
     const tanV = Math.tan(((tall ? 50 : 38) * Math.PI) / 360);
     const fit = (need: number, min: number, max: number) => Math.min(max, Math.max(min, need / (2 * tanV * aspect * (1 - panel))));
     const y = 0.8;
-    const lift = tall ? 0.09 : 0.05; // share of the view height kept clear for the top bar
+    const lift = 0.05; // the scene sits this share of the view height above the middle: lower on a phone than it used to, to clear the two-row top bar
     const steps = plant.data.agent.steps;
     const station = (id: string) => {
       const s = plant.spots[id];

@@ -1,11 +1,11 @@
 """The simulated tablet plant, with one fault hidden in it.
 
-The plant makes metformin 500 mg film-coated tablets by wet granulation, three batches a
-day: dispensing, granulation, drying, blending and lubrication, compression, film coating
-and packing, then testing by quality control and release by quality assurance. build() runs
-the plant for some weeks, hides one of eight faults in a run of batches, and stops the clock
-when the problem comes to light: an out-of-specification result in the laboratory, or a
-complaint from the market. A record exists only for a step that is finished by then.
+The plant itself is the twin's simulator (twin/sim/sim/tablets.py): metformin 500 mg
+film-coated tablets by wet granulation, three batches a day, with release testing, release
+and supply to depots. build() takes a run of normal production, hides one of eight faults
+in a run of batches, and stops the clock when the problem comes to light: an
+out-of-specification result in the laboratory, or a complaint from the market. A record
+exists only for a step that is finished by then.
 
 Every fault breaks one validated range or rule, and the records carry the value it limits.
 The affected batches are exactly the batches outside the limit. At level 2 the plant also
@@ -17,38 +17,16 @@ pharmacopoeial monograph and not any company's process.
 from __future__ import annotations
 
 import random
-from datetime import timedelta
 
-from sim.core import at, clock
+from sim import tablets as base
+from sim.core import clock
 
-PLANT, PRODUCT, QTY = "tablets", "metformin 500 mg film-coated tablets", 500_000
-FIRST = 301                                  # number of the first batch
-SHIFT = timedelta(hours=8)                   # a batch starts every shift
-HOUR, MIN = timedelta(hours=1), timedelta(minutes=1)
-# Hours after a batch starts when each step's record is complete.
-DONE = {"dispensing": 1.5, "granulation": 3.0, "drying": 5.5, "blending": 8.0, "compression": 15.5, "coating": 22.0, "packing": 32.0, "qc": 70.0}
-STATIONS = ["dispensing", "granulation", "drying", "blending", "compression", "coating", "qc"]
-DEPOTS = ["Depot North", "Depot West", "Depot South"]
-
-# The validated ranges and the specification. The scorer's tests and the reference solver both read these.
-LIMITS = {
-    "api_kg": (248.75, 251.25), "kneading_s": (180, 240), "lod_pct": (1.5, 2.5), "inlet_c": (55, 65), "blend_min": (15, 20), "lubrication_min": (3, 5),
-    "blend_yield_pct": (98.0, 101.0), "main_force_kn": (18, 26), "avg_weight_mg": (592, 628), "hardness_n": (80, 140), "friability_pct": (None, 1.0),
-    "punch_set_tablets_m": (None, 15.0), "weight_gain_pct": (2.0, 3.0), "sst_rsd_pct": (None, 2.0), "assay_pct": (95.0, 105.0), "cu_av": (None, 15.0),
-    "dissolution_pct": (80, None),
-}
-PROCESS_LIMITS = [
-    {"step": "dispensing", "rule": "Verify the balance with check weights before each day's use", "limits": {"api_kg": [248.75, 251.25]}},
-    {"step": "granulation", "rule": "Knead for the validated time", "limits": {"kneading_s": [180, 240]}},
-    {"step": "drying", "rule": "Dry to the validated loss on drying", "limits": {"lod_pct": [1.5, 2.5], "inlet_c": [55, 65]}},
-    {"step": "blending", "rule": "Blend and lubricate for the validated times, then reconcile the yield", "limits": {"blend_min": [15, 20], "lubrication_min": [3, 5], "blend_yield_pct": [98.0, 101.0]}},
-    {"step": "compression", "rule": "Return a punch set at 15 million tablets. Check weight, hardness and friability through the run",
-     "limits": {"main_force_kn": [18, 26], "avg_weight_mg": [592, 628], "hardness_n": [80, 140], "friability_pct_max": 1.0, "punch_set_tablets_m_max": 15.0}},
-    {"step": "coating", "rule": "Coat to the validated weight gain", "limits": {"weight_gain_pct": [2.0, 3.0]}},
-    {"step": "qc", "rule": "Report results only from a run that met system suitability",
-     "limits": {"sst_rsd_pct_max": 2.0, "assay_pct": [95.0, 105.0], "cu_av_max": 15.0, "dissolution_pct_min": 80}},
-    {"step": "release", "rule": "Quality assurance releases a batch only when every result is within specification. Depots are supplied on Monday, Wednesday and Friday"},
-]
+# The plant is the twin's. The kit and the tests read these names here.
+PLANT, QTY, FIRST, STATIONS = base.PLANT, base.QTY, base.FIRST, base.STEPS
+LIMITS, PROCESS_LIMITS, HOUR, MIN = base.LIMITS, base.PROCESS_LIMITS, base.HOUR, base.MIN
+num, name, outside = base.num, base.name, base.outside
+_plant, _punches, _status, _event, _between = base.run, base.punches, base.status, base.event, base.between
+PRODUCT = "metformin 500 mg film-coated tablets"
 
 CAUSES = {
     "over_granulation": "Granules kneaded far longer than validated, so they are dense and the tablets dissolve slowly",
@@ -153,101 +131,6 @@ ROUTINE = [("Granulator RMG-1", "Impeller seal inspected"), ("Dryer FBD-1", "Fil
 INSTRUMENTS = [("BAL-02", "Platform balance, 600 kg", "Dispensing"), ("BAL-07", "Balance for in-process checks", "Compression"),
                ("HT-2", "Hardness tester", "Compression"), ("LOD-1", "Moisture analyser", "Drying"), ("HPLC-03", "Chromatograph", "Quality control"),
                ("DIS-2", "Dissolution apparatus", "Quality control")]
-REJECTS = {"compression": {"Weight out of limit": 0.0006, "Capping": 0.0002, "Sticking or picking": 0.0002, "Black spot": 0.0001},
-           "coating": {"Coating defect": 0.0008, "Broken": 0.0001}, "packing": {"Broken tablet": 0.0002, "Empty pocket": 0.0003, "Seal defect": 0.0002}}
-
-
-def num(lot: str) -> int:
-    return int("".join(ch for ch in str(lot) if ch.isdigit()) or -1)
-
-
-def name(n: int) -> str:
-    return f"B-{n:04d}"
-
-
-def outside(value, limits) -> bool:
-    lo, hi = limits
-    return (lo is not None and value < lo) or (hi is not None and value > hi)
-
-
-def _between(r, lo, hi, digits=1):
-    return round(r.uniform(lo, hi), digits)
-
-
-def _plant(seed: int, count: int) -> list[dict]:
-    """Normal production: one batch a shift, every value inside its range."""
-    r = random.Random(f"tablets/{seed}")
-    batches, api, left = [], 461, r.randint(3, 9)
-    for k in range(count):
-        if left == 0:
-            api, left = api + 1, r.randint(8, 10)
-        left -= 1
-        start = at(1, 6) + SHIFT * k
-        b = {
-            "lot": name(FIRST + k), "start": start, "t": {step: start + HOUR * hours for step, hours in DONE.items()},
-            "api_lot": f"API-{api:04d}", "api_kg": round(r.gauss(250.0, 0.12), 2), "balance_check": "Done",
-            "kneading_s": min(228, max(186, round(r.gauss(208, 7)))), "binder_kg": round(r.gauss(22.0, 0.08), 2),
-            "inlet_c": min(64, max(56, round(r.gauss(60, 1.2)))), "drying_min": round(r.gauss(45, 3)), "lod_pct": min(2.35, max(1.68, round(r.gauss(2.0, 0.12), 2))),
-            "blend_min": r.choice([17, 18, 18, 18, 19]), "lubrication_min": r.choice([4, 4, 4, 4, 3]), "blend_yield_pct": min(100.6, max(98.6, round(r.gauss(99.4, 0.3), 1))),
-            "main_force_kn": min(24.0, max(19.5, round(r.gauss(22, 0.8), 1))), "avg_weight_mg": round(r.gauss(610, 2.5), 1), "hardness_n": min(126, max(94, round(r.gauss(110, 6)))),
-            "friability_pct": min(0.38, max(0.08, round(r.gauss(0.22, 0.05), 2))), "weight_gain_pct": min(2.9, max(2.1, round(r.gauss(2.5, 0.1), 2))),
-            "sst_rsd_pct": min(1.4, max(0.3, round(r.gauss(0.7, 0.2), 2))), "assay_pct": min(102.5, max(98.0, round(r.gauss(100.1, 0.8), 1))),
-            "cu_av": min(7.5, max(2.5, round(r.gauss(4.5, 0.9), 1))), "dissolution_pct": min(99, max(87, round(r.gauss(93, 2.2)))),
-            "rejects": {step: {reason: r.binomialvariate(QTY, rate) for reason, rate in reasons.items()} for step, reasons in REJECTS.items()},
-        }
-        b["t"]["qc"] += r.randrange(0, 181, 15) * MIN
-        b["assay_true"] = b["assay_pct"]
-        batches.append(b)
-    return batches
-
-
-def _punches(batches, tag, late=None, extra=0):
-    """Which punch set made each batch and how many tablets it had made. With late=k, change k is made `extra` batches late."""
-    r = random.Random(f"{tag}/punches")
-    used, swap_at, number = r.uniform(2, 9), r.uniform(13.6, 14.9), r.randint(3, 9)
-    changes, overrun = [], []
-    for i, b in enumerate(batches):
-        if used + 0.5 > swap_at:
-            if late is not None and len(changes) == late and len(overrun) < extra:
-                overrun.append(i)                                 # nobody returned the set
-            else:
-                changes.append({"i": i, "tool": f"Punch set PS-{number:02d}", "press": "TP-2", "returned_at": b["t"]["compression"] - 7 * HOUR,
-                                "before_lot": b["lot"], "tablets_m": round(used, 1)})
-                used, swap_at, number = 0.0, r.uniform(13.6, 14.9), number + 1
-        used += 0.5
-        b["punch_set"], b["punch_set_tablets_m"] = f"PS-{number:02d}", round(used, 1)
-    return changes, overrun
-
-
-def _dispatch(released):
-    """Depots are supplied on Monday, Wednesday and Friday at 10:00."""
-    day = released.replace(hour=10, minute=0, second=0, microsecond=0)
-    while day < released or day.weekday() not in (0, 2, 4):
-        day += timedelta(days=1)
-    return day
-
-
-def _status(batches, now) -> None:
-    """Where each batch stands at `now`: in process, under test, on hold, released or distributed."""
-    for b in batches:
-        b["oos"] = [key for key in ("assay_pct", "cu_av", "dissolution_pct") if outside(b[key], LIMITS[key])]
-        b["shipped_to"], released = None, b["t"]["qc"] + 6 * HOUR
-        if b["t"]["packing"] > now:
-            b["status"] = "In process"
-        elif b["t"]["qc"] > now:
-            b["status"] = "Under test"
-        elif b["oos"]:
-            b["status"] = "On hold: out of specification"
-        elif released > now:
-            b["status"] = "Awaiting release"
-        elif _dispatch(released) > now:
-            b["status"] = "Released, in warehouse"
-        else:
-            b["status"], b["shipped_to"], b["t"]["dispatch"] = "Distributed", DEPOTS[num(b["lot"]) % 3], _dispatch(released)
-
-
-def _event(asset, event, start, end, kind="Planned"):
-    return {"asset": asset, "event": event, "kind": kind, "from": start, "to": end}
 
 
 def build(seed: int, fault: str, level: int = 1) -> dict:

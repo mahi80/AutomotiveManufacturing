@@ -1,7 +1,7 @@
 // The shape of a plant snapshot. twin/sim writes one JSON file per plant in
 // this shape (python -m sim.export), and the same content is served by its API.
 
-export type PlantId = "fasteners" | "moulding";
+export type PlantId = "fasteners" | "moulding" | "tablets";
 export type Mode = "live" | "yield" | "fmea" | "capa" | "warranty" | "agent";
 export type Moment = 0 | 1 | 2;
 export type Level = "ok" | "warn" | "bad" | "info" | "none";
@@ -19,6 +19,7 @@ export interface Fmea { mode: string; effect: string; cause: string; control: st
 export interface StationData {
   id: string;
   name: string;
+  tag?: string; // a shorter name for the label in the 3D scene, when the full name is long
   system: string;
   facts: Tri<[string, string][]>;
   records: Tri<Table>;
@@ -56,12 +57,13 @@ export interface Snapshot {
   capa: { id: string; station: string; title: string; complaint: string; steps: { name: string; status: string; text: string }[]; containment: Table };
   claims: Claim[];
   agent: { intro: string; note: string; steps: AgentStep[]; score: { what: string; note: string; got: number; of: number }[] };
-  vision: { station: string; part: "bolt" | "cover"; samples: VisionSample[] };
+  vision: { station: string; part: "bolt" | "cover"; samples: VisionSample[] } | null; // null: this plant has no camera station yet
   marks: Tri<{ text: string; held: string | null; count: number } | null>;
 }
 
 // Where things stand on the floor. This part is hand-made for each plant.
-export interface Spot { x: number; z: number; tagY: number; tagX?: number; beacon: V3; offPath?: boolean; el?: number }
+// tagX and tagZ move a station's label off the point where it meets the belt, for a machine that stands to one side of it.
+export interface Spot { x: number; z: number; tagY: number; tagX?: number; tagZ?: number; beacon: V3; offPath?: boolean; el?: number }
 export interface MarkSpot { at: (i: number) => V3; note: V3; zone: { cx: number; cz: number; w: number; d: number } }
 
 export interface Plant {
@@ -76,4 +78,9 @@ export interface Plant {
   nightView: { target: V3; az: number; el?: number; need?: number }; // need: floor width the view must show
   nightLights: V3[]; // work lights that stay on at night
   marks: Tri<MarkSpot | null>;
+  unit: string; // what one load of product is called here: "lot" or "batch"
+  traceLabel: string; // this plant's name for the view that follows a failed lot back
+  trigger: string; // what starts an investigation here
+  fmeaNote: string; // how this industry treats the risk number
+  carrier: { count: number; size: V3; y: number; color: string; metal: number; rough: number }; // what rides the belt
 }

@@ -5,9 +5,9 @@ Two simulated plants, turned into something a model can be trained and tested on
 | Plant | Makes | An investigation starts with | Hidden faults | Tasks |
 |---|---|---|---|---|
 | `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
-| `tablets` | Metformin 500 mg film-coated tablets, by wet granulation | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
+| `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
 
-**Status.** Two plants, 15 hidden faults, 450 tasks, 294 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+**Status.** Two plants, 15 hidden faults, 450 tasks, 309 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
@@ -224,7 +224,7 @@ Three things from how labs buy this kind of work shaped the build. In Epoch AI's
 - No model has been run. The stand-in used in the tests replays the reference solver over HTTP.
 - Nothing has been run in Docker and the Harbor packaging is not built.
 - The plant and its hidden fault live in the same process as the agent's calls. That is safe for a model that only sends tool calls. An agent that can run code must reach the plant through a service, which is stage 3.
-- The moulding plant still has a single fault at a fixed time, so it is not in the environment. The tablet plant is not in the 3D twin.
+- The moulding plant still has a single fault at a fixed time, so it is not in the environment. The 3D twin shows one of the tablet plant's eight faults, kneading beyond the validated time.
 - The cause and the actions are chosen from closed lists. A free-text investigation report is not scored yet.
 - The faults are simplified, one at a time, and the size of each effect is assumed. No metallurgist, pharmacist or quality head has reviewed them.
 - The tablet plant covers finding the cause and the affected batches. It does not cover the rest of a GMP investigation: the laboratory's own phase 1 checklist, the impact assessment, checking that an action worked, or reporting to a regulator. It has one product on one line, and no faults yet in stability, cleaning, water or the room environment.
@@ -238,7 +238,7 @@ assay_env/
   plants/
     fasteners.py       the fastener plant: seven faults, leads, logs, laboratory, and the known answer
     fasteners_kit.py   its tools, its brief, its reference solver
-    tablets.py         the tablet plant: batches, eight faults, leads, logs, laboratory, and the known answer
+    tablets.py         the tablet plant: eight faults, leads, logs, laboratory, and the known answer, on the twin's batch simulator
     tablets_kit.py     its tools, its brief, its reference solver
   toolkit.py           what every plant's tools share
   episode.py           one investigation: brief, calls, limits, report, transcript
@@ -247,7 +247,7 @@ assay_env/
   llm.py               runs a model over an OpenAI-style endpoint
   tasks.py             the task lists and their split
   cli.py               brief, run, gate, tasks, model
-tests/                 294 tests
+tests/                 309 tests, 15 of them on the twin's data
 ```
 
-The only change outside this folder is in `twin/sim/sim/fasteners.py`: `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows, and a test checks that against the twin's data file. The tablet plant does not use the twin's simulator.
+Both plants run on the twin's simulators in `twin/sim/sim`. In `fasteners.py`, `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows. `tablets.py` holds the tablet plant's batches, limits and logs, and the one story the twin tells. `tests/test_twin.py` checks that the twin's data files are what the simulators make, for all three plants.

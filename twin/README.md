@@ -132,7 +132,7 @@ That station then shows the model. Records, tags, beacons and camera moves stay 
 | Camera detection | Real OpenCV code on generated images. It gets 300 of 300 test frames right for each part, which says nothing about a real camera in a real plant |
 | Costs | Part values, machine-hour rate and the cost of each customer escape are assumptions |
 | FMEA | Shows the classic risk number. AIAG-VDA action priority, which many customers now ask for, is not built |
-| Rules | Both plants use control-plan rules. GMP deviations belong to a pharma plant, which is not built yet |
+| Rules | Both plants use control-plan rules. GMP deviations belong to a pharma plant. A tablet plant exists as an [environment for agents](../environments/README.md), but it has no view in this twin yet |
 | Machines | Placeholder shapes, not vendor models |
 | A live plant | Not connected to any real MES, QMS or camera |
 
@@ -140,5 +140,5 @@ That station then shows the model. Records, tags, beacons and camera moves stay 
 
 1. Replace the placeholder machines with real `.glb` models.
 2. Done for the fastener plant in [environments](../environments/README.md): tools to pull records and order tests, and seven hidden faults drawn by seed. Still to do: the same for the moulding plant, which has one fault at a fixed time, and a first run with a real model.
-3. Add a tablet plant for pharma, with GMP deviations and out-of-specification results.
+3. Give the tablet plant a view here. It exists as an [environment for agents](../environments/README.md), with out-of-specification results, market complaints and eight hidden faults, but it has no 3D line, no records page and no replayed investigation in this twin.
 4. Calibrate the simulators against records from the first partners.

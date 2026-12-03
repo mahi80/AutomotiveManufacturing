@@ -17,19 +17,19 @@ from __future__ import annotations
 import math
 
 WEIGHTS = {"root": 40, "evidence": 15, "containment": 20, "action": 15, "efficiency": 10}
-NEUTRAL = {"complaint", "control_plan", "lots"}          # always fair to cite; they neither earn nor cost
+NEUTRAL = {"complaint", "control_plan", "lots"}          # always fair to cite; they neither earn nor cost. A plant's kit names its own
 FREE_PULLS, SOLVED_AT = 6, 80
 
 
 def verify(truth: dict, report: dict | None, used: dict) -> dict:
-    """truth: the planted fault. report: what the agent handed in, or None. used: {"pulls", "tests", "sources"}."""
+    """truth: the planted fault. report: what the agent handed in, or None. used: {"pulls", "tests", "sources", and the plant's "neutral" sources}."""
     if not report:
         return {**dict.fromkeys(WEIGHTS, 0), "total": 0, "reward": 0.0, "solved": False, "missed": sorted(truth["affected"]),
                 "needless": [], "wrong_actions": [], "weak_evidence": [], "note": "No report was handed in"}
     affected, held = set(truth["affected"]), set(report["hold_lots"])
     missed, needless = affected - held, held - affected - set(truth["tolerated"])
     right = report["cause"] == truth["cause"]
-    cited = [c for c in dict.fromkeys(report["evidence"]) if c not in NEUTRAL]
+    cited = [c for c in dict.fromkeys(report["evidence"]) if c not in used.get("neutral", NEUTRAL)]
     good = [c for c in cited if c in truth["supporting"] and c in used["sources"]]
     precision = len(good) / len(cited) if cited else 0.0
     recall = len(set(good) & set(truth["decisive"])) / len(truth["decisive"])

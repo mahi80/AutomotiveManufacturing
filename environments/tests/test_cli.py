@@ -1,6 +1,7 @@
 import json
 
-from assay_env import agents, cli, plant, tasks
+from assay_env import agents, cli, tasks
+from assay_env.plants import fasteners as plant
 from assay_env.episode import Episode
 
 

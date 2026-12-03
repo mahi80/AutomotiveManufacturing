@@ -1,6 +1,8 @@
 import pytest
 
-from assay_env import plant, tasks, tools
+from assay_env import tasks, toolkit
+from assay_env.plants import fasteners as plant
+from assay_env.plants import fasteners_kit as tools
 from assay_env.episode import Episode
 from conftest import SAMPLE, text
 
@@ -10,8 +12,8 @@ SECRET_KEYS = ('"truth"', '"fault"', '"seed"', '"latent_cracks"', '"affected"', 
 def pull_everything(ep):
     first, last = ep.brief["lots"]["first"], ep.brief["lots"]["last"]
     out = [ep.call(name) for name in ("control_plan", "maintenance_log", "tooling_log", "calibration_log", "chemistry_log", "incoming_inspection")]
-    for a in range(plant.num(first), plant.num(last) + 1, tools.MAX_LOTS):
-        span = {"first": plant.name(a), "last": plant.name(min(a + tools.MAX_LOTS - 1, plant.num(last)))}
+    for a in range(plant.num(first), plant.num(last) + 1, toolkit.MAX_LOTS):
+        span = {"first": plant.name(a), "last": plant.name(min(a + toolkit.MAX_LOTS - 1, plant.num(last)))}
         out.append(ep.call("lots", span))
         out += [ep.call("station_records", {"station": s, **span}) for s in plant.STATIONS]
         out += [ep.call("reject_counts", {"station": s, **span}) for s in ["wire"] + plant.STATIONS]

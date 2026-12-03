@@ -1,4 +1,4 @@
-"""Hidden faults for the simulated fastener plant.
+"""The simulated fastener plant, with one fault hidden in it.
 
 The twin's simulator (twin/sim/sim/fasteners.py) runs the plant for four days. build()
 plants one of seven faults in a run, with its timing and size drawn from the seed, and

@@ -14,7 +14,7 @@ import urllib.request
 
 from .episode import Episode
 
-SYSTEM = "You are investigating a quality complaint at a factory. Work only through the tools you are given. When you have the answer, hand it in with submit_report."
+SYSTEM = "You are investigating a quality problem at a factory. Work only through the tools you are given. When you have the answer, hand it in with submit_report."
 NUDGE = "Use a tool, or hand in your report with submit_report."
 RETRY = {408, 409, 429, 500, 502, 503, 504}
 

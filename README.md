@@ -17,7 +17,7 @@ Assay turns the real work records of manufacturers and regulated operators (qual
 | **Virtual plant twin** | Two simulated plants, fasteners and injection moulding. Each writes realistic quality records, hides one fault, scores an investigation of it and shows everything in 3D | [twin/README.md](twin/README.md) |
 | **Management system kit** | A documentation kit for IATF 16949, ISO 9001 and ISO 14001 as one system: manual, policies, system procedures, operating procedures for the two simulated plants, and Excel formats | [qms-kit/README.md](qms-kit/README.md) |
 | **Intake pipeline** | Takes a plant's quality files as they come (Excel, Word, PDF, and scans read by a vision model) and turns them into standard records at the plant: supplier quality, in-process defects, complaints and warranty. Keeps the place of every value, codes names, numbers and dates with the plant's code book, links records into cases, and has a review page | [intake/README.md](intake/README.md) |
-| **Environment for AI agents** | The fastener plant as tasks a model can be trained and tested on: 7 hidden faults drawn by seed, tools to pull records and order laboratory tests, a scorer built to resist shortcuts, 210 tasks, baseline agents and a runner for any OpenAI-style model endpoint | [environments/README.md](environments/README.md) |
+| **Environments for AI agents** | Two simulated plants as tasks a model can be trained and tested on: a fastener plant (customer complaints) and a pharma tablet plant (out-of-specification results and market complaints). 15 hidden faults drawn by seed, tools to pull records and order laboratory tests, a scorer built to resist shortcuts, 450 tasks, baseline agents and a runner for any OpenAI-style model endpoint | [environments/README.md](environments/README.md) |
 | **Partner programme** | What manufacturers supply, what they get back, and the protections in every agreement | [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 | **Scope documents** | What we ask from automotive and pharma manufacturers, with governance and phases | [docs/SCOPE.md](docs/SCOPE.md), [docs/pharma/SCOPE.md](docs/pharma/SCOPE.md) |
 | **Master plan and growth model** | Business, products, market, milestones and the 5-year model | [docs/INVESTOR_BRIEF.md](docs/INVESTOR_BRIEF.md), [docs/growth_model.py](docs/growth_model.py) |
@@ -42,10 +42,10 @@ This reads the test files of two demo plants into memory and opens the review pa
 ## Run the environment
 
 ```bash
-cd environments && python -m assay_env brief --task 3 && python -m assay_env gate
+cd environments && python -m assay_env brief --plant tablets --task 8 && python -m assay_env gate
 ```
 
-The first command shows what an agent is told and the tools it has. The second runs the reference solver and the cheats over all 210 tasks. Nothing to install. See [environments/README.md](environments/README.md).
+The first command shows what an agent is told and the tools it has, here for an out-of-specification result in the tablet plant. The second runs the reference solvers and the cheats over all 450 tasks of both plants. Nothing to install. See [environments/README.md](environments/README.md).
 
 ![The moulding plant during a scrap spike](docs/media/assay-overview.gif)
 
@@ -59,7 +59,7 @@ The first command shows what an agent is told and the tools it has. The second r
 | Camera inspection with OpenCV | Working, on generated images |
 | Management system kit: manual, 4 policies, 35 system procedures, 32 operating procedures, 83 formats | Written; checked for cross-references and formula errors; not yet reviewed by an auditor |
 | Intake pipeline: six record types, per-plant profiles, checks, coding, cases, review page, MongoDB store, scans read by a vision model | Working on the kit's example files and on generated files of a fictional plant; 187 tests. Not yet run on a real record, against a real MongoDB server, or with a real vision model |
-| Environment for AI agents: fastener plant, 7 hidden faults, 11 tools, scorer, 210 tasks, baseline agents, model runner | Working on simulated data; 156 tests. A scripted solver solves every task from the tools alone and five scripted cheats solve none. No AI model has been run on it yet, and it is not yet packaged in a format labs load. The moulding plant is not in it |
+| Environments for AI agents: fastener plant (7 hidden faults, 210 tasks) and tablet plant (8 hidden faults, 240 tasks), tools, scorer, baseline agents, model runner | Working on simulated data; 294 tests. A scripted solver solves every task from the tools alone and five scripted cheats solve none. No AI model has been run on it yet, and it is not yet packaged in a format labs load. The tablet plant's specification and ranges are made up and no pharmacist has reviewed them. The moulding plant is not in it |
 | Partner records | None in this repository. The partner programme is set out in [docs/PARTNER_PROFILES.md](docs/PARTNER_PROFILES.md) |
 
 ## Why we are doing this
@@ -251,7 +251,7 @@ Full detail and sources: [research/cross-cutting.md](research/cross-cutting.md).
 docs/                  Automotive scope document (current)
 research/              Standards and record-type research per group
 twin/                  Virtual plant twin: web app (twin/web), simulator (twin/sim), overview video (twin/video)
-environments/          The fastener plant as an environment for AI agents: faults, tools, scorer, tasks, baseline agents
+environments/          Fastener and tablet plants as environments for AI agents: faults, tools, scorer, tasks, baseline agents
 intake/                Intake pipeline: readers, per-plant profiles, coding, cases, review page
 qms-kit/               Management system kit: documents (Markdown), format specifications, built Word and Excel files
 manufacturing/

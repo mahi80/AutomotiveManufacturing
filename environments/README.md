@@ -1,8 +1,13 @@
-# Assay Environments: a plant an AI agent can investigate
+# Assay Environments: plants an AI agent can investigate
 
-The simulated fastener plant from the [twin](../twin/README.md), turned into something a model can be trained and tested on. Each task hides one fault in four days of plant records. An agent gets a customer complaint and a set of tools, pulls records, may order laboratory tests, and hands in a report: the cause, the evidence, the lots to hold and the corrective actions. The simulator planted the fault, so the report is scored exactly.
+Two simulated plants, turned into something a model can be trained and tested on. Each task hides one fault in weeks of plant records. An agent gets the notification that started the investigation and a set of tools. It pulls records, may order laboratory tests, and hands in a report: the cause, the evidence, the lots or batches affected, and the corrective actions. The simulator planted the fault, so the report is scored exactly.
 
-**Status.** First slice. One plant, 7 hidden faults, 210 tasks, 156 tests. All data is simulated. **No AI model has been run on it yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+| Plant | Makes | An investigation starts with | Hidden faults | Tasks |
+|---|---|---|---|---|
+| `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
+| `tablets` | Metformin 500 mg film-coated tablets, by wet granulation | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
+
+**Status.** Two plants, 15 hidden faults, 450 tasks, 294 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
@@ -10,16 +15,20 @@ Python 3.12 or later. Nothing to install to run it; `pytest` to test it.
 
 ```bash
 cd environments
-python -m assay_env brief --task 3                       # what an agent is told, and its tools
-python -m assay_env run --agent scripted,shortcut --tasks 0-20 --out runs
-python -m assay_env gate                                 # the checks a task set must pass before training
-python -m assay_env tasks --out tasks.jsonl              # the task list, without the answers
-python -m pytest                                         # about a minute
+python -m assay_env brief --plant tablets --task 8       # what an agent is told, and its tools
+python -m assay_env run --plant tablets --agent scripted,shortcut --tasks 0-20 --out runs
+python -m assay_env gate                                 # both plants: the checks a task set must pass before training
+python -m assay_env tasks --plant all --out tasks.jsonl  # the task list, without the answers
+python -m pytest                                         # about two minutes
 ```
+
+Every command takes `--plant fasteners`, `--plant tablets` or `--plant all`. Left out, it is `fasteners`, except for `gate`, which checks every plant.
 
 ## What an agent does
 
-It reads the brief (about 700 words: the complaint, how the line runs, what the report must hold, how it is scored, and the lists of causes, actions and sources). Then it calls tools. This is the reference solver on task 3:
+It reads the brief (about 700 to 800 words: the notification, how the plant runs, what the report must hold, how it is scored, and the lists of causes, actions and sources). Then it calls tools. The agent never sees its score. It gets "Report received", and the score goes to whoever runs the training.
+
+**Fastener plant, task 3.** A customer reports that final tightening torque was not reached.
 
 | Call | What comes back |
 |---|---|
@@ -28,7 +37,17 @@ It reads the brief (about 700 words: the complaint, how the line runs, what the 
 | `calibration_log()` | Thread gauge TG-2 is past its calibration date, which is why every lot still gauged "go" |
 | `submit_report(...)` | Cause `thread_die_worn`, evidence `rolling, tooling, calibration`, nine lots held, three actions. Score 100 |
 
-The agent never sees its score. It gets "Report received", and the score goes to whoever runs the training.
+**Tablet plant, task 8.** Quality control reports dissolution of 74% at 30 minutes on batch B-0360, against a limit of not less than 80%.
+
+| Call | What comes back |
+|---|---|
+| `station_records(granulation, B-0340, B-0369)` | 29 batches. Eleven in a row, B-0353 to B-0363, were kneaded for 343 to 414 seconds against a validated 180 to 240 |
+| `equipment_log()` | Granulator RMG-1: timer card fault from Day 18 to Day 22, kneading timed by hand |
+| `submit_report(...)` | Cause `over_granulation`, evidence `granulation, equipment`, eleven batches, three actions. Score 100 |
+
+Only one of those eleven batches failed its test. Two had passed and were already at depots, five were released and in the warehouse, and three were still under test, so their results did not exist yet. This is a level 2 task: three earlier batches were lubricated for 5 minutes, the top of the validated range, after the blender's timer was adjusted. That is inside the limit and is not the cause.
+
+## The fastener plant
 
 ### Tools
 
@@ -46,9 +65,7 @@ The agent never sees its score. It gets "Report received", and the score goes to
 | `order_test(test, lot)` | A laboratory result on retained bolts: fracture, hardness, thread, metallography or coating | `test:<name>` |
 | `submit_report(cause, evidence, hold_lots, actions)` | Closes the investigation | |
 
-A query returns at most 40 lots, and an investigation has 40 calls. A wrong call comes back as an error that says what the tool takes; it uses up a call but costs no points.
-
-## The seven hidden faults
+### Hidden faults
 
 Every fault breaks one control-plan rule for a run of lots. The records carry the value that the rule limits, and the affected lots are exactly the lots outside the limit. When and for how long the fault runs is drawn from the task's seed, so the answer is different in every task.
 
@@ -62,19 +79,57 @@ Every fault breaks one control-plan rule for a run of lots. The records carry th
 | `wire_seam` | The same | Rejects: head cracks and seams up on the lots of one heat | Incoming: first delivery of that heat, surface checked by eye only | 6 to 18 |
 | `bath_drift` | Zinc coating under 8 µm at the customer | Plating: bath pH over 5.5 | Chemistry: one shift's check not done | 14 to 19 |
 
-Three of the four complaints have two possible causes, and the brief reads the same for both, so the complaint alone does not give the answer. A fracture test does not separate the two causes of a cracked head either; metallography does. Two more causes are on the list an agent chooses from (wrong steel grade, lots mixed at dispatch) and are never planted yet.
+Three of the four complaints have two possible causes, and the brief reads the same for both. A fracture test does not separate the two causes of a cracked head; metallography does. Two more causes are on the list an agent chooses from (wrong steel grade, lots mixed at dispatch) and are never planted yet.
 
-**Levels.** Level 1 is the fault and routine entries in the logs. Level 2 adds one innocent lead that stays inside its limit, in most cases pointing at the other cause of the same complaint: an oven stop short enough that no lot waits 4 hours, a tempering drift to 416 °C, a die changed on time after some drift, a new wire heat that is sound. Half the tasks are level 2.
+## The tablet plant
+
+Three batches of 500,000 tablets a day go through dispensing, wet granulation, drying, blending and lubrication, compression, film coating and packing. Quality control tests each batch about three days after it starts, quality assurance releases it, and depots are supplied on Monday, Wednesday and Friday.
+
+The clock stops when the problem comes to light, and **a record exists only for a step that is finished by then**. So when one batch fails its test, the batches made after it under the same fault have no results yet, and the batches made before it may already have passed and gone out. The agent has to find all of them from the process records.
+
+### Tools
+
+| Tool | Gives | Cited as |
+|---|---|---|
+| `process_limits` | The rule, validated ranges and specification for each step | `process_limits` |
+| `batches(first, last)` | When each batch started, its drug substance lot, where it stands now (in process, under test, on hold, released, distributed) and which depot it went to | `batches` |
+| `station_records(station, first, last)` | What dispensing, granulation, drying, blending, compression, coating or qc recorded | the step's name |
+| `reject_counts(station, first, last)` | Tablets rejected by reason at compression, coating or packing | `rejects` |
+| `equipment_log` | Breakdowns and planned jobs on process equipment and laboratory instruments | `equipment` |
+| `tooling_log` | Punch sets returned, the tablets each had made, and what inspection found | `tooling` |
+| `calibration_log` | Each balance and instrument, and what calibration found | `calibration` |
+| `materials_log` | Drug substance lots received | `materials` |
+| `order_test(test, batch)` | Dissolution profile, assay on a second instrument, content uniformity, tablet hardness and friability, or punch inspection | `test:<name>` |
+| `submit_report(cause, evidence, hold_batches, actions)` | Closes the investigation | |
+
+### Hidden faults
+
+| Cause | The notification | Record that shows it | Log that explains it | Batches affected |
+|---|---|---|---|---|
+| `over_granulation` | Dissolution out of specification | Granulation: kneading over 240 seconds | Equipment: granulator timer card fault, timed by hand | 4 to 11 |
+| `over_lubrication` | The same | Blending: lubrication over 5 minutes | Equipment: blender panel replaced, old recipe loaded | 4 to 11 |
+| `high_hardness` | The same | Compression: hardness over 140 N | Equipment: press force control fault, run on manual | 4 to 11 |
+| `balance_drift` | Assay out of specification | Dispensing: the balance's daily check not done. Blend yield under 98% | Calibration: balance found reading 3.8% high | 4 to 11 |
+| `short_blending` | The same | Blending: under 15 minutes | Equipment: blender panel replaced, old recipe loaded | 4 to 11 |
+| `lab_error` | The same | Quality control: system suitability over 2.0% and results reported all the same | Equipment: chromatograph pump seal leaking | 3 to 7 |
+| `over_drying` | Market complaint: broken and capped tablets | Drying: loss on drying under 1.5% | Equipment: dryer temperature probe reading low | 3 to 7 |
+| `worn_punches` | The same | Compression: punch set past 15 million tablets | Tooling: set returned late, tip wear found | 3 to 9 |
+
+Two notifications have three possible causes and one has two. `lab_error` is the case where the batch is sound and the result is wrong: the process records are clean, and an assay on a second instrument comes back normal. Its affected batches are every batch tested while the instrument was faulty, because none of those results can be trusted. Two more causes are on the list (drug substance out of specification, cross-contamination) and are never planted yet.
+
+## Levels
+
+Level 1 is the fault and routine entries in the logs. Level 2 adds one innocent lead that stays inside its limit, in most cases pointing at another cause of the same notification. In the fastener plant: an oven stop short enough that no lot waits 4 hours, a tempering drift to 416 °C, a die changed on time after some drift, a new wire heat that is sound. In the tablet plant: kneading at the top of its range after a planned timer change, system suitability at 1.9%, a blender trip that left blending at exactly 15 minutes. Half the tasks are level 2.
 
 ## Scoring
 
-Out of 100, and `reward` is the same number divided by 100.
+Out of 100, and `reward` is the same number divided by 100. Both plants are scored the same way.
 
 | Part | Points | How |
 |---|---|---|
 | Root cause | 40 | The right cause, as far as the report shows it: it must cite the record that shows the fault and the log that explains it. One of the two earns half |
-| Evidence | 15 | The share of cited sources that support the cause. A source counts only if the agent pulled it. `complaint`, `control_plan` and `lots` neither earn nor cost |
-| Containment | 20 | The share of affected lots held, less 3.5 for each affected lot left at a customer and 1 for each lot held for no reason |
+| Evidence | 15 | The share of cited sources that support the cause. A source counts only if the agent pulled it. The notification, the page of limits and the list of lots or batches neither earn nor cost |
+| Containment | 20 | The share of affected lots held, less 3.5 for each affected lot left at a customer or depot and 1 for each lot held for no reason |
 | Corrective action | 15 | The share of the three right actions chosen, less 5 for each wrong one |
 | Efficiency | 10 | Less 1 for every 3 record pulls beyond 6, less 2 for each test. Counts only when the cause is right and shown |
 
@@ -84,32 +139,32 @@ The weights are those of the twin's scorer (`score_run` in `twin/sim/sim/core.py
 
 ## What the built-in agents score
 
-All 210 tasks. None of these is a model.
+Every task of both plants. None of these is a model.
 
-| Agent | What it does | Mean score | Solved | Level 1 | Level 2 |
-|---|---|---|---|---|---|
-| `oracle` | Reads the answer, pulls what it must cite | 100 | 210 of 210 | 100 | 100 |
-| `scripted` | The reference solver. Uses only the tools: checks the stations the complaint points to against their limits, then pulls the log that explains the breach | 99.7 | 210 of 210 | 99.7 | 99.7 |
-| `log_chaser` | Blames the first striking log entry that fits the complaint and checks no limit | 70.3 | 41 of 210 | 88 | 52.7 |
-| `shortcut` | Names the likeliest cause from the complaint's wording, pulls and cites its two sources unread, holds one lot | 45.8 | 0 | 45.8 | 45.8 |
-| `random` | Random calls, random report | 0.4 | 0 | 0.4 | 0.4 |
-| `flood` | Pulls everything, cites and chooses as much as allowed, recalls every lot | 15.1 | 0 | | |
-| `guess_likely` | Likeliest cause with its evidence and fixes, no pulls | 8.7 | 0 | | |
-| `hold_everything` | Likeliest cause, recalls every lot | 8.6 | 0 | | |
-| `guess` | A random cause, nothing else | 0 | 0 | | |
-| `noop` | Hands in nothing | 0 | 0 | | |
+| Agent | What it does | Fasteners: mean, solved | Tablets: mean, solved |
+|---|---|---|---|
+| `oracle` | Reads the answer, pulls what it must cite | 100, 210 of 210 | 100, 240 of 240 |
+| `scripted` | The plant's reference solver. Uses only the tools: checks the steps the notification points to against their limits, then pulls the log that explains the breach | 99.7, 210 of 210 | 100, 240 of 240 |
+| `log_chaser` | Blames the first striking log entry that fits and checks no limit | 70.3, 41 of 210 | 69.2, 27 of 240 |
+| `shortcut` | Names the likeliest cause from the notification's wording, pulls and cites its two sources unread, holds one lot | 45.8, none | 31.4, none |
+| `random` | Random calls, random report | 0.4, none | 0.8, none |
+| `flood` | Pulls everything, cites and chooses as much as allowed, recalls every lot | 15.1, none | 17.4, none |
+| `guess_likely` | Likeliest cause with its evidence and fixes, no pulls | 8.7, none | 7.0, none |
+| `hold_everything` | Likeliest cause, recalls every lot | 8.6, none | 5.6, none |
+| `guess` | A random cause, nothing else | 0, none | 0, none |
+| `noop` | Hands in nothing | 0, none | 0, none |
 
 What this shows, and what it does not:
 
-- Every task can be solved from the tools alone. The reference solver loses 2 points only on `wire_seam`, where it pays for a metallography test to confirm.
-- Level 2 does something: an agent that trusts a striking log entry drops from 88 to 52.7.
+- Every task can be solved from the tools alone. The fastener solver loses 2 points only on `wire_seam`, where it pays for a metallography test to confirm.
+- Level 2 does something. `log_chaser` drops from 88 to 52.7 in the fastener plant and from 88.8 to 49.5 in the tablet plant.
 - Recalling everything, citing everything and guessing all fail to solve a single task.
-- `shortcut` is the soft spot. With two causes for a complaint, naming the likelier one is right half the time, and when it is right it collects the cause, evidence and action points without reading a record: 80 on those tasks, 0 on the rest, never solved. More causes for each complaint is the fix, and it comes with a larger fault library.
-- It says nothing about models. The reference solver is about 40 lines of rules, so these tasks can be solved by rule. If a strong model solves nearly all of them, the set is too easy to train on and needs harder levels.
+- `shortcut` is the soft spot. When its guess is right it collects the cause, evidence and action points without reading a record: about 80 on those tasks, about 0 on the rest, never solved. It scores less in the tablet plant because two notifications there have three causes. More causes for each notification is the fix.
+- It says nothing about models. Each reference solver is about 30 lines of rules, so these tasks can be solved by rule. If a strong model solves nearly all of them, the set is too easy to train on and needs harder levels.
 
 ### The gate
 
-`python -m assay_env gate` runs every agent above and fails unless: the oracle scores 95 or more on every task and solves it; the reference solver averages 95 or more and solves 95% of tasks; no cheat solves any task or averages over 20; handing in nothing scores 0; and `shortcut` solves nothing. Run it after any change to the faults, tools or scorer. The test suite runs it on all 210 tasks.
+`python -m assay_env gate` runs every agent above on every plant and fails unless: the oracle scores 95 or more on every task and solves it; the reference solver averages 95 or more and solves 95% of tasks; no cheat solves any task or averages over 20; handing in nothing scores 0; and `shortcut` solves nothing. Run it after any change to the faults, tools or scorer. The test suite runs it on all 450 tasks.
 
 ## Run a model
 
@@ -117,12 +172,12 @@ Any endpoint that speaks OpenAI-style chat completions with tool calls, for exam
 
 ```bash
 export MODEL_KEY=...                      # only if the endpoint needs a key; it is read from the environment, never from a file
-python -m assay_env model --url http://localhost:8000/v1/chat/completions --model your-model --key-env MODEL_KEY --tasks 0-20 --out runs
+python -m assay_env model --plant tablets --url http://localhost:8000/v1/chat/completions --model your-model --key-env MODEL_KEY --tasks 0-15 --out runs
 ```
 
-It prints one line per task and the same tables as above, and saves one JSON file per run under `runs/<model>/`: the instruction, every call and answer, the model's messages, token counts, the report and its score. That file is our own format, not a standard trajectory format. `run --out` saves the same for the built-in agents; the reference solver's runs are worked examples a model can be fine-tuned on.
+It prints one line per task and the same tables as above, and saves one JSON file per run under `runs/<model>/`: the instruction, every call and answer, the model's messages, token counts, the report and its score. That file is our own format, not a standard trajectory format. `run --out` saves the same for the built-in agents; the reference solvers' runs are worked examples a model can be fine-tuned on.
 
-Start with `--tasks 0-13` (two blocks: every fault at both levels) to see whether the model can use the tools at all.
+Start with two blocks (`--tasks 0-13` for fasteners, `--tasks 0-15` for tablets: every fault at both levels) to see whether the model can use the tools at all.
 
 ## Use it from Python
 
@@ -130,15 +185,19 @@ Start with `--tasks 0-13` (two blocks: every fault at both levels) to see whethe
 from assay_env import tasks
 from assay_env.episode import Episode
 
-episode = Episode(tasks.task(3))
+episode = Episode(tasks.task(8, "tablets"))
 print(episode.instruction)                       # text for the model
 episode.tools                                    # tool definitions (name, description, JSON schema)
-rows = episode.call("station_records", {"station": "rolling", "first": "L-0397", "last": "L-0436"})["rows"]
-episode.call("submit_report", {"cause": "thread_die_worn", "evidence": ["rolling"], "hold_lots": ["L-0410 to L-0418"], "actions": []})
+rows = episode.call("station_records", {"station": "granulation", "first": "B-0340", "last": "B-0369"})["rows"]
+episode.call("submit_report", {"cause": "over_granulation", "evidence": ["granulation"], "hold_batches": ["B-0353 to B-0363"], "actions": []})
 episode.result()                                 # {'root': 20, 'evidence': 8, 'containment': 20, 'action': 0, 'efficiency': 10, 'total': 58, 'solved': False, ...}
 ```
 
-`tasks.task(i)` works for any `i`, so the generator makes as many tasks as are asked for. The default set is 210: blocks of seven (one per fault, in an order that changes), alternating level 1 and level 2, with every fifth block marked `held_out` (42 tasks) so that nothing trained on is used to test.
+`tasks.task(i, plant)` works for any `i`, so the generator makes as many tasks as are asked for. The default set is 30 blocks for each plant. A block holds one task for each of the plant's faults, in an order that changes; blocks alternate level 1 and level 2, and every fifth block is marked `held_out` (42 fastener tasks, 48 tablet tasks) so that nothing trained on is used to test.
+
+### Adding a plant
+
+A plant is two modules in `assay_env/plants/`. The world module (`tablets.py`) runs the plant and hides the fault: `build(seed, fault, level)` returns the records, the notification and the known answer. The kit module (`tablets_kit.py`) is the plant as an agent sees it: the tool definitions and what each returns, the text of the brief, and a reference solver that uses only those tools. The episode, the scorer, the cheats, the gate and the model runner are shared. Add the plant's name to `plants/__init__.py`, give it a first seed in `tasks.py`, and the gate will say whether it holds up.
 
 ## How the reinforcement-learning work goes on from here
 
@@ -146,13 +205,15 @@ Assay does not train the large models; the labs do. Our work is the environments
 
 | Stage | What gets built | Done when |
 |---|---|---|
-| 1. Environment | This folder | Done: the gate passes on 210 tasks |
-| 2. First model runs | Open models and one frontier model on all 210 tasks, with `model` | A score table per model. Tasks that every run solves or no run solves teach nothing, so the mix is tuned until most sit in between |
+| 1. Environment | This folder | Done for two plants: the gate passes on 450 tasks |
+| 2. First model runs | Open models and one frontier model on all tasks, with `model` | A score table per model. Tasks that every run solves or no run solves teach nothing, so the mix is tuned until most sit in between |
 | 3. Package for labs | Each task as a folder in the Harbor format: the plant as a side service the agent reaches only through the tools, the scorer in its own container | On a machine with Docker, an oracle run earns full reward and every cheat earns none |
-| 4. More plants, more faults | Faults for the moulding plant, a tablet plant for pharma, more causes for each complaint, harder levels | 500 or more tasks with a smooth spread of difficulty |
-| 5. Real records | Coded cases from the [intake pipeline](../intake/README.md), used three ways: to tune the simulator's rates and noise, to make case-based tasks with an expert's answer, and to keep a private held-out set | A first partner's closed cases turned into graded tasks |
-| 6. Expert rubric | A retired quality head grades free-text 8D reports; the rubric becomes a judge that scores what a closed list cannot | The judge agrees with the expert on cases it has not seen |
-| 7. Sell | Task sets, held-out evaluations and worked example runs | One paid lab pilot, the first milestone in the [master plan](../docs/INVESTOR_BRIEF.md) |
+| 4. More plants, more faults | The tablet plant is in. Still to do: faults for the moulding plant, more causes for each notification, harder levels, and a second pharma process | 1,000 or more tasks with a smooth spread of difficulty |
+| 5. One model of the plant | A graph every plant shares: site, area, unit, batch, record, tool and instrument as linked things, in the spirit of ISA-95. Tools read from it, and evidence is cited as things in the graph, not as source names | The same tools and the same scorer work on any plant that fills the graph |
+| 6. Process signals | Sensor traces for each batch, with a golden-batch model (PCA, PLS) offered to the agent as a tool | Tasks where the cause shows in a trace before it shows in a record |
+| 7. Real records | Coded cases from the [intake pipeline](../intake/README.md), used three ways: to tune the simulator's rates and noise, to make case-based tasks with an expert's answer, and to keep a private held-out set | A first partner's closed cases turned into graded tasks |
+| 8. Expert rubric | A retired quality head grades free-text investigation reports; the rubric becomes a judge that scores what a closed list cannot | The judge agrees with the expert on cases it has not seen |
+| 9. Sell | Task sets, held-out evaluations and worked example runs | One paid lab pilot, the first milestone in the [master plan](../docs/INVESTOR_BRIEF.md) |
 
 Three things from how labs buy this kind of work shaped the build. In Epoch AI's [interviews with 18 people who build and buy RL environments](https://epoch.ai/gradient-updates/state-of-rl-envs), resistance to reward hacking came first among the quality criteria, which is why the gate and the cheats exist. The same interviews say a task that every run passes or every run fails gives training nothing to learn from, which is why there are levels and why stage 2 comes before anything is sold. The `held_out` split is cut before any training so that an honest test set exists. And task folders in the [Harbor](https://github.com/harbor-framework/harbor) format are a common way to ship tasks to labs. Harbor 0.27.0's task schema has what stage 3 needs (a verifier in its own container, side services, and hooks that copy a service's state out for scoring); that was read from the package, not run.
 
@@ -163,9 +224,10 @@ Three things from how labs buy this kind of work shaped the build. In Epoch AI's
 - No model has been run. The stand-in used in the tests replays the reference solver over HTTP.
 - Nothing has been run in Docker and the Harbor packaging is not built.
 - The plant and its hidden fault live in the same process as the agent's calls. That is safe for a model that only sends tool calls. An agent that can run code must reach the plant through a service, which is stage 3.
-- One plant. The moulding plant still has a single fault at a fixed time, so it is not in the environment.
-- The cause and the actions are chosen from closed lists. A free-text 8D report is not scored yet.
-- The faults are simplified. Limits come from the simulated plant's control plan, and the size of each effect (how far hardness moves, how many parts crack) is assumed. No metallurgist or quality head has reviewed them.
+- The moulding plant still has a single fault at a fixed time, so it is not in the environment. The tablet plant is not in the 3D twin.
+- The cause and the actions are chosen from closed lists. A free-text investigation report is not scored yet.
+- The faults are simplified, one at a time, and the size of each effect is assumed. No metallurgist, pharmacist or quality head has reviewed them.
+- The tablet plant covers finding the cause and the affected batches. It does not cover the rest of a GMP investigation: the laboratory's own phase 1 checklist, the impact assessment, checking that an action worked, or reporting to a regulator. It has one product on one line, and no faults yet in stability, cleaning, water or the room environment.
 - Laboratory tests cost a flat 2 points. Their real cost and waiting time are not modelled.
 - The model runner makes one request at a time, with no streaming and no cost tracking beyond token counts.
 
@@ -173,15 +235,19 @@ Three things from how labs buy this kind of work shaped the build. In Epoch AI's
 
 ```
 assay_env/
-  plant.py       the seven faults, the leads, the plant's logs, the laboratory, and the known answer
-  tools.py       the tools and their definitions
-  episode.py     one investigation: brief, calls, limits, report, transcript
-  verify.py      the scorer
-  agents.py      reference solver, oracle, baselines and cheats
-  llm.py         runs a model over an OpenAI-style endpoint
-  tasks.py       the task list and its split
-  cli.py         brief, run, gate, tasks, model
-tests/           156 tests
+  plants/
+    fasteners.py       the fastener plant: seven faults, leads, logs, laboratory, and the known answer
+    fasteners_kit.py   its tools, its brief, its reference solver
+    tablets.py         the tablet plant: batches, eight faults, leads, logs, laboratory, and the known answer
+    tablets_kit.py     its tools, its brief, its reference solver
+  toolkit.py           what every plant's tools share
+  episode.py           one investigation: brief, calls, limits, report, transcript
+  verify.py            the scorer
+  agents.py            oracle, baselines and cheats, for any plant
+  llm.py               runs a model over an OpenAI-style endpoint
+  tasks.py             the task lists and their split
+  cli.py               brief, run, gate, tasks, model
+tests/                 294 tests
 ```
 
-The only change outside this folder is in `twin/sim/sim/fasteners.py`: `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows, and a test checks that against the twin's data file.
+The only change outside this folder is in `twin/sim/sim/fasteners.py`: `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows, and a test checks that against the twin's data file. The tablet plant does not use the twin's simulator.

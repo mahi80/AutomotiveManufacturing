@@ -1,4 +1,6 @@
-from assay_env import agents, cli, plant, tasks
+from assay_env import agents, cli, tasks
+from assay_env.plants import fasteners as plant
+from assay_env.plants import fasteners_kit
 from assay_env.episode import Episode
 from conftest import SAMPLE, solve
 
@@ -58,6 +60,6 @@ def test_a_transcript_holds_the_run_and_its_score(episode):
 
 def test_no_guess_at_the_cause_solves_a_task_without_reading(monkeypatch):
     """Whichever cause a shortcut favours for each complaint, holding one lot or every lot never solves a task."""
-    monkeypatch.setattr(agents, "PRIOR", {"delayed": "temper_low", "head": "heading_die_worn", "torque": "furnace_dip", "coating": "bath_drift"})
+    monkeypatch.setattr(fasteners_kit, "PRIOR", {"delayed": "temper_low", "head": "heading_die_worn", "torque": "furnace_dip", "coating": "bath_drift"})
     rows = cli.run(["shortcut", "guess_likely", "hold_everything", "flood"], SAMPLE)
     assert [r["solved"] for r in rows] == [0, 0, 0, 0] and rows[0]["mean"] > 30

@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from assay_env import agents, plant, tasks
+from assay_env import agents, tasks
+from assay_env.plants import fasteners as plant
 from assay_env.episode import Episode
 
 SAMPLE = tasks.tasks(42)                     # six blocks: every fault three times at each level
@@ -10,8 +11,8 @@ SAMPLE = tasks.tasks(42)                     # six blocks: every fault three tim
 
 @pytest.fixture
 def episode():
-    def make(fault="bake_delay", level=1, seed=1000, **kw):
-        return Episode(tasks.Task(id=f"test-{fault}-{seed}", plant=plant.PLANT, seed=seed, level=level, split="train", fault=fault), **kw)
+    def make(fault="bake_delay", level=1, seed=1000, plant_name=plant.PLANT, **kw):
+        return Episode(tasks.Task(id=f"test-{fault}-{seed}", plant=plant_name, seed=seed, level=level, split="train", fault=fault), **kw)
     return make
 
 

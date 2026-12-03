@@ -2,7 +2,7 @@ import json
 
 import pytest
 from sim import export, fasteners
-from sim.core import at
+from sim.core import at, clock
 
 from assay_env import toolkit
 from assay_env.plants import fasteners as plant
@@ -15,11 +15,11 @@ BROKEN = {"bake_delay": ("oven", "wait_h"), "temper_low": ("furnace", "tempering
           "thread_die_worn": ("rolling", "pitch_dia_mm"), "heading_die_worn": ("heading", "head_height_mm"), "bath_drift": ("plating", "bath_ph")}
 
 
-def everything(scn, station):
+def everything(scn, station, tool=tools.station_records):
     """All of one station's records, pulled the way an agent would."""
     lots, rows = scn["world"]["lots"], []
     for i in range(0, len(lots), toolkit.MAX_LOTS):
-        rows += tools.station_records(scn, station, lots[i]["lot"], lots[min(i + toolkit.MAX_LOTS, len(lots)) - 1]["lot"])[1]["rows"]
+        rows += tool(scn, station, lots[i]["lot"], lots[min(i + toolkit.MAX_LOTS, len(lots)) - 1]["lot"])[1]["rows"]
     return rows
 
 
@@ -50,6 +50,27 @@ def test_the_fault_is_planted_and_nothing_else_is_out_of_limit(fault, level, see
     if fault == "wire_seam":
         found = {l["lot"] for l in scn["world"]["lots"] if l["heat"] == plant.BAD_HEAT}
     assert found == affected, "the lots outside the limit are exactly the affected lots"
+
+
+@pytest.mark.parametrize("fault", plant.FAULTS)
+def test_the_clock_stops_when_the_complaint_comes(fault):
+    """A record exists only for a step that had been done when the complaint came. The newest lots are still on the line."""
+    scn = plant.build(21, fault, 2)
+    now, lots = scn["world"]["now"], scn["world"]["lots"]
+    assert lots[-1]["t"]["heading"] <= now < lots[-1]["t"]["rolling"]
+    for station in plant.STATIONS:
+        done = {l["lot"] for l in lots if l["t"][tools.KEY.get(station, station)] <= now}
+        assert {r["lot"] for r in everything(scn, station)} == {r["lot"] for r in everything(scn, station, tools.reject_counts)} == done
+    assert len(everything(scn, "inspection")) < len(everything(scn, "plating")) < len(everything(scn, "heading")) == len(lots)
+    assert len(everything(scn, "wire", tools.reject_counts)) == len(lots), "the wire is checked before heading"
+    newest, nothing = lots[-1]["lot"], {"rows": [], "note": "None of these lots has reached that station yet."}
+    assert tools.station_records(scn, "inspection", newest, newest)[1] == tools.reject_counts(scn, "inspection", newest, newest)[1] == nothing
+    listed = {r["lot"]: r for r in everything(scn, None, lambda s, _, first, last: tools.lots(s, first, last))}
+    for l in lots:
+        row, sent = listed[l["lot"]], l["t"]["dispatch"]
+        assert row["plated_at"] == (clock(l["t"]["plating"]) if l["t"]["plating"] <= now else None)
+        assert (row["shipped_to"], row["shipped_at"]) == ((l["shipped_to"], clock(sent)) if sent else (None, None)) and (sent is None or sent <= now)
+    assert listed[newest]["plated_at"] is None
 
 
 @pytest.mark.parametrize("fault", plant.FAULTS)

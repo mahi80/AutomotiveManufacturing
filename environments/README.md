@@ -7,7 +7,7 @@ Two simulated plants, turned into something a model can be trained and tested on
 | `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
 | `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
 
-**Status.** Two plants, 15 hidden faults, 450 tasks, 309 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+**Status.** Two plants, 15 hidden faults, 450 tasks, 316 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
@@ -48,6 +48,8 @@ It reads the brief (about 700 to 800 words: the notification, how the plant runs
 Only one of those eleven batches failed its test. Two had passed and were already at depots, five were released and in the warehouse, and three were still under test, so their results did not exist yet. This is a level 2 task: three earlier batches were lubricated for 5 minutes, the top of the validated range, after the blender's timer was adjusted. That is inside the limit and is not the cause.
 
 ## The fastener plant
+
+The clock stops when the complaint arrives, and a record exists only for a step that had been done by then. The newest lots are still on the line, so the later stations have no record of them yet.
 
 ### Tools
 
@@ -247,7 +249,7 @@ assay_env/
   llm.py               runs a model over an OpenAI-style endpoint
   tasks.py             the task lists and their split
   cli.py               brief, run, gate, tasks, model
-tests/                 309 tests, 15 of them on the twin's data
+tests/                 316 tests, 15 of them on the twin's data
 ```
 
 Both plants run on the twin's simulators in `twin/sim/sim`. In `fasteners.py`, `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows. `tablets.py` holds the tablet plant's batches, limits and logs, and the one story the twin tells. `tests/test_twin.py` checks that the twin's data files are what the simulators make, for all three plants.

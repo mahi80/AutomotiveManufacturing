@@ -43,8 +43,13 @@ SCHEMAS = [
 BY_NAME = {s["name"]: s for s in SCHEMAS}
 
 
-def _range(scn, first, last):
-    return toolkit.span(scn["world"]["lots"], first, last, W.num, UNIT)
+def _range(scn, first, last, step=None):
+    """The lots asked for. With a step, only those that had reached it when the complaint came: a record cannot be older than its step."""
+    chosen, note = toolkit.span(scn["world"]["lots"], first, last, W.num, UNIT)
+    if step:
+        chosen = [l for l in chosen if l["t"][KEY.get(step, step)] <= scn["world"]["now"]]
+        note = note or (None if chosen else "None of these lots has reached that station yet.")
+    return chosen, note
 
 
 def control_plan(scn):
@@ -53,14 +58,16 @@ def control_plan(scn):
 
 def lots(scn, first, last):
     chosen, note = _range(scn, first, last)
-    return "lots", answer([{"lot": l["lot"], "made_for": l["order"], "coil": l["coil"], "heat": l["heat"], "plated_at": clock(l["t"]["plating"]),
+    now = scn["world"]["now"]
+    return "lots", answer([{"lot": l["lot"], "made_for": l["order"], "coil": l["coil"], "heat": l["heat"],
+                            "plated_at": clock(l["t"]["plating"]) if l["t"]["plating"] <= now else None,
                             "shipped_to": l["shipped_to"], "shipped_at": clock(l["t"]["dispatch"]) if l["shipped_to"] else None} for l in chosen], note)
 
 
 def station_records(scn, station, first, last):
     if station not in W.STATIONS:
         raise ToolError(f"Unknown station {station!r}. The stations are: {', '.join(W.STATIONS)}.")
-    chosen, note = _range(scn, first, last)
+    chosen, note = _range(scn, first, last, station)
     row = {
         "heading": lambda l: {"at": clock(l["t"]["heading"]), "machine": "H-3", "head_height_mm": l["head_height_mm"], "die_life_pct": l["heading_die_pct"]},
         "rolling": lambda l: {"at": clock(l["t"]["rolling"]), "machine": "R-2", "pitch_dia_mm": l["pitch_dia_mm"], "die_life_pct": l["rolling_die_pct"], "thread_gauge": "go"},
@@ -75,7 +82,7 @@ def station_records(scn, station, first, last):
 def reject_counts(scn, station, first, last):
     if station != "wire" and station not in W.STATIONS:
         raise ToolError(f"Unknown station {station!r}. The stations are: wire, {', '.join(W.STATIONS)}.")
-    chosen, note = _range(scn, first, last)
+    chosen, note = _range(scn, first, last, station)
     return "rejects", answer([{"lot": l["lot"], "rejected": l["rejects"][KEY.get(station, station)]} for l in chosen], note)
 
 

@@ -68,20 +68,45 @@ def test_the_grouped_answer_covers_every_finding(extracts):
         assert all(r["severity"] in ("Violation", "Warning") and r["rule"] and r["what"] and r["record"] for r in rows)
 
 
-def test_the_rule_check_of_a_tablet_task_is_three_rows(tablets):
+def test_the_rule_check_of_a_tablet_task_is_four_rows(tablets):
     truth = Episode(tasks.task(8, "tablets"))._scn["truth"]
     rows = tablets.desk.check()
-    kneading = next(r for r in rows if r.get("parameter") == "granulation.kneading_s")
-    assert len(rows) == 3 and len(json.dumps(rows)) < 1000
+    by_value = {r["parameter"]: r for r in rows}
+    assert len(rows) == 4 == len(by_value) and len(json.dumps(rows)) < 1300
+    kneading = by_value["granulation.kneading_s"]
     assert kneading["lots"] == [f"{truth['affected'][0]} to {truth['affected'][-1]}"] and kneading["count"] == len(truth["affected"]) == 11
     assert kneading["what"] == "Kneading time: 343 to 414 s, limit 180 to 240" and kneading["record"] == ("step", "granulation")
-    assert [r["parameter"] for r in tablets.desk.check("B-0360")] == ["qc.result", "granulation.kneading_s", "qc.dissolution_pct"]
+    aside = by_value["drying.inlet_c"]                                     # the excursion every run has: its lots cross the fault's
+    assert aside["lots"] == [f"{truth['unrelated']['lots'][0]} to {truth['unrelated']['lots'][-1]}"] == ["B-0357 to B-0366"] and aside["record"] == ("step", "drying")
+    assert aside["what"] == "Inlet air temperature: 66 to 68 Cel, limit 55 to 65" and aside["rule"] == kneading["rule"]
+    assert sorted(r["parameter"] for r in tablets.desk.check("B-0360")) == ["drying.inlet_c", "granulation.kneading_s", "qc.dissolution_pct", "qc.result"]
 
 
 def test_the_rule_check_of_a_fastener_task_names_the_log_entries(fasteners):
     rows = fasteners.desk.check()
-    assert [r["record"] for r in rows] == [("step", "rolling"), ("step", "rolling"), ("instrument", "TG-2"), ("event", "Tool change")]
-    assert rows[1]["lots"] == ["L-0410 to L-0418"] and rows[1]["parameter"] == "rolling.pitch_dia_mm" and "108 against a limit of 90 %" in rows[3]["what"]
+    on_lots, rest = rows[:3], rows[3:]                                     # findings on lots come first
+    assert sorted(r["parameter"] for r in on_lots) == ["plating.coating_um", "rolling.die_life_pct", "rolling.pitch_dia_mm"] and all("lots" in r for r in on_lots)
+    assert sorted(r["record"] for r in rest) == [("event", "Tool change"), ("instrument", "TG-2")] and not any("lots" in r for r in rest)
+    pitch = next(r for r in rows if r.get("parameter") == "rolling.pitch_dia_mm")
+    assert pitch["lots"] == ["L-0410 to L-0418"] and pitch["record"] == ("step", "rolling")
+    assert "108 against a limit of 90 %" in next(r for r in rest if r["record"] == ("event", "Tool change"))["what"]
+
+
+def test_where_a_finding_stands_in_the_answer_says_nothing_about_it():
+    """Two rules broken on the same lots. Which of the two comes first changes from extract to extract and follows nothing in the records."""
+    first = []
+    for k in range(12):
+        records = tiny_records()
+        records.name = f"tiny-{k}"
+        for lot in records.lots[1:]:
+            lot.steps["make"].values.update(temp_c=230, check="Not done")
+        graph = model.graph(TINY, records)
+        rows, again = tools.Desk(graph).check(), tools.Desk(graph).check()
+        assert rows == again and sorted(r["parameter"] for r in rows) == ["make.check", "make.temp_c"]
+        own = tools.Desk(graph).check("W-1")
+        assert sorted(r["parameter"] for r in own) == ["make.check", "make.temp_c"]
+        first.append((rows[0]["parameter"], own[0]["parameter"]))
+    assert 3 <= sum(a == "make.check" for a, _ in first) <= 9 and 3 <= sum(b == "make.check" for _, b in first) <= 9
 
 
 QUESTIONS = {"tablets": {"parameter": "granulation.kneading_s", "step": "compression"}, "fasteners": {"parameter": "rolling.pitch_dia_mm", "step": "rolling"},
@@ -132,7 +157,7 @@ def test_a_question_about_one_value_shows_the_lots_around_the_one_asked_about(fa
 
 def test_trace_and_events_name_the_step_and_the_log(tablets):
     rows = tablets.desk.ask("trace", lot="B-0360")
-    assert [r["parameter"] for r in rows if r.get("outside")] == ["Kneading time", "Dissolved at 30 minutes", "Result"]
+    assert [r["parameter"] for r in rows if r.get("outside")] == ["Kneading time", "Inlet air temperature", "Dissolved at 30 minutes", "Result"]
     assert {r["record"] for r in rows} == {("step", s) for s in ("dispensing", "granulation", "drying", "blending", "compression", "coating", "qc")}
     assert "sequence" not in rows[0] and "stepId" not in rows[0]
     (event,) = tablets.desk.ask("events_near", lot="B-0360")

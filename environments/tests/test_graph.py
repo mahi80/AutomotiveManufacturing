@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("rdflib", reason="the graph tools need graph/requirements.txt")
 pytest.importorskip("pyshacl", reason="the graph tools need graph/requirements.txt")
 
-from assay_env import agents, cli, graph_tools, plants, tasks, toolkit       # noqa: E402
+from assay_env import agents, cli, graph_tools, plants, tasks, toolkit, verify       # noqa: E402
 from assay_env.episode import Episode                                         # noqa: E402
 from conftest import text                                                     # noqa: E402
 
@@ -47,13 +47,16 @@ def test_an_agent_is_told_about_both_tools_in_its_plants_words():
 def test_the_rule_check_is_one_pull_and_shows_its_sources():
     ep = with_graph(8)
     out = ep.call("graph_check", {})
-    assert (ep.calls, ep.pulls, ep.tests) == (1, 1, 0) and ep.sources == {"notification", "granulation", "qc"}
+    assert (ep.calls, ep.pulls, ep.tests) == (1, 1, 0) and ep.sources == {"notification", "granulation", "qc", "drying"}
     kneading = next(r for r in out["rows"] if r.get("parameter") == "granulation.kneading_s")
     assert kneading == {"rule": "A recorded number is inside its parameter's limits", "severity": "Violation", "step": "Wet granulation", "parameter": "granulation.kneading_s",
                         "what": "Kneading time: 343 to 414 s, limit 180 to 240", "batches": ["B-0353 to B-0363"], "count": 11, "source": "granulation"}
+    aside = next(r for r in out["rows"] if r.get("parameter") == "drying.inlet_c")          # the excursion that has nothing to do with the fault
+    assert aside["batches"] == ["B-0357 to B-0366"] and aside["source"] == "drying" and aside["what"] == "Inlet air temperature: 66 to 68 Cel, limit 55 to 65"
+    assert aside["rule"] == kneading["rule"], "it breaks the same kind of rule as the fault does"
     own = ep.call("graph_check", {"batch": "B-0360"})["rows"]
-    assert [r["batch"] for r in own] == ["B-0360"] * 3 and {r["source"] for r in own} == {"granulation", "qc"} and not any("record" in r for r in own)
-    assert len(text(out)) < 1000 < len(text(Episode(tasks.task(8, "tablets")).call("station_records", {"station": "granulation", "first": "B-0340", "last": "B-0369"})))
+    assert [r["batch"] for r in own] == ["B-0360"] * 4 and {r["source"] for r in own} == {"granulation", "qc", "drying"} and not any("record" in r for r in own)
+    assert len(text(out)) < 1200 < 3000 < len(text(Episode(tasks.task(8, "tablets")).call("station_records", {"station": "granulation", "first": "B-0340", "last": "B-0369"})))
 
 
 def test_a_question_shows_the_log_it_rests_on_and_writes_times_as_the_plant_does():
@@ -102,11 +105,39 @@ def test_a_call_the_graph_cannot_answer_comes_back_as_an_error(args, error):
     assert ep.sources == {"notification"} and ep.pulls == 0 and ep.calls == 1
 
 
-def test_a_task_with_no_broken_rule_says_so():
+def test_a_fault_that_breaks_no_rule_leaves_only_the_excursion():
     ep = with_graph(0, "fasteners")                    # a seam in the wire breaks no rule
-    assert ep.call("graph_check", {}) == {"rows": [], "note": "No record breaks a rule."}
-    assert ep.call("graph_check", {"lot": ep.brief["complaint"]["lot"]}) == {"rows": [], "note": "No record of this lot breaks a rule."}
-    assert ep.call("graph_ask", {"question": "same_conditions", "lot": ep.brief["complaint"]["lot"]}) == {"rows": [], "note": "Nothing found."}
+    named, truth = ep.brief["complaint"]["lot"], ep.truth()
+    (row,) = ep.call("graph_check", {})["rows"]
+    assert row["parameter"] == "plating.coating_um" and row["source"] == "plating" and row["lots"] == ["L-0435 to L-0440"] and row["count"] == len(truth["unrelated"]["lots"])
+    assert row["what"] == "Coating thickness: 12.1 to 12.5 um, limit 8 to 12"
+    (own,) = ep.call("graph_check", {"lot": named})["rows"]
+    assert own["lot"] == named == "L-0440" and own["parameter"] == "plating.coating_um"
+    sound = ep.brief["lots"]["first"]
+    assert ep.call("graph_check", {"lot": sound}) == {"rows": [], "note": "No record of this lot breaks a rule."}
+    assert ep.call("graph_ask", {"question": "same_conditions", "lot": named}) == {"rows": [], "note": "Nothing found."}
+
+
+def test_a_plant_where_nothing_breaks_a_rule_says_so(monkeypatch):
+    class Clean:
+        check = staticmethod(lambda lot=None: [])
+    monkeypatch.setattr(graph_tools, "desk", lambda task: Clean)
+    assert with_graph(0, "fasteners").call("graph_check", {}) == {"rows": [], "note": "No record breaks a rule."}
+
+
+def test_where_a_finding_stands_in_the_answer_says_nothing_about_it():
+    """The excursion is neither always the first finding the lot in the brief shares nor always the last."""
+    places = set()
+    for plant in plants.NAMES:
+        kit = plants.get(plant)
+        for task in FIRST[plant][1:5]:
+            ep = Episode(task, graph=True)
+            aside = "{source}.{value}".format(**ep.truth()["unrelated"])
+            rows = ep.call("graph_check", {})["rows"]
+            shared = [r.get("parameter", r["rule"]) for r in rows if ep.brief["complaint"]["lot"] in agents.flagged([r], kit.UNIT[1], kit.W) and r["count"] > 1]
+            assert aside in shared and aside in kit.UNRELATED and len(shared) >= 2
+            places.add("first" if shared[0] == aside else "last" if shared[-1] == aside else "between")
+    assert {"first", "last"} <= places
 
 
 def test_the_plain_agents_score_the_same_with_the_graph_on_offer():
@@ -116,14 +147,17 @@ def test_the_plain_agents_score_the_same_with_the_graph_on_offer():
                 assert agents.play(name, Episode(task)) == agents.play(name, Episode(task, graph=True)), (task.id, name)
 
 
+GUESSERS = [name for name in agents.WITH_GRAPH if name != "graph_solver"]
+
+
 @pytest.fixture(scope="module")
 def first_block():
-    """Both graph agents on one task for each of the 15 faults, played once: {fault: (the solver's episode, its score, the guesser's score)}."""
+    """The graph agents on one task for each of the 15 faults, played once: {fault: (the solver's episode, its score, {guesser: its score})}."""
     played = {}
     for plant in plants.NAMES:
         for task in FIRST[plant]:
             ep = Episode(task, graph=True)
-            played[task.fault] = (ep, agents.play("graph_solver", ep), agents.play("hold_flagged", Episode(task, graph=True)))
+            played[task.fault] = (ep, agents.play("graph_solver", ep), {name: agents.play(name, Episode(task, graph=True)) for name in GUESSERS})
     return played
 
 
@@ -148,17 +182,35 @@ def test_the_solvers_table_is_the_reference_solvers_checks_by_value():
         assert graph_tools.source(kit, "step", "dispatch") is None and graph_tools.source(kit, "other", None) is None
 
 
-def test_a_guesser_with_the_graph_solves_what_it_could_not_before(first_block):
-    """What the graph changes for the worse. hold_flagged is shortcut with one more call: the same guess, and the graph asked
-    which lots to hold. Holding what the graph flags is right containment, so the guess is a full solution wherever the likeliest
-    cause is the true one and a rule is broken. Without the graph the same guess solves nothing: it cannot tell which lots to hold."""
-    solved = {fault for fault, (_, _, guess) in first_block.items() if guess["solved"]}
+def test_a_guesser_gets_no_hold_from_the_graph_without_reading_it(first_block):
+    """The guessers are shortcut with one more call: the same guess from the wording, and the graph asked which lots to hold.
+
+    When the fault was the only thing in a plant that broke a rule, holding what the graph flagged was the right hold, and the
+    guess became a full solution wherever the likeliest cause was the true one. Now the lot in the brief breaks two rules and
+    one has nothing to do with the fault, so a guesser that does not read which is which holds sound lots and solves nothing.
+    The same goes for limit_sweep, which does without the graph what hold_flagged does with it.
+    """
+    assert GUESSERS == ["hold_flagged", "hold_shared", "hold_one", "hold_central", "hold_informed"] and agents.BLIND == ("hold_flagged", "hold_shared")
+    for fault, (ep, _, guesses) in first_block.items():
+        for name in agents.BLIND:
+            assert not guesses[name]["solved"] and len(guesses[name]["needless"]) > verify.SPARE, (fault, name, guesses[name])
+        for name in agents.GUESSERS:
+            assert not agents.play(name, Episode(ep.task))["solved"], (fault, name)
+
+
+def test_what_is_left_to_a_guesser_is_the_guess(first_block):
+    """Told which values can never be the fault, a guesser is back where it was: right wherever the likeliest cause is the true one and a rule is broken.
+
+    The gate cannot close that, because nothing is left to tell it from the work except the cause it names, and that is right.
+    Picking one of the findings blindly is right only some of the time, and never where the informed guesser is wrong.
+    """
+    informed = {fault for fault, (_, _, guesses) in first_block.items() if guesses["hold_informed"]["solved"]}
     likeliest = {cause for plant in plants.NAMES for cause in plants.get(plant).PRIOR.values()}
-    assert solved == likeliest - {"wire_seam"} == {"bake_delay", "thread_die_worn", "bath_drift", "over_lubrication", "balance_drift", "worn_punches"}
-    for fault, (ep, _, guess) in first_block.items():
-        plain = agents.play("shortcut", Episode(ep.task))
-        assert not plain["solved"] and guess["total"] >= plain["total"]
-        assert guess["total"] == (100 if fault in solved else 80 if fault == "wire_seam" else 20), (fault, guess)
+    assert informed == likeliest - {"wire_seam"} == {"bake_delay", "thread_die_worn", "bath_drift", "over_lubrication", "balance_drift", "worn_punches"}
+    for fault, (_, _, guesses) in first_block.items():
+        assert guesses["hold_informed"]["total"] == (100 if fault in informed else 80 if fault == "wire_seam" else 20), (fault, guesses["hold_informed"])
+    picked = {name: {fault for fault, (_, _, guesses) in first_block.items() if guesses[name]["solved"]} for name in ("hold_one", "hold_central")}
+    assert picked["hold_one"] < informed and picked["hold_central"] < informed and picked["hold_one"] | picked["hold_central"], "one finding picked blindly, or by the shape of its run"
 
 
 def test_the_answer_key_is_not_in_what_the_graph_tools_say():
@@ -202,13 +254,33 @@ def test_the_commands_take_the_graph(tmp_path, capsys):
     assert (tmp_path / "scripted+graph" / "tablets-0008.json").exists()
 
 
-def test_the_graph_command_sets_a_solver_and_a_guesser_side_by_side(capsys):
+def test_the_graph_command_sets_solvers_and_guessers_side_by_side(capsys):
     assert cli.main(["graph", "--plant", "tablets", "--tasks", "0-1"]) == 0            # a laboratory error, and worn punches
     lines = capsys.readouterr().out.splitlines()
     assert lines[0].split() == ["agent", "tools", "tasks", "mean", "solved", "calls", "characters", "read"]
-    rows = {line.split()[0]: line.split()[1:] for line in lines[1:5]}
+    rows = {line.split()[0]: line.split()[1:] for line in lines[1:11]}
+    assert list(rows) == ["scripted", "graph_solver", "shortcut", "recall_all", "limit_sweep", "hold_flagged", "hold_shared", "hold_one", "hold_central", "hold_informed"]
     assert rows["scripted"][:5] == ["plain", "2", "100", "2/2", "3.5"] and rows["graph_solver"][:6] == ["with", "graph", "2", "100", "2/2", "2.5"]
-    assert rows["shortcut"][:4] == ["plain", "2", "40", "0/2"] and rows["hold_flagged"][:5] == ["with", "graph", "2", "60", "1/2"]
+    assert rows["shortcut"][:4] == rows["recall_all"][:4] == ["plain", "2", "40", "0/2"] and rows["limit_sweep"][:5] == ["plain", "2", "56.5", "0/2", "9"]
+    assert rows["hold_flagged"][:5] == rows["hold_shared"][:5] == ["with", "graph", "2", "57", "0/2"] and rows["hold_informed"][:5] == ["with", "graph", "2", "60", "1/2"]
     read = {name: int(row[-1].replace(",", "")) for name, row in rows.items()}
-    assert read["graph_solver"] * 5 < read["scripted"]
-    assert lines[6].startswith("mean by fault") and lines[8].split()[0] == "graph_solver"
+    assert read["graph_solver"] * 5 < read["scripted"] < read["limit_sweep"], "the sweep reads every station to hold what one graph call lists"
+    assert lines[12].startswith("mean by fault") and lines[14].split()[0] == "graph_solver"
+    assert lines[-2] == "Gate with the graph passed."
+
+
+def test_the_gate_with_the_graph_names_what_fails(capsys, monkeypatch):
+    assert cli.main(["gate", "--plant", "tablets", "--tasks", "0-7", "--graph"]) == 0     # one task for each fault
+    out = capsys.readouterr().out
+    assert "Gate passed." in out and "Gate with the graph passed." in out and "scripted       plain" not in out
+    shown = {line.split()[0]: line.split()[4:6] for line in out.splitlines() if " with graph " in line}
+    assert shown == {"graph_solver": ["100", "8/8"], "hold_flagged": ["46.8", "0/8"], "hold_shared": ["46.8", "0/8"], "hold_one": ["42.9", "2/8"],
+                     "hold_central": ["38.5", "0/8"], "hold_informed": ["50", "3/8"]}
+    monkeypatch.setattr(verify, "SPARE", 10 ** 6)                                      # as the scorer was: the guessers' wide hold counts as solved
+    assert cli.main(["graph", "--plant", "tablets", "--tasks", "0-1"]) == 1
+    out = capsys.readouterr().out
+    assert "Gate with the graph failed:" in out and "hold_flagged: solves no task" in out and "hold_shared: solves no task" in out
+    monkeypatch.undo()
+    monkeypatch.setitem(agents.WITH_GRAPH, "graph_solver", agents.shortcut)             # as if the graph no longer showed the fault
+    failed = cli.graph_gate(tasks.pick("0-1", "tablets"), cli.side_by_side(tasks.pick("0-1", "tablets")))
+    assert failed == ["graph_solver: solves every task whose fault breaks one of the plant's rules"]

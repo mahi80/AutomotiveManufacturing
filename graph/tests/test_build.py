@@ -15,7 +15,7 @@ from assay_graph import PLANT as P, build, model
 from assay_graph.reading import ask, episode, ranges
 from conftest import TINY, tiny_records
 
-HIDDEN = ("truth", "affected", "tolerated", "decisive", "root_cause", "assay_true", "latent_cracks", "at_customer")      # names only the simulator's answer key uses
+HIDDEN = ("truth", "affected", "tolerated", "decisive", "root_cause", "assay_true", "latent_cracks", "at_customer", "unrelated")      # names only the simulator's answer key uses
 
 
 def count(g, cls) -> int:

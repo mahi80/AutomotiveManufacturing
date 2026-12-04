@@ -6,7 +6,7 @@ from assay_env.plants import fasteners_kit as tools
 from assay_env.episode import Episode
 from conftest import SAMPLE, text
 
-SECRET_KEYS = ('"truth"', '"fault"', '"seed"', '"latent_cracks"', '"affected"', '"tolerated"', '"decisive"', '"fixes"', '"at_customer"', '"root_cause"', '"level"')
+SECRET_KEYS = ('"truth"', '"fault"', '"seed"', '"latent_cracks"', '"affected"', '"tolerated"', '"decisive"', '"fixes"', '"at_customer"', '"root_cause"', '"level"', '"unrelated"')
 
 
 def pull_everything(ep):

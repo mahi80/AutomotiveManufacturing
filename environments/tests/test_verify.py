@@ -1,6 +1,6 @@
 import pytest
 
-from assay_env.verify import WEIGHTS, verify
+from assay_env.verify import SOLVED_AT, SPARE, WEIGHTS, verify
 
 TRUTH = {"cause": "bake_delay", "affected": ["L-0409", "L-0410", "L-0411", "L-0412"], "at_customer": ["L-0409", "L-0410"], "tolerated": ["L-0408"],
          "fixes": ["a", "b", "c"], "decisive": ["oven", "maintenance"], "supporting": ["oven", "maintenance", "plating", "test:fracture_analysis"]}
@@ -87,3 +87,14 @@ def test_solved_needs_the_cause_every_affected_lot_and_a_sound_report():
     thin = score(actions=[], evidence=["oven"])                                              # every lot held, cause half shown, no actions
     assert thin["total"] < 80 and not thin["solved"]
     assert not score(cause="temper_low")["solved"]
+
+
+def test_a_hold_far_wider_than_the_fault_is_not_a_solution():
+    """Recalling every lot misses none. With no limit on lots held for no reason, that counted as solved at exactly the pass mark."""
+    spare = [f"L-{n:04d}" for n in range(413, 413 + SPARE)]
+    assert SPARE == 2 and score(hold_lots=TRUTH["affected"] + spare)["solved"], "a lot either side of the run is a careful hold"
+    assert score(hold_lots=TRUTH["affected"] + ["L-0408"] + spare)["solved"], "a lot worth holding does not count against it"
+    one_more = score(hold_lots=TRUTH["affected"] + spare + ["L-0420"])
+    assert one_more["total"] == 97 and len(one_more["needless"]) == SPARE + 1 and not one_more["solved"]
+    everything = score(hold_lots=[f"L-{n:04d}" for n in range(330, 521)])
+    assert parts(everything) == [40, 15, 0, 15, 10] and everything["total"] == SOLVED_AT and not everything["missed"] and not everything["solved"]

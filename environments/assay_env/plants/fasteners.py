@@ -10,6 +10,10 @@ Every fault breaks one control-plan rule for a run of lots, and the records carr
 value that rule limits. The affected lots are exactly the lots outside the limit.
 At level 2 the plant also holds one innocent lead: something that looks like a second
 fault but stays inside its limit.
+
+Every run also holds one deviation that has nothing to do with the fault (unrelated.py):
+a small excursion over a limit on some lots, the lot complained about among them, which
+quality reviewed and closed before the complaint came.
 """
 from __future__ import annotations
 
@@ -18,6 +22,8 @@ from datetime import timedelta
 
 from sim import fasteners
 from sim.core import at, clock
+
+from . import unrelated
 
 PLANT, PRODUCT = "fasteners", fasteners.PRODUCT
 QTY = fasteners.LOT_QTY
@@ -28,13 +34,14 @@ BAD_HEAT, NEW_HEAT = "H-7744", "H-7738"
 LIMITS = {
     "wait_h": (None, 4.0), "tempering_c": (415, 435), "hardening_c": (870, 890), "hardness_hrc": (32, 39),
     "pitch_dia_mm": (8.862, 8.994), "head_height_mm": (6.22, 6.58), "bath_ph": (5.0, 5.5), "coating_um": (8, 12),
-    "tensile_mpa": (1040, None), "die_life_pct": (None, 90),
+    "tensile_mpa": (1040, None), "die_life_pct": (None, 90), "soak_min": (40, 50),
 }
 CONTROL_PLAN = [
     {"station": "wire", "rule": "Release a coil only with a checked mill certificate", "checks": "Certificate and a visual check of the surface"},
     {"station": "heading", "rule": "Change the die at 90% of rated life", "limits": {"head_height_mm": [6.22, 6.58]}},
     {"station": "rolling", "rule": "Change the die at 90% of rated life. Gauge the thread on every lot", "limits": {"pitch_dia_mm": [8.862, 8.994]}},
-    {"station": "furnace", "rule": "Hold hardening at 880 °C and tempering at 425 °C, each within ±10 °C", "limits": {"hardening_c": [870, 890], "tempering_c": [415, 435], "hardness_hrc": [32, 39]}},
+    {"station": "furnace", "rule": "Hold hardening at 880 °C and tempering at 425 °C, each within ±10 °C. Soak for 40 to 50 minutes at hardening",
+     "limits": {"hardening_c": [870, 890], "soak_min": [40, 50], "tempering_c": [415, 435], "hardness_hrc": [32, 39]}},
     {"station": "plating", "rule": "Check bath chemistry every shift, at 06:00, 14:00 and 22:00", "limits": {"bath_ph": [5.0, 5.5], "coating_um": [8, 12]}},
     {"station": "oven", "rule": "Start baking within 4 hours of plating", "limits": {"wait_h": [0, 4.0]}},
     {"station": "inspection", "rule": "Use gauges only inside their calibration date", "limits": {"tensile_mpa_min": 1040, "hardness_hrc": [32, 39]}},
@@ -133,6 +140,15 @@ ROUTINE = [("Header H-3", "Lubrication filter changed"), ("Roller R-2", "Coolant
 GAUGES = [("MIC-4", "Micrometer, head height", "Cold heading"), ("TG-2", "Thread ring gauge M10 × 1.5 6g", "Thread rolling and final inspection"),
           ("HT-1", "Hardness tester", "Heat treatment and final inspection"), ("CT-1", "Coating thickness gauge", "Plating"),
           ("TM-1", "Tensile machine", "Final inspection"), ("TC-F1", "Furnace thermocouples", "Heat treatment")]
+SOAK_MIN = 45
+# Small excursions that have nothing to do with any fault. Every run has one (unrelated.py), away from the station whose record shows its fault.
+EXCURSIONS = [
+    unrelated.Excursion("furnace", "soak_min", lambda r: r.randint(52, 58), "Furnace F-1",
+                        "Belt speed corrected. Hardening soak had run {recorded} minutes on {count} lots, over the 50 allowed. Hardness in limits on each. "
+                        "Quality reviewed the lots: no effect on the product"),
+    unrelated.Excursion("plating", "coating_um", lambda r: round(r.uniform(12.1, 12.6), 1), "Plating P-1",
+                        "Rectifier current corrected. Coating had run {recorded} µm on {count} lots, over the 12 allowed. Quality reviewed the lots: no effect on the product"),
+]
 
 
 def num(lot: str) -> int:
@@ -211,7 +227,7 @@ def _attempt(seed, fault, level, tag):
     if window and fault != "bake_delay":
         world["maintenance"][0]["event"] = "Heater tripped and was reset"
     for l in lots:
-        l["temper_c"] = round(rng.gauss(425, 1.8))
+        l["temper_c"], l["soak_min"] = round(rng.gauss(425, 1.8)), SOAK_MIN
     taken = {i for i, l in enumerate(lots) if l["wait_h"] > 1.05}
     calibration = [{"gauge": g, "what": what, "used_at": where, "interval_days": 180, "due_in_days": rng.randint(9, 150), "status": "In date"} for g, what, where in GAUGES]
 
@@ -313,6 +329,10 @@ def _attempt(seed, fault, level, tag):
     shipped = [l for l in affected if l["shipped_to"]]
     cracked = [l for l in shipped if l["latent_cracks"]]
     lot = rng.choice(cracked or shipped)
+    # The excursion that has nothing to do with the fault. It draws from its own random stream, so nothing else in the run moves.
+    aside, entry = unrelated.place(random.Random(f"{tag}/unrelated"), lots, [e for e in EXCURSIONS if e.station not in EVIDENCE[fault][0]],
+                                   lots.index(affected[0]), lots.index(affected[-1]), lots.index(lot), now, len(tolerated))
+    world["maintenance"] = sorted(world["maintenance"] + [_event(*entry)], key=lambda m: m["from"])
     issue = {
         "delayed": f"{lot['latent_cracks'] or rng.randint(2, 9)} of {QTY:,} bolts cracked 24 to 48 hours after tightening",
         "head": f"{rng.randint(3, 14)} of {QTY:,} bolts: the head cracked during tightening",
@@ -327,7 +347,8 @@ def _attempt(seed, fault, level, tag):
         # Never shown to an agent under test. Used only for scoring.
         "truth": {"cause": fault, "root_cause": ROOT[fault], "affected": [l["lot"] for l in affected],
                   "at_customer": [l["lot"] for l in shipped], "tolerated": [l["lot"] for l in tolerated],
-                  "fixes": FIXES[fault], "decisive": sorted(decisive), "supporting": sorted(decisive | more)},
+                  "fixes": FIXES[fault], "decisive": sorted(decisive), "supporting": sorted(decisive | more),
+                  "unrelated": aside},
     }
 
 

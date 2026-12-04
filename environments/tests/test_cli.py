@@ -1,6 +1,6 @@
 import json
 
-from assay_env import agents, cli, tasks
+from assay_env import agents, cli, tasks, verify
 from assay_env.plants import fasteners as plant
 from assay_env.episode import Episode
 
@@ -39,6 +39,13 @@ def test_the_gate_passes_and_names_what_fails(capsys, monkeypatch):
     assert "hold_everything: none solves a task" in capsys.readouterr().out
     monkeypatch.setitem(agents.ALL, "scripted", agents.shortcut)                 # as if a task could no longer be solved
     assert "scripted: mean 95 or more" in "\n".join(cli.gate(tasks.pick("0-13"))[2])
+
+
+def test_the_gate_catches_a_scorer_that_lets_a_recall_of_everything_pass(capsys, monkeypatch):
+    monkeypatch.setattr(verify, "SPARE", 10 ** 6)                                # as the scorer was: any hold that missed nothing would do
+    assert cli.main(["gate", "--tasks", "0-13"]) == 1
+    out = capsys.readouterr().out
+    assert "recall_all: solves no task" in out and "shortcut: solves no task" not in out
 
 
 def test_model_runs_an_endpoint_and_saves_the_conversation(tmp_path, capsys, stand_in, endpoint):

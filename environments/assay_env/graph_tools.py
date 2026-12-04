@@ -75,6 +75,7 @@ The plant graph
   graph_check   every record that breaks one of the plant's rules: a value outside its limits, a check without the answer
                 the plant requires, a tool run past its life, an instrument out of calibration, a step started too late.
                 {many.capitalize()} that break a rule the same way are given as runs. Give a {one} to see only its own, one row each.
+                The findings come in no order that means anything, and not every one has to do with the complaint.
   graph_ask     one question:
     trace            what happened to a {one} at each step, each value against its limits. Give {one}.
     inputs           what went into a {one}, back to what was bought in. Give {one}.

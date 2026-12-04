@@ -4,9 +4,10 @@ import pytest
 from sim import export, fasteners
 from sim.core import at, clock
 
-from assay_env import toolkit
+from assay_env import tasks, toolkit
 from assay_env.plants import fasteners as plant
 from assay_env.plants import fasteners_kit as tools
+from assay_env.plants import unrelated
 from conftest import text
 
 RUNS = [(fault, level, seed) for fault in plant.FAULTS for level in (1, 2) for seed in (11, 12, 13, 14, 15, 16)]
@@ -40,16 +41,55 @@ def test_the_fault_is_planted_and_nothing_else_is_out_of_limit(fault, level, see
     assert not affected & set(truth["tolerated"])
     assert set(truth["decisive"]) <= set(truth["supporting"]) <= set(plant.SOURCES) and set(truth["fixes"]) <= set(plant.ACTIONS)
 
-    found = set()
+    found, aside = set(), (truth["unrelated"]["source"], truth["unrelated"]["value"])      # the one excursion that is not the fault's: tested below
     for station in plant.STATIONS:
         for row in everything(scn, station):
             for key, value in row.items():
-                if key in plant.LIMITS and key != "die_life_pct" and outside(value, plant.LIMITS[key]):
+                if key in plant.LIMITS and key != "die_life_pct" and (station, key) != aside and outside(value, plant.LIMITS[key]):
                     assert fault in BROKEN and (station, key) == BROKEN[fault] or (fault == "bath_drift" and key == "coating_um"), f"{row['lot']} {key}={value} is outside its limit"
                     found.add(row["lot"])
     if fault == "wire_seam":
         found = {l["lot"] for l in scn["world"]["lots"] if l["heat"] == plant.BAD_HEAT}
     assert found == affected, "the lots outside the limit are exactly the affected lots"
+
+
+@pytest.mark.parametrize("fault,level,seed", RUNS)
+def test_every_run_has_one_excursion_that_has_nothing_to_do_with_the_fault(fault, level, seed):
+    """A value a little over its limit on a run of lots, closed by quality before the complaint. The lot complained about is one of them, and so are sound lots."""
+    scn = plant.build(seed, fault, level)
+    truth, named, now = scn["truth"], scn["complaint"]["lot"], scn["world"]["now"]
+    station, value, lots = (truth["unrelated"][k] for k in ("source", "value", "lots"))
+    assert (station, value) in {("furnace", "soak_min"), ("plating", "coating_um")} and station not in plant.EVIDENCE[fault][0], "never at the station whose record shows the fault"
+    high = plant.LIMITS[value][1]
+    assert [r["lot"] for r in everything(scn, station) if r[value] > high] == lots and all(r[value] <= high * 1.2 for r in everything(scn, station))
+    numbers = [plant.num(lot) for lot in lots]
+    assert numbers == list(range(numbers[0], numbers[-1] + 1)) and named in lots, "a run of lots in a row, the lot complained about among them"
+    sound = set(lots) - set(truth["affected"]) - set(truth["tolerated"])
+    assert unrelated.LEAST <= len(sound) <= unrelated.LEAST + 2, "more sound lots than a solved investigation may hold for no reason"
+    assert set(truth["affected"]) - set(lots), "the two runs cross: the fault has lots the excursion does not cover"
+    # The log has the entry that closed it: after the last of its lots, before the complaint, with what quality found.
+    (entry,) = [m for m in scn["world"]["maintenance"] if "Quality reviewed" in m["event"]]
+    last = next(l for l in scn["world"]["lots"] if l["lot"] == lots[-1])
+    assert entry["kind"] == "Planned" and entry["asset"] == {"furnace": "Furnace F-1", "plating": "Plating P-1"}[station] and last["t"][station] < entry["from"] < entry["to"] <= now
+    assert f"on {len(lots)} lots" in entry["event"] and "no effect on the product" in entry["event"]
+    assert all(plant.LIMITS["hardness_hrc"][0] <= r["hardness_hrc"] <= plant.LIMITS["hardness_hrc"][1] for r in everything(scn, "furnace") if r["lot"] in lots) or station != "furnace"
+    assert scn["world"]["maintenance"] == sorted(scn["world"]["maintenance"], key=lambda m: m["from"])
+    assert {l["soak_min"] for l in scn["world"]["lots"] if l["lot"] not in lots} == {plant.SOAK_MIN}
+
+
+def test_the_shape_of_a_run_says_little_about_which_one_is_the_fault():
+    """Over the whole task set the excursion lies on the earlier side about as often as on the later one, and is the longer run about as
+    often as the shorter. One thing is not evened out: the lot complained about sits nearer the middle of the fault's run more often
+    than of the other."""
+    runs = [plant.build(t.seed, t.fault, t.level) for t in tasks.tasks()]
+    share = lambda test: sum(test(s["truth"]["affected"], s["truth"]["unrelated"]["lots"], s["complaint"]["lot"]) for s in runs) / len(runs)
+    off_centre = lambda lots, named: abs(plant.num(lots[0]) + plant.num(lots[-1]) - 2 * plant.num(named))
+    assert 0.4 < share(lambda fault, other, _: plant.num(other[0]) < plant.num(fault[0])) < 0.6
+    assert 0.4 < share(lambda fault, other, _: len(other) > len(fault)) < 0.5 and 0.4 < share(lambda fault, other, _: len(other) < len(fault)) < 0.5
+    assert 0.5 < share(lambda fault, other, named: off_centre(fault, named) < off_centre(other, named)) < 0.65
+    assert not any(set(s["truth"]["affected"]) <= set(s["truth"]["unrelated"]["lots"]) for s in runs), "the fault's run is never inside the other"
+    kinds = {(t.fault, s["truth"]["unrelated"]["value"]) for t, s in zip(tasks.tasks(), runs)}
+    assert {value for _, value in kinds} == {"soak_min", "coating_um"} and len({fault for fault, _ in kinds}) == 7
 
 
 @pytest.mark.parametrize("fault", plant.FAULTS)

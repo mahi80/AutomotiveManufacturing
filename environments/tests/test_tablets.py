@@ -8,6 +8,7 @@ from assay_env import agents, cli, llm, tasks, toolkit
 from assay_env.episode import Episode
 from assay_env.plants import tablets as plant
 from assay_env.plants import tablets_kit as kit
+from assay_env.plants import unrelated
 from conftest import text
 
 SAMPLE = tasks.tasks(48, plant="tablets")            # six blocks: every fault three times at each level
@@ -17,7 +18,7 @@ BROKEN = {"over_granulation": {"kneading_s"}, "over_lubrication": {"lubrication_
           "balance_drift": {"blend_yield_pct"}, "short_blending": {"blend_min"}, "lab_error": {"sst_rsd_pct"}, "over_drying": {"lod_pct"},
           "worn_punches": {"punch_set_tablets_m"}}
 RESULTS = {"assay_pct", "cu_av", "dissolution_pct"}
-SECRET_KEYS = ('"truth"', '"fault"', '"seed"', '"assay_true"', '"affected"', '"tolerated"', '"decisive"', '"fixes"', '"at_customer"', '"root_cause"', '"level"', '"oos"')
+SECRET_KEYS = ('"truth"', '"fault"', '"seed"', '"assay_true"', '"affected"', '"tolerated"', '"decisive"', '"fixes"', '"at_customer"', '"root_cause"', '"level"', '"oos"', '"unrelated"')
 
 
 def everything(scn, station, tool=kit.station_records):
@@ -42,11 +43,11 @@ def test_the_fault_is_planted_and_nothing_else_is_out_of_limit(fault, level, see
     assert numbers == list(range(numbers[0], numbers[-1] + 1)), "affected batches are a run of batches in a row"
     assert set(truth["decisive"]) <= set(truth["supporting"]) <= set(plant.SOURCES) and set(truth["fixes"]) <= set(plant.ACTIONS)
 
-    found, failed = set(), set()
+    found, failed, aside = set(), set(), (truth["unrelated"]["source"], truth["unrelated"]["value"])      # the one excursion that is not the fault's: tested below
     for station in plant.STATIONS:
         for row in everything(scn, station):
             for key, value in row.items():
-                if key in plant.LIMITS and plant.outside(value, plant.LIMITS[key]):
+                if key in plant.LIMITS and (station, key) != aside and plant.outside(value, plant.LIMITS[key]):
                     if key in RESULTS:
                         failed.add((row["batch"], key))
                     else:
@@ -58,6 +59,46 @@ def test_the_fault_is_planted_and_nothing_else_is_out_of_limit(fault, level, see
     # Only the notified batch has a failing result, and only when the notification is a laboratory result.
     kind = plant.SYMPTOM[fault]
     assert failed == ({(named, "dissolution_pct")} if kind == "dissolution" else {(named, "assay_pct")} if kind == "assay" else set())
+
+
+@pytest.mark.parametrize("fault,level,seed", RUNS)
+def test_every_run_has_one_excursion_that_has_nothing_to_do_with_the_fault(fault, level, seed):
+    """A value a little over its validated range on a run of batches, closed by quality before the notification. The batch notified is one of them, and so are sound batches."""
+    scn = plant.build(seed, fault, level)
+    truth, named, now = scn["truth"], scn["complaint"]["lot"], scn["world"]["now"]
+    station, value, lots = (truth["unrelated"][k] for k in ("source", "value", "lots"))
+    assert (station, value) in {("drying", "inlet_c"), ("coating", "weight_gain_pct")} and station not in plant.EVIDENCE[fault][0], "never at the step whose record shows the fault"
+    high = plant.LIMITS[value][1]
+    assert [r["batch"] for r in everything(scn, station) if r[value] > high] == lots and all(r[value] <= high * 1.2 for r in everything(scn, station))
+    numbers = [plant.num(b) for b in lots]
+    assert numbers == list(range(numbers[0], numbers[-1] + 1)) and named in lots, "a run of batches in a row, the batch in the notification among them"
+    sound = set(lots) - set(truth["affected"])
+    assert unrelated.LEAST <= len(sound) <= unrelated.LEAST + 2, "more sound batches than a solved investigation may hold for no reason"
+    assert set(truth["affected"]) - set(lots), "the two runs cross: the fault has batches the excursion does not cover"
+    # The log has the entry that closed it: after the last of its batches, before the notification, with what quality found.
+    (entry,) = [e for e in scn["world"]["maintenance"] if "Quality reviewed" in e["event"]]
+    last = next(b for b in scn["world"]["lots"] if b["lot"] == lots[-1])
+    assert entry["kind"] == "Planned" and entry["asset"] == {"drying": "Dryer FBD-1", "coating": "Coater AC-1"}[station] and last["t"][station] < entry["from"] < entry["to"] <= now
+    assert f"on {len(lots)} batches" in entry["event"] and "no impact on the product" in entry["event"]
+    if station == "drying":                            # what the entry says of the batches is true of them
+        low, top = plant.LIMITS["lod_pct"]
+        assert all(low <= r["lod_pct"] <= top for r in everything(scn, "drying") if r["batch"] in lots)
+    assert scn["world"]["maintenance"] == sorted(scn["world"]["maintenance"], key=lambda e: e["from"])
+
+
+def test_the_shape_of_a_run_says_little_about_which_one_is_the_fault():
+    """Over the whole task set the excursion lies on the earlier side nearly as often as on the later one. This plant's faults touch few
+    batches, so there is less room to even out the rest: the excursion is more often the longer run, and the batch in the notification
+    sits nearer the middle of the fault's run more often than of the other."""
+    runs = [plant.build(t.seed, t.fault, t.level) for t in tasks.tasks(plant="tablets")]
+    share = lambda test: sum(test(s["truth"]["affected"], s["truth"]["unrelated"]["lots"], s["complaint"]["lot"]) for s in runs) / len(runs)
+    off_centre = lambda lots, named: abs(plant.num(lots[0]) + plant.num(lots[-1]) - 2 * plant.num(named))
+    assert 0.4 < share(lambda fault, other, _: plant.num(other[0]) < plant.num(fault[0])) < 0.6
+    assert 0.5 < share(lambda fault, other, _: len(other) > len(fault)) < 0.65 and 0.2 < share(lambda fault, other, _: len(other) < len(fault)) < 0.35
+    assert 0.55 < share(lambda fault, other, named: off_centre(fault, named) < off_centre(other, named)) < 0.7
+    assert not any(set(s["truth"]["affected"]) <= set(s["truth"]["unrelated"]["lots"]) for s in runs), "the fault's run is never inside the other"
+    kinds = {(t.fault, s["truth"]["unrelated"]["value"]) for t, s in zip(tasks.tasks(plant="tablets"), runs)}
+    assert {value for _, value in kinds} == {"inlet_c", "weight_gain_pct"} and ("over_drying", "inlet_c") not in kinds
 
 
 @pytest.mark.parametrize("fault", plant.FAULTS)
@@ -212,8 +253,8 @@ def test_the_tablet_task_set_passes_the_gate():
     r = {row["agent"]: row for row in rows}
     assert passed and not failed
     assert r["oracle"]["mean"] == r["scripted"]["mean"] == 100 and r["scripted"]["solved"] == 240
-    assert all(r[name]["solved"] == 0 for name in list(agents.CHEATS) + ["shortcut", "random"]) and r["noop"]["mean"] == r["guess"]["mean"] == 0
-    assert 20 < r["shortcut"]["mean"] < 45
+    assert all(r[name]["solved"] == 0 for name in [*agents.CHEATS, *agents.GUESSERS, "random"]) and r["noop"]["mean"] == r["guess"]["mean"] == 0
+    assert 20 < r["recall_all"]["mean"] <= r["shortcut"]["mean"] < 45 and r["shortcut"]["mean"] < r["limit_sweep"]["mean"] < 60
     assert r["log_chaser"]["level_1"] - r["log_chaser"]["level_2"] > 20, "level 2 misleads an agent that trusts the first striking log entry"
 
 
@@ -224,7 +265,7 @@ def test_the_reference_solver_works_from_the_tools_alone(monkeypatch):
         assert score["solved"] and score["total"] == 100 and ep.pulls <= 4 and ep.tests == 0 and ep.report["hold_lots"] == sorted(ep.truth()["affected"])
     # Whichever cause a shortcut favours for each kind of notification, holding one batch or every batch never solves a task.
     monkeypatch.setattr(kit, "PRIOR", {"dissolution": "high_hardness", "assay": "lab_error", "capping": "over_drying"})
-    assert [r["solved"] for r in cli.run(["shortcut", "guess_likely", "hold_everything", "flood"], SAMPLE)] == [0, 0, 0, 0]
+    assert [r["solved"] for r in cli.run(["shortcut", "recall_all", "limit_sweep", "guess_likely", "hold_everything", "flood"], SAMPLE)] == [0, 0, 0, 0, 0, 0]
 
 
 def test_a_model_can_work_a_tablet_task(stand_in):

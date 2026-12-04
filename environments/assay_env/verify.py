@@ -11,6 +11,10 @@ an agent in training will find any way to points that does not need the work:
   action       each wrong action costs 5
   efficiency   counts only when the cause is right and shown, so guessing fast earns nothing
   containment  lots a careful engineer might also hold are neither asked for nor punished
+
+Solved is stricter than the points. It needs the right cause, every affected lot held, a sound report, and a hold that is not a
+recall of everything: at most SPARE lots held that the fault did not touch. Without that last part, naming the likeliest cause
+and holding the whole plant counts as solved whenever the guess is right, because no lot can then be missed.
 """
 from __future__ import annotations
 
@@ -19,6 +23,7 @@ import math
 WEIGHTS = {"root": 40, "evidence": 15, "containment": 20, "action": 15, "efficiency": 10}
 NEUTRAL = {"complaint", "control_plan", "lots"}          # always fair to cite; they neither earn nor cost. A plant's kit names its own
 FREE_PULLS, SOLVED_AT = 6, 80
+SPARE = 2                    # lots held for no reason that a solved investigation may have: one either side of a run whose ends are unclear
 
 
 def verify(truth: dict, report: dict | None, used: dict) -> dict:
@@ -46,7 +51,8 @@ def verify(truth: dict, report: dict | None, used: dict) -> dict:
     total = sum(points.values())
     return {**points, "total": total, "reward": total / 100,
             # Solved means what a customer would accept: the right cause, every affected lot held, and a sound report.
-            # A lot missed in the store counts too, because it ships next.
-            "solved": right and not missed and total >= SOLVED_AT,
+            # A lot missed in the store counts too, because it ships next. So does a hold far wider than the fault:
+            # recalling everything misses nothing and shows nothing.
+            "solved": right and not missed and len(needless) <= SPARE and total >= SOLVED_AT,
             "missed": sorted(missed), "needless": sorted(needless), "wrong_actions": sorted(chosen - fixes),
             "weak_evidence": [c for c in cited if c not in good]}

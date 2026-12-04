@@ -11,6 +11,10 @@ Every fault breaks one validated range or rule, and the records carry the value 
 The affected batches are exactly the batches outside the limit. At level 2 the plant also
 holds one innocent lead that stays inside its limit.
 
+Every run also holds one deviation that has nothing to do with the fault (unrelated.py): a
+small excursion over a validated range on some batches, the batch in the notification among
+them, which quality reviewed and closed before the notification came.
+
 The specification and the validated ranges are made up for this plant. They are not a
 pharmacopoeial monograph and not any company's process.
 """
@@ -20,6 +24,8 @@ import random
 
 from sim import tablets as base
 from sim.core import clock
+
+from . import unrelated
 
 # The plant is the twin's. The kit and the tests read these names here.
 PLANT, QTY, FIRST, STATIONS = base.PLANT, base.QTY, base.FIRST, base.STEPS
@@ -128,6 +134,14 @@ BREAKDOWN = {
 ROUTINE = [("Granulator RMG-1", "Impeller seal inspected"), ("Dryer FBD-1", "Filter bags changed"), ("Blender BL-1", "Bin gasket replaced"),
            ("Tablet press TP-2", "Turret lubricated"), ("Coater AC-1", "Spray guns cleaned and checked"), ("Chromatograph HPLC-03", "Lamp hours checked"),
            ("Blister line BP-1", "Sealing roller cleaned")]
+# Small excursions that have nothing to do with any fault. Every run has one (unrelated.py), away from the step whose record shows its fault.
+EXCURSIONS = [
+    unrelated.Excursion("drying", "inlet_c", lambda r: r.randint(66, 68), "Dryer FBD-1",
+                        "Steam valve serviced. Inlet air had run {recorded} °C on {count} batches, over the 65 validated. Loss on drying in range on each. "
+                        "Quality reviewed the batches: no impact on the product"),
+    unrelated.Excursion("coating", "weight_gain_pct", lambda r: round(r.uniform(3.1, 3.4), 2), "Coater AC-1",
+                        "Spray rate reset. Coating weight gain had run {recorded}% on {count} batches, over the 3.0 validated. Quality reviewed the batches: no impact on the product"),
+]
 INSTRUMENTS = [("BAL-02", "Platform balance, 600 kg", "Dispensing"), ("BAL-07", "Balance for in-process checks", "Compression"),
                ("HT-2", "Hardness tester", "Compression"), ("LOD-1", "Moisture analyser", "Drying"), ("HPLC-03", "Chromatograph", "Quality control"),
                ("DIS-2", "Dissolution apparatus", "Quality control")]
@@ -247,6 +261,10 @@ def _attempt(seed, fault, level, tag):
     if fault == "balance_drift":                                 # calibrated as soon as the last short batch had been dispensed
         ago = (now - hit[-1]["t"]["dispensing"]).days
         calibration[0].update(calibrated_days_ago=ago, as_found="Read 3.8% high at 250 kg. Out of tolerance. Adjusted", due_in_days=180 - ago)
+    # The excursion that has nothing to do with the fault. It draws from its own random stream, so nothing else in the run moves.
+    aside, entry = unrelated.place(random.Random(f"{tag}/unrelated"), batches, [e for e in EXCURSIONS if e.station not in EVIDENCE[fault][0]],
+                                   block[0], block[-1], batches.index(named), now)
+    equipment = sorted(equipment + [_event(*entry)], key=lambda e: e["from"])
     tooling = [{"tool": c["tool"], "press": c["press"], "returned_at": c["returned_at"], "before_lot": c["before_lot"], "tablets_m": c["tablets_m"],
                 "inspection": "Tip wear beyond limit on several punches" if c["tablets_m"] > 15 else "Within limits"}
                for c in changes if c["returned_at"] <= now]
@@ -261,7 +279,8 @@ def _attempt(seed, fault, level, tag):
         "complaint": {"kind": sort, "customer": sender, "lot": named["lot"], "received": clock(now), "issue": issue},
         # Never shown to an agent under test. Used only for scoring.
         "truth": {"cause": fault, "root_cause": ROOT[fault], "affected": [b["lot"] for b in hit], "at_customer": [b["lot"] for b in hit if b["shipped_to"]],
-                  "tolerated": [], "fixes": FIXES[fault], "decisive": sorted(decisive), "supporting": sorted(decisive | more)},
+                  "tolerated": [], "fixes": FIXES[fault], "decisive": sorted(decisive), "supporting": sorted(decisive | more),
+                  "unrelated": aside},
     }
 
 

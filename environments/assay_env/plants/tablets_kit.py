@@ -139,6 +139,7 @@ The report
                 Cite only sources you pulled, and only those that show the cause, not everything you looked at.
   hold_batches  every batch the fault affected: the batches made or tested outside a validated range or rule because of it,
                 whether in process, under test, in the warehouse or already sent to a depot.
+                A plant's records also show deviations that have nothing to do with the notification. A batch is not held for one of those.
   actions       at most {limits['actions']} corrective and preventive actions that would stop this cause from happening again or from reaching the market.
 
 Scoring, out of 100
@@ -187,6 +188,8 @@ FINDINGS = {f"{station}.{value}": (cause, [log]) for checks in CHECKS.values() f
 # The record source behind each kind of thing the graph holds. A step's records are cited by the step's own name.
 GRAPH = {"event": {"Breakdown": "equipment", "Planned work": "equipment", "Tool change": "tooling"}, "instrument": "calibration", "tool": "tooling",
          "received": "materials", "rejects": "rejects", "lot": "batches"}
+UNRELATED = {f"{e.station}.{e.value}" for e in W.EXCURSIONS}       # the values a run's unrelated excursion can be on. Only hold_informed is told
+NO_RULE = set()                                  # faults that break none of the plant's own rules: every one of this plant's breaks one
 
 
 def symptom(brief: dict) -> str:

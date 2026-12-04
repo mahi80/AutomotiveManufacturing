@@ -102,7 +102,10 @@ def test_the_tablet_task_shows_the_kneading_fault(tablets):
     kneading = [f for f in tablets.rules if f.subject.endswith(".granulation.kneading_s")]
     assert truth["cause"] == "over_granulation" and [f.lot for f in kneading] == truth["affected"] and len(kneading) == 11
     assert kneading[0].detail == "Kneading time: 360 s, limit 180 to 240" and kneading[0].step == "Wet granulation"
-    rest = [f for f in tablets.rules if f not in kneading]
+    aside = [f for f in tablets.rules if f.subject.endswith(".drying.inlet_c")]          # the excursion every run has: nothing to do with the fault
+    assert [f.lot for f in aside] == truth["unrelated"]["lots"] and {f.shape for f in aside} == {"WithinLimits"} and len(aside) == 10
+    assert aside[0].detail.startswith("Inlet air temperature: 6") and aside[0].detail.endswith("Cel, limit 55 to 65") and aside[0].step == "Fluid bed drying"
+    rest = [f for f in tablets.rules if f not in kneading + aside]
     assert sorted(f.detail for f in rest) == ["Dissolved at 30 minutes: 74 %, limit at least 80", "Result: recorded Out of specification, required Pass"]
     assert {f.lot for f in rest} == {tablets.records.notice.lot}
 
@@ -111,6 +114,7 @@ def test_the_fastener_task_shows_the_worn_die_and_the_overdue_gauge(fasteners):
     truth = Episode(tasks.task(3, "fasteners"))._scn["truth"]
     shapes = {f.shape for f in fasteners.rules}
     assert truth["cause"] == "thread_die_worn" and shapes == {"WithinLimits", "ToolLife", "CalibrationInDate"}
+    assert [f.lot for f in fasteners.rules if f.subject.endswith(".plating.coating_um")] == truth["unrelated"]["lots"]          # the excursion: coating a little thick
     pitch = [f.lot for f in fasteners.rules if f.subject.endswith(".rolling.pitch_dia_mm")]
     assert pitch == truth["affected"] and len(pitch) == 9
     (tool,) = [f for f in fasteners.rules if f.shape == "ToolLife"]
@@ -139,15 +143,22 @@ FIRST_BLOCK = [(plant, i) for plant in build.IN_ENVIRONMENT for i in range(tasks
 
 @pytest.mark.parametrize("plant,number_", FIRST_BLOCK + [("fasteners", 8), ("tablets", 11)], ids=lambda v: str(v))
 def test_what_the_rules_flag_is_what_the_simulator_planted(plant, number_):
-    """On every fault but one, the lots with a record that breaks a rule are the lots the fault touched.
+    """Two things break a rule in every run: the fault, and a small excursion that has nothing to do with it.
 
-    The exception is a seam in the wire: it breaks no rule, and shows only in an incoming note and in reject counts.
-    Lots the simulator calls tolerated broke a rule without making bad parts, so they may be flagged too.
+    The lots flagged for the excursion are exactly the lots it is on, the lot in the notification among them.
+    Set those findings aside and, on every fault but one, the lots left are the lots the fault touched. The exception is a
+    seam in the wire: it breaks no rule, and shows only in an incoming note and in reject counts. Lots the simulator calls
+    tolerated broke a rule without making bad parts, so they may be flagged too.
     """
     task = tasks.task(number_, plant)
     truth = Episode(task)._scn["truth"]
-    flagged = {f.lot for f in check.rules(build.extract(plant, number_)) if f.lot}
+    found = check.rules(build.extract(plant, number_))
+    aside = {f.lot for f in found if f.subject.endswith("." + truth["unrelated"]["value"])}
+    flagged = {f.lot for f in found if f.lot and not f.subject.endswith("." + truth["unrelated"]["value"])}
+    assert aside == set(truth["unrelated"]["lots"]) and Episode(task).brief["complaint"]["lot"] in aside
+    assert len(aside - set(truth["affected"]) - set(truth["tolerated"])) >= 3, "holding every flagged lot holds lots the fault never touched"
     if task.fault == "wire_seam":
         assert flagged == set()
     else:
         assert set(truth["affected"]) <= flagged <= set(truth["affected"]) | set(truth.get("tolerated", []))
+        assert set(truth["affected"]) - aside, "the two runs cross: the fault has lots the excursion lacks"

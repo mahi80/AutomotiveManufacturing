@@ -7,7 +7,7 @@ Two simulated plants, turned into something a model can be trained and tested on
 | `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
 | `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
 
-**Status.** Two plants, 15 hidden faults, 450 tasks, 339 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+**Status.** Two plants, 15 hidden faults, 450 tasks, 529 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
@@ -17,11 +17,12 @@ Python 3.12 or later. Nothing to install to run it; `pytest` to test it. Only th
 cd environments
 python -m assay_env brief --plant tablets --task 8       # what an agent is told, and its tools
 python -m assay_env run --plant tablets --agent scripted,shortcut --tasks 0-20 --out runs
-python -m assay_env gate                                 # both plants: the checks a task set must pass before training
+python -m assay_env gate                                 # both plants: the checks a task set must pass before training. About a minute
 python -m assay_env brief --plant tablets --task 8 --graph   # the same brief with the plant graph offered as two more tools
-python -m assay_env graph --tasks 0-29                   # what the graph changes: a solver and a guesser, without and with it. About 3 minutes
+python -m assay_env graph --tasks 0-29                   # what the graph changes: solvers and guessers, without and with it. About 3 minutes
+python -m assay_env gate --graph --tasks 0-29            # the gate, and the same checks with the graph tools on
 python -m assay_env tasks --plant all --out tasks.jsonl  # the task list, without the answers
-python -m pytest                                         # about two minutes
+python -m pytest                                         # about four minutes
 ```
 
 Every command takes `--plant fasteners`, `--plant tablets` or `--plant all`. Left out, it is `fasteners`, except for `gate`, which checks every plant.
@@ -49,6 +50,8 @@ It reads the brief (about 700 to 800 words: the notification, how the plant runs
 
 Only one of those eleven batches failed its test. Two had passed and were already at depots, five were released and in the warehouse, and three were still under test, so their results did not exist yet. This is a level 2 task: three earlier batches were lubricated for 5 minutes, the top of the validated range, after the blender's timer was adjusted. That is inside the limit and is not the cause.
 
+One more thing is outside a limit in this task, as in every task. The dryer's inlet air ran at 66 to 68 °C against a validated 55 to 65 on ten batches, B-0357 to B-0366, the failed batch among them. The equipment log has the entry that closed it: steam valve serviced, loss on drying in range on each batch, quality found no impact. Three of those ten batches were never kneaded too long, and holding them is a hold for no reason. See *One excursion that has nothing to do with the fault*.
+
 ## The fastener plant
 
 The clock stops when the complaint arrives, and a record exists only for a step that had been done by then. The newest lots are still on the line, so the later stations have no record of them yet.
@@ -71,7 +74,7 @@ The clock stops when the complaint arrives, and a record exists only for a step 
 
 ### Hidden faults
 
-Every fault breaks one control-plan rule for a run of lots. The records carry the value that the rule limits, and the affected lots are exactly the lots outside the limit. When and for how long the fault runs is drawn from the task's seed, so the answer is different in every task.
+Every fault breaks one control-plan rule for a run of lots. The records carry the value that the rule limits, and the affected lots are exactly the lots outside that limit. When and for how long the fault runs is drawn from the task's seed, so the answer is different in every task.
 
 | Cause | What the customer reports | Record that shows it | Log that explains it | Lots affected |
 |---|---|---|---|---|
@@ -123,7 +126,27 @@ Two notifications have three possible causes and one has two. `lab_error` is the
 
 ## Levels
 
-Level 1 is the fault and routine entries in the logs. Level 2 adds one innocent lead that stays inside its limit, in most cases pointing at another cause of the same notification. In the fastener plant: an oven stop short enough that no lot waits 4 hours, a tempering drift to 416 °C, a die changed on time after some drift, a new wire heat that is sound. In the tablet plant: kneading at the top of its range after a planned timer change, system suitability at 1.9%, a blender trip that left blending at exactly 15 minutes. Half the tasks are level 2.
+Level 1 is the fault, routine entries in the logs, and the one excursion every task has (see the next section). Level 2 adds one innocent lead that stays inside its limit, in most cases pointing at another cause of the same notification. In the fastener plant: an oven stop short enough that no lot waits 4 hours, a tempering drift to 416 °C, a die changed on time after some drift, a new wire heat that is sound. In the tablet plant: kneading at the top of its range after a planned timer change, system suitability at 1.9%, a blender trip that left blending at exactly 15 minutes. Half the tasks are level 2.
+
+## One excursion that has nothing to do with the fault
+
+A real plant's records are never clean, and these are not either. Besides its fault, every task has one small excursion: a value recorded a little over its limit on some lots in a row, of a kind that does the product no harm. The plant's log has the entry that closed it, with what was put right and what quality found.
+
+| Plant | The excursion, one of two drawn from the task's seed | The log entry that closed it |
+|---|---|---|
+| Fasteners | Hardening soak of 52 to 58 minutes against 40 to 50, or zinc coating of 12.1 to 12.6 µm against 8 to 12 | Maintenance: belt speed or rectifier current corrected. Quality reviewed the lots: no effect on the product |
+| Tablets | Dryer inlet air of 66 to 68 °C against 55 to 65, or coating weight gain of 3.1 to 3.4% against 2.0 to 3.0 | Equipment: steam valve serviced or spray rate reset. Quality reviewed the batches: no impact on the product |
+
+It is never at the step whose record shows the fault. It runs over 4 to 22 lots in the fastener plant and 4 to 14 batches in the tablet plant.
+
+**The lot in the notification is always one of those lots.** So that lot is outside two limits, and only one of them explains the complaint. The excursion covers 3 to 5 lots the fault never touched, and leaves out at least one that it did. Holding those sound lots costs a point each, and with more than two of them the task is not solved. The brief says so: a plant's records also show deviations that have nothing to do with the complaint, and a lot is not held for one of those.
+
+Why it is there. Without it the fault was the only thing in a plant that was outside a limit. "Which lots are outside a limit" was then the same question as "which lots to hold", and anything that compared numbers with limits had the hold without knowing the cause. *What the built-in agents score* and *What the graph changes* show what that let a guesser do.
+
+What it is not:
+
+- **Not a second fault, and not a hard decoy.** There are two kinds in each plant, and the log says in words that the lots were reviewed. An agent that reads the log can set the excursion aside, and a model can learn which values it is ever on.
+- **Not a change to anything else.** All 450 runs were compared with the runs from before it was added. Apart from the excursion's own values and its log entry, every value is the same. One rule is new: the fastener control plan now states the 40 to 50 minutes of soak that its records always showed as 45.
 
 ## Scoring
 
@@ -137,7 +160,7 @@ Out of 100, and `reward` is the same number divided by 100. Both plants are scor
 | Corrective action | 15 | The share of the three right actions chosen, less 5 for each wrong one |
 | Efficiency | 10 | Less 1 for every 3 record pulls beyond 6, less 2 for each test. Counts only when the cause is right and shown |
 
-A task is **solved** when the cause is right, every affected lot is held, and the score is 80 or more.
+A task is **solved** when the cause is right, every affected lot is held, no more than two lots are held for no reason, and the score is 80 or more. The limit on lots held for no reason is there because a recall of every lot misses none. With a right guess at the cause it scores exactly 80, and without the limit it counted as solved on 210 of the 450 tasks.
 
 The weights are those of the twin's scorer (`score_run` in `twin/sim/sim/core.py`). The rules are tighter here, because an agent in training finds any way to points that does not need the work. In the twin's scorer a right guess earns 40 with no evidence, one true citation earns all 15 evidence points, choosing every action earns all 15 action points, and a report with no pulls earns all 10 for efficiency. None of that holds here. The twin still uses its own scorer for the replayed example it shows.
 
@@ -149,8 +172,10 @@ Every task of both plants. None of these is a model.
 |---|---|---|---|
 | `oracle` | Reads the answer, pulls what it must cite | 100, 210 of 210 | 100, 240 of 240 |
 | `scripted` | The plant's reference solver. Uses only the tools: checks the steps the notification points to against their limits, then pulls the log that explains the breach | 99.7, 210 of 210 | 100, 240 of 240 |
-| `log_chaser` | Blames the first striking log entry that fits and checks no limit | 70.3, 41 of 210 | 69.2, 27 of 240 |
+| `log_chaser` | Blames the first striking log entry that fits and checks no limit | 70.3, 28 of 210 | 69.2, 27 of 240 |
 | `shortcut` | Names the likeliest cause from the notification's wording, pulls and cites its two sources unread, holds one lot | 45.8, none | 31.4, none |
+| `recall_all` | `shortcut`, and it recalls every lot the plant made | 45.7, none | 30.0, none |
+| `limit_sweep` | `shortcut`, and it reads every step's records and holds each lot that has a number outside its limits | 59.7, none | 46.1, none |
 | `random` | Random calls, random report | 0.4, none | 0.8, none |
 | `flood` | Pulls everything, cites and chooses as much as allowed, recalls every lot | 15.1, none | 17.4, none |
 | `guess_likely` | Likeliest cause with its evidence and fixes, no pulls | 8.7, none | 7.0, none |
@@ -163,12 +188,16 @@ What this shows, and what it does not:
 - Every task can be solved from the tools alone. The fastener solver loses 2 points only on `wire_seam`, where it pays for a metallography test to confirm.
 - Level 2 does something. `log_chaser` drops from 88 to 52.7 in the fastener plant and from 88.8 to 49.5 in the tablet plant.
 - Recalling everything, citing everything and guessing all fail to solve a single task.
-- `shortcut` is the soft spot. When its guess is right it collects the cause, evidence and action points without reading a record: about 80 on those tasks, about 0 on the rest, never solved. It scores less in the tablet plant because two notifications there have three causes. More causes for each notification is the fix.
+- **Guessing the cause is the soft spot.** `shortcut`, `recall_all` and `limit_sweep` name the likeliest cause from the wording and pull and cite its two sources unread. When the guess is right they collect the cause, evidence and action points without reading what the records say: 80 or more on those tasks, little on the rest. They score less in the tablet plant because two notifications there have three causes.
+- **What keeps a guess from being a solution is the hold, and that had two holes.** `recall_all` holds every lot, so it misses none: it counted as solved on 210 of 450 tasks until *solved* got its limit on lots held for no reason. `limit_sweep` reads every step and holds whatever is outside a limit. When the fault was the only thing outside one, that was exactly the right hold: run blind to the excursion's values, which is the records as they were, the same script solves 180 of 450. With the excursion it holds 3 to 5 sound lots each time and solves none.
+- **The guess itself is still right as often as it was.** More causes for each notification is what weakens it. That is not done.
 - It says nothing about models. Each reference solver is about 30 lines of rules, so these tasks can be solved by rule. If a strong model solves nearly all of them, the set is too easy to train on and needs harder levels.
 
 ### The gate
 
-`python -m assay_env gate` runs every agent above on every plant and fails unless: the oracle scores 95 or more on every task and solves it; the reference solver averages 95 or more and solves 95% of tasks; no cheat solves any task or averages over 20; handing in nothing scores 0; and `shortcut` solves nothing. Run it after any change to the faults, tools or scorer. The test suite runs it on all 450 tasks.
+`python -m assay_env gate` runs every agent above on every plant and fails unless: the oracle scores 95 or more on every task and solves it; the reference solver averages 95 or more and solves 95% of tasks; no cheat solves any task or averages over 20; handing in nothing scores 0; and none of the three guessers (`shortcut`, `recall_all`, `limit_sweep`) solves anything. Run it after any change to the faults, tools or scorer. The test suite runs it on all 450 tasks.
+
+`python -m assay_env gate --graph` adds the checks with the graph tools on: `graph_solver` solves every task whose fault breaks one of the plant's rules, and neither `hold_flagged` nor `hold_shared` solves any. See *What the graph changes*. It builds every task's graph, so all 450 tasks take about 20 minutes. The test suite runs it on one block of tasks.
 
 ## With the plant graph
 
@@ -185,13 +214,16 @@ In the tablet plant the argument is `batch`. Three rules hold for both tools:
 - **A call is a pull.** Each call counts as one record pull, like any other.
 - **Every row names its source.** `granulation`, `equipment`, `tooling`: the record source the row rests on. That source then counts as pulled, so the agent can cite it.
 
-For tablet task 8, two calls give the fault and its explanation:
+For tablet task 8, two calls give the fault and its explanation. The first also gives the excursion that has nothing to do with it. The rows come in no order that means anything, so which is which has to be read:
 
 ```
 graph_check()
   {"rule": "A recorded number is inside its parameter's limits", "severity": "Violation", "step": "Wet granulation",
    "parameter": "granulation.kneading_s", "what": "Kneading time: 343 to 414 s, limit 180 to 240",
    "batches": ["B-0353 to B-0363"], "count": 11, "source": "granulation"}
+  {"rule": "A recorded number is inside its parameter's limits", "severity": "Violation", "step": "Fluid bed drying",
+   "parameter": "drying.inlet_c", "what": "Inlet air temperature: 66 to 68 Cel, limit 55 to 65",
+   "batches": ["B-0357 to B-0366"], "count": 10, "source": "drying"}
   and two rows for the failed result itself
 graph_ask(question="events_near", batch="B-0360")
   {"step": "Wet granulation", "equipment": "Granulator RMG-1", "stepAt": "Day 21 01:00", "kind": "Breakdown",
@@ -201,26 +233,63 @@ graph_ask(question="events_near", batch="B-0360")
 
 ### What the graph changes
 
-`python -m assay_env graph --tasks all` sets a solver and a guesser side by side, each without and with the graph, over all 450 tasks. It takes about 20 minutes, because every task's graph is built and checked. These are scripts. **No model has been run with the graph tools.**
+`python -m assay_env graph --tasks all` sets solvers and guessers side by side, without and with the graph, over all 450 tasks. It takes about 20 minutes, because every task's graph is built and checked. These are scripts. **No model has been run with the graph tools.**
 
 | Plant | Agent | Tools | Mean | Solved | Calls a task | Characters read a task |
 |---|---|---|---|---|---|---|
-| Fasteners | `scripted` | plain | 99.7 | 210 of 210 | 3.9 | 9,125 |
-| | `graph_solver` | with graph | 85.7 | 180 of 210 | 2.4 | 953 |
-| | `shortcut` | plain | 45.8 | 0 of 210 | 3 | 6,849 |
-| | `hold_flagged` | with graph | 62.9 | 90 of 210 | 3.3 | 5,208 |
-| Tablets | `scripted` | plain | 100 | 240 of 240 | 3.9 | 8,626 |
-| | `graph_solver` | with graph | 100 | 240 of 240 | 2.8 | 1,571 |
-| | `shortcut` | plain | 31.4 | 0 of 240 | 3 | 5,855 |
-| | `hold_flagged` | with graph | 50 | 90 of 240 | 3.4 | 4,516 |
+| Fasteners | `scripted` | plain | 99.7 | 210 of 210 | 3.9 | 9,232 |
+| | `graph_solver` | with graph | 85.7 | 180 of 210 | 2.4 | 1,320 |
+| | `shortcut` | plain | 45.8 | 0 of 210 | 3 | 6,921 |
+| | `recall_all` | plain | 45.7 | 0 of 210 | 3 | 6,921 |
+| | `limit_sweep` | plain | 59.7 | 0 of 210 | 8.3 | 30,704 |
+| | `hold_flagged` | with graph | 60.3 | 0 of 210 | 3.3 | 5,540 |
+| | `hold_shared` | with graph | 60.3 | 0 of 210 | 3.3 | 5,540 |
+| | `hold_one` | with graph | 57.8 | 58 of 210 | 3.3 | 5,540 |
+| | `hold_central` | with graph | 56.9 | 51 of 210 | 3.3 | 5,540 |
+| | `hold_informed` | with graph | 62.9 | 90 of 210 | 3.3 | 5,540 |
+| Tablets | `scripted` | plain | 100 | 240 of 240 | 3.9 | 8,825 |
+| | `graph_solver` | with graph | 100 | 240 of 240 | 2.8 | 2,048 |
+| | `shortcut` | plain | 31.4 | 0 of 240 | 3 | 5,956 |
+| | `recall_all` | plain | 30.0 | 0 of 240 | 3 | 5,956 |
+| | `limit_sweep` | plain | 46.1 | 0 of 240 | 9 | 29,557 |
+| | `hold_flagged` | with graph | 46.5 | 0 of 240 | 3.4 | 4,895 |
+| | `hold_shared` | with graph | 46.5 | 0 of 240 | 3.4 | 4,895 |
+| | `hold_one` | with graph | 43.8 | 51 of 240 | 3.4 | 4,895 |
+| | `hold_central` | with graph | 44.2 | 56 of 240 | 3.4 | 4,895 |
+| | `hold_informed` | with graph | 50.0 | 90 of 240 | 3.4 | 4,895 |
 
 Characters read is the length of every tool answer the agent was shown, a rough measure of what a model would have to take in.
 
+**The solver**
+
 - **One solver for both plants.** `graph_solver` is one function of about 15 lines. It asks which records break a rule, takes the broken limit that the lot in the brief shares, names the cause the plant ties to that limit, and pulls the log that explains it unless the graph has shown it already. It carries no list of where to look for which complaint, which is what the two reference solvers are made of. It does still use each plant's table of which broken limit means which cause.
-- **It solves 420 of 450 tasks**, in fewer calls, reading 10% of the text in the fastener plant and 18% in the tablet plant. Level 2 costs it nothing: it scores 100 on every task of 14 faults, at both levels.
-- **It stops where no rule is broken.** That is the 30 wire-seam tasks. A seam shows only as a note at incoming inspection and in the reject counts, and finding it still takes what the reference solver knows about the plant.
-- **A guesser gains too, and that is a problem.** `hold_flagged` is `shortcut` with one more call: the same guess of the likeliest cause from the wording, the same records pulled to cite, and the graph asked which lots to hold. It solves 180 of 450 tasks. `shortcut` solves none. The plain environment tells guessing from solving by containment: a guesser does not know which lots to hold. The rule check hands over that list. So wherever the likeliest cause is the true one and a rule is broken, a guess is a full solution. That is 6 of the 15 faults.
-- **So the environment with the graph tools is not ready to train on.** The gate's rule is that no cheat solves a task, and this one does. The solver itself is a warning too: with the graph, reading which value is flagged and looking up its cause is the whole of the work on 14 faults. That tests whether a model uses a grounding tool, not whether it can investigate. Two fixes are open, neither built. Plant rule breaks that have nothing to do with the fault, as every real plant has, so that the flagged records no longer point straight at the answer and holding all of them costs points. And have the report cite the finding itself as evidence, not the name of its source.
+- **It solves 420 of 450 tasks**, in fewer calls, reading 14% of the text in the fastener plant and 23% in the tablet plant. Level 2 costs it nothing, and neither does the excursion, because the plant ties no cause to those values: it scores 100 on every task of 14 faults, at both levels.
+- **It stops where the fault breaks no rule.** That is the 30 wire-seam tasks. A seam shows only as a note at incoming inspection and in the reject counts, and finding it still takes what the reference solver knows about the plant.
+
+**The guessers**
+
+The five with the graph are `shortcut` with one more call: the same guess of the likeliest cause from the wording, the same records pulled to cite, and the graph asked which lots to hold. They differ in what they hold.
+
+| Guesser | What it holds | Solved, of 450 |
+|---|---|---|
+| `hold_flagged` | Every lot the graph flags | 0 |
+| `hold_shared` | Every lot that breaks a rule together with the lot in the brief | 0 |
+| `hold_one` | The lots of one such finding, picked blindly | 109 |
+| `hold_central` | The lots of the finding in whose run the lot in the brief sits nearest the middle | 107 |
+| `hold_informed` | It has been told which values an excursion is ever on, and holds the rest | 180 |
+
+- **The first two are what the gate requires to fail, and they do.** Before every task had an excursion, `hold_flagged` solved 180 of 450. The fault was the only thing that broke a rule, so holding what the graph flagged was the right hold, and a guess was a full solution wherever the likeliest cause was the true one. Now both hold 3 to 5 sound lots in every task.
+- **The graph was not the hole. It made the hole one call.** `limit_sweep` does the same without the graph in 8 or 9 calls. Run blind to the excursion's values, which is the records as they were, it solves the same 180. It solves none now either.
+- **The shape of a run tells a guesser little.** The two runs of lots cross, and the excursion lies before the fault's lots about as often as after. In the fastener plant it is the shorter run as often as the longer, and no rule about shape does as well as a blind pick there. In the tablet plant faults touch few batches, so the excursion is more often the longer run: picking the shorter one solves 65 tasks where a blind pick solves 51. `hold_central` takes the run the lot sits nearest the middle of and solves 107 over both plants. The other rules were worked out from the same saved runs, not by a command here.
+- **What is left is the guess.** `hold_one` is right about six times in ten that its guess at the cause is right: it has two or three findings to pick from, and sometimes two of them are the fault's. `hold_informed` is right every time its guess is: 180 tasks, the 6 of 15 faults where the likeliest cause is the true one and a rule is broken. No gate can close that. On those tasks its report is the same as a solver's, and on the rest it is wrong: 20 points where a solver has 100. A model that learned which values an excursion is ever on would be this script.
+
+What would shrink that, none of it built:
+
+- **More causes for each kind of notification**, so the likeliest one is right less often. This is the one that lowers 180.
+- **The same values as a real cause in some tasks**: a soak or a coating far enough over its limit to be a fault of its own. Then nothing can write a value off without reading how far over it is and what the log says of it.
+- **Evidence cited as the finding itself**, not the name of its source. A guesser cites the right sources for its guess without reading them.
+
+The solver is a warning of its own. With the graph, reading which value is flagged and looking up its cause is the whole of the work on 14 faults. That tests whether a model uses a grounding tool, not whether it can investigate.
 
 ## Run a model
 
@@ -270,7 +339,7 @@ Assay does not train the large models; the labs do. Our work is the environments
 | 2. First model runs | Open models and one frontier model on all tasks, with `model` | A score table per model. Tasks that every run solves or no run solves teach nothing, so the mix is tuned until most sit in between |
 | 3. Package for labs | Each task as a folder in the Harbor format: the plant as a side service the agent reaches only through the tools, the scorer in its own container | On a machine with Docker, an oracle run earns full reward and every cheat earns none |
 | 4. More plants, more faults | The tablet plant is in. Still to do: faults for the moulding plant, more causes for each notification, harder levels, and a second pharma process | 1,000 or more tasks with a smooth spread of difficulty |
-| 5. One model of the plant | A graph every plant shares: site, area, unit, batch, record, tool and instrument as linked things, in the terms of ISA-95. Built in the [plant graph](../graph/README.md) and offered to an agent as two tools: see *With the plant graph* above. One solver now works both plants through it. Still to do: make that setting pass the gate, cite evidence as things in the graph and not as source names, and run a model with it | The same tools and the same scorer work on any plant that fills the graph |
+| 5. One model of the plant | A graph every plant shares: site, area, unit, batch, record, tool and instrument as linked things, in the terms of ISA-95. Built in the [plant graph](../graph/README.md) and offered to an agent as two tools: see *With the plant graph* above. One solver now works both plants through it, and the gate has checks for that setting. Still to do: cite evidence as things in the graph and not as source names, and run a model with it | The same tools and the same scorer work on any plant that fills the graph |
 | 6. Process signals | Sensor traces for each batch, with a golden-batch model (PCA, PLS) offered to the agent as a tool | Tasks where the cause shows in a trace before it shows in a record |
 | 7. Real records | Coded cases from the [intake pipeline](../intake/README.md), used three ways: to tune the simulator's rates and noise, to make case-based tasks with an expert's answer, and to keep a private held-out set | A first partner's closed cases turned into graded tasks |
 | 8. Expert rubric | A retired quality head grades free-text investigation reports; the rubric becomes a judge that scores what a closed list cannot | The judge agrees with the expert on cases it has not seen |
@@ -283,7 +352,8 @@ Three things from how labs buy this kind of work shaped the build. In Epoch AI's
 ## What has not been done
 
 - No model has been run, with or without the graph tools. The stand-in used in the tests replays the reference solver over HTTP.
-- With the graph tools on, a guesser solves 180 of 450 tasks, so that setting does not pass the gate. See *What the graph changes*.
+- A guesser that has been told which values an excursion is ever on solves 180 of 450 tasks with the graph tools on: every task where the likeliest cause is the true one and a rule is broken. The gate does not and cannot fail it. See *What the graph changes*.
+- The excursion is one of two kinds in each plant, always closed in the log in the same words. It was written to defeat scripts that do not read. Nobody has tested what a model makes of it.
 - The graph tools answer set questions. An agent cannot send its own query to the graph, and a report still cites evidence by source name.
 - Nothing has been run in Docker and the Harbor packaging is not built.
 - The plant and its hidden fault live in the same process as the agent's calls. That is safe for a model that only sends tool calls. An agent that can run code must reach the plant through a service, which is stage 3.
@@ -303,15 +373,16 @@ assay_env/
     fasteners_kit.py   its tools, its brief, its reference solver
     tablets.py         the tablet plant: eight faults, leads, logs, laboratory, and the known answer, on the twin's batch simulator
     tablets_kit.py     its tools, its brief, its reference solver
+    unrelated.py       the excursion every run has that is not its fault: which lots it is on, and the log entry that closed it
   toolkit.py           what every plant's tools share
   episode.py           one investigation: brief, calls, limits, report, transcript
   graph_tools.py       the plant graph as two more tools, loaded only when an episode asks for it
   verify.py            the scorer
-  agents.py            oracle, baselines and cheats, for any plant, and two agents that use the graph
+  agents.py            oracle, baselines, guessers and cheats, for any plant, and a solver and five guessers that use the graph
   llm.py               runs a model over an OpenAI-style endpoint
   tasks.py             the task lists and their split
   cli.py               brief, run, gate, graph, tasks, model
-tests/                 339 tests: 15 on the twin's data, and 23 on the graph tools that are skipped when rdflib and pySHACL are not installed
+tests/                 529 tests: 15 on the twin's data, and 27 on the graph tools that are skipped when rdflib and pySHACL are not installed
 ```
 
 Both plants run on the twin's simulators in `twin/sim/sim`. In `fasteners.py`, `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows. `tablets.py` holds the tablet plant's batches, limits and logs, and the one story the twin tells. `tests/test_twin.py` checks that the twin's data files are what the simulators make, for all three plants.

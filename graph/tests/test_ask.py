@@ -43,7 +43,7 @@ def test_the_trace_walks_the_steps_in_order_and_marks_what_is_outside(tablets):
     rows = ask.ask(tablets.graph, "trace", lotId="B-0360")
     steps = list(dict.fromkeys(r["step"] for r in rows))
     assert steps == ["Dispensing", "Wet granulation", "Fluid bed drying", "Blending and lubrication", "Compression", "Film coating", "Release testing"]
-    assert sorted(r["parameter"] for r in rows if r["outside"]) == ["Dissolved at 30 minutes", "Kneading time", "Result"]
+    assert sorted(r["parameter"] for r in rows if r["outside"]) == ["Dissolved at 30 minutes", "Inlet air temperature", "Kneading time", "Result"]
     kneading = next(r for r in rows if r["parameter"] == "Kneading time")
     assert (kneading["value"], kneading["unit"], kneading["low"], kneading["high"], kneading["equipment"]) == (343, "s", 180, 240, "Granulator RMG-1")
 

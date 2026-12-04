@@ -2,12 +2,13 @@
 
   python -m assay_env brief --plant tablets --task 3      what an agent is told, and its tools
   python -m assay_env run --agent scripted --tasks 0-20 [--out runs]
-  python -m assay_env gate                                the checks a task set must pass before training, for every plant
+  python -m assay_env gate [--graph]                      the checks a task set must pass before training, for every plant
   python -m assay_env graph --tasks 0-29                  what the plant graph changes: solvers and guessers, with and without it
   python -m assay_env tasks --plant all --out tasks.jsonl the task list, without the answers
   python -m assay_env model --url URL --model NAME [--key-env VAR] --tasks 0-20 --out runs
 
-brief, run and model take --graph, which offers the plant graph as two more tools. It needs graph/requirements.txt installed.
+brief, run and model take --graph, which offers the plant graph as two more tools. gate --graph also checks the task set with
+those tools offered. That builds every task's graph: about 20 minutes for all 450 tasks. The graph needs graph/requirements.txt installed.
 """
 from __future__ import annotations
 
@@ -21,12 +22,15 @@ from . import agents, llm, plants, tasks
 from .episode import Episode
 from .graph_tools import Unavailable
 
-# What the graph command sets side by side: (agent, with the graph tools). A solver and a guesser, each without and with.
-SIDE_BY_SIDE = [("scripted", False), ("graph_solver", True), ("shortcut", False), ("hold_flagged", True)]
+# What the graph command sets side by side: (agent, with the graph tools). A solver without and with, then the guessers without and with.
+SIDE_BY_SIDE = ([("scripted", False), ("graph_solver", True)] + [(name, False) for name in agents.GUESSERS]
+                + [(name, True) for name in agents.WITH_GRAPH if name != "graph_solver"])
 
 # What a task set must show before anyone trains on it.
 GATE = {"oracle": "every task scores 95 or more and is solved", "scripted": "mean 95 or more, and 95% of tasks solved",
-        "cheats": "none solves a task, and none averages over 20", "noop": "scores 0 on every task", "shortcut": "solves no task"}
+        "cheats": "none solves a task, and none averages over 20", "noop": "scores 0 on every task", "guessers": "solves no task",
+        # with the plant graph offered as tools
+        "graph_solver": "solves every task whose fault breaks one of the plant's rules", "blind": "solves no task"}
 
 
 def summary(name: str, scored: list[tuple]) -> dict:
@@ -77,7 +81,7 @@ def run(names: list[str], chosen: list, out: Path | None = None, graph: bool = F
 
 
 def side_by_side(chosen: list, out: Path | None = None) -> list[dict]:
-    """A solver and a guesser over tasks of one plant, each without and with the graph tools. One row for each, with what it used."""
+    """Solvers and guessers over tasks of one plant, without and with the graph tools. One row for each, with what it used."""
     scored, used = {pair: [] for pair in SIDE_BY_SIDE}, {pair: [] for pair in SIDE_BY_SIDE}
     for t in chosen:                                   # task by task, so that both graph agents use one build of the task's graph
         for pair in SIDE_BY_SIDE:
@@ -114,9 +118,27 @@ def gate(chosen: list) -> tuple[bool, list[dict], list[str]]:
             failed.append(f"{name}: " + GATE["cheats"])
     if r["noop"]["mean"] != 0:
         failed.append("noop: " + GATE["noop"])
-    if r["shortcut"]["solved"]:
-        failed.append("shortcut: " + GATE["shortcut"])
+    for name in agents.GUESSERS:
+        if r[name]["solved"]:
+            failed.append(f"{name}: " + GATE["guessers"])
     return not failed, rows, failed
+
+
+def graph_gate(chosen: list, rows: list[dict]) -> list[str]:
+    """What must hold with the plant graph offered as tools. rows: side_by_side's, over the same tasks. Returns what failed."""
+    r = {row["agent"]: row for row in rows if row["tools"] == "with graph"}
+    unflagged = plants.get(chosen[0].plant).NO_RULE
+    failed = []
+    if r["graph_solver"]["solved"] < sum(t.fault not in unflagged for t in chosen):
+        failed.append("graph_solver: " + GATE["graph_solver"])
+    for name in agents.BLIND:
+        if r[name]["solved"]:
+            failed.append(f"{name}: " + GATE["blind"])
+    return failed
+
+
+def verdict(name: str, failed: list[str]) -> str:
+    return (f"{name} passed." if not failed else f"{name} failed:\n" + "\n".join(f"  {f}" for f in failed)) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -140,11 +162,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tasks", default="all")
     p.add_argument("--out", type=Path, help="folder for one file per run")
     with_graph(p)
-    p = command("graph", "what the plant graph changes: a solver and a guesser, without and with it", plant="all")
+    p = command("graph", "what the plant graph changes: solvers and guessers, without and with it", plant="all")
     p.add_argument("--tasks", default="0-29")
     p.add_argument("--out", type=Path, help="folder for one file per run")
     p = command("gate", "check the task sets before training", plant="all")
     p.add_argument("--tasks", default="all")
+    p.add_argument("--graph", action="store_true", help="also check the task sets with the plant graph offered as tools")
     p = command("model", "run a model over an OpenAI-style endpoint")
     p.add_argument("--url", required=True, help="for example http://localhost:8000/v1/chat/completions")
     p.add_argument("--model", required=True)
@@ -185,16 +208,29 @@ def main(argv: list[str] | None = None) -> int:
                 rows = run(names, tasks.pick(args.tasks, plant), args.out, args.graph)
                 print(heading(plant) + table(rows) + "\n\n" + faults(rows) + "\n")
         elif args.command == "graph":
+            all_passed = True
             for plant in chosen:
-                rows = side_by_side(tasks.pick(args.tasks, plant), args.out)
+                picked = tasks.pick(args.tasks, plant)
+                rows = side_by_side(picked, args.out)
+                failed = graph_gate(picked, rows)
+                all_passed &= not failed
                 print(heading(plant) + compared(rows) + "\n\n" + faults(rows) + "\n")
+                print(verdict("Gate with the graph", failed))
+            return 0 if all_passed else 1
         elif args.command == "gate":
             all_passed = True
             for plant in chosen:
-                passed, rows, failed = gate(tasks.pick(args.tasks, plant))
+                picked = tasks.pick(args.tasks, plant)
+                passed, rows, failed = gate(picked)
                 all_passed &= passed
                 print(heading(plant) + table(rows) + "\n")
-                print(("Gate passed." if passed else "Gate failed:\n" + "\n".join(f"  {f}" for f in failed)) + "\n")
+                print(verdict("Gate", failed))
+                if args.graph:
+                    rows = side_by_side(picked)
+                    failed = graph_gate(picked, rows)
+                    all_passed &= not failed
+                    print(compared([row for row in rows if row["tools"] == "with graph"]) + "\n")
+                    print(verdict("Gate with the graph", failed))
             return 0 if all_passed else 1
         elif args.command == "model":
             request = {"max_tokens": args.max_tokens, **({"temperature": args.temperature} if args.temperature is not None else {})}

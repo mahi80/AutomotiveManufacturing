@@ -71,7 +71,7 @@ def station_records(scn, station, first, last):
     row = {
         "heading": lambda l: {"at": clock(l["t"]["heading"]), "machine": "H-3", "head_height_mm": l["head_height_mm"], "die_life_pct": l["heading_die_pct"]},
         "rolling": lambda l: {"at": clock(l["t"]["rolling"]), "machine": "R-2", "pitch_dia_mm": l["pitch_dia_mm"], "die_life_pct": l["rolling_die_pct"], "thread_gauge": "go"},
-        "furnace": lambda l: {"at": clock(l["t"]["furnace"]), "hardening_c": l["furnace_c"], "soak_min": 45, "tempering_c": l["temper_c"], "hardness_hrc": l["hardness_hrc"]},
+        "furnace": lambda l: {"at": clock(l["t"]["furnace"]), "hardening_c": l["furnace_c"], "soak_min": l["soak_min"], "tempering_c": l["temper_c"], "hardness_hrc": l["hardness_hrc"]},
         "plating": lambda l: {"at": clock(l["t"]["plating"]), "coating_um": l["coating_um"], "bath_ph": l["bath_ph"]},
         "oven": lambda l: {"plated_at": clock(l["t"]["plating"]), "bake_start": clock(l["t"]["oven"]), "wait_h": l["wait_h"], "bake_c": 200, "bake_h": 4},
         "inspection": lambda l: {"at": clock(l["t"]["inspect"]), "hardness_hrc": l["hardness_hrc"], "tensile_mpa": l["tensile_mpa"], "thread_gauge": "go", "gauge": "TG-2", "result": "Pass"},
@@ -143,6 +143,7 @@ The report
   evidence   at most {limits['evidence']} record sources: the record that shows the fault, and the log that explains why it happened.
              Cite only sources you pulled, and only those that show the cause, not everything you looked at.
   hold_lots  every lot the fault affected: the lots made outside a control-plan limit because of it, in the store or already at a customer.
+             A plant's records also show deviations that have nothing to do with the complaint. A lot is not held for one of those.
   actions    at most {limits['actions']} corrective actions that would stop this cause from happening again or from reaching a customer.
 
 Scoring, out of 100
@@ -188,6 +189,8 @@ FINDINGS = {f"{station}.{value}": (cause, logs) for checks in CHECKS.values() fo
 # The record source behind each kind of thing the graph holds. A step's records are cited by the step's own name.
 GRAPH = {"event": {"Breakdown": "maintenance", "Planned work": "maintenance", "Tool change": "tooling"}, "instrument": "calibration", "tool": "tooling",
          "sample": "chemistry", "received": "incoming", "rejects": "rejects", "lot": "lots"}
+UNRELATED = {f"{e.station}.{e.value}" for e in W.EXCURSIONS}       # the values a run's unrelated excursion can be on. Only hold_informed is told
+NO_RULE = {"wire_seam"}                 # faults that break none of the plant's own rules: the seams came in with the wire
 
 
 def symptom(brief: dict) -> str:

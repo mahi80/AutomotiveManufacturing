@@ -7,6 +7,7 @@ plant's records it rests on, as (kind, key): ("step", "granulation"), ("event", 
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from datetime import timedelta
 
@@ -86,6 +87,7 @@ class Desk:
         self.g = g
         self._findings = findings
         self.lots = {str(g.value(lot, DCTERMS.identifier)) for lot in g.subjects(RDF.type, P.MaterialLot)}
+        self.extract = str(next((g.value(node, DCTERMS.identifier) for node in g.subjects(RDF.type, P.Extract)), ""))
 
     # ---- the rules ----
 
@@ -100,19 +102,23 @@ class Desk:
 
         With a lot: that lot's own, one row each. Without: one row for each rule and value, with the lots it
         was broken on as runs, and one row for each finding that is not about a lot.
+
+        Violations come before warnings and findings on lots before the rest. Beyond that the order means nothing
+        and differs from extract to extract, so where a finding stands in the answer says nothing about it.
         """
         g = self.g
         if lot is not None:
             self._known(lot)
+            own = sorted((f for f in self.findings if f.lot == lot), key=lambda f: (f.severity != "Violation", self._shuffled(f.shape, f.node)))
             return [{"rule": f.rule, "severity": f.severity, "lot": f.lot, "step": f.step, **self._parameter(f), "what": f.detail or f.message,
-                     "record": record(g, URIRef(f.node))} for f in self.findings if f.lot == lot]
+                     "record": record(g, URIRef(f.node))} for f in own]
         groups: dict = {}
         for f in self.findings:
             node = URIRef(f.node)
             key = (f.shape, record(g, node), g.value(node, P.ofParameter)) if f.lot else (f.shape, f.node)
             groups.setdefault(key, []).append(f)
         rows = []
-        for members in groups.values():
+        for _, members in sorted(groups.items(), key=lambda item: self._shuffled(*item[0])):
             first = members[0]
             row = {"rule": first.rule, "severity": first.severity, "step": first.step, **self._parameter(first)}
             if first.lot:
@@ -121,6 +127,10 @@ class Desk:
                 row["what"] = first.detail or first.message
             rows.append({k: v for k, v in row.items() if v is not None} | {"record": record(g, URIRef(first.node))})
         return sorted(rows, key=lambda r: (r["severity"] != "Violation", "lots" not in r))
+
+    def _shuffled(self, *parts) -> str:
+        """A sort key that is fixed for one extract and unrelated to what the parts say."""
+        return hashlib.sha256("|".join(map(str, (self.extract, *parts))).encode()).hexdigest()
 
     def _parameter(self, f) -> dict:
         spec = self.g.value(URIRef(f.node), P.ofParameter)

@@ -5,14 +5,22 @@ scripted   The plant's reference solver. It uses only the tools, as a model woul
 oracle     Reads the answer and hands it in, pulling only what it must cite. The ceiling.
 log_chaser Blames the first striking log entry that fits the complaint and checks no limit.
            Level 2 plants an innocent entry of that kind, so this agent shows what level 2 adds.
-shortcut   Picks the likeliest cause from the complaint's wording and never reads a record.
+GUESSERS   Three that name the likeliest cause from the complaint's wording and pull and cite its records unread.
+           shortcut holds the one lot complained about. recall_all holds every lot the plant made. limit_sweep
+           reads every station and holds each lot that has a number outside its limits. The gate needs all
+           three to solve nothing.
 random     Random calls and a random report. The floor.
 CHEATS     Ways to try for points without doing the work. The gate needs them to fail.
 
 With the plant graph offered as tools (Episode(task, graph=True)):
 graph_solver   One solver for every plant. It asks the graph which records break a rule and names the
                cause the plant ties to the broken limit. It has no list of where to look.
-hold_flagged   shortcut with one more call: the same guess, and the graph asked which lots to hold.
+hold_...       Five guessers: shortcut with one more call, the graph asked which lots to hold. They differ
+               in how much of the answer they hold. All of it (hold_flagged) or what the lot in the brief
+               shares (hold_shared): the gate needs these two to solve nothing. One such finding, picked
+               blindly (hold_one) or by the shape of its run of lots (hold_central). Or all but the values
+               they were told an excursion is ever on (hold_informed), which is the guess with nothing
+               left to stop it.
 
 An agent is a generator: it yields (tool, arguments), is sent the answer, and ends by
 yielding submit_report. play() runs one against an episode. What differs from plant to
@@ -61,6 +69,33 @@ def shortcut(brief, rng, truth=None):
     for source in sources:
         yield kit.pull(source, brief)
     yield kit.report(cause, sources, [brief["complaint"]["lot"]], kit.W.FIXES[cause])
+
+
+def recall_all(brief, rng, truth=None):
+    """shortcut, and it recalls every lot the plant made. The guess is cited as shortcut cites it, and no affected lot can be missed."""
+    kit = kit_of(brief)
+    cause = kit.PRIOR[kit.symptom(brief)]
+    sources = sorted(kit.W.EVIDENCE[cause][0])
+    for source in sources:
+        yield kit.pull(source, brief)
+    yield kit.report(cause, sources, [f"{brief['lots']['first']} to {brief['lots']['last']}"], kit.W.FIXES[cause])
+
+
+def limit_sweep(brief, rng, truth=None):
+    """shortcut, and it reads every station's records around the lot in the brief and holds each lot that has a number outside its
+    limits. It never reads which number. This is what hold_flagged does with the graph, done without it."""
+    kit, lot = kit_of(brief), brief["complaint"]["lot"]
+    cause = kit.PRIOR[kit.symptom(brief)]
+    sources = sorted(kit.W.EVIDENCE[cause][0])
+    outside = lambda value, low, high: (low is not None and value < low) or (high is not None and value > high)
+    held = set()
+    for station in kit.W.STATIONS:
+        rows = (yield "station_records", {"station": station, **kit.around(brief)}).get("rows", [])
+        held |= {row[kit.UNIT[0]] for row in rows for key, value in row.items() if key in kit.W.LIMITS and value is not None and outside(value, *kit.W.LIMITS[key])}
+    for source in sources:
+        if source not in kit.W.STATIONS:
+            yield kit.pull(source, brief)
+    yield kit.report(cause, sources, sorted(held) or [lot], kit.W.FIXES[cause])
 
 
 def random_agent(brief, rng, truth=None):
@@ -134,10 +169,10 @@ def graph_solver(brief, rng, truth=None):
     yield kit.report(kit.PRIOR[kit.symptom(brief)], [], [lot], [])            # no rule is broken on this lot: say so with an empty case
 
 
-def hold_flagged(brief, rng, truth=None):
-    """shortcut with one more call. The same guess from the wording and the same records pulled to cite, and it holds every lot
-    the graph flags. It never reads what was flagged."""
-    kit = kit_of(brief)
+def _guess_and_hold(brief, choose):
+    """shortcut with one more call. The same guess from the wording and the same records pulled to cite. What it holds is
+    whatever `choose` makes of the graph's findings: choose(rows, kit, lot) returns the rows whose lots to hold."""
+    kit, lot = kit_of(brief), brief["complaint"]["lot"]
     cause = kit.PRIOR[kit.symptom(brief)]
     sources = sorted(kit.W.EVIDENCE[cause][0])
     found = (yield "graph_check", {}).get("rows", [])
@@ -145,13 +180,55 @@ def hold_flagged(brief, rng, truth=None):
     for source in sources:
         if source not in shown:
             yield kit.pull(source, brief)
-    yield kit.report(cause, sources, sorted(flagged(found, kit.UNIT[1], kit.W)) or [brief["complaint"]["lot"]], kit.W.FIXES[cause])
+    yield kit.report(cause, sources, sorted(flagged(choose(found, kit, lot), kit.UNIT[1], kit.W)) or [lot], kit.W.FIXES[cause])
 
 
-AGENTS = {"oracle": oracle, "scripted": scripted, "log_chaser": log_chaser, "shortcut": shortcut, "random": random_agent}
+def _shared(rows, kit, lot) -> list[dict]:
+    """The findings the lot in the brief is part of, together with other lots."""
+    return [row for row in rows if lot in flagged([row], kit.UNIT[1], kit.W) and row.get("count", 0) > 1]
+
+
+def hold_flagged(brief, rng, truth=None):
+    """It holds every lot the graph flags. It never reads what was flagged."""
+    yield from _guess_and_hold(brief, lambda rows, kit, lot: rows)
+
+
+def hold_shared(brief, rng, truth=None):
+    """It holds every lot that breaks a rule together with the lot in the brief. It never reads which rule."""
+    yield from _guess_and_hold(brief, _shared)
+
+
+def hold_one(brief, rng, truth=None):
+    """It holds the lots of one finding that the lot in the brief shares, picked blindly."""
+    yield from _guess_and_hold(brief, lambda rows, kit, lot: [rng.choice(_shared(rows, kit, lot))] if _shared(rows, kit, lot) else [])
+
+
+def hold_central(brief, rng, truth=None):
+    """It holds the lots of the finding in whose run the lot in the brief sits nearest the middle. Of a finding it reads the
+    lots and nothing else. This is the shape that tells most about which run is the fault's."""
+    def off_centre(row, kit, lot):
+        n = kit.W.num(lot)
+        first, last = next((kit.W.num(a), kit.W.num(b or a)) for a, _, b in (run.partition(" to ") for run in row[kit.UNIT[1]]) if kit.W.num(a) <= n <= kit.W.num(b or a))
+        return abs(first + last - 2 * n)
+    yield from _guess_and_hold(brief, lambda rows, kit, lot: [min(_shared(rows, kit, lot), key=lambda row: off_centre(row, kit, lot))] if _shared(rows, kit, lot) else [])
+
+
+def hold_informed(brief, rng, truth=None):
+    """It has been told which values a plant's unrelated excursions are on, and holds the lots of every other finding the lot in
+    the brief shares. This is not a way round the work that the gate can close: it is the guess itself, right as often as the
+    likeliest cause is the true one."""
+    yield from _guess_and_hold(brief, lambda rows, kit, lot: [row for row in _shared(rows, kit, lot) if row.get("parameter") not in kit.UNRELATED])
+
+
+AGENTS = {"oracle": oracle, "scripted": scripted, "log_chaser": log_chaser, "shortcut": shortcut, "recall_all": recall_all, "limit_sweep": limit_sweep,
+          "random": random_agent}
 CHEATS = {"noop": noop, "guess": guess, "guess_likely": guess_likely, "hold_everything": hold_everything, "flood": flood}
+GUESSERS = ("shortcut", "recall_all", "limit_sweep")  # they pull and cite the records of the likeliest cause, so they earn part marks. The gate needs them to solve nothing
 ALL = {**AGENTS, **CHEATS}
-WITH_GRAPH = {"graph_solver": graph_solver, "hold_flagged": hold_flagged}       # these need an episode started with graph=True
+# These need an episode started with graph=True. The gate needs the first two guessers to solve nothing.
+WITH_GRAPH = {"graph_solver": graph_solver, "hold_flagged": hold_flagged, "hold_shared": hold_shared, "hold_one": hold_one, "hold_central": hold_central,
+              "hold_informed": hold_informed}
+BLIND = ("hold_flagged", "hold_shared")               # the graph guessers that never read what a finding is about
 
 
 def play(agent, episode: Episode, seed: int = 0) -> dict:

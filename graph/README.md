@@ -8,7 +8,7 @@ The three simulated plants in this repository each write records in their own sh
 | Which records break one of the plant's rules? | SHACL again, reading the limits from the graph |
 | What happened to this lot, what went into it, and which other lots share its conditions? | SPARQL |
 
-**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 134 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. The [agent environment](../environments/README.md#with-the-plant-graph) can offer the graph to an agent as two tools. So far only scripts have used them: no AI model has.
+**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 135 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. The [agent environment](../environments/README.md#with-the-plant-graph) can offer the graph to an agent as two tools. So far only scripts have used them: no AI model has.
 
 ## Try it
 
@@ -22,24 +22,28 @@ python -m assay_graph trace --plant tablets --task 8      # every step of the fa
 python -m assay_graph build --plant fasteners --task 3 --out fasteners-0003.ttl
 python -m assay_graph gate --tasks 8                      # the gate over 17 extracts: every fault, and the moulding run. About 3 minutes
 python -m assay_graph ontology                            # what the ontology holds, and its ISA-95 terms
-python -m pytest                                          # 134 tests, about 2 minutes
+python -m pytest                                          # 135 tests, about 3 minutes
 ```
 
 `--task` is a task number of the agent environment. Tablet task 8 is an out-of-specification dissolution result; its hidden cause is kneading beyond the validated time. Here is what `check` prints for it, shortened:
 
 ```
-tablets: 16708 triples
-Data-quality gate: passed (5.4 s)
-Plant rules: 13 records break a rule
-    12  A recorded number is inside its parameter's limits
+tablets: 16716 triples
+Data-quality gate: passed (4.4 s)
+Plant rules: 23 records break a rule
+    22  A recorded number is inside its parameter's limits
      1  A check recorded in words has the answer the plant requires
 
   Violation ExpectedAnswer   B-0360 · Release testing   Result: recorded Out of specification, required Pass
   Violation WithinLimits     B-0353 · Wet granulation   Kneading time: 360 s, limit 180 to 240
   Violation WithinLimits     B-0354 · Wet granulation   Kneading time: 355 s, limit 180 to 240
   ... nine more batches, B-0355 to B-0363, kneaded for 343 to 414 s
+  Violation WithinLimits     B-0357 · Fluid bed drying  Inlet air temperature: 68 Cel, limit 55 to 65
+  ... nine more batches, B-0358 to B-0366, dried with inlet air at 66 to 68 °C
   Violation WithinLimits     B-0360 · Release testing   Dissolved at 30 minutes: 74 %, limit at least 80
 ```
+
+Ten of those records have nothing to do with the fault. Every task of the environment has one small excursion that quality reviewed and closed before the notification came; here it is the dryer's inlet air. The rules report it like anything else: they say what is outside a limit, not why. The [environment's README](../environments/README.md#one-excursion-that-has-nothing-to-do-with-the-fault) says why it is there.
 
 And `contain`, which asks four of the questions below. Two of its tables, shortened:
 
@@ -159,7 +163,7 @@ Not from ISA-95: Event, Notification, Shipment, Reject count, Timing rule, Party
 | Instruments | 6: micrometer, thread gauge, hardness tester, coating gauge, tensile machine, furnace thermocouples | None in its records | 6: two balances, hardness tester, moisture analyser, chromatograph, dissolution apparatus |
 | Timing rule | Start baking within 4 hours of plating | | |
 | Records come from | An agent's tools | The twin's export | An agent's tools |
-| One extract | 191 lots, 52,362 triples | 42 lots, 8,022 triples | 69 batches, 16,708 triples |
+| One extract | 191 lots, 52,372 triples | 42 lots, 8,022 triples | 69 batches, 16,716 triples |
 
 The extracts counted are fastener task 3, the run the twin shows, and tablet task 8.
 
@@ -216,33 +220,34 @@ Results:
 
 ### Against the simulators' own answers
 
-The simulators know which lots each fault touched. The table sets that beside the lots that have a record breaking a rule, for the first task of each fault.
+The simulators know which lots each fault touched, and which lots carry the excursion that every task of the environment has besides its fault. The table sets both beside what the rules report, for the first task of each fault.
 
-| Plant | Hidden fault | What the rules report | Lots flagged | Lots the fault touched |
-|---|---|---|---|---|
-| Fasteners | `bake_delay` | 5 waits over 4 hours, reported twice: by the timing rule and by the recorded wait | 5 | 5 |
-| | `temper_low` | 6 tempering temperatures | 6 | 6 |
-| | `furnace_dip` | 7 hardening temperatures | 7 | 7 |
-| | `thread_die_worn` | 9 pitch diameters, 11 lots run on dies past 90% of their life, the dies changed at 108%, and a thread gauge out of calibration | 11 | 9 |
-| | `heading_die_worn` | 6 head heights, the same 6 lots run on a die past 90%, the die changed at 105% | 6 | 6 |
-| | `bath_drift` | 16 lots plated with the bath pH and the coating thickness outside their limits, and one bath sample | 16 | 16 |
-| | `wire_seam` | Nothing | 0 | 6 |
-| Tablets | `over_granulation` | 10 kneading times, and the failed dissolution result | 10 | 10 |
-| | `over_lubrication` | 6 lubrication times, and the failed dissolution result | 6 | 6 |
-| | `high_hardness` | 6 hardness values with their compression forces, and the failed dissolution result | 6 | 6 |
-| | `over_drying` | 7 loss-on-drying values | 7 | 7 |
-| | `short_blending` | 10 blending times, and the failed assay result | 10 | 10 |
-| | `balance_drift` | 8 balance checks not done, 8 blend yields, the failed assay, and a warning that the balance was found out of tolerance | 8 | 8 |
-| | `worn_punches` | 3 batches made on a punch set past 15 million tablets, and the set returned at 16.2 million | 3 | 3 |
-| | `lab_error` | 6 batches tested with the chromatograph's system suitability outside its limit, and the failed assay result | 6 | 6 |
-| Moulding | `mould_service_overdue`, the run the twin shows | 5 lots over 3% rejects, a service deferred at 56,659 shots and done at 61,740 against 50,000, and a change of settings made without approval | 5 | 9 |
+| Plant | Hidden fault | What the rules report of the fault | Lots flagged for it | Lots the fault touched | The excursion the rules also report |
+|---|---|---|---|---|---|
+| Fasteners | `bake_delay` | 5 waits over 4 hours, reported twice: by the timing rule and by the recorded wait | 5 | 5 | Hardening soak of 52 to 58 minutes on 9 lots, 5 of them sound |
+| | `temper_low` | 6 tempering temperatures | 6 | 6 | Coating of 12.1 to 12.3 µm on 4 lots, 3 sound |
+| | `furnace_dip` | 7 hardening temperatures | 7 | 7 | Coating of 12.2 to 12.5 µm on 6 lots, 3 sound |
+| | `thread_die_worn` | 9 pitch diameters, 11 lots run on dies past 90% of their life, the dies changed at 108%, and a thread gauge out of calibration | 11 | 9 | Coating of 12.1 to 12.4 µm on 8 lots, 4 sound |
+| | `heading_die_worn` | 6 head heights, the same 6 lots run on a die past 90%, the die changed at 105% | 6 | 6 | Coating of 12.4 to 12.5 µm on 4 lots, 3 sound |
+| | `bath_drift` | 16 lots plated with the bath pH and the coating thickness outside their limits, and one bath sample | 16 | 16 | Hardening soak of 52 to 58 minutes on 10 lots, 5 sound |
+| | `wire_seam` | Nothing | 0 | 6 | Coating of 12.1 to 12.5 µm on 6 lots, 3 sound |
+| Tablets | `over_granulation` | 10 kneading times, and the failed dissolution result | 10 | 10 | Inlet air of 66 to 68 °C on 10 batches, 3 sound |
+| | `over_lubrication` | 6 lubrication times, and the failed dissolution result | 6 | 6 | Inlet air of 66 to 68 °C on 8 batches, 3 sound |
+| | `high_hardness` | 6 hardness values with their compression forces, and the failed dissolution result | 6 | 6 | Coating weight gain of 3.1 to 3.39% on 9 batches, 4 sound |
+| | `over_drying` | 7 loss-on-drying values | 7 | 7 | Coating weight gain of 3.12 to 3.26% on 4 batches, 3 sound |
+| | `short_blending` | 10 blending times, and the failed assay result | 10 | 10 | Inlet air of 66 to 68 °C on 12 batches, 4 sound |
+| | `balance_drift` | 8 balance checks not done, 8 blend yields, the failed assay, and a warning that the balance was found out of tolerance | 8 | 8 | Coating weight gain of 3.18 to 3.39% on 10 batches, 3 sound |
+| | `worn_punches` | 3 batches made on a punch set past 15 million tablets, and the set returned at 16.2 million | 3 | 3 | Inlet air of 66 to 67 °C on 5 batches, 3 sound |
+| | `lab_error` | 6 batches tested with the chromatograph's system suitability outside its limit, and the failed assay result | 6 | 6 | Coating weight gain of 3.12 to 3.38% on 4 batches, 3 sound |
+| Moulding | `mould_service_overdue`, the run the twin shows | 5 lots over 3% rejects, a service deferred at 56,659 shots and done at 61,740 against 50,000, and a change of settings made without approval | 5 | 9 | None: this plant is not in the environment |
 
 How to read it:
 
-- On 13 of the 15 faults in the environment the flagged lots are exactly the lots the fault touched.
+- Set the excursion aside, and on 13 of the 15 faults in the environment the flagged lots are exactly the lots the fault touched.
 - `thread_die_worn` flags two lots more. They ran on the dies at 92% and 93% of rated life, which breaks the rule, and their threads were still inside the limit. The simulator calls them tolerated.
-- `wire_seam` flags nothing. A seam in the wire breaks no rule in the records. It shows only as a note at incoming inspection and as reject counts that climb on one heat, so it still has to be found by looking.
+- `wire_seam` flags nothing of its own. A seam in the wire breaks no rule in the records. It shows only as a note at incoming inspection and as reject counts that climb on one heat, so it still has to be found by looking.
 - The moulding run flags 5 of 9. Its fault is a slow drift: blocked vents push rejects up lot by lot, and the first four lots, the one in the complaint among them, were still under the 3% limit. The `trend` question shows the climb, and the tool-life rule shows the overdue service behind it.
+- **The excursion is flagged in every task, on the lot in the notification and on sound lots.** It is a real record outside a real limit, and the rules cannot know that quality reviewed it and found no harm: that is in the plant's log, in words. So "what breaks a rule" is not "what to hold". It was, before the environment had the excursion, and that let a guesser solve tasks: see below.
 - This is not the answer to a task. The rules say which records are out of line. Which of them is the cause, what explains it and what to do about it is still the investigation. At level 2 a second lead sits inside its limits on purpose, and the rules rightly say nothing about it.
 - Two more checks are in the tests. The limit rule agrees, value for value, with a plain Python check of the tools' rows. The moulding findings match the twin's own rule check.
 
@@ -275,24 +280,30 @@ A question whose right answer is nothing returns no rows. `same_conditions` is e
 from assay_graph import build, tools
 
 desk = tools.Desk(build.extract("tablets", 8))
-desk.check()                                   # every record that breaks a rule: 3 rows, under 1,000 characters
+desk.check()                                   # every record that breaks a rule: 4 rows, about 1,100 characters
 desk.check("B-0360")                           # one lot's own findings, one row each
 desk.ask("same_conditions", lot="B-0360")      # one row: the 11 batches as a run, where they stand, and the breakdown they share
 ```
 
-Two things make an answer fit for an agent that pays for every word it reads.
+Three things make an answer fit for an agent that pays for every word it reads, and that may be looking for a way round the reading.
 
 - **Lots come as runs.** A rule broken the same way on eleven batches is one row: `"lots": ["B-0353 to B-0363"], "count": 11`, with the range of what was recorded, `Kneading time: 343 to 414 s, limit 180 to 240`. The containment questions answer the same way. `trend` and `rejects` show the 40 lots around the lot asked about.
 - **Every row names the record it rests on**, as a kind and a key: `("step", "granulation")`, `("event", "Breakdown")`, `("instrument", "BAL-02")`, `("sample", "P-1")` for a value recorded on the equipment itself, `("received", "wire")` for one recorded on a bought-in lot. Whoever offers the tools turns that into its own name for the record, and that is what lets an agent cite its evidence.
+- **Where a row stands says nothing about it.** Violations come before warnings and findings on lots before the rest. Beyond that the order is fixed for one extract, differs from extract to extract and follows nothing in the records. Otherwise the fault's row would stand in the same place every time.
 
 The [agent environment](../environments/README.md#with-the-plant-graph) offers them as `graph_check` and `graph_ask`, off unless asked for. It builds the graph from the task's records as its plain tools show them, so the graph tools tell an agent nothing those tools would not. Measured there over all 450 tasks, with scripts and no model:
 
 | | Without the graph | With the graph |
 |---|---|---|
-| A solver | Two reference solvers, one for each plant, each with its own list of where to look. 450 of 450 solved | One solver for both plants, with no such list. 420 of 450 solved, reading 10% to 18% of the text |
-| A guesser that names the likeliest cause | 0 of 450 solved | 180 of 450 solved |
+| A solver | Two reference solvers, one for each plant, each with its own list of where to look. 450 of 450 solved | One solver for both plants, with no such list. 420 of 450 solved, reading 14% to 23% of the text |
+| A guesser that names the likeliest cause and holds every lot that breaks a rule | 0 of 450 solved, in 8 or 9 calls | 0 of 450 solved, in 3 or 4 calls |
+| The same guesser, told which values to disregard | | 180 of 450 solved |
 
-The solver stops at the 30 tasks where no rule is broken. The guesser's gain is a warning: the rule check hands over the list of lots to hold, and that list was what told a guess from a solution. With the graph tools on, the environment does not pass its own gate. Its README says what would fix that.
+The solver stops at the 30 tasks where the fault breaks no rule.
+
+The guesser's row was 180 of 450 on both sides until every task was given an excursion that is not its fault. (With the graph that was measured before the change. Without it, it is the same script run blind to the excursion's values.) The fault was then the only thing that broke a rule, so the rule check handed over the list of lots to hold, and that list was what told a guess from a solution. Now the lot in the notification breaks two rules, and a guesser that holds both runs holds sound lots. The environment's gate has that as a check, with and without the graph.
+
+The last row is what no gate closes: a guesser that has been told which values an excursion is ever on is right wherever the likeliest cause is the true one. The [environment's README](../environments/README.md#what-the-graph-changes) has the full table and what would shrink it.
 
 ## Files
 
@@ -314,8 +325,8 @@ assay_graph/
   tools.py             the rule check and the questions as tools for an agent: small answers, lots as runs, each row naming its record
   cli.py               build, check, trace, contain, gate, ontology
 examples/
-  tablets-0008-B-0360.ttl   one batch's story as Turtle: 698 triples
-tests/                 134 tests
+  tablets-0008-B-0360.ttl   one batch's story as Turtle: 706 triples
+tests/                 135 tests
 ```
 
 The example file is written by `python -m assay_graph build --plant tablets --task 8 --lot B-0360 --out examples/tablets-0008-B-0360.ttl`. It holds the batch, its drug substance lot, its seven steps with every value, the tools and instruments used, the events on that equipment, and the limits those values are checked against. It still passes the gate on its own.
@@ -332,13 +343,13 @@ Measured on one machine, in seconds. The gate is the slow part: pySHACL runs eac
 |---|---|---|---|---|---|
 | Moulding, the twin's run | 42 | 8,022 | under 1 | 2 to 3 | about 1 |
 | A tablet task | 43 to 92 | 10,300 to 22,300 | under 1 | 3 to 7 | 1 to 2 |
-| A fastener task | 186 to 191 | 51,000 to 52,400 | about 1 | 14 to 17 | 2 to 3 |
+| A fastener task | 186 to 191 | 51,000 to 52,400 | about 1 | 13 to 17 | 2 to 3 |
 
 ## What has not been done
 
 - The model was written from public summaries of ISA-95 Part 2. It has not been checked against the standard's text or its current edition, and nobody who implements ISA-95 has reviewed it.
 - No AI model has used the graph tools. The numbers for them come from scripts.
-- With the graph tools on, the agent environment does not pass its own gate: a guesser solves 180 of 450 tasks.
+- With the graph tools on, a guesser that has been told which values to disregard solves 180 of the environment's 450 tasks. Its gate checks the guessers that read nothing, and cannot fail this one.
 - The tools answer the ten set questions. An agent cannot send its own query, and a report still cites evidence by the name of its source, not as a thing in the graph.
 - The moulding plant's records come from the twin's export, because it is not in the environment.
 - The twin's own records for the fastener plant still show station records dated after the complaint for lots on the line. Only the environment's tools were fixed.

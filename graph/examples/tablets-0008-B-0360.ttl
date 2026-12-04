@@ -81,8 +81,17 @@ d:event_008 a plant:Event ;
     plant:startedAt "2026-01-22T14:00:00"^^xsd:dateTime .
 
 d:event_009 a plant:Event ;
-    rdfs:label "Tool change: Punch set PS-11 returned to the tool store before batch B-0366" ;
+    rdfs:label "Planned work: Steam valve serviced. Inlet air had run 66 to 68 °C on 10 batches, over the 65 validated. Loss on drying in range on each. Quality reviewed the batches: no impact on the product" ;
     dcterms:identifier "009" ;
+    plant:affects d:equipment_FBD-1 ;
+    plant:at "2026-01-27T04:20:00"^^xsd:dateTime ;
+    plant:description "Steam valve serviced. Inlet air had run 66 to 68 °C on 10 batches, over the 65 validated. Loss on drying in range on each. Quality reviewed the batches: no impact on the product" ;
+    plant:eventKind "Planned work" ;
+    plant:startedAt "2026-01-27T03:50:00"^^xsd:dateTime .
+
+d:event_010 a plant:Event ;
+    rdfs:label "Tool change: Punch set PS-11 returned to the tool store before batch B-0366" ;
+    dcterms:identifier "010" ;
     plant:affects d:equipment_TP-2 ;
     plant:at "2026-01-27T06:30:00"^^xsd:dateTime ;
     plant:description "Punch set PS-11 returned to the tool store before batch B-0366" ;
@@ -91,9 +100,9 @@ d:event_009 a plant:Event ;
     plant:ofAsset d:asset_PS-11 ;
     plant:usageAtEvent 14.0 .
 
-d:event_010 a plant:Event ;
+d:event_011 a plant:Event ;
     rdfs:label "Planned work: Lamp hours checked" ;
-    dcterms:identifier "010" ;
+    dcterms:identifier "011" ;
     plant:affects d:equipment_HPLC-03 ;
     plant:at "2026-01-27T23:40:00"^^xsd:dateTime ;
     plant:description "Lamp hours checked" ;
@@ -203,7 +212,7 @@ d:observation_B-0360.drying.inlet_c a plant:Observation ;
     dcterms:identifier "B-0360.drying.inlet_c" ;
     plant:about d:response_B-0360.drying ;
     plant:ofParameter d:parameter_drying.inlet_c ;
-    plant:value 62.0 ;
+    plant:value 66.0 ;
     plant:valueUnit "Cel" .
 
 d:observation_B-0360.drying.lod_pct a plant:Observation ;
@@ -670,11 +679,6 @@ d:equipment_BOOTH-1 a plant:Unit ;
     dcterms:identifier "BOOTH-1" ;
     plant:partOf d:equipment_line-1 .
 
-d:equipment_FBD-1 a plant:Unit ;
-    rdfs:label "Dryer FBD-1" ;
-    dcterms:identifier "FBD-1" ;
-    plant:partOf d:equipment_line-1 .
-
 d:equipment_RMG-1 a plant:Unit ;
     rdfs:label "Granulator RMG-1" ;
     dcterms:identifier "RMG-1" ;
@@ -710,6 +714,11 @@ d:segment_packing a plant:OperationsSegment ;
     plant:doneOn d:equipment_BP-1 ;
     plant:partOfDefinition d:definition_tablets ;
     plant:sequence 7 .
+
+d:equipment_FBD-1 a plant:Unit ;
+    rdfs:label "Dryer FBD-1" ;
+    dcterms:identifier "FBD-1" ;
+    plant:partOf d:equipment_line-1 .
 
 d:equipment_HPLC-03 a plant:WorkUnit ;
     rdfs:label "Chromatograph HPLC-03" ;

@@ -16,11 +16,19 @@ class Episode:
     The plant and its hidden fault live inside this object. An agent under test must reach
     them only through call(): run it in another process, or behind a service, when the
     agent can execute code.
+
+    graph=True adds two tools that read the plant graph (graph_tools.py). Nothing else changes.
     """
 
-    def __init__(self, task: Task, max_calls: int = MAX_CALLS):
-        self.task, self.max_calls = task, max_calls
+    def __init__(self, task: Task, max_calls: int = MAX_CALLS, graph: bool = False):
+        self.task, self.max_calls, self.graph = task, max_calls, graph
         self.kit = plants.get(task.plant)
+        self._schemas = self.kit.SCHEMAS
+        if graph:
+            from . import graph_tools
+            self._graph = graph_tools
+            self._schemas = [*self.kit.SCHEMAS[:-1], *graph_tools.schemas(self.kit), self.kit.SCHEMAS[-1]]       # the report stays last
+        self._by_name = {s["name"]: s for s in self._schemas}
         self._scn = self.kit.W.build(task.seed, task.fault, task.level)
         self.calls = self.pulls = self.tests = 0
         self.sources = {self.kit.GIVEN}
@@ -34,16 +42,17 @@ class Episode:
         return {"task": self.task.id, "plant": W.PLANT, "product": W.PRODUCT, "complaint": dict(self._scn["complaint"]),
                 "lots": {"first": lots[0]["lot"], "last": lots[-1]["lot"], "size": W.QTY},
                 "causes": W.CAUSES, "actions": W.ACTIONS, "sources": W.SOURCES, "tests": W.TESTS,
-                "limits": {"calls": self.max_calls, "lots_per_call": toolkit.MAX_LOTS, "evidence": W.MAX_EVIDENCE, "actions": W.MAX_ACTIONS}}
+                "limits": {"calls": self.max_calls, "lots_per_call": toolkit.MAX_LOTS, "evidence": W.MAX_EVIDENCE, "actions": W.MAX_ACTIONS},
+                **({"graph": list(self._graph.NAMES)} if self.graph else {})}
 
     @property
     def instruction(self) -> str:
         """The same brief, as the text a model reads."""
-        return self.kit.instruction(self.brief)
+        return self.kit.instruction(self.brief) + (self._graph.instruction(self.kit) if self.graph else "")
 
     @property
     def tools(self) -> list[dict]:
-        return self.kit.SCHEMAS
+        return self._schemas
 
     def call(self, name: str, args: dict | None = None) -> dict:
         """Make one tool call and get what the plant answers. A mistake comes back as {"error": ...}."""
@@ -52,9 +61,13 @@ class Episode:
         args = args if isinstance(args, dict) else {}
         self.calls += 1
         try:
-            toolkit.check(self.kit.BY_NAME, name, args)
+            toolkit.check(self._by_name, name, args)
             if name == "submit_report":
                 out = self._submit(args)
+            elif self.graph and name in self._graph.NAMES:
+                shown, out = self._graph.run(self.kit, self.task, name, args)
+                self.sources |= shown
+                self.pulls += 1
             else:
                 source, out = self.kit.RUN[name](self._scn, **args)
                 self.sources.add(source)
@@ -101,5 +114,5 @@ class Episode:
 
     def transcript(self, agent: str) -> dict:
         """The whole run as one record: what was asked, every call and answer, the report and its score."""
-        return {"task": self.task.public(), "agent": agent, "instruction": self.instruction, "steps": self.steps, "report": self.report,
-                "used": {"calls": self.calls, "pulls": self.pulls, "tests": self.tests}, "score": self.result()}
+        return {"task": self.task.public(), "agent": agent, **({"graph": True} if self.graph else {}), "instruction": self.instruction, "steps": self.steps,
+                "report": self.report, "used": {"calls": self.calls, "pulls": self.pulls, "tests": self.tests}, "score": self.result()}

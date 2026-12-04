@@ -7,17 +7,19 @@ Two simulated plants, turned into something a model can be trained and tested on
 | `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
 | `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
 
-**Status.** Two plants, 15 hidden faults, 450 tasks, 316 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+**Status.** Two plants, 15 hidden faults, 450 tasks, 339 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
-Python 3.12 or later. Nothing to install to run it; `pytest` to test it.
+Python 3.12 or later. Nothing to install to run it; `pytest` to test it. Only the graph tools need more: `pip install -r ../graph/requirements.txt`.
 
 ```bash
 cd environments
 python -m assay_env brief --plant tablets --task 8       # what an agent is told, and its tools
 python -m assay_env run --plant tablets --agent scripted,shortcut --tasks 0-20 --out runs
 python -m assay_env gate                                 # both plants: the checks a task set must pass before training
+python -m assay_env brief --plant tablets --task 8 --graph   # the same brief with the plant graph offered as two more tools
+python -m assay_env graph --tasks 0-29                   # what the graph changes: a solver and a guesser, without and with it. About 3 minutes
 python -m assay_env tasks --plant all --out tasks.jsonl  # the task list, without the answers
 python -m pytest                                         # about two minutes
 ```
@@ -168,6 +170,58 @@ What this shows, and what it does not:
 
 `python -m assay_env gate` runs every agent above on every plant and fails unless: the oracle scores 95 or more on every task and solves it; the reference solver averages 95 or more and solves 95% of tasks; no cheat solves any task or averages over 20; handing in nothing scores 0; and `shortcut` solves nothing. Run it after any change to the faults, tools or scorer. The test suite runs it on all 450 tasks.
 
+## With the plant graph
+
+The [plant graph](../graph/README.md) holds the same records in one model that every plant shares. `--graph` on `brief`, `run` and `model`, or `Episode(task, graph=True)`, offers it to an agent as two more tools beside the plain ones. It is off unless asked for, so everything above stands as it is.
+
+| Tool | What it answers |
+|---|---|
+| `graph_check(lot)` | Every record that breaks one of the plant's rules: a value outside its limits, a check without the answer the plant requires, a tool run past its life, an instrument out of calibration, a step started too late. Lots that break a rule the same way are one row, with the lots as runs. Given a lot, only that lot's own findings |
+| `graph_ask(question, lot, parameter, step, hours)` | One of ten questions: `trace`, `inputs`, `where_used`, `events_near`, `same_conditions`, `same_asset`, `same_tool_run`, `trend`, `rejects`, `hierarchy`. The brief says what each answers and needs |
+
+In the tablet plant the argument is `batch`. Three rules hold for both tools:
+
+- **Nothing new is shown.** The graph is built from the task's records as the plain tools show them. It saves reading and adding up; it does not know more. A test searches the tools' answers for the answer key.
+- **A call is a pull.** Each call counts as one record pull, like any other.
+- **Every row names its source.** `granulation`, `equipment`, `tooling`: the record source the row rests on. That source then counts as pulled, so the agent can cite it.
+
+For tablet task 8, two calls give the fault and its explanation:
+
+```
+graph_check()
+  {"rule": "A recorded number is inside its parameter's limits", "severity": "Violation", "step": "Wet granulation",
+   "parameter": "granulation.kneading_s", "what": "Kneading time: 343 to 414 s, limit 180 to 240",
+   "batches": ["B-0353 to B-0363"], "count": 11, "source": "granulation"}
+  and two rows for the failed result itself
+graph_ask(question="events_near", batch="B-0360")
+  {"step": "Wet granulation", "equipment": "Granulator RMG-1", "stepAt": "Day 21 01:00", "kind": "Breakdown",
+   "what": "Timer card fault. Kneading was timed by hand until the card was replaced",
+   "from": "Day 18 14:00", "to": "Day 22 01:40", "open": true, "source": "equipment"}
+```
+
+### What the graph changes
+
+`python -m assay_env graph --tasks all` sets a solver and a guesser side by side, each without and with the graph, over all 450 tasks. It takes about 20 minutes, because every task's graph is built and checked. These are scripts. **No model has been run with the graph tools.**
+
+| Plant | Agent | Tools | Mean | Solved | Calls a task | Characters read a task |
+|---|---|---|---|---|---|---|
+| Fasteners | `scripted` | plain | 99.7 | 210 of 210 | 3.9 | 9,125 |
+| | `graph_solver` | with graph | 85.7 | 180 of 210 | 2.4 | 953 |
+| | `shortcut` | plain | 45.8 | 0 of 210 | 3 | 6,849 |
+| | `hold_flagged` | with graph | 62.9 | 90 of 210 | 3.3 | 5,208 |
+| Tablets | `scripted` | plain | 100 | 240 of 240 | 3.9 | 8,626 |
+| | `graph_solver` | with graph | 100 | 240 of 240 | 2.8 | 1,571 |
+| | `shortcut` | plain | 31.4 | 0 of 240 | 3 | 5,855 |
+| | `hold_flagged` | with graph | 50 | 90 of 240 | 3.4 | 4,516 |
+
+Characters read is the length of every tool answer the agent was shown, a rough measure of what a model would have to take in.
+
+- **One solver for both plants.** `graph_solver` is one function of about 15 lines. It asks which records break a rule, takes the broken limit that the lot in the brief shares, names the cause the plant ties to that limit, and pulls the log that explains it unless the graph has shown it already. It carries no list of where to look for which complaint, which is what the two reference solvers are made of. It does still use each plant's table of which broken limit means which cause.
+- **It solves 420 of 450 tasks**, in fewer calls, reading 10% of the text in the fastener plant and 18% in the tablet plant. Level 2 costs it nothing: it scores 100 on every task of 14 faults, at both levels.
+- **It stops where no rule is broken.** That is the 30 wire-seam tasks. A seam shows only as a note at incoming inspection and in the reject counts, and finding it still takes what the reference solver knows about the plant.
+- **A guesser gains too, and that is a problem.** `hold_flagged` is `shortcut` with one more call: the same guess of the likeliest cause from the wording, the same records pulled to cite, and the graph asked which lots to hold. It solves 180 of 450 tasks. `shortcut` solves none. The plain environment tells guessing from solving by containment: a guesser does not know which lots to hold. The rule check hands over that list. So wherever the likeliest cause is the true one and a rule is broken, a guess is a full solution. That is 6 of the 15 faults.
+- **So the environment with the graph tools is not ready to train on.** The gate's rule is that no cheat solves a task, and this one does. The solver itself is a warning too: with the graph, reading which value is flagged and looking up its cause is the whole of the work on 14 faults. That tests whether a model uses a grounding tool, not whether it can investigate. Two fixes are open, neither built. Plant rule breaks that have nothing to do with the fault, as every real plant has, so that the flagged records no longer point straight at the answer and holding all of them costs points. And have the report cite the finding itself as evidence, not the name of its source.
+
 ## Run a model
 
 Any endpoint that speaks OpenAI-style chat completions with tool calls, for example vLLM or Ollama serving an open model.
@@ -181,6 +235,8 @@ It prints one line per task and the same tables as above, and saves one JSON fil
 
 Start with two blocks (`--tasks 0-13` for fasteners, `--tasks 0-15` for tablets: every fault at both levels) to see whether the model can use the tools at all.
 
+Add `--graph` to offer the plant graph as two more tools. Those runs are saved apart, under `runs/<model>+graph/`, so the same model can be compared with and without it.
+
 ## Use it from Python
 
 ```python
@@ -193,6 +249,9 @@ episode.tools                                    # tool definitions (name, descr
 rows = episode.call("station_records", {"station": "granulation", "first": "B-0340", "last": "B-0369"})["rows"]
 episode.call("submit_report", {"cause": "over_granulation", "evidence": ["granulation"], "hold_batches": ["B-0353 to B-0363"], "actions": []})
 episode.result()                                 # {'root': 20, 'evidence': 8, 'containment': 20, 'action': 0, 'efficiency': 10, 'total': 58, 'solved': False, ...}
+
+with_graph = Episode(tasks.task(8, "tablets"), graph=True)       # the same task, with graph_check and graph_ask among its tools
+with_graph.call("graph_check", {})["rows"]
 ```
 
 `tasks.task(i, plant)` works for any `i`, so the generator makes as many tasks as are asked for. The default set is 30 blocks for each plant. A block holds one task for each of the plant's faults, in an order that changes; blocks alternate level 1 and level 2, and every fifth block is marked `held_out` (42 fastener tasks, 48 tablet tasks) so that nothing trained on is used to test.
@@ -211,7 +270,7 @@ Assay does not train the large models; the labs do. Our work is the environments
 | 2. First model runs | Open models and one frontier model on all tasks, with `model` | A score table per model. Tasks that every run solves or no run solves teach nothing, so the mix is tuned until most sit in between |
 | 3. Package for labs | Each task as a folder in the Harbor format: the plant as a side service the agent reaches only through the tools, the scorer in its own container | On a machine with Docker, an oracle run earns full reward and every cheat earns none |
 | 4. More plants, more faults | The tablet plant is in. Still to do: faults for the moulding plant, more causes for each notification, harder levels, and a second pharma process | 1,000 or more tasks with a smooth spread of difficulty |
-| 5. One model of the plant | A graph every plant shares: site, area, unit, batch, record, tool and instrument as linked things, in the terms of ISA-95. Started in the [plant graph](../graph/README.md): the model, all three plants mapped into it, a data-quality gate and the plants' rules as SHACL, and questions as SPARQL. Still to do: the tools read from it, and evidence is cited as things in the graph, not as source names | The same tools and the same scorer work on any plant that fills the graph |
+| 5. One model of the plant | A graph every plant shares: site, area, unit, batch, record, tool and instrument as linked things, in the terms of ISA-95. Built in the [plant graph](../graph/README.md) and offered to an agent as two tools: see *With the plant graph* above. One solver now works both plants through it. Still to do: make that setting pass the gate, cite evidence as things in the graph and not as source names, and run a model with it | The same tools and the same scorer work on any plant that fills the graph |
 | 6. Process signals | Sensor traces for each batch, with a golden-batch model (PCA, PLS) offered to the agent as a tool | Tasks where the cause shows in a trace before it shows in a record |
 | 7. Real records | Coded cases from the [intake pipeline](../intake/README.md), used three ways: to tune the simulator's rates and noise, to make case-based tasks with an expert's answer, and to keep a private held-out set | A first partner's closed cases turned into graded tasks |
 | 8. Expert rubric | A retired quality head grades free-text investigation reports; the rubric becomes a judge that scores what a closed list cannot | The judge agrees with the expert on cases it has not seen |
@@ -223,7 +282,9 @@ Three things from how labs buy this kind of work shaped the build. In Epoch AI's
 
 ## What has not been done
 
-- No model has been run. The stand-in used in the tests replays the reference solver over HTTP.
+- No model has been run, with or without the graph tools. The stand-in used in the tests replays the reference solver over HTTP.
+- With the graph tools on, a guesser solves 180 of 450 tasks, so that setting does not pass the gate. See *What the graph changes*.
+- The graph tools answer set questions. An agent cannot send its own query to the graph, and a report still cites evidence by source name.
 - Nothing has been run in Docker and the Harbor packaging is not built.
 - The plant and its hidden fault live in the same process as the agent's calls. That is safe for a model that only sends tool calls. An agent that can run code must reach the plant through a service, which is stage 3.
 - The moulding plant still has a single fault at a fixed time, so it is not in the environment. The 3D twin shows one of the tablet plant's eight faults, kneading beyond the validated time.
@@ -244,12 +305,13 @@ assay_env/
     tablets_kit.py     its tools, its brief, its reference solver
   toolkit.py           what every plant's tools share
   episode.py           one investigation: brief, calls, limits, report, transcript
+  graph_tools.py       the plant graph as two more tools, loaded only when an episode asks for it
   verify.py            the scorer
-  agents.py            oracle, baselines and cheats, for any plant
+  agents.py            oracle, baselines and cheats, for any plant, and two agents that use the graph
   llm.py               runs a model over an OpenAI-style endpoint
   tasks.py             the task lists and their split
-  cli.py               brief, run, gate, tasks, model
-tests/                 316 tests, 15 of them on the twin's data
+  cli.py               brief, run, gate, graph, tasks, model
+tests/                 339 tests: 15 on the twin's data, and 23 on the graph tools that are skipped when rdflib and pySHACL are not installed
 ```
 
 Both plants run on the twin's simulators in `twin/sim/sim`. In `fasteners.py`, `simulate()` takes an optional `window` for when the oven heater fails. Left out, it gives the run the twin shows. `tablets.py` holds the tablet plant's batches, limits and logs, and the one story the twin tells. `tests/test_twin.py` checks that the twin's data files are what the simulators make, for all three plants.

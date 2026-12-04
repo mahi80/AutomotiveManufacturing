@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from assay_graph import build, check, model                                    # noqa: E402
+from assay_graph import build, check, model, tools                             # noqa: E402
 from assay_graph.model import Description, Equipment, Event, Instrument, Lot, Material, Notice, Parameter as P, Records, Sample, Segment, Step, Tool   # noqa: E402
 
 T0 = datetime(2026, 1, 5, 6, 0)
@@ -59,7 +59,7 @@ class Extract:
         self.plant, self.task = plant, task
         self.description, self.records = build.records(plant, task)
         self.graph = model.graph(self.description, self.records)
-        self._structure = self._rules = None
+        self._structure = self._rules = self._desk = None
 
     @property
     def structure(self):
@@ -72,6 +72,13 @@ class Extract:
         if self._rules is None:
             self._rules = check.rules(self.graph)
         return self._rules
+
+    @property
+    def desk(self):
+        """The extract as an agent's tools see it."""
+        if self._desk is None:
+            self._desk = tools.Desk(self.graph, self.rules)
+        return self._desk
 
 
 @pytest.fixture(scope="session")

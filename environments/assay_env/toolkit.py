@@ -50,5 +50,6 @@ def check(tools: dict, name: str, args: dict) -> None:
                         + (f" Not known: {', '.join(extra)}." if extra else ""))
     for key, value in args.items():
         want = spec["properties"][key]["type"]
-        if (want == "string" and not isinstance(value, str)) or (want == "array" and not (isinstance(value, list) and all(isinstance(v, str) for v in value))):
-            raise ToolError(f"{key} must be {'text' if want == 'string' else 'a list of text values'}.")
+        if ((want == "string" and not isinstance(value, str)) or (want == "array" and not (isinstance(value, list) and all(isinstance(v, str) for v in value)))
+                or (want == "integer" and (isinstance(value, bool) or not isinstance(value, int)))):
+            raise ToolError(f"{key} must be {'text' if want == 'string' else 'a whole number' if want == 'integer' else 'a list of text values'}.")

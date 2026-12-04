@@ -5,10 +5,10 @@ PREFIX plant:   <https://assay.example/plant#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
-SELECT DISTINCT ?lot ?step ?equipment ?at ?what ?status ?sentTo ?sentAt WHERE {
+SELECT DISTINCT ?lot ?step ?equipment ?at ?kind ?what ?status ?sentTo ?sentAt WHERE {
     ?failed a plant:MaterialLot ; dcterms:identifier ?lotId .
     ?own plant:forLot ?failed ; plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:at ?ownAt .
-    ?event plant:affects ?machine ; plant:startedAt ?from ; plant:at ?to ; plant:description ?what .
+    ?event plant:affects ?machine ; plant:eventKind ?kind ; plant:startedAt ?from ; plant:at ?to ; plant:description ?what .
     FILTER(?from <= ?ownAt && ?ownAt <= ?to)
     ?other plant:ofSegment ?segment ; plant:onEquipment ?machine ; plant:forLot ?made ; plant:at ?at .
     FILTER(?from <= ?at && ?at <= ?to)

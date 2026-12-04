@@ -27,6 +27,7 @@ class Finding:
     lot: str | None = None
     step: str | None = None
     detail: str = ""
+    node: str = ""        # the record itself: its name in the graph
 
     def line(self) -> str:
         where = " · ".join(x for x in (self.lot, self.step) if x)
@@ -44,9 +45,11 @@ def run(data: Graph, shapes_path) -> list[Finding]:
         focus, value = report.value(result, SH.focusNode), report.value(result, SH.value)
         subject = value if isinstance(value, URIRef) and (value, RDF.type, None) in data else focus
         lot, step, detail = explain(data, subject)
+        if (focus, RDF.type, PLANT.TimingRule) in data and subject != focus:
+            detail = waited(data, focus, subject)
         found.append(Finding(shape=str(owner).split("#")[-1], rule=str(shapes.value(owner, RDFS.label) or ""),
                              severity=str(report.value(result, SH.resultSeverity)).split("#")[-1], message=str(report.value(result, SH.resultMessage) or ""),
-                             focus=name(data, focus), subject=name(data, subject), lot=lot, step=step, detail=detail))
+                             focus=name(data, focus), subject=name(data, subject), lot=lot, step=step, detail=detail, node=str(subject)))
     return sorted(found, key=lambda f: (f.shape, f.lot or "", f.subject))
 
 
@@ -94,6 +97,15 @@ def explain(g: Graph, node) -> tuple[str | None, str | None, str]:
     if types & {PLANT.WorkUnit, PLANT.Unit, PLANT.WorkCell, PLANT.StorageUnit, PLANT.WorkCenter}:
         return None, label(node), ""
     return None, None, label(node) if (node, RDFS.label, None) in g else ""
+
+
+def waited(g: Graph, rule, response) -> str:
+    """How long a step waited for the one before it, against a timing rule."""
+    first, second, lot = g.value(rule, PLANT.fromSegment), g.value(rule, PLANT.toSegment), g.value(response, PLANT.forLot)
+    ended = next(g.value(r, PLANT.at) for r in g.subjects(PLANT.forLot, lot) if (r, PLANT.ofSegment, first) in g)
+    hours = lambda span: span.total_seconds() / 3600
+    wait = hours(g.value(response, PLANT.startedAt).toPython() - ended.toPython())
+    return f"{g.value(second, RDFS.label)} started {wait:.1f} h after {g.value(first, RDFS.label)} ended, limit {hours(g.value(rule, PLANT.maxWait).toPython()):g} h"
 
 
 def _n(value) -> str:

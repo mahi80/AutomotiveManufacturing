@@ -183,6 +183,12 @@ CHECKS = {
     "coating": [("plating", "bath_ph", lambda v: v > W.LIMITS["bath_ph"][1], "bath_drift", ["chemistry"])],
 }
 
+# With the plant graph. Which cause a broken limit on a value means, and the logs that explain it: the table above, by value and not by complaint.
+FINDINGS = {f"{station}.{value}": (cause, logs) for checks in CHECKS.values() for station, value, _, cause, logs in checks}
+# The record source behind each kind of thing the graph holds. A step's records are cited by the step's own name.
+GRAPH = {"event": {"Breakdown": "maintenance", "Planned work": "maintenance", "Tool change": "tooling"}, "instrument": "calibration", "tool": "tooling",
+         "sample": "chemistry", "received": "incoming", "rejects": "rejects", "lot": "lots"}
+
 
 def symptom(brief: dict) -> str:
     issue = brief["complaint"]["issue"].lower()

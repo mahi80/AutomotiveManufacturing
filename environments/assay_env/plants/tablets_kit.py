@@ -182,6 +182,12 @@ CHECKS = {
                 ("compression", "punch_set_tablets_m", over("punch_set_tablets_m"), "worn_punches", "tooling")],
 }
 
+# With the plant graph. Which cause a broken limit on a value means, and the log that explains it: the table above, by value and not by notification.
+FINDINGS = {f"{station}.{value}": (cause, [log]) for checks in CHECKS.values() for station, value, _, cause, log in checks}
+# The record source behind each kind of thing the graph holds. A step's records are cited by the step's own name.
+GRAPH = {"event": {"Breakdown": "equipment", "Planned work": "equipment", "Tool change": "tooling"}, "instrument": "calibration", "tool": "tooling",
+         "received": "materials", "rejects": "rejects", "lot": "batches"}
+
 
 def symptom(brief: dict) -> str:
     issue = brief["complaint"]["issue"].lower()

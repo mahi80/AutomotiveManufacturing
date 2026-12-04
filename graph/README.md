@@ -8,7 +8,7 @@ The three simulated plants in this repository each write records in their own sh
 | Which records break one of the plant's rules? | SHACL again, reading the limits from the graph |
 | What happened to this lot, what went into it, and which other lots share its conditions? | SPARQL |
 
-**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 115 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. No AI agent uses the graph yet: the [environment's](../environments/README.md) tools still read the simulators directly.
+**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 134 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. The [agent environment](../environments/README.md#with-the-plant-graph) can offer the graph to an agent as two tools. So far only scripts have used them: no AI model has.
 
 ## Try it
 
@@ -22,7 +22,7 @@ python -m assay_graph trace --plant tablets --task 8      # every step of the fa
 python -m assay_graph build --plant fasteners --task 3 --out fasteners-0003.ttl
 python -m assay_graph gate --tasks 8                      # the gate over 17 extracts: every fault, and the moulding run. About 3 minutes
 python -m assay_graph ontology                            # what the ontology holds, and its ISA-95 terms
-python -m pytest                                          # 115 tests, about 2.5 minutes
+python -m pytest                                          # 134 tests, about 2 minutes
 ```
 
 `--task` is a task number of the agent environment. Tablet task 8 is an out-of-specification dissolution result; its hidden cause is kneading beyond the validated time. Here is what `check` prints for it, shortened:
@@ -267,6 +267,33 @@ Three of them are the containment lists of an investigation. `same_conditions` i
 
 A question whose right answer is nothing returns no rows. `same_conditions` is empty for fastener task 3, because no breakdown was open while that lot ran. Its cause is a worn die, and `same_tool_run` gives the 65 lots rolled on those dies, up to the change made at 108% of their life. The 9 lots the fault touched are the last 9 of that run, and `trend` on the pitch diameter shows where they start.
 
+## The graph as tools for an agent
+
+[`assay_graph/tools.py`](assay_graph/tools.py) turns one extract into two things an agent can call: the rule check, and the ten questions.
+
+```python
+from assay_graph import build, tools
+
+desk = tools.Desk(build.extract("tablets", 8))
+desk.check()                                   # every record that breaks a rule: 3 rows, under 1,000 characters
+desk.check("B-0360")                           # one lot's own findings, one row each
+desk.ask("same_conditions", lot="B-0360")      # one row: the 11 batches as a run, where they stand, and the breakdown they share
+```
+
+Two things make an answer fit for an agent that pays for every word it reads.
+
+- **Lots come as runs.** A rule broken the same way on eleven batches is one row: `"lots": ["B-0353 to B-0363"], "count": 11`, with the range of what was recorded, `Kneading time: 343 to 414 s, limit 180 to 240`. The containment questions answer the same way. `trend` and `rejects` show the 40 lots around the lot asked about.
+- **Every row names the record it rests on**, as a kind and a key: `("step", "granulation")`, `("event", "Breakdown")`, `("instrument", "BAL-02")`, `("sample", "P-1")` for a value recorded on the equipment itself, `("received", "wire")` for one recorded on a bought-in lot. Whoever offers the tools turns that into its own name for the record, and that is what lets an agent cite its evidence.
+
+The [agent environment](../environments/README.md#with-the-plant-graph) offers them as `graph_check` and `graph_ask`, off unless asked for. It builds the graph from the task's records as its plain tools show them, so the graph tools tell an agent nothing those tools would not. Measured there over all 450 tasks, with scripts and no model:
+
+| | Without the graph | With the graph |
+|---|---|---|
+| A solver | Two reference solvers, one for each plant, each with its own list of where to look. 450 of 450 solved | One solver for both plants, with no such list. 420 of 450 solved, reading 10% to 18% of the text |
+| A guesser that names the likeliest cause | 0 of 450 solved | 180 of 450 solved |
+
+The solver stops at the 30 tasks where no rule is broken. The guesser's gain is a warning: the rule check hands over the list of lots to hold, and that list was what told a guess from a solution. With the graph tools on, the environment does not pass its own gate. Its README says what would fix that.
+
 ## Files
 
 ```
@@ -284,10 +311,11 @@ assay_graph/
   build.py             one extract as a graph; one lot's story cut out of it
   check.py             runs the shapes and reports findings as rows
   ask.py               runs a question and returns plain rows
+  tools.py             the rule check and the questions as tools for an agent: small answers, lots as runs, each row naming its record
   cli.py               build, check, trace, contain, gate, ontology
 examples/
   tablets-0008-B-0360.ttl   one batch's story as Turtle: 698 triples
-tests/                 115 tests
+tests/                 134 tests
 ```
 
 The example file is written by `python -m assay_graph build --plant tablets --task 8 --lot B-0360 --out examples/tablets-0008-B-0360.ttl`. It holds the batch, its drug substance lot, its seven steps with every value, the tools and instruments used, the events on that equipment, and the limits those values are checked against. It still passes the gate on its own.
@@ -309,7 +337,9 @@ Measured on one machine, in seconds. The gate is the slow part: pySHACL runs eac
 ## What has not been done
 
 - The model was written from public summaries of ISA-95 Part 2. It has not been checked against the standard's text or its current edition, and nobody who implements ISA-95 has reviewed it.
-- No agent uses the graph. The next step is to offer it to an agent as a tool beside the existing ones and measure what it changes, and to let a report cite things in the graph as evidence.
+- No AI model has used the graph tools. The numbers for them come from scripts.
+- With the graph tools on, the agent environment does not pass its own gate: a guesser solves 180 of 450 tasks.
+- The tools answer the ten set questions. An agent cannot send its own query, and a report still cites evidence by the name of its source, not as a thing in the graph.
 - The moulding plant's records come from the twin's export, because it is not in the environment.
 - The twin's own records for the fastener plant still show station records dated after the complaint for lots on the line. Only the environment's tools were fixed.
 - Each extract is a graph of its own, with the plant's description written into it again. Extracts are not yet joined into one graph of a plant over time.

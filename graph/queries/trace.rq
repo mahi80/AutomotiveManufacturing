@@ -4,10 +4,10 @@ PREFIX plant:   <https://assay.example/plant#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
-SELECT ?sequence ?step ?at ?equipment ?parameter ?value ?unit ?text ?low ?high ?outside WHERE {
+SELECT ?sequence ?stepId ?step ?at ?equipment ?parameter ?value ?unit ?text ?low ?high ?outside WHERE {
     ?lot a plant:MaterialLot ; dcterms:identifier ?lotId .
     ?response plant:forLot ?lot ; plant:ofSegment ?segment ; plant:at ?at ; plant:onEquipment ?machine .
-    ?segment plant:sequence ?sequence ; rdfs:label ?step .
+    ?segment plant:sequence ?sequence ; rdfs:label ?step ; dcterms:identifier ?stepId .
     ?machine rdfs:label ?equipment .
     OPTIONAL {
         ?observation plant:about ?response ; plant:ofParameter ?spec .

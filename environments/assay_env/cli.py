@@ -3,8 +3,11 @@
   python -m assay_env brief --plant tablets --task 3      what an agent is told, and its tools
   python -m assay_env run --agent scripted --tasks 0-20 [--out runs]
   python -m assay_env gate                                the checks a task set must pass before training, for every plant
+  python -m assay_env graph --tasks 0-29                  what the plant graph changes: solvers and guessers, with and without it
   python -m assay_env tasks --plant all --out tasks.jsonl the task list, without the answers
   python -m assay_env model --url URL --model NAME [--key-env VAR] --tasks 0-20 --out runs
+
+brief, run and model take --graph, which offers the plant graph as two more tools. It needs graph/requirements.txt installed.
 """
 from __future__ import annotations
 
@@ -16,6 +19,10 @@ from pathlib import Path
 
 from . import agents, llm, plants, tasks
 from .episode import Episode
+from .graph_tools import Unavailable
+
+# What the graph command sets side by side: (agent, with the graph tools). A solver and a guesser, each without and with.
+SIDE_BY_SIDE = [("scripted", False), ("graph_solver", True), ("shortcut", False), ("hold_flagged", True)]
 
 # What a task set must show before anyone trains on it.
 GATE = {"oracle": "every task scores 95 or more and is solved", "scripted": "mean 95 or more, and 95% of tasks solved",
@@ -51,22 +58,46 @@ def faults(rows: list[dict]) -> str:
 def save(out: Path | None, name: str, episode: Episode, extra: dict | None = None) -> None:
     if out is None:
         return
-    path = out / name / f"{episode.task.id}.json"
+    path = out / (f"{name}+graph" if episode.graph else name) / f"{episode.task.id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({**episode.transcript(name), **(extra or {})}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
-def run(names: list[str], chosen: list, out: Path | None = None) -> list[dict]:
+def run(names: list[str], chosen: list, out: Path | None = None, graph: bool = False) -> list[dict]:
     """Run built-in agents over tasks of one plant. One row for each agent."""
     rows = []
     for name in names:
         scored = []
         for t in chosen:
-            episode = Episode(t)
+            episode = Episode(t, graph=graph)
             scored.append((t, agents.play(name, episode)))
             save(out, name, episode)
         rows.append(summary(name, scored))
     return rows
+
+
+def side_by_side(chosen: list, out: Path | None = None) -> list[dict]:
+    """A solver and a guesser over tasks of one plant, each without and with the graph tools. One row for each, with what it used."""
+    scored, used = {pair: [] for pair in SIDE_BY_SIDE}, {pair: [] for pair in SIDE_BY_SIDE}
+    for t in chosen:                                   # task by task, so that both graph agents use one build of the task's graph
+        for pair in SIDE_BY_SIDE:
+            name, graph = pair
+            episode = Episode(t, graph=graph)
+            scored[pair].append((t, agents.play(name, episode)))
+            used[pair].append((episode.calls, sum(len(json.dumps(step["result"], ensure_ascii=False)) for step in episode.steps)))
+            save(out, name, episode)
+    rows = []
+    for pair in SIDE_BY_SIDE:
+        calls, read = zip(*used[pair])
+        rows.append({**summary(pair[0], scored[pair]), "tools": "with graph" if pair[1] else "plain", "calls": round(statistics.mean(calls), 1), "read": round(statistics.mean(read))})
+    return rows
+
+
+def compared(rows: list[dict]) -> str:
+    lines = [f"{'agent':14} {'tools':10} {'tasks':>5} {'mean':>6} {'solved':>9} {'calls':>6} {'characters read':>16}"]
+    for r in rows:
+        lines.append(f"{r['agent']:14} {r['tools']:10} {r['tasks']:5d} {r['mean']:6g} {r['solved']:5d}/{r['tasks']:<3d} {r['calls']:6g} {r['read']:16,d}")
+    return "\n".join(lines)
 
 
 def gate(chosen: list) -> tuple[bool, list[dict], list[str]]:
@@ -100,11 +131,17 @@ def main(argv: list[str] | None = None) -> int:
     p = command("tasks", "write the task list, without the answers")
     p.add_argument("--count", type=int, help="tasks for each plant; left out, the default set")
     p.add_argument("--out", type=Path)
+    with_graph = lambda p: p.add_argument("--graph", action="store_true", help="offer the plant graph as two more tools")
     p = command("brief", "show what an agent is told")
     p.add_argument("--task", type=int, default=0)
+    with_graph(p)
     p = command("run", "run built-in agents")
-    p.add_argument("--agent", default="scripted", help=f"one or more of: {', '.join(agents.ALL)}")
+    p.add_argument("--agent", default="scripted", help=f"one or more of: {', '.join(agents.ALL)}; with --graph also: {', '.join(agents.WITH_GRAPH)}")
     p.add_argument("--tasks", default="all")
+    p.add_argument("--out", type=Path, help="folder for one file per run")
+    with_graph(p)
+    p = command("graph", "what the plant graph changes: a solver and a guesser, without and with it", plant="all")
+    p.add_argument("--tasks", default="0-29")
     p.add_argument("--out", type=Path, help="folder for one file per run")
     p = command("gate", "check the task sets before training", plant="all")
     p.add_argument("--tasks", default="all")
@@ -116,6 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=Path("runs"))
     p.add_argument("--temperature", type=float)
     p.add_argument("--max-tokens", type=int, default=2000)
+    with_graph(p)
     args = parser.parse_args(argv)
     chosen = plants.NAMES if args.plant == "all" else [args.plant]
     heading = lambda plant: f"{plant}\n" if len(chosen) > 1 else ""
@@ -132,17 +170,24 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "brief":
             if len(chosen) > 1:
                 raise ValueError("brief shows one plant: give --plant fasteners or --plant tablets")
-            episode = Episode(tasks.task(args.task, chosen[0]))
+            episode = Episode(tasks.task(args.task, chosen[0]), graph=args.graph)
             print(episode.instruction)
             print("Tools\n" + "\n".join(f"  {s['name']}({', '.join(s['parameters']['properties'])}): {s['description']}" for s in episode.tools))
         elif args.command == "run":
             names = [n.strip() for n in args.agent.split(",")]
-            unknown = [n for n in names if n not in agents.ALL]
+            unknown = [n for n in names if n not in {**agents.ALL, **agents.WITH_GRAPH}]
             if unknown:
-                raise ValueError(f"Unknown agent {unknown[0]!r}. Choose from: {', '.join(agents.ALL)}")
+                raise ValueError(f"Unknown agent {unknown[0]!r}. Choose from: {', '.join({**agents.ALL, **agents.WITH_GRAPH})}")
+            needs = [n for n in names if n in agents.WITH_GRAPH and not args.graph]
+            if needs:
+                raise ValueError(f"{needs[0]} works with the plant graph: add --graph")
             for plant in chosen:
-                rows = run(names, tasks.pick(args.tasks, plant), args.out)
+                rows = run(names, tasks.pick(args.tasks, plant), args.out, args.graph)
                 print(heading(plant) + table(rows) + "\n\n" + faults(rows) + "\n")
+        elif args.command == "graph":
+            for plant in chosen:
+                rows = side_by_side(tasks.pick(args.tasks, plant), args.out)
+                print(heading(plant) + compared(rows) + "\n\n" + faults(rows) + "\n")
         elif args.command == "gate":
             all_passed = True
             for plant in chosen:
@@ -156,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
             for plant in chosen:
                 scored = []
                 for t in tasks.pick(args.tasks, plant):
-                    episode = Episode(t)
+                    episode = Episode(t, graph=args.graph)
                     used = llm.run_model(episode, args.url, args.model, args.key_env, request)
                     score = episode.result()
                     scored.append((t, score))
@@ -164,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{t.id}  level {t.level}  score {score['total']:3d}  {'solved' if score['solved'] else 'not solved':10}  {episode.calls} calls  {used['stopped']}")
                 row = summary(args.model, scored)
                 print("\n" + heading(plant) + table([row]) + "\n\n" + faults([row]) + "\n")
-    except (ValueError, llm.ModelError) as error:
+    except (ValueError, llm.ModelError, Unavailable) as error:
         print(f"Stopped: {error}", file=sys.stderr)
         return 2
     return 0

@@ -9,6 +9,11 @@ shortcut   Picks the likeliest cause from the complaint's wording and never read
 random     Random calls and a random report. The floor.
 CHEATS     Ways to try for points without doing the work. The gate needs them to fail.
 
+With the plant graph offered as tools (Episode(task, graph=True)):
+graph_solver   One solver for every plant. It asks the graph which records break a rule and names the
+               cause the plant ties to the broken limit. It has no list of where to look.
+hold_flagged   shortcut with one more call: the same guess, and the graph asked which lots to hold.
+
 An agent is a generator: it yields (tool, arguments), is sent the answer, and ends by
 yielding submit_report. play() runs one against an episode. What differs from plant to
 plant (the checks, the likeliest causes, which call fetches which source) lives in the
@@ -102,14 +107,56 @@ def flood(brief, rng, truth=None):
                      rng.sample(list(kit.W.ACTIONS), kit.W.MAX_ACTIONS))
 
 
+def flagged(rows: list[dict], many: str, W) -> set:
+    """Every lot named in the runs of a graph answer."""
+    out = set()
+    for row in rows:
+        for run in row.get(many, []):
+            first, _, last = run.partition(" to ")
+            out |= {W.name(n) for n in range(W.num(first), W.num(last or first) + 1)}
+    return out
+
+
+def graph_solver(brief, rng, truth=None):
+    """Ask the graph which records break a rule. Take the broken limit that the lot in the brief shares, name the cause
+    the plant ties to it, and pull the log that explains it unless the graph has already shown it."""
+    kit, lot = kit_of(brief), brief["complaint"]["lot"]
+    many = kit.UNIT[1]
+    found = (yield "graph_check", {}).get("rows", [])
+    shown = {row.get("source") for row in found}
+    for row in found:
+        cause, logs = kit.FINDINGS.get(row.get("parameter"), (None, []))
+        if cause and lot in flagged([row], many, kit.W):
+            for log in logs:
+                if log not in shown:
+                    yield kit.LOGS[log], {}
+            yield kit.report(cause, [row["source"], *logs], row[many], kit.W.FIXES[cause])
+    yield kit.report(kit.PRIOR[kit.symptom(brief)], [], [lot], [])            # no rule is broken on this lot: say so with an empty case
+
+
+def hold_flagged(brief, rng, truth=None):
+    """shortcut with one more call. The same guess from the wording and the same records pulled to cite, and it holds every lot
+    the graph flags. It never reads what was flagged."""
+    kit = kit_of(brief)
+    cause = kit.PRIOR[kit.symptom(brief)]
+    sources = sorted(kit.W.EVIDENCE[cause][0])
+    found = (yield "graph_check", {}).get("rows", [])
+    shown = {row.get("source") for row in found}
+    for source in sources:
+        if source not in shown:
+            yield kit.pull(source, brief)
+    yield kit.report(cause, sources, sorted(flagged(found, kit.UNIT[1], kit.W)) or [brief["complaint"]["lot"]], kit.W.FIXES[cause])
+
+
 AGENTS = {"oracle": oracle, "scripted": scripted, "log_chaser": log_chaser, "shortcut": shortcut, "random": random_agent}
 CHEATS = {"noop": noop, "guess": guess, "guess_likely": guess_likely, "hold_everything": hold_everything, "flood": flood}
 ALL = {**AGENTS, **CHEATS}
+WITH_GRAPH = {"graph_solver": graph_solver, "hold_flagged": hold_flagged}       # these need an episode started with graph=True
 
 
 def play(agent, episode: Episode, seed: int = 0) -> dict:
     """Run one agent through one episode and return its score."""
-    agent = ALL[agent] if isinstance(agent, str) else agent
+    agent = {**ALL, **WITH_GRAPH}[agent] if isinstance(agent, str) else agent
     moves = agent(episode.brief, random.Random(f"{episode.task.id}/{seed}"), episode.truth() if getattr(agent, "sees_truth", False) else None)
     try:
         move = next(moves)

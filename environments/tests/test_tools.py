@@ -96,11 +96,31 @@ def test_the_tool_list_is_valid_for_a_model(episode):
 
 def test_the_task_list_is_balanced_and_keeps_a_held_out_part():
     all_tasks = tasks.tasks()
-    assert len(all_tasks) == 210 == len({t.id for t in all_tasks}) == len({t.seed for t in all_tasks})
+    assert len(all_tasks) == 330 == len({t.id for t in all_tasks}) == len({t.seed for t in all_tasks})
     for level in (1, 2):
         for fault in plant.FAULTS:
             assert sum(t.fault == fault and t.level == level for t in all_tasks) == 15
+            assert sum(t.fault == fault and t.split == "held_out" for t in all_tasks) == 6
     held = tasks.tasks(split="held_out")
-    assert len(held) == 42 and {t.fault for t in held} == set(plant.FAULTS) and {t.level for t in held} == {1, 2}
+    assert len(held) == 66 and {t.fault for t in held} == set(plant.FAULTS) and {t.level for t in held} == {1, 2}
     assert [t.fault for t in all_tasks[:7]] != [t.fault for t in all_tasks[7:14]], "the order of faults changes from block to block"
     assert tasks.task(5) == tasks.task(5) and [t.id for t in tasks.pick("0-2,9")] == ["fasteners-0000", "fasteners-0001", "fasteners-0002", "fasteners-0009"]
+
+
+def test_a_task_number_never_changes_what_it_stands_for():
+    """The set as first built comes first, with the faults, seeds and levels it had. Faults added since have their own blocks after it."""
+    all_tasks = tasks.tasks()
+    first, added = all_tasks[:210], all_tasks[210:]
+    assert {t.fault for t in first} == set(plant.FAULTS) - set(plant.ADDED) and {t.fault for t in added} == set(plant.ADDED) and len(plant.ADDED) == 4
+    assert [(t.id, t.fault, t.seed, t.level, t.split) for t in (first[0], first[3], first[8], first[209])] == [
+        ("fasteners-0000", "wire_seam", 1000, 1, "train"), ("fasteners-0003", "thread_die_worn", 1003, 1, "train"),
+        ("fasteners-0008", "wire_seam", 1008, 2, "train"), ("fasteners-0209", "furnace_dip", 1209, 2, "held_out")]
+    assert (added[0].id, added[0].seed, added[0].level, added[0].split) == ("fasteners-0210", 1210, 1, "train") and added[-1].split == "held_out"
+    assert [(t.id, t.fault, t.seed, t.level) for t in tasks.tasks(9, plant="tablets")[-1:]] == [("tablets-0008", "over_granulation", 5008, 2)]
+    # The runs behind those numbers are the same too. What the added faults need recorded reads as normal on every lot of an older fault.
+    scn = plant.build(1003, "thread_die_worn", 1)
+    assert (scn["complaint"]["lot"], scn["truth"]["affected"][0], scn["truth"]["affected"][-1], scn["truth"]["unrelated"]["lots"][0]) == ("L-0417", "L-0410", "L-0418", "L-0415")
+    assert all(plant.LIMITS[key][0] < l[key] < plant.LIMITS[key][1] for l in scn["world"]["lots"] for key in plant.NORMAL) and set(plant.NORMAL) == {"quench_oil_c", "current_a", "bake_c"}
+    # Past the default set come more blocks, of every fault.
+    more = [tasks.task(i) for i in range(330, 341)]
+    assert {t.fault for t in more} == set(plant.FAULTS) and {t.level for t in more} == {1} and tasks.task(341).level == 2

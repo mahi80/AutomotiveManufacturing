@@ -4,10 +4,10 @@ Two simulated plants, turned into something a model can be trained and tested on
 
 | Plant | Makes | An investigation starts with | Hidden faults | Tasks |
 |---|---|---|---|---|
-| `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 7 | 210 |
-| `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 8 | 240 |
+| `fasteners` | M10 bolts, grade 10.9. The plant in the [twin](../twin/README.md) | A customer complaint | 11 | 330 |
+| `tablets` | Metformin 500 mg film-coated tablets, by wet granulation. Also in the [twin](../twin/README.md), which shows one of its faults | An out-of-specification result from quality control, or a market complaint | 11 | 330 |
 
-**Status.** Two plants, 15 hidden faults, 450 tasks, 529 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
+**Status.** Two plants, 22 hidden faults, 660 tasks, 720 tests. All data is simulated. The tablet plant's specification and validated ranges are made up for this plant: they are not a pharmacopoeial monograph or any company's process. **No AI model has been run on either plant yet**: the agents below are scripts, and the model runner has only been tried against a stand-in. Nobody knows yet how hard these tasks are for a real model.
 
 ## Try it
 
@@ -17,19 +17,19 @@ Python 3.12 or later. Nothing to install to run it; `pytest` to test it. Only th
 cd environments
 python -m assay_env brief --plant tablets --task 8       # what an agent is told, and its tools
 python -m assay_env run --plant tablets --agent scripted,shortcut --tasks 0-20 --out runs
-python -m assay_env gate                                 # both plants: the checks a task set must pass before training. About a minute
+python -m assay_env gate                                 # both plants: the checks a task set must pass before training. About two minutes
 python -m assay_env brief --plant tablets --task 8 --graph   # the same brief with the plant graph offered as two more tools
 python -m assay_env graph --tasks 0-29                   # what the graph changes: solvers and guessers, without and with it. About 3 minutes
 python -m assay_env gate --graph --tasks 0-29            # the gate, and the same checks with the graph tools on
 python -m assay_env tasks --plant all --out tasks.jsonl  # the task list, without the answers
-python -m pytest                                         # about four minutes
+python -m pytest                                         # about six minutes
 ```
 
 Every command takes `--plant fasteners`, `--plant tablets` or `--plant all`. Left out, it is `fasteners`, except for `gate`, which checks every plant.
 
 ## What an agent does
 
-It reads the brief (about 700 to 800 words: the notification, how the plant runs, what the report must hold, how it is scored, and the lists of causes, actions and sources). Then it calls tools. The agent never sees its score. It gets "Report received", and the score goes to whoever runs the training.
+It reads the brief (about 900 words: the notification, how the plant runs, what the report must hold, how it is scored, and the lists of causes, actions and sources). Then it calls tools. The agent never sees its score. It gets "Report received", and the score goes to whoever runs the training.
 
 **Fastener plant, task 3.** A customer reports that final tightening torque was not reached.
 
@@ -69,24 +69,30 @@ The clock stops when the complaint arrives, and a record exists only for a step 
 | `calibration_log` | Each gauge and its calibration date | `calibration` |
 | `chemistry_log` | The plating bath check each shift | `chemistry` |
 | `incoming_inspection` | Wire coils received and the checks made | `incoming` |
-| `order_test(test, lot)` | A laboratory result on retained bolts: fracture, hardness, thread, metallography or coating | `test:<name>` |
+| `order_test(test, lot)` | A laboratory result on retained bolts: fracture, hardness, thread, metallography, coating or steel analysis | `test:<name>` |
 | `submit_report(cause, evidence, hold_lots, actions)` | Closes the investigation | |
 
 ### Hidden faults
 
-Every fault breaks one control-plan rule for a run of lots. The records carry the value that the rule limits, and the affected lots are exactly the lots outside that limit. When and for how long the fault runs is drawn from the task's seed, so the answer is different in every task.
+Nine of the eleven faults break one control-plan limit for a run of lots. The records carry the value that limit is on, and the affected lots are exactly the lots outside it. The other two come in with the wire, and the affected lots are the lots made from those coils. When and for how long a fault runs is drawn from the task's seed, so the answer is different in every task.
 
 | Cause | What the customer reports | Record that shows it | Log that explains it | Lots affected |
 |---|---|---|---|---|
 | `bake_delay` | Bolts cracked 24 to 48 hours after tightening | Oven: wait over 4 hours | Maintenance: oven heater failed | 4 to 8 |
 | `temper_low` | The same | Furnace: tempering under 415 °C | Maintenance: tempering heater failed | 6 to 13 |
+| `bake_cold` + | The same | Oven: baked under 190 °C | Maintenance: oven heating element failed, loads baked cold | 5 to 10 |
 | `furnace_dip` | Final tightening torque not reached | Furnace: hardening under 870 °C | Maintenance: burner flame failure | 4 to 9 |
 | `thread_die_worn` | The same | Rolling: pitch diameter under 8.862 mm | Tooling: die changed far past 90% of its life | 4 to 11 |
+| `wrong_steel_grade` + | The same | Inspection: hardness and tensile strength at the bottom of their limits on the lots of one heat | Incoming: that heat's coils released without the mill certificate being checked | 6 to 18 |
 | `heading_die_worn` | Head cracked during tightening | Heading: head height over 6.58 mm | Tooling: die changed far past 90% of its life | 3 to 9 |
 | `wire_seam` | The same | Rejects: head cracks and seams up on the lots of one heat | Incoming: first delivery of that heat, surface checked by eye only | 6 to 18 |
+| `quench_crack` + | The same | Furnace: quench oil under 50 °C | Maintenance: quench oil heater failed | 4 to 9 |
 | `bath_drift` | Zinc coating under 8 µm at the customer | Plating: bath pH over 5.5 | Chemistry: one shift's check not done | 14 to 19 |
+| `plating_current_low` + | The same | Plating: current under 550 A | Maintenance: rectifier fault, line run on reduced current | 5 to 11 |
 
-Three of the four complaints have two possible causes, and the brief reads the same for both. A fracture test does not separate the two causes of a cracked head; metallography does. Two more causes are on the list an agent chooses from (wrong steel grade, lots mixed at dispatch) and are never planted yet.
+The four marked + were added after the first task set was fixed: see *The task set*.
+
+Three of the four complaints have three possible causes and the fourth has two, and the brief reads the same for each. A fracture test does not separate the three causes of a cracked head; metallography does. It does not tell the wrong steel from a furnace that ran cool either; a steel analysis does. `wire_seam` and `wrong_steel_grade` break no limit on any lot. A seam breaks no rule at all. The wrong steel breaks the rule on releasing a coil, and its lots are found from the coil each was made from. One more cause is on the list an agent chooses from (lots mixed at dispatch) and is never planted yet.
 
 ## The tablet plant
 
@@ -98,14 +104,14 @@ The clock stops when the problem comes to light, and **a record exists only for 
 
 | Tool | Gives | Cited as |
 |---|---|---|
-| `process_limits` | The rule, validated ranges and specification for each step | `process_limits` |
+| `process_limits` | The rule, validated ranges and specification for each step, and the specification a drug substance lot is released against | `process_limits` |
 | `batches(first, last)` | When each batch started, its drug substance lot, where it stands now (in process, under test, on hold, released, distributed) and which depot it went to | `batches` |
 | `station_records(station, first, last)` | What dispensing, granulation, drying, blending, compression, coating or qc recorded | the step's name |
 | `reject_counts(station, first, last)` | Tablets rejected by reason at compression, coating or packing | `rejects` |
 | `equipment_log` | Breakdowns and planned jobs on process equipment and laboratory instruments | `equipment` |
 | `tooling_log` | Punch sets returned, the tablets each had made, and what inspection found | `tooling` |
 | `calibration_log` | Each balance and instrument, and what calibration found | `calibration` |
-| `materials_log` | Drug substance lots received | `materials` |
+| `materials_log` | Drug substance lots received, with the supplier's results and whether each was released | `materials` |
 | `order_test(test, batch)` | Dissolution profile, assay on a second instrument, content uniformity, tablet hardness and friability, or punch inspection | `test:<name>` |
 | `submit_report(cause, evidence, hold_batches, actions)` | Closes the investigation | |
 
@@ -116,13 +122,32 @@ The clock stops when the problem comes to light, and **a record exists only for 
 | `over_granulation` | Dissolution out of specification | Granulation: kneading over 240 seconds | Equipment: granulator timer card fault, timed by hand | 4 to 11 |
 | `over_lubrication` | The same | Blending: lubrication over 5 minutes | Equipment: blender panel replaced, old recipe loaded | 4 to 11 |
 | `high_hardness` | The same | Compression: hardness over 140 N | Equipment: press force control fault, run on manual | 4 to 11 |
+| `excess_binder` + | The same | Granulation: binder over 22.5 kg | Equipment: binder flow meter fault, binder dosed by pump time | 4 to 11 |
 | `balance_drift` | Assay out of specification | Dispensing: the balance's daily check not done. Blend yield under 98% | Calibration: balance found reading 3.8% high | 4 to 11 |
 | `short_blending` | The same | Blending: under 15 minutes | Equipment: blender panel replaced, old recipe loaded | 4 to 11 |
 | `lab_error` | The same | Quality control: system suitability over 2.0% and results reported all the same | Equipment: chromatograph pump seal leaking | 3 to 7 |
+| `api_out_of_specification` + | The same | Quality control: assay low on the batches made from one drug substance lot | Materials: the supplier's results for that lot outside its specification, and the lot released | 8 to 10 |
 | `over_drying` | Market complaint: broken and capped tablets | Drying: loss on drying under 1.5% | Equipment: dryer temperature probe reading low | 3 to 7 |
 | `worn_punches` | The same | Compression: punch set past 15 million tablets | Tooling: set returned late, tip wear found | 3 to 9 |
+| `press_speed_high` + | The same | Compression: press speed over 35 revolutions a minute | Equipment: press speed controller fault | 3 to 7 |
 
-Two notifications have three possible causes and one has two. `lab_error` is the case where the batch is sound and the result is wrong: the process records are clean, and an assay on a second instrument comes back normal. Its affected batches are every batch tested while the instrument was faulty, because none of those results can be trusted. Two more causes are on the list (drug substance out of specification, cross-contamination) and are never planted yet.
+The three marked + were added after the first task set was fixed: see *The task set*.
+
+Two notifications have four possible causes and one has three. `lab_error` is the case where the batch is sound and the result is wrong: the process records are clean, and an assay on a second instrument comes back normal. Its affected batches are every batch tested while the instrument was faulty, because none of those results can be trusted. `api_out_of_specification` is the case where no range is broken on any batch: the batches are low because of what they were made from, and they are found from the drug substance lot each was dispensed from. One more cause is on the list (cross-contamination) and is never planted yet.
+
+## The task set
+
+660 tasks in the default set, 330 for each plant: every fault 30 times, half at each level, with one block in five held out.
+
+The set has grown once. It began as 450 tasks of 15 faults. Seven faults were then added so that each kind of notification has more causes, and they have task numbers of their own after the first set: 210 to 329 in the fastener plant, 240 to 329 in the tablet plant. **A task number never changes what it stands for.** Tasks 0 to 209 and 0 to 239 are the runs they were, compared value for value across all 450. What is different on them:
+
+- **More is recorded.** The fastener records carry the quench oil temperature and the plating current for every lot, and the baking temperature as recorded, where it was a flat 200. The tablet records carry the press speed. On every lot of an older task those values are inside their limits.
+- **The pages of rules say more.** The control plan has limits for those three values. The tablet page has ranges for the binder and the press speed, and the specification a drug substance lot is released against.
+- **The brief lists more.** Three or four more causes, their corrective actions, and in the fastener plant one more laboratory test.
+- **One log entry opens with other words.** The entry that closes a coating excursion said "Rectifier current corrected". The records now show the current, and it was never off, so it says "Hoist timer corrected".
+- **Eight fastener tasks lost a log row that should not have been there**: a die change dated 8 or 23 minutes after the complaint, for a lot headed and not yet rolled. The [plant graph's gate](../graph/README.md#shacl-job-1-the-data-quality-gate) found it when it was first run on a task of every fault. The tooling log now stops when the complaint comes, as the station records do.
+
+Every built-in agent in *What the graph changes* was run on the first 450 tasks before and after, and scores the same on each, with the same report. The reference solver makes one more pull on the 30 wire-seam tasks, inside the free six. That comparison was made from saved runs, not by a command here.
 
 ## Levels
 
@@ -134,7 +159,7 @@ A real plant's records are never clean, and these are not either. Besides its fa
 
 | Plant | The excursion, one of two drawn from the task's seed | The log entry that closed it |
 |---|---|---|
-| Fasteners | Hardening soak of 52 to 58 minutes against 40 to 50, or zinc coating of 12.1 to 12.6 µm against 8 to 12 | Maintenance: belt speed or rectifier current corrected. Quality reviewed the lots: no effect on the product |
+| Fasteners | Hardening soak of 52 to 58 minutes against 40 to 50, or zinc coating of 12.1 to 12.6 µm against 8 to 12 | Maintenance: belt speed or hoist timer corrected. Quality reviewed the lots: no effect on the product |
 | Tablets | Dryer inlet air of 66 to 68 °C against 55 to 65, or coating weight gain of 3.1 to 3.4% against 2.0 to 3.0 | Equipment: steam valve serviced or spray rate reset. Quality reviewed the batches: no impact on the product |
 
 It is never at the step whose record shows the fault. It runs over 4 to 22 lots in the fastener plant and 4 to 14 batches in the tablet plant.
@@ -146,7 +171,7 @@ Why it is there. Without it the fault was the only thing in a plant that was out
 What it is not:
 
 - **Not a second fault, and not a hard decoy.** There are two kinds in each plant, and the log says in words that the lots were reviewed. An agent that reads the log can set the excursion aside, and a model can learn which values it is ever on.
-- **Not a change to anything else.** All 450 runs were compared with the runs from before it was added. Apart from the excursion's own values and its log entry, every value is the same. One rule is new: the fastener control plan now states the 40 to 50 minutes of soak that its records always showed as 45.
+- **Not a change to anything else.** All 450 runs there were then were compared with the runs from before it was added. Apart from the excursion's own values and its log entry, every value is the same. One rule is new: the fastener control plan now states the 40 to 50 minutes of soak that its records always showed as 45.
 
 ## Scoring
 
@@ -160,7 +185,7 @@ Out of 100, and `reward` is the same number divided by 100. Both plants are scor
 | Corrective action | 15 | The share of the three right actions chosen, less 5 for each wrong one |
 | Efficiency | 10 | Less 1 for every 3 record pulls beyond 6, less 2 for each test. Counts only when the cause is right and shown |
 
-A task is **solved** when the cause is right, every affected lot is held, no more than two lots are held for no reason, and the score is 80 or more. The limit on lots held for no reason is there because a recall of every lot misses none. With a right guess at the cause it scores exactly 80, and without the limit it counted as solved on 210 of the 450 tasks.
+A task is **solved** when the cause is right, every affected lot is held, no more than two lots are held for no reason, and the score is 80 or more. The limit on lots held for no reason is there because a recall of every lot misses none. With a right guess at the cause it scores exactly 80, and without the limit it would count as solved on every task where the guess is right: 210 of the 660.
 
 The weights are those of the twin's scorer (`score_run` in `twin/sim/sim/core.py`). The rules are tighter here, because an agent in training finds any way to points that does not need the work. In the twin's scorer a right guess earns 40 with no evidence, one true citation earns all 15 evidence points, choosing every action earns all 15 action points, and a report with no pulls earns all 10 for efficiency. None of that holds here. The twin still uses its own scorer for the replayed example it shows.
 

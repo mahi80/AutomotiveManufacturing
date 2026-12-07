@@ -154,6 +154,7 @@ class Records:
     as_of: datetime
     lots: list
     limits: dict = field(default_factory=dict)       # segment key -> {parameter key: (low, high)}
+    received_to: dict = field(default_factory=dict)  # material key -> {parameter key: (low, high)}: the specification a bought-in lot is released against
     rules: dict = field(default_factory=dict)        # segment key -> the plant's rule in words
     tools: list = field(default_factory=list)
     instruments: list = field(default_factory=list)
@@ -269,7 +270,7 @@ def graph(d: Description, r: Records) -> Graph:
         w.add("material", m.key, "MaterialDefinition", m.label)
         for p in m.parameters:
             w.add("parameter", f"{m.key}.{p.key}", "ParameterSpecification", p.label, forMaterial=w.iri("material", m.key), unit=p.unit,
-                  parameterKind=p.kind, expectedText=p.expected, **_limits(p.limits))
+                  parameterKind=p.kind, expectedText=p.expected, **_limits(r.received_to.get(m.key, {}).get(p.key) or p.limits))
     product = next(m.label for m in d.materials if m.key == d.product)
     definition = w.add("definition", d.product, "OperationsDefinition", f"How {product} is made", makes=w.iri("material", d.product))
     for n, s in enumerate(d.segments, start=1):

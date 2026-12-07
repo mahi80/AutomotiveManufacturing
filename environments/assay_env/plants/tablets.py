@@ -2,14 +2,19 @@
 
 The plant itself is the twin's simulator (twin/sim/sim/tablets.py): metformin 500 mg
 film-coated tablets by wet granulation, three batches a day, with release testing, release
-and supply to depots. build() takes a run of normal production, hides one of eight faults
+and supply to depots. build() takes a run of normal production, hides one of eleven faults
 in a run of batches, and stops the clock when the problem comes to light: an
 out-of-specification result in the laboratory, or a complaint from the market. A record
 exists only for a step that is finished by then.
 
-Every fault breaks one validated range or rule, and the records carry the value it limits.
-The affected batches are exactly the batches outside the limit. At level 2 the plant also
-holds one innocent lead that stays inside its limit.
+Ten faults break one validated range or rule, and the records carry the value it limits: the
+affected batches are exactly the batches outside the limit. The eleventh is a drug substance
+lot released outside its own specification, and the affected batches are the batches made
+from that lot. At level 2 the plant also holds one innocent lead that stays inside its limit.
+
+Each kind of notification has three or four causes. Three of the eleven faults (ADDED) were
+added after the first task set was fixed. They draw nothing from the streams the first eight
+use, so every run built before them is the same as it was, value for value.
 
 Every run also holds one deviation that has nothing to do with the fault (unrelated.py): a
 small excursion over a validated range on some batches, the batch in the notification among
@@ -29,8 +34,28 @@ from . import unrelated
 
 # The plant is the twin's. The kit and the tests read these names here.
 PLANT, QTY, FIRST, STATIONS = base.PLANT, base.QTY, base.FIRST, base.STEPS
-LIMITS, PROCESS_LIMITS, HOUR, MIN = base.LIMITS, base.PROCESS_LIMITS, base.HOUR, base.MIN
+HOUR, MIN = base.HOUR, base.MIN
 num, name, outside = base.num, base.name, base.outside
+# The twin's validated ranges, and three things this environment adds to them: a range for the binder, one for the press speed,
+# and the specification a drug substance lot is released against.
+LIMITS = {**base.LIMITS, "binder_kg": (21.5, 22.5), "press_rpm": (25, 35)}
+API_SPEC = {"assay_pct": (98.5, 101.0), "loss_on_drying_pct": (None, 0.5)}
+PRESS_RPM = [29, 30, 30, 30, 31]             # the turret speed a batch is run at when nothing is wrong
+
+
+def _page() -> list[dict]:
+    """The twin's page of rules and ranges with those three things written in."""
+    rows = {row["step"]: {**row, **({"limits": dict(row["limits"])} if "limits" in row else {})} for row in base.PROCESS_LIMITS}
+    rows["granulation"].update(rule="Add the validated quantity of binder and knead for the validated time",
+                               limits={"binder_kg": list(LIMITS["binder_kg"]), **rows["granulation"]["limits"]})
+    rows["compression"].update(rule="Run the press at the validated speed. " + rows["compression"]["rule"],
+                               limits={"press_rpm": list(LIMITS["press_rpm"]), **rows["compression"]["limits"]})
+    receipt = {"step": "materials", "rule": "Release a drug substance lot only when the supplier's results meet its specification",
+               "limits": {"assay_pct": list(API_SPEC["assay_pct"]), "loss_on_drying_pct_max": API_SPEC["loss_on_drying_pct"][1]}}
+    return [receipt, *rows.values()]
+
+
+PROCESS_LIMITS = _page()
 _plant, _punches, _status, _event, _between = base.run, base.punches, base.status, base.event, base.between
 PRODUCT = "metformin 500 mg film-coated tablets"
 
@@ -43,10 +68,13 @@ CAUSES = {
     "lab_error": "The laboratory's result is wrong: the instrument was faulty and the batch itself is sound",
     "over_drying": "Granules dried below the validated moisture, so the tablets cap and break",
     "worn_punches": "Punch set used past its life, so the tablets cap and break",
+    "excess_binder": "Too much binder added at granulation, so the granules are dense and the tablets dissolve slowly",
+    "press_speed_high": "Press run faster than validated, so the tablets cap and break",
     "api_out_of_specification": "The drug substance lot was outside its specification",
     "cross_contamination": "Residue of another product was left by cleaning",
 }
-FAULTS = list(CAUSES)[:8]            # the last two causes are on the list but are never planted yet
+FAULTS = list(CAUSES)[:11]           # the last cause is on the list but is never planted yet
+ADDED = FAULTS[8:]                   # added after the first task set was fixed. The task list keeps that set as it was (tasks.py)
 
 ACTIONS = {
     "interlock_kneading_time": "Granulator stops at the validated maximum kneading time",
@@ -65,6 +93,11 @@ ACTIONS = {
     "verify_dryer_probes_on_schedule": "Check the dryer's temperature probes against a reference every week",
     "lock_press_at_punch_life_limit": "Press refuses a punch set that has reached its tablet limit",
     "inspect_punches_before_each_issue": "Inspect every punch set before it is issued to the press",
+    "interlock_binder_quantity": "Granulator stops adding binder at the validated quantity",
+    "interlock_press_speed": "Press stops when its speed leaves the validated range",
+    "block_release_of_material_outside_specification": "The materials system refuses to release a drug substance lot whose results are outside its specification",
+    "test_drug_substance_on_receipt": "Test every drug substance lot in the plant's own laboratory before it is released",
+    "raise_supplier_complaint": "Raise a complaint and a corrective action request on the drug substance supplier",
     "retrain_operators": "Retrain the operators",
     "retest_until_it_passes": "Repeat the test until a passing result is obtained",
     "widen_the_specification": "Widen the specification",
@@ -83,6 +116,9 @@ FIXES = {
     "lab_error": ["stop_sequence_on_system_suitability_failure", "review_system_suitability_before_reporting", "lock_out_faulty_equipment"],
     "over_drying": ["verify_dryer_probes_on_schedule", "lock_out_faulty_equipment", "block_batch_on_parameter_excursion"],
     "worn_punches": ["lock_press_at_punch_life_limit", "inspect_punches_before_each_issue", "stop_press_on_ipc_failure"],
+    "excess_binder": ["interlock_binder_quantity", "lock_out_faulty_equipment", "block_batch_on_parameter_excursion"],
+    "press_speed_high": ["interlock_press_speed", "lock_out_faulty_equipment", "stop_press_on_ipc_failure"],
+    "api_out_of_specification": ["block_release_of_material_outside_specification", "test_drug_substance_on_receipt", "raise_supplier_complaint"],
 }
 
 TESTS = {
@@ -107,6 +143,9 @@ EVIDENCE = {
     "lab_error": ({"qc", "equipment"}, {"test:assay_retest"}),
     "over_drying": ({"drying", "equipment"}, {"compression", "rejects", "test:tablet_physical"}),
     "worn_punches": ({"compression", "tooling"}, {"rejects", "test:tablet_physical", "test:punch_inspection"}),
+    "excess_binder": ({"granulation", "equipment"}, {"qc", "test:dissolution_profile", "test:tablet_physical"}),
+    "press_speed_high": ({"compression", "equipment"}, {"rejects", "test:tablet_physical"}),
+    "api_out_of_specification": ({"materials", "qc"}, {"dispensing", "test:assay_retest"}),
 }
 ROOT = {
     "over_granulation": "The granulator's timer card failed and kneading was timed by hand, far beyond the validated 240 seconds.",
@@ -117,11 +156,16 @@ ROOT = {
     "lab_error": "The chromatograph's pump seal was leaking. System suitability failed, and results were reported all the same.",
     "over_drying": "The dryer's product temperature probe read low, so granules were dried below the validated 1.5% loss on drying.",
     "worn_punches": "A punch set stayed on the press beyond its limit of 15 million tablets.",
+    "excess_binder": "The granulator's binder flow meter failed and binder was dosed by pump time, well over the validated 22.5 kg, so the granules are dense and the tablets dissolve slowly.",
+    "press_speed_high": "The press's speed controller failed and the turret ran well above the validated 35 revolutions a minute, so the tablets capped.",
+    "api_out_of_specification": "A drug substance lot was released although the supplier's results for it were outside its specification, so every batch made from it is low in assay.",
 }
 SYMPTOM = {"over_granulation": "dissolution", "over_lubrication": "dissolution", "high_hardness": "dissolution", "balance_drift": "assay",
-           "short_blending": "assay", "lab_error": "assay", "over_drying": "capping", "worn_punches": "capping"}
+           "short_blending": "assay", "lab_error": "assay", "over_drying": "capping", "worn_punches": "capping",
+           "excess_binder": "dissolution", "press_speed_high": "capping", "api_out_of_specification": "assay"}
 DECOY = {"over_granulation": "lubrication", "over_lubrication": "hardness", "high_hardness": "kneading", "balance_drift": "sst",
-         "short_blending": "yield", "lab_error": "blend", "over_drying": "punch", "worn_punches": "lod"}
+         "short_blending": "yield", "lab_error": "blend", "over_drying": "punch", "worn_punches": "lod",
+         "excess_binder": "kneading", "press_speed_high": "lod", "api_out_of_specification": "sst"}
 # The breakdown that explains each fault: (equipment, what the log says, the step it shows in).
 BREAKDOWN = {
     "over_granulation": ("Granulator RMG-1", "Timer card fault. Kneading was timed by hand until the card was replaced", "granulation"),
@@ -130,6 +174,8 @@ BREAKDOWN = {
     "short_blending": ("Blender BL-1", "Control panel replaced. Recipe reloaded from an old backup and corrected later", "blending"),
     "lab_error": ("Chromatograph HPLC-03", "Pump seal leaking, flow unstable. Seal replaced", "qc"),
     "over_drying": ("Dryer FBD-1", "Product temperature probe reading low. Probe replaced", "drying"),
+    "excess_binder": ("Granulator RMG-1", "Binder flow meter fault. Binder was dosed by pump time until the meter was replaced", "granulation"),
+    "press_speed_high": ("Tablet press TP-2", "Speed controller fault. The turret ran fast until the drive was reset", "compression"),
 }
 ROUTINE = [("Granulator RMG-1", "Impeller seal inspected"), ("Dryer FBD-1", "Filter bags changed"), ("Blender BL-1", "Bin gasket replaced"),
            ("Tablet press TP-2", "Turret lubricated"), ("Coater AC-1", "Spray guns cleaned and checked"), ("Chromatograph HPLC-03", "Lamp hours checked"),
@@ -142,6 +188,7 @@ EXCURSIONS = [
     unrelated.Excursion("coating", "weight_gain_pct", lambda r: round(r.uniform(3.1, 3.4), 2), "Coater AC-1",
                         "Spray rate reset. Coating weight gain had run {recorded}% on {count} batches, over the 3.0 validated. Quality reviewed the batches: no impact on the product"),
 ]
+SLOW = ("over_granulation", "over_lubrication", "high_hardness", "excess_binder")       # the causes that make a tablet dissolve slowly
 INSTRUMENTS = [("BAL-02", "Platform balance, 600 kg", "Dispensing"), ("BAL-07", "Balance for in-process checks", "Compression"),
                ("HT-2", "Hardness tester", "Compression"), ("LOD-1", "Moisture analyser", "Drying"), ("HPLC-03", "Chromatograph", "Quality control"),
                ("DIS-2", "Dissolution apparatus", "Quality control")]
@@ -164,6 +211,9 @@ def _attempt(seed, fault, level, tag):
     rng = random.Random(tag)
     kind = SYMPTOM[fault]
     batches = _plant(seed, 120)
+    speeds = random.Random(f"{tag}/press_rpm")                  # a stream of its own: the press speed was added after the first eight faults
+    for b in batches:
+        b["press_rpm"] = speeds.choice(PRESS_RPM)
     changes, overrun = _punches(batches, tag)
     if fault == "worn_punches":
         spots = [k for k, c in enumerate(changes) if 8 <= c["i"] <= 60]
@@ -183,6 +233,8 @@ def _attempt(seed, fault, level, tag):
         found = rng.randint(20, 80)                               # the batch whose result is out of specification
         if fault == "lab_error":
             block = list(range(found - rng.randint(2, 6), found + 1))      # every batch tested while the instrument was faulty
+        elif fault == "api_out_of_specification":                         # every batch made from the drug substance lot that batch was made from
+            block = [i for i, b in enumerate(batches) if b["api_lot"] == batches[found]["api_lot"]]
         else:
             block = list(range(found - rng.randint(2, 7), found + rng.randint(1, 3) + 1))    # some were passed and sent out before one failed
     hit = [batches[i] for i in block]
@@ -213,6 +265,12 @@ def _attempt(seed, fault, level, tag):
             b["lod_pct"], b["drying_min"] = _between(rng, 0.5, 0.9, 2), rng.randint(70, 95)
         elif fault == "worn_punches":
             b["rejects"]["compression"]["Sticking or picking"] += rng.binomialvariate(QTY, 0.002)
+        elif fault == "excess_binder":
+            b["binder_kg"] = _between(rng, 24.4, 25.8, 2)
+        elif fault == "press_speed_high":
+            b["press_rpm"] = rng.randint(42, 48)
+        elif fault == "api_out_of_specification":
+            b["assay_true"] = b["assay_pct"]
 
     equipment = []
     if fault in BREAKDOWN:
@@ -271,6 +329,8 @@ def _attempt(seed, fault, level, tag):
     lots = sorted({b["api_lot"] for b in batches})
     materials = [{"lot": lot, "material": "Metformin hydrochloride", "supplier": "Drug substance supplier S-11", "assay_pct": _between(rng, 99.2, 100.4),
                   "loss_on_drying_pct": _between(rng, 0.1, 0.3, 2), "result": "Released"} for lot in lots]
+    if fault == "api_out_of_specification":                      # the supplier's own results were outside the specification, and the lot was released all the same
+        next(m for m in materials if m["lot"] == named["api_lot"]).update(assay_pct=_between(rng, 96.6, 97.4), loss_on_drying_pct=_between(rng, 1.2, 1.6, 2))
 
     decisive, more = EVIDENCE[fault]
     return {
@@ -323,7 +383,7 @@ def lab(scn: dict, test: str, lot_id: str) -> dict:
     r = random.Random(f"{scn['seed']}/{test}/{lot_id}")
     out = {"test": test, "batch": lot_id}
     if test == "dissolution_profile":
-        slow = cause in ("over_granulation", "over_lubrication", "high_hardness")
+        slow = cause in SLOW
         at30 = b["dissolution_pct"]
         curve = [round(at30 * 0.38), round(at30 * 0.71), at30, min(99, at30 + 12)] if slow else [round(at30 * 0.6), round(at30 * 0.89), at30, min(100, at30 + 5)]
         return {**out, "minutes": [10, 20, 30, 45], "dissolved_pct": curve, "limit": "not less than 80% at 30 minutes"}
@@ -338,11 +398,10 @@ def lab(scn: dict, test: str, lot_id: str) -> dict:
         return {**out, "units_pct": units, "acceptance_value": round(abs(min(101.5, max(98.5, mean)) - mean) + 2.4 * sd, 1), "limit": 15.0}
     if test == "tablet_physical":
         hard = [b["hardness_n"] + r.randint(-5, 5) for _ in range(5)]
-        if cause in ("over_drying", "worn_punches"):
+        if cause in ("over_drying", "worn_punches", "press_speed_high"):
             return {**out, "hardness_n": hard, "friability_pct": _between(r, 1.1, 1.8, 2), "note": f"{r.randint(2, 5)} of 20 tablets capped in the friability drum",
                     "disintegration_min": r.randint(6, 9)}
-        slow = cause in ("over_granulation", "over_lubrication", "high_hardness")
-        return {**out, "hardness_n": hard, "friability_pct": b["friability_pct"], "note": "No capping", "disintegration_min": r.randint(17, 25) if slow else r.randint(6, 9)}
+        return {**out, "hardness_n": hard, "friability_pct": b["friability_pct"], "note": "No capping", "disintegration_min": r.randint(17, 25) if cause in SLOW else r.randint(6, 9)}
     if test == "punch_inspection":
         worn = cause == "worn_punches"
         return {**out, "punch_set": b["punch_set"], "finding": f"Tip wear and hooked edges on {r.randint(8, 14)} of 45 upper punches. The set is beyond its limit."

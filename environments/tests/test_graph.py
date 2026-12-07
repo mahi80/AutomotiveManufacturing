@@ -11,7 +11,8 @@ from assay_env import agents, cli, graph_tools, plants, tasks, toolkit, verify  
 from assay_env.episode import Episode                                         # noqa: E402
 from conftest import text                                                     # noqa: E402
 
-FIRST = {plant: [tasks.task(i, plant) for i in range(len(plants.get(plant).W.FAULTS))] for plant in plants.NAMES}      # one task for each fault, level 1
+FIRST = {plant: tasks.one_of_each(plant) for plant in plants.NAMES}      # one task for each fault, level 1
+BOUGHT_IN = {"wrong_steel_grade", "api_out_of_specification"}            # the faults that are a rule broken on what was bought in, not on a lot of the plant's own
 
 
 def with_graph(number, plant="tablets"):
@@ -152,7 +153,7 @@ GUESSERS = [name for name in agents.WITH_GRAPH if name != "graph_solver"]
 
 @pytest.fixture(scope="module")
 def first_block():
-    """The graph agents on one task for each of the 15 faults, played once: {fault: (the solver's episode, its score, {guesser: its score})}."""
+    """The graph agents on one task for each of the 22 faults, played once: {fault: (the solver's episode, its score, {guesser: its score})}."""
     played = {}
     for plant in plants.NAMES:
         for task in FIRST[plant]:
@@ -163,20 +164,39 @@ def first_block():
 
 def test_one_solver_works_both_plants_wherever_a_rule_is_broken(first_block):
     """The same function, no list of where to look. It stops only where no rule is broken: a seam in the wire."""
-    assert len(first_block) == 15
+    assert len(first_block) == 22
     for fault, (ep, score, _) in first_block.items():
         if fault == "wire_seam":
             assert score["total"] == 0 and ep.report["evidence"] == [] and ep.calls == 2
         else:
-            assert score["total"] == 100 and score["solved"] and ep.calls <= 3 and ep.steps[0]["tool"] == "graph_check", (fault, score)
+            assert score["total"] == 100 and score["solved"] and ep.steps[0]["tool"] == "graph_check", (fault, score)
             assert set(ep.kit.W.EVIDENCE[fault][0]) <= set(ep.report["evidence"])
+            assert ep.calls <= (6 if fault in BOUGHT_IN else 3), "the check, what explains it, the report"
+
+
+def test_a_rule_broken_on_what_was_bought_in_is_followed_to_the_lots_made_from_it(first_block):
+    """The finding names coils or a drug substance lot, and no lot of the plant's own. The solver asks the graph where each was used."""
+    for fault, bought, source in (("wrong_steel_grade", "C-", "incoming"), ("api_out_of_specification", "API-", "materials")):
+        ep, score, guesses = first_block[fault]
+        kit, truth = ep.kit, ep.truth()
+        found = [row for row in ep.steps[0]["result"]["rows"] if row.get("parameter") in kit.RECEIVED]
+        assert found and all(row["source"] == source and run.startswith(bought) for row in found for run in row[kit.UNIT[1]])
+        assert not agents.flagged(found, kit.UNIT[1], kit.W), "so holding what the graph flags holds none of the fault's lots"
+        asked = [step for step in ep.steps if step["tool"] == "graph_ask"]
+        assert asked and all(step["args"]["question"] == "where_used" and step["args"][kit.UNIT[0]].startswith(bought) for step in asked)
+        made = agents.flagged([row for step in asked for row in step["result"]["rows"]], kit.UNIT[1], kit.W)
+        assert made == set(truth["affected"]) == set(ep.report["hold_lots"]) and ep.pulls <= 5
+        assert all(guess["total"] == 0 and len(guess["missed"]) >= 5 for guess in guesses.values()), "and every guesser misses lots of the fault's: it holds at most those the excursion happens to share"
+    assert agents.each(["L-0354 to L-0356", "C-212", "API-0465 to API-0466"]) == ["L-0354", "L-0355", "L-0356", "C-212", "API-0465", "API-0466"]
 
 
 def test_the_solvers_table_is_the_reference_solvers_checks_by_value():
     for plant in plants.NAMES:
         kit = plants.get(plant)
-        assert {cause for cause, _ in kit.FINDINGS.values()} == set(kit.W.FAULTS) - {"wire_seam"}
+        assert {cause for cause, _ in (kit.FINDINGS | kit.RECEIVED).values()} == set(kit.W.FAULTS) - kit.NO_RULE and not set(kit.FINDINGS) & set(kit.RECEIVED)
+        assert {cause for cause, _ in kit.RECEIVED.values()} == BOUGHT_IN & set(kit.W.FAULTS)
         assert all(station in kit.W.STATIONS and set(logs) <= set(kit.LOGS) for (station, _), (_, logs) in ((key.split("."), hit) for key, hit in kit.FINDINGS.items()))
+        assert all({kit.GRAPH["received"], *cite} == kit.W.EVIDENCE[cause][0] for cause, cite in kit.RECEIVED.values()), "the finding's own record and the one cited with it are what the report must cite"
         named = {v for value in kit.GRAPH.values() for v in (value.values() if isinstance(value, dict) else [value])}
         assert named <= set(kit.W.SOURCES) and graph_tools.source(kit, "step", kit.W.STATIONS[0]) == kit.W.STATIONS[0]
         assert graph_tools.source(kit, "step", "dispatch") is None and graph_tools.source(kit, "other", None) is None
@@ -207,8 +227,10 @@ def test_what_is_left_to_a_guesser_is_the_guess(first_block):
     informed = {fault for fault, (_, _, guesses) in first_block.items() if guesses["hold_informed"]["solved"]}
     likeliest = {cause for plant in plants.NAMES for cause in plants.get(plant).PRIOR.values()}
     assert informed == likeliest - {"wire_seam"} == {"bake_delay", "thread_die_worn", "bath_drift", "over_lubrication", "balance_drift", "worn_punches"}
-    for fault, (_, _, guesses) in first_block.items():
-        assert guesses["hold_informed"]["total"] == (100 if fault in informed else 80 if fault == "wire_seam" else 20), (fault, guesses["hold_informed"])
+    for fault, (_, _, guesses) in first_block.items():         # a wrong guess still earns the hold, where the graph names the fault's lots
+        assert guesses["hold_informed"]["total"] == (100 if fault in informed else 80 if fault == "wire_seam" else 0 if fault in BOUGHT_IN else 20), (fault, guesses["hold_informed"])
+    added = {fault for plant in plants.NAMES for fault in plants.get(plant).W.ADDED}
+    assert len(added) == 7 and not added & likeliest, "an added cause is never the likeliest one, so no guesser solves a task that has it"
     picked = {name: {fault for fault, (_, _, guesses) in first_block.items() if guesses[name]["solved"]} for name in ("hold_one", "hold_central")}
     assert picked["hold_one"] < informed and picked["hold_central"] < informed and picked["hold_one"] | picked["hold_central"], "one finding picked blindly, or by the shape of its run"
 

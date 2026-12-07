@@ -35,16 +35,18 @@ DESCRIPTION = Description(
         Segment("furnace", "Heat treatment", "F-1", (
             P("hardening_c", "Hardening temperature", "Cel", "setting"),
             P("soak_min", "Soak time", "min", "setting"),
+            P("quench_oil_c", "Quench oil temperature", "Cel"),
             P("tempering_c", "Tempering temperature", "Cel", "setting"),
             P("hardness_hrc", "Hardness after tempering", "{HRC}"))),
         Segment("plating", "Plating", "P-1", (
+            P("current_a", "Plating current", "A"),
             P("coating_um", "Coating thickness", "um"),
             P("bath_ph", "Bath pH", "[pH]"),
             P("zinc_g_l", "Zinc in the bath", "g/L", "check"),
             P("note", "Note on the bath sample", kind="check"))),
         Segment("oven", "Baking", "O-2", (
             P("wait_h", "Wait between plating and baking", "h"),
-            P("bake_c", "Baking temperature", "Cel", "setting"),
+            P("bake_c", "Baking temperature", "Cel"),
             P("bake_h", "Baking time", "h", "setting"))),
         Segment("inspection", "Final inspection", "INSP-1", (
             P("hardness_hrc", "Hardness", "{HRC}", "test"),

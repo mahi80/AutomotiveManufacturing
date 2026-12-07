@@ -96,8 +96,14 @@ def test_the_tablet_graph_has_the_instruments_tools_and_supplier_results(tablets
     assert (g.value(press, P.usedAsset), RDF.type, P.Tool) in g and float(g.value(g.value(press, P.usedAsset), P.usageLimit)) == 15.0
     materials = ask(ep, "materials_log")
     assert float(g.value(node(g, "Observation", f"{materials[0]['lot']}.assay_pct"), P.value)) == materials[0]["assay_pct"]
-    assert str(g.value(node(g, "OperationsSegment", "granulation"), P.rule)) == "Knead for the validated time"
-    assert g.value(node(g, "OperationsSegment", "qc"), P.sequence).toPython() == 8 and count(g, "OperationsSegment") == 9
+    assert str(g.value(node(g, "OperationsSegment", "granulation"), P.rule)) == "Add the validated quantity of binder and knead for the validated time"
+    assert g.value(node(g, "OperationsSegment", "qc"), P.sequence).toPython() == 9 and count(g, "OperationsSegment") == 10
+    # Receipt is a step with a rule of its own, and the specification a drug substance lot is released against is written on what is recorded about the lot.
+    receipt = node(g, "OperationsSegment", "materials")
+    assert g.value(receipt, P.sequence).toPython() == 1 and "meet its specification" in str(g.value(receipt, P.rule)) and g.value(receipt, P.doneOn) == node(g, "StorageZone", "materials-store")
+    assay, dried = node(g, "ParameterSpecification", "drug-substance.assay_pct"), node(g, "ParameterSpecification", "drug-substance.loss_on_drying_pct")
+    assert (float(g.value(assay, P.lowerLimit)), float(g.value(assay, P.upperLimit))) == (98.5, 101.0) and g.value(dried, P.lowerLimit) is None and float(g.value(dried, P.upperLimit)) == 0.5
+    assert float(g.value(node(g, "ParameterSpecification", "qc.assay_pct"), P.lowerLimit)) == 95.0, "the tablet's own assay limits are another parameter's"
 
 
 def test_the_moulding_graph_matches_the_twins_records(moulding):
@@ -117,10 +123,9 @@ def test_the_moulding_graph_matches_the_twins_records(moulding):
 def test_the_hidden_answer_is_not_in_the_graph(plant):
     """One task for each fault. The graph is written from tool calls alone, so the answer key has no way in; this checks it anyway."""
     W = build.plants.get(plant)
-    for number in range(tasks.count(plant) // tasks.BLOCKS):
-        task = tasks.task(number, plant)
+    for task in tasks.one_of_each(plant):
         truth = Episode(task)._scn["truth"]
-        text = build.turtle(build.extract(plant, number))
+        text = build.turtle(build.extract(plant, task.number))
         for word in (*Episode(task).kit.W.CAUSES, *HIDDEN, truth["root_cause"]):
             assert word not in text, (task.id, word)
         assert "plant:simulated true" in text

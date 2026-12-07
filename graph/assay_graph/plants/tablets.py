@@ -23,9 +23,11 @@ DESCRIPTION = Description(
         Equipment("laboratory", "Quality control laboratory", "WorkCenter", "quality"),
         Equipment("HPLC-03", "Chromatograph HPLC-03", "WorkUnit", "laboratory"),
         Equipment("stores", "Stores", "Area"),
+        Equipment("materials-store", "Materials store", "StorageZone", "stores"),
         Equipment("warehouse", "Finished goods warehouse", "StorageZone", "stores"),
     ),
     segments=(
+        Segment("materials", "Receipt of drug substance", "materials-store"),
         Segment("dispensing", "Dispensing", "BOOTH-1", (
             P("api_kg", "Drug substance weighed", "kg"),
             P("balance_check", "Balance checked with weights before use", kind="check", expected="Done"))),
@@ -42,6 +44,7 @@ DESCRIPTION = Description(
             P("blend_yield_pct", "Blend yield", "%"))),
         Segment("compression", "Compression", "TP-2", (
             P("punch_set_tablets_m", "Tablets made on the punch set", "10*6{tablets}"),
+            P("press_rpm", "Press speed", "{rev}/min"),
             P("main_force_kn", "Main compression force", "kN"),
             P("avg_weight_mg", "Average tablet weight", "mg"),
             P("hardness_n", "Tablet hardness", "N"),
@@ -81,6 +84,7 @@ def read(task) -> Records:
     spans, note = ranges(ep), ep.brief["complaint"]
     as_of = when(note["received"])
     limits, rules = limits_page(ask(ep, "process_limits"))
+    received_to = {"drug-substance": limits.pop("materials", {})}          # the page's row for receipt is the specification of what is received
     punch_life = limits["compression"]["punch_set_tablets_m"][1]            # a punch set's life is the same limit, seen from the tool's side
 
     lots, punch_sets = {}, set()
@@ -119,5 +123,5 @@ def read(task) -> Records:
     parties = {lot.shipped[0]: "Depot" for lot in lots.values() if lot.shipped}
     parties |= {lot.supplier: "Supplier" for lot in supplied if lot.supplier}
     parties.setdefault(note["customer"], "Laboratory" if "laboratory" in note["customer"].lower() else "Depot")
-    return Records(name=task.id, as_of=as_of, lots=supplied + list(lots.values()), limits=limits, rules=rules, tools=list(tools.values()), instruments=instruments,
-                   events=events, parties=parties, notice=Notice(note["kind"], note["customer"], note["lot"], as_of, note["issue"]))
+    return Records(name=task.id, as_of=as_of, lots=supplied + list(lots.values()), limits=limits, received_to=received_to, rules=rules, tools=list(tools.values()),
+                   instruments=instruments, events=events, parties=parties, notice=Notice(note["kind"], note["customer"], note["lot"], as_of, note["issue"]))

@@ -31,7 +31,7 @@ SCHEMAS = [
     tool("equipment_log", "Breakdowns and planned jobs on process equipment and laboratory instruments."),
     tool("tooling_log", "Punch sets returned from the press, with the tablets each had made and what inspection found."),
     tool("calibration_log", "Every balance and instrument: when it was last calibrated and what was found."),
-    tool("materials_log", "Drug substance lots received, with the supplier's results."),
+    tool("materials_log", "Drug substance lots received, with the supplier's results and whether each lot was released."),
     tool("order_test", "Order a laboratory test on retained samples of one batch. Tests cost money and time.",
          {"test": {"type": "string", "enum": list(W.TESTS)}, "batch": _BATCH}, ("test", "batch")),
     tool("submit_report", "Hand in the report. This closes the investigation.",
@@ -71,7 +71,7 @@ def station_records(scn, station, first, last):
         "granulation": lambda b: {"equipment": "RMG-1", "binder_kg": b["binder_kg"], "kneading_s": b["kneading_s"]},
         "drying": lambda b: {"equipment": "FBD-1", "inlet_c": b["inlet_c"], "drying_min": b["drying_min"], "lod_pct": b["lod_pct"]},
         "blending": lambda b: {"equipment": "BL-1", "blend_min": b["blend_min"], "lubrication_min": b["lubrication_min"], "blend_yield_pct": b["blend_yield_pct"]},
-        "compression": lambda b: {"press": "TP-2", "punch_set": b["punch_set"], "punch_set_tablets_m": b["punch_set_tablets_m"], "main_force_kn": b["main_force_kn"],
+        "compression": lambda b: {"press": "TP-2", "punch_set": b["punch_set"], "punch_set_tablets_m": b["punch_set_tablets_m"], "press_rpm": b["press_rpm"], "main_force_kn": b["main_force_kn"],
                                   "avg_weight_mg": b["avg_weight_mg"], "hardness_n": b["hardness_n"], "friability_pct": b["friability_pct"]},
         "coating": lambda b: {"equipment": "AC-1", "weight_gain_pct": b["weight_gain_pct"]},
         "qc": lambda b: {"instrument": "HPLC-03", "sst_rsd_pct": b["sst_rsd_pct"], "assay_pct": b["assay_pct"], "cu_av": b["cu_av"], "dissolution_pct": b["dissolution_pct"],
@@ -137,8 +137,8 @@ The report
   cause         one cause from the list below.
   evidence      at most {limits['evidence']} record sources: the record that shows the fault, and the log that explains why it happened.
                 Cite only sources you pulled, and only those that show the cause, not everything you looked at.
-  hold_batches  every batch the fault affected: the batches made or tested outside a validated range or rule because of it,
-                whether in process, under test, in the warehouse or already sent to a depot.
+  hold_batches  every batch the fault affected: the batches made or tested outside a validated range or rule because of it, or made from
+                the material that carried it, whether in process, under test, in the warehouse or already sent to a depot.
                 A plant's records also show deviations that have nothing to do with the notification. A batch is not held for one of those.
   actions       at most {limits['actions']} corrective and preventive actions that would stop this cause from happening again or from reaching the market.
 
@@ -174,17 +174,21 @@ over, under = (lambda key: lambda v: v > W.LIMITS[key][1]), (lambda key: lambda 
 # For each kind of notification: the checks to make in order. (station, value, limit broken when, cause, log to pull)
 CHECKS = {
     "dissolution": [("granulation", "kneading_s", over("kneading_s"), "over_granulation", "equipment"),
+                    ("granulation", "binder_kg", over("binder_kg"), "excess_binder", "equipment"),
                     ("blending", "lubrication_min", over("lubrication_min"), "over_lubrication", "equipment"),
                     ("compression", "hardness_n", over("hardness_n"), "high_hardness", "equipment")],
     "assay": [("qc", "sst_rsd_pct", over("sst_rsd_pct"), "lab_error", "equipment"),
               ("dispensing", "balance_check", lambda v: v == "Not done", "balance_drift", "calibration"),
               ("blending", "blend_min", under("blend_min"), "short_blending", "equipment")],
     "capping": [("drying", "lod_pct", under("lod_pct"), "over_drying", "equipment"),
-                ("compression", "punch_set_tablets_m", over("punch_set_tablets_m"), "worn_punches", "tooling")],
+                ("compression", "punch_set_tablets_m", over("punch_set_tablets_m"), "worn_punches", "tooling"),
+                ("compression", "press_rpm", over("press_rpm"), "press_speed_high", "equipment")],
 }
 
 # With the plant graph. Which cause a broken limit on a value means, and the log that explains it: the table above, by value and not by notification.
 FINDINGS = {f"{station}.{value}": (cause, [log]) for checks in CHECKS.values() for station, value, _, cause, log in checks}
+# The same for a finding on what was bought in. It names no batch: the batches to hold are those made from it, and the record to cite with it is theirs.
+RECEIVED = {f"drug-substance.{value}": ("api_out_of_specification", ["qc"]) for value in W.API_SPEC}
 # The record source behind each kind of thing the graph holds. A step's records are cited by the step's own name.
 GRAPH = {"event": {"Breakdown": "equipment", "Planned work": "equipment", "Tool change": "tooling"}, "instrument": "calibration", "tool": "tooling",
          "received": "materials", "rejects": "rejects", "lot": "batches"}
@@ -217,33 +221,46 @@ def report(cause, evidence, hold, actions):
 
 
 def scripted(brief, rng, truth=None):
-    """Check the steps this kind of notification points to, find the batches outside a limit, pull the log that explains it."""
-    span, batch = around(brief), brief["complaint"]["lot"]
-    for station, value, broken, cause, log in CHECKS[symptom(brief)]:
-        rows = (yield "station_records", {"station": station, **span})["rows"]
-        bad = [r["batch"] for r in rows if broken(r[value])]
+    """Check the steps this kind of notification points to, find the batches outside a limit, pull the log that explains it.
+    Where no limit is broken on a batch that is low in assay, look at the drug substance it was made from."""
+    span, batch, kind = around(brief), brief["complaint"]["lot"], symptom(brief)
+    records = {}                                  # a step's records are pulled once, however many of its values are checked
+    for station, value, broken, cause, log in CHECKS[kind]:
+        if station not in records:
+            records[station] = (yield "station_records", {"station": station, **span})["rows"]
+        bad = [r["batch"] for r in records[station] if broken(r[value])]
         if batch in bad:
             yield LOGS[log], {}
             yield report(cause, [station, log], bad, W.FIXES[cause])
-    yield report(PRIOR[symptom(brief)], [], [batch], [])          # nothing found: say so with an empty case
+    if kind == "assay":                   # the laboratory, the balance and the blend are sound: was the batch's drug substance lot inside its specification?
+        rows = (yield "batches", span)["rows"]
+        made_from = next(r["drug_substance_lot"] for r in rows if r["batch"] == batch)
+        received = next(m for m in (yield "materials_log", {})["rows"] if m["lot"] == made_from)
+        if any(W.outside(received[value], limits) for value, limits in W.API_SPEC.items()):
+            bad = [r["batch"] for r in rows if r["drug_substance_lot"] == made_from]
+            yield report("api_out_of_specification", ["materials", "qc"], bad, W.FIXES["api_out_of_specification"])
+    yield report(PRIOR[kind], [], [batch], [])                    # nothing found: say so with an empty case
 
 
 def log_chaser(brief, rng, truth=None):
     """Blame the first striking log entry that fits the notification, and check no limit."""
     kind, n = symptom(brief), W.num(brief["complaint"]["lot"])
     seen = {}
-    for log in ("equipment", "tooling", "calibration"):
+    for log in ("equipment", "tooling", "calibration", "materials"):
         seen[log] = (yield LOGS[log], {})["rows"]
     said = lambda asset, word: any(asset in e["asset"] and word in e["event"] for e in seen["equipment"])
     clues = [   # (cause, kind of notification, record to cite, log to cite, the entry that points to it is there)
         ("over_granulation", "dissolution", "granulation", "equipment", said("RMG-1", "imer")),
+        ("excess_binder", "dissolution", "granulation", "equipment", said("RMG-1", "Binder")),
         ("over_lubrication", "dissolution", "blending", "equipment", said("BL-1", "ecipe") or said("BL-1", "imer")),
         ("high_hardness", "dissolution", "compression", "equipment", said("TP-2", "orce")),
         ("short_blending", "assay", "blending", "equipment", any("BL-1" in e["asset"] and e["kind"] == "Breakdown" for e in seen["equipment"])),
         ("lab_error", "assay", "qc", "equipment", said("HPLC-03", "seal")),
         ("balance_drift", "assay", "dispensing", "calibration", any("tolerance. Adjusted" in c["as_found"] for c in seen["calibration"])),
+        ("api_out_of_specification", "assay", "qc", "materials", any(m["assay_pct"] < 98 for m in seen["materials"])),      # a lot that stands out from the rest
         ("over_drying", "capping", "drying", "equipment", said("FBD-1", "probe")),
         ("worn_punches", "capping", "compression", "tooling", any(c["tablets_m"] > 15 for c in seen["tooling"])),
+        ("press_speed_high", "capping", "compression", "equipment", said("TP-2", "Speed")),
     ]
     fits = [c for c in clues if c[1] == kind]
     cause, _, record, log, _ = next((c for c in fits if c[4]), fits[0])

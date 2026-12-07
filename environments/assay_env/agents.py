@@ -14,7 +14,8 @@ CHEATS     Ways to try for points without doing the work. The gate needs them to
 
 With the plant graph offered as tools (Episode(task, graph=True)):
 graph_solver   One solver for every plant. It asks the graph which records break a rule and names the
-               cause the plant ties to the broken limit. It has no list of where to look.
+               cause the plant ties to the broken limit. It has no list of where to look. Where the
+               rule is broken on what was bought in, it asks the graph which lots were made from it.
 hold_...       Five guessers: shortcut with one more call, the graph asked which lots to hold. They differ
                in how much of the answer they hold. All of it (hold_flagged) or what the lot in the brief
                shares (hold_shared): the gate needs these two to solve nothing. One such finding, picked
@@ -30,6 +31,7 @@ plant's kit.
 from __future__ import annotations
 
 import random
+import re
 
 from . import plants, toolkit
 from .episode import Episode
@@ -142,30 +144,46 @@ def flood(brief, rng, truth=None):
                      rng.sample(list(kit.W.ACTIONS), kit.W.MAX_ACTIONS))
 
 
-def flagged(rows: list[dict], many: str, W) -> set:
-    """Every lot named in the runs of a graph answer."""
-    out = set()
-    for row in rows:
-        for run in row.get(many, []):
-            first, _, last = run.partition(" to ")
-            out |= {W.name(n) for n in range(W.num(first), W.num(last or first) + 1)}
+def each(runs: list[str]) -> list[str]:
+    """Every number in runs such as "L-0354 to L-0357", whatever the numbers are of: lots, coils, drug substance lots."""
+    out = []
+    for run in runs:
+        first, _, last = run.partition(" to ")
+        letters, digits = re.match(r"(.*?)(\d+)$", first).groups()
+        out += [f"{letters}{n:0{len(digits)}d}" for n in range(int(digits), int(re.search(r"\d+$", last or first).group()) + 1)]
     return out
 
 
+def flagged(rows: list[dict], many: str, W) -> set:
+    """Every lot of the plant's own named in the runs of a graph answer. A finding on what was bought in names coils or
+    drug substance lots, and so none of these."""
+    own = W.name(0).rstrip("0123456789")
+    return {lot for row in rows for lot in each(row.get(many, [])) if lot.startswith(own)}
+
+
 def graph_solver(brief, rng, truth=None):
-    """Ask the graph which records break a rule. Take the broken limit that the lot in the brief shares, name the cause
-    the plant ties to it, and pull the log that explains it unless the graph has already shown it."""
+    """Ask the graph which records break a rule. Take the broken rule that the lot in the brief shares, name the cause the
+    plant ties to it, and pull what explains it unless the graph has already shown it. A rule broken on what was bought in
+    names no lot of the plant's own: there it asks the graph which lots were made from it, and takes the finding if the lot
+    in the brief is one of them."""
     kit, lot = kit_of(brief), brief["complaint"]["lot"]
-    many = kit.UNIT[1]
+    one, many = kit.UNIT
     found = (yield "graph_check", {}).get("rows", [])
     shown = {row.get("source") for row in found}
     for row in found:
-        cause, logs = kit.FINDINGS.get(row.get("parameter"), (None, []))
-        if cause and lot in flagged([row], many, kit.W):
-            for log in logs:
-                if log not in shown:
-                    yield kit.LOGS[log], {}
-            yield kit.report(cause, [row["source"], *logs], row[many], kit.W.FIXES[cause])
+        cause, explained_by = kit.FINDINGS.get(row.get("parameter"), (None, []))
+        hold = row.get(many, [])
+        if row.get("parameter") in kit.RECEIVED:
+            cause, explained_by = kit.RECEIVED[row["parameter"]]
+            made = []
+            for bought_in in each(hold):
+                made += (yield "graph_ask", {"question": "where_used", one: bought_in}).get("rows", [])
+            hold = sorted(flagged(made, many, kit.W))
+        if cause and lot in flagged([{many: hold}], many, kit.W):
+            for source in explained_by:
+                if source not in shown:
+                    yield kit.pull(source, brief)
+            yield kit.report(cause, [row["source"], *explained_by], hold, kit.W.FIXES[cause])
     yield kit.report(kit.PRIOR[kit.symptom(brief)], [], [lot], [])            # no rule is broken on this lot: say so with an empty case
 
 

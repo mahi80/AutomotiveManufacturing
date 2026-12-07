@@ -5,7 +5,7 @@
     python -m assay_graph check --plant tablets --task 8
     python -m assay_graph trace --plant tablets --task 8 --lot B-0360
     python -m assay_graph contain --plant tablets --task 8
-    python -m assay_graph gate --tasks 2
+    python -m assay_graph gate --tasks 11
     python -m assay_graph ontology
 """
 from __future__ import annotations
@@ -123,10 +123,10 @@ def cmd_contain(args) -> int:
 
 
 def cmd_gate(args) -> int:
-    """The data-quality gate over the first tasks of each plant, one task for each fault, and over the moulding plant's run."""
+    """The data-quality gate over tasks of each plant, each with a different fault, and over the moulding plant's run."""
     rows, failed = [], 0
     for plant in ([args.plant] if args.plant else plants.NAMES):
-        sources = [None] if plant not in build.IN_ENVIRONMENT else list(range(min(args.tasks, tasks.count(plant))))
+        sources = [None] if plant not in build.IN_ENVIRONMENT else [t.number for t in tasks.one_of_each(plant)[:args.tasks]]
         for source in sources:
             started = time.time()
             description, records = build.records(plant, source)
@@ -164,7 +164,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("trace", help="follow one lot back through its steps and inputs"); source(p); p.add_argument("--lot"); p.set_defaults(run=cmd_trace)
     p = sub.add_parser("contain", help="events on the lot's equipment, and the lots that share its conditions, tools and instruments"); source(p); p.add_argument("--lot")
     p.add_argument("--hours", type=float, default=12, help="how long after an event ended a step still counts as near it"); p.set_defaults(run=cmd_contain)
-    p = sub.add_parser("gate", help="the data-quality gate over many extracts"); p.add_argument("--plant", choices=plants.NAMES); p.add_argument("--tasks", type=int, default=2)
+    p = sub.add_parser("gate", help="the data-quality gate over many extracts"); p.add_argument("--plant", choices=plants.NAMES)
+    p.add_argument("--tasks", type=int, default=2, help="how many tasks of each plant in the agent environment, each with a different fault. 11 covers every fault")
     p.set_defaults(run=cmd_gate)
     p = sub.add_parser("ontology", help="what the ontology holds and how it maps to ISA-95"); p.set_defaults(run=cmd_ontology)
     args = parser.parse_args(argv)

@@ -127,7 +127,13 @@ def test_the_twin_and_the_environment_tell_the_same_story(world):
     assert truth["fixes"] == tablets.STORY_FIXES == env_tablets.FIXES["over_granulation"]
     decisive, _ = env_tablets.EVIDENCE["over_granulation"]
     assert decisive <= set(truth["supporting"])
-    assert env_tablets.LIMITS is tablets.LIMITS and env_tablets.STATIONS is tablets.STEPS        # one simulator under both
+    assert env_tablets.STATIONS is tablets.STEPS and tablets.LIMITS.items() <= env_tablets.LIMITS.items()        # one simulator under both
+    assert set(env_tablets.LIMITS) - set(tablets.LIMITS) == {"binder_kg", "press_rpm"}, "the environment adds two ranges for faults the twin does not show"
+    page = {row["step"]: row for row in env_tablets.PROCESS_LIMITS}
+    assert [row for row in env_tablets.PROCESS_LIMITS if row["step"] in ("dispensing", "drying", "blending", "coating", "qc", "release")] == [
+        row for row in tablets.PROCESS_LIMITS if row["step"] in ("dispensing", "drying", "blending", "coating", "qc", "release")]
+    assert "binder_kg" not in next(row for row in tablets.PROCESS_LIMITS if row["step"] == "granulation")["limits"], "and leaves the twin's own page as it was"
+    assert page["granulation"]["limits"]["kneading_s"] == [180, 240] and page["compression"]["limits"]["hardness_n"] == [80, 140] and "materials" in page
 
 
 # ---------- the simulator's web service ----------

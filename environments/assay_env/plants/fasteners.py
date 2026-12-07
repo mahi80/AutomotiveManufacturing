@@ -1,15 +1,21 @@
 """The simulated fastener plant, with one fault hidden in it.
 
 The twin's simulator (twin/sim/sim/fasteners.py) runs the plant for four days. build()
-plants one of seven faults in a run, with its timing and size drawn from the seed, and
+plants one of eleven faults in a run, with its timing and size drawn from the seed, and
 adds the logs a real plant keeps: maintenance, tooling, calibration, bath chemistry and
 incoming inspection. Because the fault is planted, the true cause and every affected lot
 are known, so an investigation can be scored exactly.
 
-Every fault breaks one control-plan rule for a run of lots, and the records carry the
-value that rule limits. The affected lots are exactly the lots outside the limit.
+Nine faults break one control-plan limit for a run of lots, and the records carry the value
+that limit is on: the affected lots are exactly the lots outside it. Two come in with the
+wire, and the affected lots are the lots made from those coils: seams, which break no rule
+of the plant's own, and the wrong steel grade, on coils released without the certificate check.
 At level 2 the plant also holds one innocent lead: something that looks like a second
 fault but stays inside its limit.
+
+Each kind of complaint has two or three causes. Four of the eleven faults (ADDED) were added
+after the first task set was fixed. What they need recorded for every lot is drawn from streams
+of its own (NORMAL), so every run built before them is the same as it was, value for value.
 
 Every run also holds one deviation that has nothing to do with the fault (unrelated.py):
 a small excursion over a limit on some lots, the lot complained about among them, which
@@ -28,22 +34,23 @@ from . import unrelated
 PLANT, PRODUCT = "fasteners", fasteners.PRODUCT
 QTY = fasteners.LOT_QTY
 MIN = timedelta(minutes=1)
-BAD_HEAT, NEW_HEAT = "H-7744", "H-7738"
+BAD_HEAT, NEW_HEAT, WRONG_HEAT = "H-7744", "H-7738", "H-7752"      # heats with seams, sound, and of the wrong grade
 
 # What the control plan allows. The scorer and the reference solver both read these.
 LIMITS = {
     "wait_h": (None, 4.0), "tempering_c": (415, 435), "hardening_c": (870, 890), "hardness_hrc": (32, 39),
     "pitch_dia_mm": (8.862, 8.994), "head_height_mm": (6.22, 6.58), "bath_ph": (5.0, 5.5), "coating_um": (8, 12),
-    "tensile_mpa": (1040, None), "die_life_pct": (None, 90), "soak_min": (40, 50),
+    "tensile_mpa": (1040, None), "die_life_pct": (None, 90), "soak_min": (40, 50), "quench_oil_c": (50, 80), "current_a": (550, 650), "bake_c": (190, 210),
 }
 CONTROL_PLAN = [
     {"station": "wire", "rule": "Release a coil only with a checked mill certificate", "checks": "Certificate and a visual check of the surface"},
     {"station": "heading", "rule": "Change the die at 90% of rated life", "limits": {"head_height_mm": [6.22, 6.58]}},
     {"station": "rolling", "rule": "Change the die at 90% of rated life. Gauge the thread on every lot", "limits": {"pitch_dia_mm": [8.862, 8.994]}},
-    {"station": "furnace", "rule": "Hold hardening at 880 °C and tempering at 425 °C, each within ±10 °C. Soak for 40 to 50 minutes at hardening",
-     "limits": {"hardening_c": [870, 890], "soak_min": [40, 50], "tempering_c": [415, 435], "hardness_hrc": [32, 39]}},
-    {"station": "plating", "rule": "Check bath chemistry every shift, at 06:00, 14:00 and 22:00", "limits": {"bath_ph": [5.0, 5.5], "coating_um": [8, 12]}},
-    {"station": "oven", "rule": "Start baking within 4 hours of plating", "limits": {"wait_h": [0, 4.0]}},
+    {"station": "furnace", "rule": "Hold hardening at 880 °C and tempering at 425 °C, each within ±10 °C. Soak for 40 to 50 minutes at hardening. Quench in oil at 50 to 80 °C",
+     "limits": {"hardening_c": [870, 890], "soak_min": [40, 50], "quench_oil_c": [50, 80], "tempering_c": [415, 435], "hardness_hrc": [32, 39]}},
+    {"station": "plating", "rule": "Check bath chemistry every shift, at 06:00, 14:00 and 22:00. Plate at 550 to 650 A",
+     "limits": {"current_a": [550, 650], "bath_ph": [5.0, 5.5], "coating_um": [8, 12]}},
+    {"station": "oven", "rule": "Start baking within 4 hours of plating. Bake at 190 to 210 °C", "limits": {"wait_h": [0, 4.0], "bake_c": [190, 210]}},
     {"station": "inspection", "rule": "Use gauges only inside their calibration date", "limits": {"tensile_mpa_min": 1040, "hardness_hrc": [32, 39]}},
     {"station": "dispatch", "rule": "Scan every lot label at loading"},
 ]
@@ -56,10 +63,14 @@ CAUSES = {
     "heading_die_worn": "Heading die run past its life, so the heads have laps and cracks",
     "wire_seam": "Seams in the wire from the supplier",
     "bath_drift": "Plating bath out of control, so the zinc coating is too thin",
+    "bake_cold": "Baking temperature too low, so hydrogen stayed in the steel (hydrogen embrittlement)",
+    "quench_crack": "Quench oil too cold, so the bolts cracked at quenching",
+    "plating_current_low": "Plating current too low, so the zinc coating is too thin",
     "wrong_steel_grade": "Wrong steel grade in the wire",
     "lots_mixed_at_dispatch": "Lots mixed at packing or dispatch",
 }
-FAULTS = list(CAUSES)[:7]            # the last two causes are on the list but are never planted yet
+FAULTS = list(CAUSES)[:11]           # the last cause is on the list but is never planted yet
+ADDED = FAULTS[7:]                   # added after the first task set was fixed. The task list keeps that set as it was (tasks.py)
 
 ACTIONS = {
     "stop_plating_when_oven_down": "Stop plating automatically when the oven is down",
@@ -81,6 +92,14 @@ ACTIONS = {
     "block_plating_without_bath_check": "Do not let plating start a shift without the bath check",
     "automatic_ph_dosing": "Fit automatic pH control on the plating bath",
     "block_release_on_thin_coating": "Block release of any lot with coating under 8 µm",
+    "interlock_baking_temperature": "Stop loading the oven when baking temperature leaves 200 ± 10 °C",
+    "quarantine_lots_on_oven_deviation": "Hold every lot baked during an oven temperature deviation",
+    "block_release_on_cold_bake": "Block release of any lot baked below 190 °C",
+    "interlock_quench_oil_temperature": "Stop the furnace belt when the quench oil leaves 50 to 80 °C",
+    "crack_test_after_heat_treatment": "Crack-test a sample of every lot after heat treatment",
+    "interlock_plating_current": "Stop the plating line when the current leaves 550 to 650 A",
+    "quarantine_lots_on_plating_deviation": "Hold every lot plated during a rectifier fault",
+    "block_coil_release_without_certificate": "Block release of any coil whose mill certificate has not been checked against the order",
     "retrain_operators": "Retrain the operators",
     "add_second_final_inspection": "Add a second final inspection",
     "sort_all_stock": "Sort all finished stock by hand, every week",
@@ -96,6 +115,10 @@ FIXES = {
     "heading_die_worn": ["lock_header_at_die_life_limit", "alarm_on_head_height_trend", "crack_test_first_and_last_piece"],
     "wire_seam": ["supplier_corrective_action", "seam_test_each_coil", "quarantine_suspect_heat"],
     "bath_drift": ["block_plating_without_bath_check", "automatic_ph_dosing", "block_release_on_thin_coating"],
+    "bake_cold": ["interlock_baking_temperature", "quarantine_lots_on_oven_deviation", "block_release_on_cold_bake"],
+    "quench_crack": ["interlock_quench_oil_temperature", "quarantine_lots_on_furnace_deviation", "crack_test_after_heat_treatment"],
+    "plating_current_low": ["interlock_plating_current", "quarantine_lots_on_plating_deviation", "block_release_on_thin_coating"],
+    "wrong_steel_grade": ["block_coil_release_without_certificate", "supplier_corrective_action", "quarantine_suspect_heat"],
 }
 
 TESTS = {
@@ -104,6 +127,7 @@ TESTS = {
     "thread_measurement": "Pitch diameter on 5 retained bolts",
     "metallography": "Cut and polish a retained bolt through the head; look for seams and laps",
     "coating_test": "Zinc thickness on the threads of 5 retained bolts",
+    "steel_analysis": "Carbon content of a retained bolt, against the steel ordered",
 }
 STATIONS = ["heading", "rolling", "furnace", "plating", "oven", "inspection"]
 SOURCES = (["complaint", "control_plan", "lots"] + STATIONS + ["rejects", "maintenance", "tooling", "calibration", "chemistry", "incoming"]
@@ -119,6 +143,10 @@ EVIDENCE = {
     "heading_die_worn": ({"heading", "tooling"}, {"rejects", "test:metallography", "test:fracture_analysis"}),
     "wire_seam": ({"rejects", "incoming"}, {"test:metallography", "test:fracture_analysis"}),
     "bath_drift": ({"plating", "chemistry"}, {"rejects", "test:coating_test"}),
+    "bake_cold": ({"oven", "maintenance"}, {"test:fracture_analysis"}),
+    "quench_crack": ({"furnace", "maintenance"}, {"rejects", "test:metallography", "test:fracture_analysis"}),
+    "plating_current_low": ({"plating", "maintenance"}, {"rejects", "test:coating_test"}),
+    "wrong_steel_grade": ({"incoming", "inspection"}, {"furnace", "test:steel_analysis", "test:hardness_retest", "test:fracture_analysis"}),
 }
 MAX_EVIDENCE, MAX_ACTIONS = 5, 4
 ROOT = {
@@ -129,11 +157,25 @@ ROOT = {
     "heading_die_worn": "The heading die was run past its rated life, head height went over the limit and laps formed at the head fillet.",
     "wire_seam": "Coils from one heat had surface seams. Receipt checks the surface by eye only, so the coils were released.",
     "bath_drift": "A shift's bath check was missed, the pH drifted over 5.5 and the zinc coating came out under 8 µm.",
+    "bake_cold": "A heating element failed in the baking oven and loads kept going in, so lots were baked below 190 °C and hydrogen stayed in the steel (hydrogen embrittlement).",
+    "quench_crack": "The quench oil heater failed and the belt kept running, so lots were quenched in oil below 50 °C and cracked at the head fillet.",
+    "plating_current_low": "The plating rectifier failed and the line kept running on reduced current, below 550 A, so the zinc coating came out under 8 µm.",
+    "wrong_steel_grade": "Coils of a new heat were not the steel ordered. Their mill certificates were not checked at receipt, so the coils were released and the bolts came out soft.",
 }
 SYMPTOM = {"bake_delay": "delayed", "temper_low": "delayed", "furnace_dip": "torque", "thread_die_worn": "torque",
-           "heading_die_worn": "head", "wire_seam": "head", "bath_drift": "coating"}
+           "heading_die_worn": "head", "wire_seam": "head", "bath_drift": "coating",
+           "bake_cold": "delayed", "quench_crack": "head", "plating_current_low": "coating", "wrong_steel_grade": "torque"}
 DECOY = {"bake_delay": "temper", "temper_low": "short_stop", "furnace_dip": "rolling", "thread_die_worn": "furnace",
-         "heading_die_worn": "wire", "wire_seam": "heading", "bath_drift": "bath"}
+         "heading_die_worn": "wire", "wire_seam": "heading", "bath_drift": "bath",
+         "bake_cold": "short_stop", "quench_crack": "wire", "plating_current_low": "bath", "wrong_steel_grade": "furnace"}
+# A breakdown on one machine while the line kept running: (the station whose record shows it, the machine, what the log says, fewest and most lots).
+STOPPAGE = {
+    "temper_low": ("furnace", "Furnace F-1", "Tempering zone 2 heater element failed", 6, 13),
+    "furnace_dip": ("furnace", "Furnace F-1", "Burner 2 flame failure in the hardening zone", 4, 9),
+    "quench_crack": ("furnace", "Furnace F-1", "Quench oil heater failed. The oil ran cold until it was repaired", 4, 9),
+    "bake_cold": ("oven", "Oven O-2", "Zone 2 heating element failed. Loads were baked cold until it was replaced", 5, 10),
+    "plating_current_low": ("plating", "Plating P-1", "Rectifier fault. The line ran on reduced current until the rectifier was replaced", 5, 11),
+}
 ROUTINE = [("Header H-3", "Lubrication filter changed"), ("Roller R-2", "Coolant topped up"), ("Furnace F-1", "Quench oil level checked"),
            ("Plating P-1", "Anode baskets refilled"), ("Oven O-2", "Door seal inspected"), ("Final inspection", "Camera lens cleaned"),
            ("Header H-3", "Wire feed rolls adjusted")]
@@ -141,13 +183,16 @@ GAUGES = [("MIC-4", "Micrometer, head height", "Cold heading"), ("TG-2", "Thread
           ("HT-1", "Hardness tester", "Heat treatment and final inspection"), ("CT-1", "Coating thickness gauge", "Plating"),
           ("TM-1", "Tensile machine", "Final inspection"), ("TC-F1", "Furnace thermocouples", "Heat treatment")]
 SOAK_MIN = 45
+# What the added faults need recorded for every lot, and how it reads when nothing is wrong. Each is drawn from a stream of its own.
+NORMAL = {"quench_oil_c": lambda r: min(72, max(58, round(r.gauss(65, 2.5)))), "current_a": lambda r: min(618, max(582, round(r.gauss(600, 6)))),
+          "bake_c": lambda r: min(203, max(197, round(r.gauss(200, 1.0))))}
 # Small excursions that have nothing to do with any fault. Every run has one (unrelated.py), away from the station whose record shows its fault.
 EXCURSIONS = [
     unrelated.Excursion("furnace", "soak_min", lambda r: r.randint(52, 58), "Furnace F-1",
                         "Belt speed corrected. Hardening soak had run {recorded} minutes on {count} lots, over the 50 allowed. Hardness in limits on each. "
                         "Quality reviewed the lots: no effect on the product"),
     unrelated.Excursion("plating", "coating_um", lambda r: round(r.uniform(12.1, 12.6), 1), "Plating P-1",
-                        "Rectifier current corrected. Coating had run {recorded} µm on {count} lots, over the 12 allowed. Quality reviewed the lots: no effect on the product"),
+                        "Hoist timer corrected. Coating had run {recorded} µm on {count} lots, over the 12 allowed. Quality reviewed the lots: no effect on the product"),
 ]
 
 
@@ -228,6 +273,10 @@ def _attempt(seed, fault, level, tag):
         world["maintenance"][0]["event"] = "Heater tripped and was reset"
     for l in lots:
         l["temper_c"], l["soak_min"] = round(rng.gauss(425, 1.8)), SOAK_MIN
+    for key, draw in NORMAL.items():
+        own = random.Random(f"{tag}/{key}")
+        for l in lots:
+            l[key] = draw(own)
     taken = {i for i, l in enumerate(lots) if l["wait_h"] > 1.05}
     calibration = [{"gauge": g, "what": what, "used_at": where, "interval_days": 180, "due_in_days": rng.randint(9, 150), "status": "In date"} for g, what, where in GAUGES]
 
@@ -251,19 +300,27 @@ def _attempt(seed, fault, level, tag):
     affected, tolerated = [], []
     if fault == "bake_delay":
         affected = [l for l in lots if l["wait_h"] > LIMITS["wait_h"][1]]
-    elif fault in ("temper_low", "furnace_dip"):
-        run = _block(rng, lots, rng.randint(6, 13) if fault == "temper_low" else rng.randint(4, 9), taken)
+    elif fault in STOPPAGE:
+        station, asset, what, fewest, most = STOPPAGE[fault]
+        run = _block(rng, lots, rng.randint(fewest, most), taken)
         if run is None:
             return None
         affected = [lots[i] for i in run]
         for l in affected:
             if fault == "temper_low":
                 l["temper_c"], l["hardness_hrc"], l["tensile_mpa"] = min(409, round(rng.gauss(398, 5))), 39, round(rng.gauss(1176, 8))
-            else:
+            elif fault == "furnace_dip":
                 l["furnace_c"], l["hardness_hrc"], l["tensile_mpa"] = min(866, round(rng.gauss(852, 6))), rng.choice([32, 32, 33]), max(1041, round(rng.gauss(1052, 6)))
-        t0, t1 = affected[0]["t"]["furnace"], affected[-1]["t"]["furnace"]
-        what = "Tempering zone 2 heater element failed" if fault == "temper_low" else "Burner 2 flame failure in the hardening zone"
-        world["maintenance"].append(_event("Furnace F-1", what, t0 - 8 * MIN, t1 + 14 * MIN, "Breakdown"))
+            elif fault == "quench_crack":                         # the cracks open after heading, so heading rejects nothing more and the camera does
+                l["quench_oil_c"] = rng.randint(26, 38)
+                _bump(l, "inspect", "Head crack (camera)", 0.018, rng)
+            elif fault == "bake_cold":
+                l["bake_c"] = rng.randint(148, 172)
+            else:
+                l["current_a"], l["coating_um"] = rng.randint(380, 450), min(7.8, round(rng.gauss(7.2, 0.25), 1))
+                _bump(l, "plating", "Thin coating", 0.02, rng)
+        t0, t1 = affected[0]["t"][station], affected[-1]["t"][station]
+        world["maintenance"].append(_event(asset, what, t0 - 8 * MIN, t1 + 14 * MIN, "Breakdown"))
     elif fault in ("thread_die_worn", "heading_die_worn"):
         drift = rng.randint(2, 3)
         for j, i in enumerate(worn):
@@ -286,19 +343,23 @@ def _attempt(seed, fault, level, tag):
         if fault == "thread_die_worn":
             days = rng.randint(8, 21)
             calibration[1].update(due_in_days=-days, status=f"Overdue by {days} days")
-    elif fault == "wire_seam":
+    elif fault in ("wire_seam", "wrong_steel_grade"):              # one to three coils of a heat the plant had not had before
         coils = list(dict.fromkeys(l["coil"] for l in lots))
         k, n = rng.randint(2, 21), rng.randint(1, 3)
         bad = set(coils[k:k + n])
         affected = [l for l in lots if l["coil"] in bad]
         for l in affected:
-            l["heat"] = BAD_HEAT
-            _bump(l, "wire", "Surface seam", 0.006, rng)
-            _bump(l, "heading", "Crack at head", 0.012, rng)
-            _bump(l, "inspect", "Head crack (camera)", 0.018, rng)
+            if fault == "wire_seam":
+                l["heat"] = BAD_HEAT
+                _bump(l, "wire", "Surface seam", 0.006, rng)
+                _bump(l, "heading", "Crack at head", 0.012, rng)
+                _bump(l, "inspect", "Head crack (camera)", 0.018, rng)
+            else:                                                   # soft, and still inside the limits on the one bolt tested
+                l["heat"], l["hardness_hrc"], l["tensile_mpa"] = WRONG_HEAT, rng.choice([32, 32, 33]), max(1041, round(rng.gauss(1052, 6)))
+        received = {"heat": BAD_HEAT} if fault == "wire_seam" else {"heat": WRONG_HEAT, "certificate": "Not checked"}
         for c in world["coils"]:
             if c["coil"] in bad:
-                c.update(heat=BAD_HEAT, note="First delivery of this heat")
+                c.update(received, note="First delivery of this heat")
     elif fault == "bath_drift":
         checks = _shifts(world)
         k = rng.choice([j for j, t in enumerate(checks[:-1]) if at(0, 6) <= t <= at(2, 22)])
@@ -422,7 +483,7 @@ def lab(scn: dict, test: str, lot_id: str) -> dict:
     if test == "hardness_retest":
         if cause == "temper_low":
             vals = [max(39.5, round(r.gauss(40.6, 0.6) * 2) / 2) for _ in range(5)]
-        elif cause == "furnace_dip":
+        elif cause in ("furnace_dip", "wrong_steel_grade"):
             vals = [min(31.5, round(r.gauss(30.2, 1.0) * 2) / 2) for _ in range(5)]
         else:
             vals = [min(39.0, max(32.0, round(r.gauss(lot["hardness_hrc"], 0.4) * 2) / 2)) for _ in range(5)]
@@ -434,14 +495,16 @@ def lab(scn: dict, test: str, lot_id: str) -> dict:
             vals = [max(8.863, round(r.gauss(lot["pitch_dia_mm"], 0.003), 3)) for _ in range(5)]
         return {**out, "pitch_dia_mm": vals, "limits": [8.862, 8.994]}
     if test == "coating_test":
-        if cause == "bath_drift":
+        if cause in ("bath_drift", "plating_current_low"):
             vals = [min(7.7, round(r.gauss(6.8, 0.4), 1)) for _ in range(5)]
         else:
             vals = [max(8.1, round(r.gauss(lot["coating_um"] - 0.4, 0.2), 1)) for _ in range(5)]
         return {**out, "zinc_on_threads_um": vals, "limits": [8, 12]}
     if test == "metallography":
         finding = {"wire_seam": "Seam about 0.2 mm deep along the shank, running into the head fillet. It was in the wire before heading.",
-                   "heading_die_worn": "Forging lap at the head fillet. No seam along the shank."}.get(cause, "No seam and no lap. Tempered martensite, normal for grade 10.9.")
+                   "heading_die_worn": "Forging lap at the head fillet. No seam along the shank.",
+                   "quench_crack": "Crack running in from the surface at the head fillet, with clean faces and no scale: it opened at quenching. No seam along the shank and no lap."
+                   }.get(cause, "No seam and no lap. Tempered martensite, normal for grade 10.9.")
         return {**out, "finding": finding}
     if test == "fracture_analysis":
         k = r.randint(2, 5)
@@ -452,6 +515,13 @@ def lab(scn: dict, test: str, lot_id: str) -> dict:
             "thread_die_worn": f"{k + 2} of 20 stripped their threads before reaching proof load. No brittle fracture.",
             "heading_die_worn": f"{k} of 20 cracked at the head fillet under load. The crack starts at a line on the surface.",
             "wire_seam": f"{k} of 20 cracked at the head fillet under load. The crack starts at a line on the surface.",
+            "bake_cold": f"{k} of 20 cracked within 48 hours. The fracture is intergranular and starts at the thread root.",
+            "quench_crack": f"{k} of 20 cracked at the head fillet under load. The crack starts at a line on the surface.",
+            "wrong_steel_grade": f"{k + 3} of 20 stretched in the shank before reaching proof load. Ductile. No brittle fracture.",
         }.get(cause, "None of 20 cracked, stretched or stripped.")
         return {**out, "finding": finding}
+    if test == "steel_analysis":
+        wrong = cause == "wrong_steel_grade"
+        return {**out, "carbon_pct": round(r.uniform(0.17, 0.21), 2) if wrong else round(r.uniform(0.33, 0.37), 2), "ordered_carbon_pct": [0.32, 0.39],
+                "finding": "Not the steel ordered: carbon is far below the range." if wrong else "The steel ordered."}
     raise ValueError(f"Unknown test {test!r}")

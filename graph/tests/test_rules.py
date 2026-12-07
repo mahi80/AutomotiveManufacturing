@@ -8,7 +8,10 @@ from assay_env import tasks
 from assay_env.episode import Episode
 from sim import moulding as moulding_sim
 
-from assay_graph import PLANT as P, build, check, model
+from dataclasses import replace
+
+from assay_graph import PLANT as P, build, check, model, tools
+from assay_graph.model import Lot, Material, Parameter
 from assay_graph.model import limits_page, number
 from assay_graph.reading import ask, episode, ranges
 from conftest import T0, TINY, tiny_records
@@ -69,6 +72,25 @@ def test_no_shape_holds_a_number(tiny):
     records = tiny_records()
     records.limits = {"make": {"temp_c": (150, 190)}}                       # a plant's own page of limits wins over the description
     assert [f.detail for f in check.rules(model.graph(TINY, records))] == ["Temperature: 200 Cel, limit 150 to 190"] * 2
+
+
+def test_a_bought_in_lot_is_checked_against_the_specification_the_records_give():
+    """What a lot of bought-in material must meet comes with the records, as a step's limits do. The same shape reports it."""
+    plant = replace(TINY, materials=(*TINY.materials[:1], Material("rod", "Steel rod", (*TINY.materials[1].parameters, Parameter("carbon_pct", "Carbon", "%", "test")))))
+    records = tiny_records()
+    records.lots[0] = Lot("R-1", "rod", supplier="Supplier S", received=T0 - timedelta(days=1), values={"certificate": "Checked", "carbon_pct": 0.35})
+    assert check.rules(model.graph(plant, records)) == [], "no specification given, nothing to break"
+    records.received_to = {"rod": {"carbon_pct": (0.32, 0.39)}}
+    assert check.rules(model.graph(plant, records)) == []
+    records.received_to = {"rod": {"carbon_pct": (0.36, 0.39)}}
+    g = model.graph(plant, records)
+    (found,) = check.rules(g)
+    assert (found.shape, found.lot, found.step, found.detail) == ("WithinLimits", "R-1", None, "Carbon: 0.35 %, limit 0.36 to 0.39")
+    desk = tools.Desk(g, [found])
+    (row,) = desk.check()
+    assert row["lots"] == ["R-1"] and row["parameter"] == "rod.carbon_pct" and row["record"] == ("received", "rod")
+    (made,) = desk.ask("where_used", lot="R-1")
+    assert made["lots"] == ["W-1 to W-2"] and made["count"] == 2, "and the graph says which lots were made from it"
 
 
 # ---------- real tasks ----------
@@ -138,7 +160,8 @@ def test_the_moulding_run_matches_the_twins_own_rule_check(moulding):
     assert moulding.records.notice.lot == "M-2228"
 
 
-FIRST_BLOCK = [(plant, i) for plant in build.IN_ENVIRONMENT for i in range(tasks.count(plant) // tasks.BLOCKS)]          # one task for each fault, level 1
+FIRST_BLOCK = [(plant, task.number) for plant in build.IN_ENVIRONMENT for task in tasks.one_of_each(plant)]          # one task for each fault, level 1
+BOUGHT_IN = {"wrong_steel_grade": "C-", "api_out_of_specification": "API-"}             # faults that are a rule broken on what was bought in, and how those lots are numbered
 
 
 @pytest.mark.parametrize("plant,number_", FIRST_BLOCK + [("fasteners", 8), ("tablets", 11)], ids=lambda v: str(v))
@@ -146,19 +169,33 @@ def test_what_the_rules_flag_is_what_the_simulator_planted(plant, number_):
     """Two things break a rule in every run: the fault, and a small excursion that has nothing to do with it.
 
     The lots flagged for the excursion are exactly the lots it is on, the lot in the notification among them.
-    Set those findings aside and, on every fault but one, the lots left are the lots the fault touched. The exception is a
-    seam in the wire: it breaks no rule, and shows only in an incoming note and in reject counts. Lots the simulator calls
-    tolerated broke a rule without making bad parts, so they may be flagged too.
+    Set those findings aside and, on every fault but three, the lots left are the lots the fault touched. One exception is a
+    seam in the wire: it breaks no rule, and shows only in an incoming note and in reject counts. The other two are a rule
+    broken on what was bought in, coils or a drug substance lot: the lots the fault touched are the lots made from it.
+    Lots the simulator calls tolerated broke a rule without making bad parts, so they may be flagged too.
     """
     task = tasks.task(number_, plant)
     truth = Episode(task)._scn["truth"]
-    found = check.rules(build.extract(plant, number_))
+    g = build.extract(plant, number_)
+    found = check.rules(g)
     aside = {f.lot for f in found if f.subject.endswith("." + truth["unrelated"]["value"])}
     flagged = {f.lot for f in found if f.lot and not f.subject.endswith("." + truth["unrelated"]["value"])}
     assert aside == set(truth["unrelated"]["lots"]) and Episode(task).brief["complaint"]["lot"] in aside
     assert len(aside - set(truth["affected"]) - set(truth["tolerated"])) >= 3, "holding every flagged lot holds lots the fault never touched"
     if task.fault == "wire_seam":
         assert flagged == set()
+    elif task.fault in BOUGHT_IN:
+        bought = {lot for lot in flagged if lot.startswith(BOUGHT_IN[task.fault])}
+        desk = tools.Desk(g, found)
+        made = {lot for source in bought for row in desk.ask("where_used", lot=source) for run in row["lots"] for lot in _each(run) if not lot.startswith(BOUGHT_IN[task.fault])}
+        assert bought and made == set(truth["affected"]) and flagged - bought <= set(truth["affected"])
     else:
         assert set(truth["affected"]) <= flagged <= set(truth["affected"]) | set(truth.get("tolerated", []))
         assert set(truth["affected"]) - aside, "the two runs cross: the fault has lots the excursion lacks"
+
+
+def _each(run: str) -> list[str]:
+    """The lots in a run such as "L-0354 to L-0357"."""
+    first, _, last = run.partition(" to ")
+    (letters, low), (_, high) = tools.number(first), tools.number(last or first)
+    return [f"{letters}{k:0{len(first) - len(letters)}d}" for k in range(low, high + 1)]

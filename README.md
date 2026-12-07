@@ -1,8 +1,18 @@
 # Assay – Verified Industrial Know-How
 
-https://github.com/user-attachments/assets/07aff382-2565-4af2-a34f-6526ec6d5147
+### For pharma quality heads
 
-*Overview, 1 min 44 s, with voice-over: what is built, and what partners get. Turn the sound on. If the player does not load, open [the video file](docs/media/assay-overview.mp4).*
+https://github.com/user-attachments/assets/e90026e0-42eb-4da0-a24e-ab24c96ac38d
+
+*1 min 21 s, with voice-over. A digital twin of a tablet plant: a dissolution failure traced back to its cause, the batches to hold, and what we ask of partners. Turn the sound on. If the player does not load, open [the video file](docs/media/assay-for-pharma.mp4).*
+
+### For automotive component plants
+
+https://github.com/user-attachments/assets/f423b075-e22a-4c61-b320-cb4def5e464b
+
+*1 min 31 s, with voice-over. A digital twin of a fastener plant: cracked bolts traced back to the baking oven, the lots to hold, a moulding plant, and what partner plants get. Turn the sound on. If the player does not load, open [the video file](docs/media/assay-for-auto.mp4).*
+
+*Everything shown is simulated. The first overview, for AI labs and investors, is [here](docs/media/assay-overview.mp4).*
 
 ![Status: pre-launch](https://img.shields.io/badge/status-pre--launch-f59e0b) ![Simulator: Python 3.12+](https://img.shields.io/badge/simulator-Python%203.12%2B-3776ab) ![Twin: Next.js and Three.js](https://img.shields.io/badge/twin-Next.js%20%2B%20Three.js-111827) ![Data in this repository: simulated](https://img.shields.io/badge/data%20in%20this%20repository-simulated-64748b)
 

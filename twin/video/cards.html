@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Assay overview: cards</title>
+<title>Assay videos: cards</title>
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1280px; height: 720px; overflow: hidden; background: #0a0f14; color: #f1f5f9;
@@ -28,6 +28,8 @@
   .checks { margin-top: 30px; display: grid; gap: 17px; }
   .check { display: grid; grid-template-columns: 46px 1fr; gap: 18px; align-items: center; font-size: 33px; line-height: 1.22; font-weight: 600; }
   .tick { width: 46px; height: 46px; border-radius: 50%; background: #34d399; color: #04130d; font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .note { width: 46px; height: 46px; border-radius: 50%; border: 3px solid #fbbf24; color: #fbbf24; font-size: 27px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .who { font-size: 30px; font-weight: 600; color: #7dd3fc; margin-top: 18px; }
   .shot { display: grid; grid-template-columns: 1fr 640px; gap: 40px; align-items: center; }
   .shot img { width: 640px; height: 360px; border-radius: 12px; border: 1px solid #334155; display: block; }
   .list { margin-top: 26px; display: grid; gap: 12px; font-size: 30px; font-weight: 600; }
@@ -145,6 +147,169 @@
   <div style="position:relative">
     <div class="mark" data-at="0.2">Assay</div>
     <h2 data-at="0.7" style="margin-top:26px">Founding partner programme: the first 15 partners</h2>
+    <div class="chips" data-at="1.5">
+      <div class="chip">25–30% revenue share</div><div class="chip">Advisory board seat</div><div class="chip">Free copilots for three years</div>
+    </div>
+    <div class="url" data-at="2.4">github.com/mahi80/AutomotiveManufacturing</div>
+    <div class="fine" data-at="2.4">Plants shown are simulated. Partner terms as set out in docs/PARTNER_PROFILES.md. Assay is a working name.</div>
+  </div>
+</section>
+
+<!-- The two videos for plant directors: films/pharma.json and films/auto.json. -->
+
+<section data-scene="p-title">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="mark" data-at="0.2">Assay</div>
+    <h2 data-at="0.6" style="margin-top:26px">A digital twin for quality investigations</h2>
+    <div class="who" data-at="1.0">For pharmaceutical manufacturing</div>
+  </div>
+</section>
+
+<section data-scene="p-problem">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">The problem</div>
+    <h1 data-at="0.5">Every deviation you close takes days of expert work.</h1>
+    <h1 class="amber" data-at="3.2">Then it sits in a file.</h1>
+    <p class="lead" data-at="5.0">The next investigation starts from zero, and the people who know how to run one are hard to keep.</p>
+  </div>
+</section>
+
+<section data-scene="p-ask">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What we ask</div>
+    <h2 data-at="0.4">One hour of your quality team</h2>
+    <div class="checks">
+      <div class="check" data-at="2.4"><div class="tick">✓</div><div>Tell us where this plant is wrong: the faults, the ranges, the investigation</div></div>
+      <div class="check" data-at="4.8"><div class="tick">✓</div><div>Your people can work cases in the twin. Nothing leaves your site</div></div>
+      <div class="check" data-at="6.6"><div class="tick">✓</div><div>Closed, anonymised deviations come later, and only if your policies allow</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="p-get">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What partners get</div>
+    <h2 data-at="0.4" style="font-size:40px">Built with the first partners, for their own sites</h2>
+    <div class="tiles">
+      <div class="tile" data-at="1.4"><b>An investigation assistant</b><span>Proposes evidence-based root causes from similar closed cases.</span></div>
+      <div class="tile" data-at="3.4"><b>Evidence before you deploy AI</b><span>How today's AI models score on GMP investigation tasks.</span></div>
+      <div class="tile" data-at="5.4"><b>Cases to train your QA team</b><span>Realistic investigations with a known answer.</span></div>
+      <div class="tile" data-at="6.8"><b>A seat on the advisory board</b><span>Founding partners help set what gets built first.</span></div>
+    </div>
+    <p class="foot" data-at="7.8" style="margin-top:22px">The assistant and the AI scorecard are in development. The twin is what exists today.</p>
+  </div>
+</section>
+
+<section data-scene="p-honest">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">Where we are</div>
+    <h2 data-at="0.4">Early, and we say so</h2>
+    <div class="checks">
+      <div class="check" data-at="1.3"><div class="note">!</div><div>Everything shown is simulated. No real plant is connected</div></div>
+      <div class="check" data-at="2.6"><div class="note">!</div><div>The specification and ranges are made up for this model</div></div>
+      <div class="check" data-at="3.9"><div class="note">!</div><div>Nothing here is validated for GMP use</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="p-closing">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="mark" data-at="0.2">Assay</div>
+    <h2 data-at="0.7" style="margin-top:26px">Looking for our first five pharma partners</h2>
+    <div class="chips" data-at="1.5">
+      <div class="chip">Start with no data</div><div class="chip">Advisory board seat</div><div class="chip">Free copilots for three years</div>
+    </div>
+    <div class="url" data-at="2.4">github.com/mahi80/AutomotiveManufacturing</div>
+    <div class="fine" data-at="2.4">Plants shown are simulated. Partner terms as set out in docs/PARTNER_PROFILES.md. Assay is a working name.</div>
+  </div>
+</section>
+
+<section data-scene="a-title">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="mark" data-at="0.2">Assay</div>
+    <h2 data-at="0.6" style="margin-top:26px">A digital twin for quality investigations</h2>
+    <div class="who" data-at="1.0">For automotive component plants</div>
+  </div>
+</section>
+
+<section data-scene="a-problem">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">The problem</div>
+    <h1 data-at="0.5">Every complaint you close takes days of work.</h1>
+    <h1 class="amber" data-at="3.0">Then the 8D sits in a file.</h1>
+    <p class="lead" data-at="5.2">The next complaint starts from zero, with a small team and a customer waiting.</p>
+  </div>
+</section>
+
+<section data-scene="a-ask">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What we ask</div>
+    <h2 data-at="0.4">Your closed records, as they are</h2>
+    <div class="chips" data-at="1.2">
+      <div class="chip">PDF</div><div class="chip">Excel</div><div class="chip">Word</div><div class="chip">Scans</div><div class="chip">Photos</div>
+    </div>
+    <div class="checks">
+      <div class="check" data-at="2.2"><div class="tick">✓</div><div>50 to 100 closed 8Ds or rejection reports, under NDA</div></div>
+      <div class="check" data-at="5.0"><div class="tick">✓</div><div>Anonymised at your own plant: customer names and part numbers removed</div></div>
+      <div class="check" data-at="7.4"><div class="tick">✓</div><div>About two hours of your time</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="a-get">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What you get</div>
+    <h2 data-at="0.4">Free, for partner plants</h2>
+    <div class="tiles">
+      <div class="tile" data-at="1.2"><b>A Quality X-ray in two weeks</b><span>Recurring root causes you had not connected, and what poor quality is costing.</span></div>
+      <div class="tile" data-at="3.6"><b>A QMS document kit</b><span>Manual, 35 procedures and 83 formats for IATF 16949, ISO 9001 and ISO 14001. A starting point, not a certificate.</span></div>
+      <div class="tile" data-at="6.0"><b>An 8D and CAPA copilot</b><span>Drafts first versions from your own past cases. In development.</span></div>
+      <div class="tile" data-at="8.2"><b>Revenue from your records</b><span>A share each time an AI lab licenses the anonymised exercises.</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="a-protect">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What you never give up</div>
+    <h2 data-at="0.4">Your data stays yours</h2>
+    <div class="checks">
+      <div class="check" data-at="1.2"><div class="tick">✓</div><div>You approve every batch before it leaves your site</div></div>
+      <div class="check" data-at="2.2"><div class="tick">✓</div><div>Customer names and part numbers are removed</div></div>
+      <div class="check" data-at="3.2"><div class="tick">✓</div><div>You can withdraw any record</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="a-honest">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">Where we are</div>
+    <h2 data-at="0.4">Early, and we say so</h2>
+    <div class="checks">
+      <div class="check" data-at="1.2"><div class="note">!</div><div>Everything shown is simulated. No real plant is connected yet</div></div>
+      <div class="check" data-at="2.4"><div class="note">!</div><div>No plant's real records have been through the intake</div></div>
+      <div class="check" data-at="3.6"><div class="note">!</div><div>You would be among our first partner plants</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="a-closing">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="mark" data-at="0.2">Assay</div>
+    <h2 data-at="0.7" style="margin-top:26px">Founding partners: the first 10 to sign</h2>
     <div class="chips" data-at="1.5">
       <div class="chip">25–30% revenue share</div><div class="chip">Advisory board seat</div><div class="chip">Free copilots for three years</div>
     </div>

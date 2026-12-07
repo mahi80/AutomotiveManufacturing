@@ -1,12 +1,14 @@
-"""Voice-over for the overview video: one clip per line, each placed at its time on one track.
+"""Voice-over for a video: one clip per line, each placed at its time on one track.
 
-usage: python3 narrate.py [voice]   ->  narration.wav (24 kHz mono), clips/NN.wav, and a timing report
+usage: python3 narrate.py [voice]                ->  narration.wav (24 kHz mono), clips/NN.wav, and a timing report
+       FILM=pharma python3 narrate.py [voice]    ->  the same for films/pharma.json, under out/pharma/
 
 Needs `pip install kokoro-onnx soundfile` and, in this folder, kokoro-v1.0.onnx and voices-v1.0.bin
 from https://github.com/thewh1teagle/kokoro-onnx/releases (tag model-files-v1.0).
-The voice is synthetic (Kokoro, Apache-2.0). To record a person instead, read LINES at the same
+The voice is synthetic (Kokoro, Apache-2.0). To record a person instead, read the lines at the same
 times and save the result as narration.wav.
 """
+import json
 import os
 import sys
 
@@ -14,10 +16,10 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
-TOTAL = 103.8      # length of the video, seconds
+TOTAL = 103.8      # length of the overview, seconds
 MAX_SPEED = 1.06   # a line that needs more than this is too long: shorten the text instead
 
-# (start in the video, latest end, text). Scene starts and caption times are in record.js.
+# The overview. (start in the video, latest end, text). Scene starts and caption times are in record.js.
 # Each line is spoken while its caption or card is on screen and uses the words shown there,
 # cut down where reading them all would take longer than the picture lasts.
 LINES = [
@@ -56,6 +58,24 @@ LINES = [
 ]
 
 
+def script(film=None):
+    """The lines of a film, its length in seconds, and the folder its sound goes in.
+
+    The overview's lines are above. Any other film keeps them in films/<film>.json, beside the pictures:
+    each scene's "say" holds (start, latest end, text) counted from the start of that scene.
+    """
+    film = film or os.environ.get("FILM", "overview")
+    if film == "overview":
+        return LINES, TOTAL, "."
+    with open(f"films/{film}.json", encoding="utf-8") as f:
+        scenes = json.load(f)["scenes"]
+    lines, at = [], 0.0
+    for scene in scenes:
+        lines += [(round(at + start, 2), round(at + end, 2), text) for start, end, text in scene.get("say", [])]
+        at += scene["dur"]
+    return lines, round(at, 2), f"out/{film}"
+
+
 def soften(x, knee=0.5, top=0.72):
     """Rounds off the few sharp pulses (hard consonants) that stand far above the rest of the voice."""
     mag = np.abs(x)
@@ -66,12 +86,13 @@ def soften(x, knee=0.5, top=0.72):
 
 
 def main(voice="af_heart"):
+    lines, total, folder = script()
     kokoro = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
-    os.makedirs("clips", exist_ok=True)
+    os.makedirs(f"{folder}/clips", exist_ok=True)
     rate = 24000
-    track = np.zeros(int(TOTAL * rate), dtype=np.float32)
+    track = np.zeros(int(total * rate), dtype=np.float32)
     ok = True
-    for n, (start, end, text) in enumerate(LINES, 1):
+    for n, (start, end, text) in enumerate(lines, 1):
         room, speed = end - start, 1.0
         audio, rate = kokoro.create(text, voice=voice, speed=speed, lang="en-us")
         if len(audio) / rate > room:
@@ -84,12 +105,12 @@ def main(voice="af_heart"):
         edge = int(0.012 * rate)                      # 12 ms fades, so no clip starts or ends on a click
         audio[:edge] *= np.linspace(0, 1, edge)
         audio[-edge:] *= np.linspace(1, 0, edge)
-        sf.write(f"clips/{n:02d}.wav", audio, rate)
+        sf.write(f"{folder}/clips/{n:02d}.wav", audio, rate)
         a = int(start * rate)
         track[a:a + len(audio)] += audio[:len(track) - a]
         print(f"{n:02d}  {start:6.1f}s  {length:5.2f}s of {room:4.1f}s  speed {speed:.2f}  {'ok      ' if fits else 'TOO LONG'}  {text[:64]}")
-    sf.write("narration.wav", track, rate)
-    print(f"peak {float(np.abs(track).max()):.2f}  spoken {sum(len(t.split()) for _, _, t in LINES)} words  " + ("all lines fit" if ok else "SOME LINES DO NOT FIT"))
+    sf.write(f"{folder}/narration.wav", track, rate)
+    print(f"peak {float(np.abs(track).max()):.2f}  spoken {sum(len(t.split()) for _, _, t in lines)} words in {total} s  " + ("all lines fit" if ok else "SOME LINES DO NOT FIT"))
     return 0 if ok else 1
 
 

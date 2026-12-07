@@ -1,16 +1,19 @@
-// Films the overview video: scenes from the running twin plus text cards. See README.md in this folder.
+// Films a video: scenes from the running twin plus text cards. See README.md in this folder.
 //   node record.js stills            background stills for the cards
 //   node record.js preview [scene]   key frames only, to check before the full render
 //   node record.js render [scene]    one .mp4 per scene (skips finished ones), then joins them
+// FILM=pharma (or auto) films films/<name>.json in place of the overview, into out/<name>/.
 const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
-const DIR = __dirname, OUT = path.join(DIR, 'out'), PRE = path.join(DIR, 'preview');
+const FILM = process.env.FILM || 'overview';
+const DIR = __dirname, OUT = path.join(DIR, 'out', FILM === 'overview' ? '' : FILM), PRE = path.join(DIR, 'preview', FILM === 'overview' ? '' : FILM);
 const BASE = process.env.TWIN_URL || 'http://127.0.0.1:3000/', FPS = 30;
 const state = (fn) => (page) => page.evaluate(fn);
 const drift = state(() => window.__twin.getState().setDrift(true));
+const TITLE = { mark: 'Assay', sub: 'Verified industrial know-how', what: 'What we have built · What partners get' };
 
 const CSS = `
   nav[aria-label="Views"] { max-width: 74vw !important; }
@@ -27,7 +30,7 @@ const CSS = `
 `;
 const HIDE = 'header, aside, nav[aria-label="Views"], .twin-tag, .twin-note { display: none !important; }';
 
-const SCENES = [
+const OVERVIEW = [
   { name: '01-title', kind: 'twin', url: '?fx=high', hide: true, title: true, dur: 4.0, preview: [2.4], actions: [[0, drift]] },
   { name: '02-problem', kind: 'card', scene: 'problem', dur: 6.8, preview: [6.0] },
   { name: '03-plant', kind: 'twin', url: '?fx=high', dur: 9.0, preview: [3.0, 8.0],
@@ -58,6 +61,19 @@ const SCENES = [
   { name: '13-closing', kind: 'card', scene: 'closing', dur: 6.0, preview: [5.0] },
 ];
 
+// A film kept as JSON says what happens in the twin with words, so that narrate.py can read the same file for its lines:
+// ["drift"], ["select", station], ["mode", view], ["moment", 0 to 2], ["claim", id], ["playAgent"], each after the second it happens at.
+const act = (name, arg) => (name === 'drift' ? drift : (page) => page.evaluate(([n, a]) => {
+  const twin = window.__twin.getState();
+  ({ select: twin.select, mode: twin.setMode, moment: twin.setMoment, claim: twin.setClaim, playAgent: twin.playAgent })[n](a);
+}, [name, arg]));
+const fromFile = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).scenes.map((sc) => ({
+  ...sc,
+  actions: (sc.actions || []).map(([at, name, arg]) => [at, act(name, arg)]),
+  speed: sc.speed && ((t) => (sc.speed.find(([from, to]) => t >= from && t < to) || [0, 0, 1])[2]),
+}));
+const SCENES = FILM === 'overview' ? OVERVIEW : fromFile(path.join(DIR, 'films', FILM + '.json'));
+
 function encoder(file) {
   const tmp = file.replace(/\.mp4$/, '.part.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-an',
@@ -82,7 +98,7 @@ async function film(browser, sc, dt, shoot, sink) {
     await page.evaluate((withTitle) => {
       const add = (id, html) => { const el = document.createElement('div'); el.id = id; el.innerHTML = html; document.body.appendChild(el); return el; };
       add('cap', '<div></div>').style.opacity = 0;
-      if (withTitle) add('title', '<div class="mark">Assay</div><div class="bar"></div><div class="sub">Verified industrial know-how</div><div class="what">What we have built · What partners get</div>');
+      if (withTitle) add('title', `<div class="mark">${withTitle.mark}</div><div class="bar"></div><div class="sub">${withTitle.sub}</div><div class="what">${withTitle.what}</div>`);
       add('fade', '');
       window.__overlay = (text, alpha, black) => {
         const cap = document.getElementById('cap');
@@ -90,7 +106,7 @@ async function film(browser, sc, dt, shoot, sink) {
         cap.style.opacity = alpha;
         document.getElementById('fade').style.opacity = black;
       };
-    }, !!sc.title);
+    }, sc.title === true ? TITLE : sc.title || null);
     await page.waitForTimeout(7000);                                   // real time: shaders compile, the camera settles
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 8000);
   } else {
@@ -124,7 +140,7 @@ async function film(browser, sc, dt, shoot, sink) {
   const todo = SCENES.filter((s) => !only || s.name.includes(only));
 
   if (mode === 'stills') {
-    for (const [file, url] of [['bg-f.jpg', '?fx=high'], ['bg-m.jpg', '?fx=high&plant=moulding']]) {
+    for (const [file, url] of [['bg-f.jpg', '?fx=high'], ['bg-m.jpg', '?fx=high&plant=moulding'], ['bg-t.jpg', '?fx=high&plant=tablets']].filter(([file]) => !only || file.includes(only))) {
       await film(browser, { kind: 'twin', url, hide: true, dur: 2 }, 1, (t) => t >= 1, (buf) => fs.writeFileSync(path.join(DIR, file), buf));
       console.log('still', file);
     }
@@ -148,9 +164,9 @@ async function film(browser, sc, dt, shoot, sink) {
     }
     if (!only && SCENES.every((s) => fs.existsSync(path.join(OUT, s.name + '.mp4')))) {
       fs.writeFileSync(path.join(OUT, 'list.txt'), SCENES.map((s) => `file '${s.name}.mp4'`).join('\n') + '\n');
-      const tmp = path.join(OUT, 'overview.part.mp4');
+      const tmp = path.join(OUT, FILM + '.part.mp4');
       const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(OUT, 'list.txt'), '-c', 'copy', '-movflags', '+faststart', tmp], { stdio: 'inherit' });
-      if (r.status === 0) { fs.renameSync(tmp, path.join(OUT, 'overview.mp4')); console.log('joined', SCENES.reduce((n, s) => n + s.dur, 0).toFixed(1), 's'); }
+      if (r.status === 0) { fs.renameSync(tmp, path.join(OUT, FILM + '.mp4')); console.log('joined', FILM, SCENES.reduce((n, s) => n + s.dur, 0).toFixed(1), 's'); }
       else console.error('join failed');
     }
   }

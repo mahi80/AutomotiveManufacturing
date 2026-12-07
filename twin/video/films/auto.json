@@ -1,0 +1,285 @@
+{
+ "scenes": [
+  {
+   "name": "01-title",
+   "kind": "card",
+   "scene": "a-title",
+   "dur": 4.0,
+   "preview": [
+    3.2
+   ],
+   "say": [
+    [
+     0.5,
+     3.8,
+     "Assay. A digital twin for quality investigations."
+    ]
+   ]
+  },
+  {
+   "name": "02-problem",
+   "kind": "card",
+   "scene": "a-problem",
+   "dur": 9.0,
+   "preview": [
+    8.2
+   ],
+   "say": [
+    [
+     0.4,
+     8.8,
+     "Every complaint you close takes days of work. Then the eight D sits in a file, and the next one starts from zero."
+    ]
+   ]
+  },
+  {
+   "name": "03-plant",
+   "kind": "twin",
+   "url": "?fx=high",
+   "dur": 6.4,
+   "preview": [
+    2.0,
+    5.4
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ],
+    [
+     3.4,
+     "select",
+     "furnace"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     6.1,
+     "This is a digital twin of a fastener plant. Every machine writes records, lot by lot."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     6.199999999999999,
+     "This is a digital twin of a fastener plant. Every machine writes records, lot by lot."
+    ]
+   ]
+  },
+  {
+   "name": "04-fault",
+   "kind": "twin",
+   "url": "?fx=high&moment=1",
+   "dur": 9.6,
+   "preview": [
+    2.6,
+    8.4
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ],
+    [
+     4.4,
+     "select",
+     "oven"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.9,
+     "At night the baking oven fails, and eight lots wait too long."
+    ],
+    [
+     5.1,
+     9.3,
+     "Every release test still passes, so the lots ship."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.0,
+     "At night the baking oven fails, and eight lots wait too long."
+    ],
+    [
+     5.1,
+     9.4,
+     "Every release test still passes, so the lots ship."
+    ]
+   ]
+  },
+  {
+   "name": "05-trace",
+   "kind": "twin",
+   "url": "?fx=high&mode=warranty",
+   "dur": 9.4,
+   "preview": [
+    2.4,
+    8.2
+   ],
+   "actions": [],
+   "captions": [
+    [
+     0.3,
+     3.9,
+     "Two days later, a customer finds cracked bolts."
+    ],
+    [
+     4.1,
+     9.1,
+     "The twin follows the lot back through every station, to the cause."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.0,
+     "Two days later, a customer finds cracked bolts."
+    ],
+    [
+     4.1,
+     9.2,
+     "The twin follows the lot back through every station, to the cause."
+    ]
+   ]
+  },
+  {
+   "name": "06-capa",
+   "kind": "twin",
+   "url": "?fx=high&mode=capa&moment=2",
+   "dur": 7.6,
+   "preview": [
+    6.0
+   ],
+   "actions": [],
+   "captions": [
+    [
+     0.3,
+     7.3,
+     "Eight lots share that cause. It shows which are held, and which are already at a customer."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     7.3999999999999995,
+     "Eight lots share that cause. It shows which are held, and which are already at a customer."
+    ]
+   ]
+  },
+  {
+   "name": "07-moulding",
+   "kind": "twin",
+   "url": "?fx=high&plant=moulding&moment=1",
+   "dur": 6.0,
+   "preview": [
+    2.0,
+    5.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     5.7,
+     "The same for a moulding plant, where scrap climbs when a mould service is overdue."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.8,
+     "The same for a moulding plant, where scrap climbs when a mould service is overdue."
+    ]
+   ]
+  },
+  {
+   "name": "08-ask",
+   "kind": "card",
+   "scene": "a-ask",
+   "dur": 10.0,
+   "preview": [
+    9.2
+   ],
+   "say": [
+    [
+     0.4,
+     9.7,
+     "We ask for fifty to a hundred closed eight Ds or rejection reports, as they are. They are anonymised at your own plant, under N.D.A."
+    ]
+   ]
+  },
+  {
+   "name": "09-get",
+   "kind": "card",
+   "scene": "a-get",
+   "dur": 11.0,
+   "preview": [
+    10.2
+   ],
+   "say": [
+    [
+     0.4,
+     10.7,
+     "You get a free Quality X-ray in two weeks, a Q.M.S. document kit, an eight D copilot in development, and a share of licence revenue."
+    ]
+   ]
+  },
+  {
+   "name": "10-protect",
+   "kind": "card",
+   "scene": "a-protect",
+   "dur": 6.0,
+   "preview": [
+    5.2
+   ],
+   "say": [
+    [
+     0.4,
+     5.8,
+     "Your data stays yours. You approve every batch, and you can withdraw any record."
+    ]
+   ]
+  },
+  {
+   "name": "11-honest",
+   "kind": "card",
+   "scene": "a-honest",
+   "dur": 5.8,
+   "preview": [
+    5.0
+   ],
+   "say": [
+    [
+     0.4,
+     5.6,
+     "Where we are: everything shown is simulated. You would be among our first partner plants."
+    ]
+   ]
+  },
+  {
+   "name": "12-closing",
+   "kind": "card",
+   "scene": "a-closing",
+   "dur": 6.0,
+   "preview": [
+    5.2
+   ],
+   "say": [
+    [
+     0.5,
+     5.7,
+     "Assay. The first ten partners to sign become founding partners."
+    ]
+   ]
+  }
+ ]
+}

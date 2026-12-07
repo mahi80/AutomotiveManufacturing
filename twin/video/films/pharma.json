@@ -1,0 +1,234 @@
+{
+ "scenes": [
+  {
+   "name": "01-title",
+   "kind": "card",
+   "scene": "p-title",
+   "dur": 4.0,
+   "preview": [
+    3.2
+   ],
+   "say": [
+    [
+     0.5,
+     3.8,
+     "Assay. A digital twin for quality investigations."
+    ]
+   ]
+  },
+  {
+   "name": "02-problem",
+   "kind": "card",
+   "scene": "p-problem",
+   "dur": 8.6,
+   "preview": [
+    7.8
+   ],
+   "say": [
+    [
+     0.4,
+     8.4,
+     "Every deviation you close takes days of expert work. Then it sits in a file, and the next one starts from zero."
+    ]
+   ]
+  },
+  {
+   "name": "03-plant",
+   "kind": "twin",
+   "url": "?fx=high&plant=tablets",
+   "dur": 6.4,
+   "preview": [
+    2.0,
+    5.4
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     6.1,
+     "This is a digital twin of a tablet plant. Every step writes a record, as yours does."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     6.199999999999999,
+     "This is a digital twin of a tablet plant. Every step writes a record, as yours does."
+    ]
+   ]
+  },
+  {
+   "name": "04-fault",
+   "kind": "twin",
+   "url": "?fx=high&plant=tablets&moment=1",
+   "dur": 9.6,
+   "preview": [
+    2.6,
+    8.4
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ],
+    [
+     3.9,
+     "select",
+     "granulation"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.9,
+     "At night a timer card fails, and operators time the kneading by hand."
+    ],
+    [
+     5.1,
+     9.3,
+     "Batches run past the validated time. Every in-process check still passes."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.7,
+     "At night a timer card fails, and operators time the kneading by hand."
+    ],
+    [
+     4.8,
+     9.5,
+     "Batches run past the validated time. Every in-process check still passes."
+    ]
+   ]
+  },
+  {
+   "name": "05-trace",
+   "kind": "twin",
+   "url": "?fx=high&plant=tablets&mode=warranty",
+   "dur": 10.4,
+   "preview": [
+    2.6,
+    9.0
+   ],
+   "actions": [],
+   "captions": [
+    [
+     0.3,
+     5.0,
+     "Days later, quality control finds one batch out of specification."
+    ],
+    [
+     5.2,
+     10.1,
+     "The twin follows it back through every step, to the cause."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.1,
+     "Days later, quality control finds one batch out of specification."
+    ],
+    [
+     5.2,
+     10.2,
+     "The twin follows it back through every step, to the cause."
+    ]
+   ]
+  },
+  {
+   "name": "06-capa",
+   "kind": "twin",
+   "url": "?fx=high&plant=tablets&mode=capa&moment=2",
+   "dur": 7.6,
+   "preview": [
+    6.0
+   ],
+   "actions": [],
+   "captions": [
+    [
+     0.3,
+     7.3,
+     "Eleven batches share that cause. It shows which are held, and which have already left for a depot."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     7.3999999999999995,
+     "Eleven batches share that cause. It shows which are held, and which have already left for a depot."
+    ]
+   ]
+  },
+  {
+   "name": "07-ask",
+   "kind": "card",
+   "scene": "p-ask",
+   "dur": 10.0,
+   "preview": [
+    9.2
+   ],
+   "say": [
+    [
+     0.4,
+     9.7,
+     "We ask for one hour of your quality team. Tell us where this plant is wrong. No data needs to leave your site."
+    ]
+   ]
+  },
+  {
+   "name": "08-get",
+   "kind": "card",
+   "scene": "p-get",
+   "dur": 10.6,
+   "preview": [
+    9.8
+   ],
+   "say": [
+    [
+     0.4,
+     10.3,
+     "Partners get an investigation assistant, still in development, and evidence of how A.I. performs on G.M.P. work, before they deploy it."
+    ]
+   ]
+  },
+  {
+   "name": "09-honest",
+   "kind": "card",
+   "scene": "p-honest",
+   "dur": 7.4,
+   "preview": [
+    6.6
+   ],
+   "say": [
+    [
+     0.4,
+     7.1,
+     "Where we are: everything shown is simulated, and nothing here is validated for G.M.P. use."
+    ]
+   ]
+  },
+  {
+   "name": "10-closing",
+   "kind": "card",
+   "scene": "p-closing",
+   "dur": 6.4,
+   "preview": [
+    5.6
+   ],
+   "say": [
+    [
+     0.5,
+     6.0,
+     "Assay. We are looking for our first five pharma partners."
+    ]
+   ]
+  }
+ ]
+}

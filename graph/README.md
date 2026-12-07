@@ -8,7 +8,7 @@ The three simulated plants in this repository each write records in their own sh
 | Which records break one of the plant's rules? | SHACL again, reading the limits from the graph |
 | What happened to this lot, what went into it, and which other lots share its conditions? | SPARQL |
 
-**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 135 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. The [agent environment](../environments/README.md#with-the-plant-graph) can offer the graph to an agent as two tools. So far only scripts have used them: no AI model has.
+**Status.** Three plants mapped: fasteners, injection moulding and pharma tablets. 143 tests. All data is simulated, and the tablet plant's specification and validated ranges are made up. The model was written from public summaries of ISA-95 Part 2, not from the standard's text. The [agent environment](../environments/README.md#with-the-plant-graph) can offer the graph to an agent as two tools. So far only scripts have used them: no AI model has.
 
 ## Try it
 
@@ -22,7 +22,7 @@ python -m assay_graph trace --plant tablets --task 8      # every step of the fa
 python -m assay_graph build --plant fasteners --task 3 --out fasteners-0003.ttl
 python -m assay_graph gate --tasks 8                      # the gate over 17 extracts: every fault, and the moulding run. About 3 minutes
 python -m assay_graph ontology                            # what the ontology holds, and its ISA-95 terms
-python -m pytest                                          # 135 tests, about 3 minutes
+python -m pytest                                          # 143 tests, about 4 minutes
 ```
 
 `--task` is a task number of the agent environment. Tablet task 8 is an out-of-specification dissolution result; its hidden cause is kneading beyond the validated time. Here is what `check` prints for it, shortened:
@@ -197,7 +197,7 @@ Results:
 
 | Checked | Result |
 |---|---|
-| The first 8 tasks of each plant, which cover all 15 faults, and the moulding run | 17 of 17 pass |
+| One task of each of the 22 faults (`gate --tasks 11`), and the moulding run | 23 of 23 pass |
 | A plant of two steps and two lots, broken in 33 named ways | Each break is reported by the shape that should report it, and by no other |
 | Both shape files, against SHACL's own shapes | Valid |
 | Every triple of three extracts, against the domain and range the ontology gives its property | All fit |
@@ -220,7 +220,7 @@ Results:
 
 ### Against the simulators' own answers
 
-The simulators know which lots each fault touched, and which lots carry the excursion that every task of the environment has besides its fault. The table sets both beside what the rules report, for the first task of each fault.
+The simulators know which lots each fault touched, and which lots carry the excursion that every task of the environment has besides its fault. The table sets both beside what the rules report, for the first task of each of the 15 faults the environment began with. The 7 added since are checked the same way in `tests/test_rules.py`: the 5 that break a limit flag exactly the lots they touched, and the 2 that break the rule on releasing a bought-in lot (the wrong steel grade, a drug substance lot out of specification) flag that coil or lot, and the graph's `where_used` gives exactly the lots made from it.
 
 | Plant | Hidden fault | What the rules report of the fault | Lots flagged for it | Lots the fault touched | The excursion the rules also report |
 |---|---|---|---|---|---|
@@ -295,13 +295,13 @@ The [agent environment](../environments/README.md#with-the-plant-graph) offers t
 
 | | Without the graph | With the graph |
 |---|---|---|
-| A solver | Two reference solvers, one for each plant, each with its own list of where to look. 450 of 450 solved | One solver for both plants, with no such list. 420 of 450 solved, reading 14% to 23% of the text |
-| A guesser that names the likeliest cause and holds every lot that breaks a rule | 0 of 450 solved, in 8 or 9 calls | 0 of 450 solved, in 3 or 4 calls |
-| The same guesser, told which values to disregard | | 180 of 450 solved |
+| A solver | Two reference solvers, one for each plant, each with its own list of where to look. 660 of 660 solved | One solver for both plants, with no such list. 630 of 660 solved, reading 14% to 23% of the text |
+| A guesser that names the likeliest cause and holds every lot that breaks a rule | 0 of 660 solved, in 8 or 9 calls | 0 of 660 solved, in 3 or 4 calls |
+| The same guesser, told which values to disregard | | 180 of 660 solved |
 
 The solver stops at the 30 tasks where the fault breaks no rule.
 
-The guesser's row was 180 of 450 on both sides until every task was given an excursion that is not its fault. (With the graph that was measured before the change. Without it, it is the same script run blind to the excursion's values.) The fault was then the only thing that broke a rule, so the rule check handed over the list of lots to hold, and that list was what told a guess from a solution. Now the lot in the notification breaks two rules, and a guesser that holds both runs holds sound lots. The environment's gate has that as a check, with and without the graph.
+The guesser's row was 180 of the 450 tasks there were then, on both sides, until every task was given an excursion that is not its fault. (With the graph that was measured before the change. Without it, it is the same script run blind to the excursion's values.) The fault was then the only thing that broke a rule, so the rule check handed over the list of lots to hold, and that list was what told a guess from a solution. Now the lot in the notification breaks two rules, and a guesser that holds both runs holds sound lots. The environment's gate has that as a check, with and without the graph.
 
 The last row is what no gate closes: a guesser that has been told which values an excursion is ever on is right wherever the likeliest cause is the true one. The [environment's README](../environments/README.md#what-the-graph-changes) has the full table and what would shrink it.
 
@@ -326,7 +326,7 @@ assay_graph/
   cli.py               build, check, trace, contain, gate, ontology
 examples/
   tablets-0008-B-0360.ttl   one batch's story as Turtle: 706 triples
-tests/                 135 tests
+tests/                 143 tests
 ```
 
 The example file is written by `python -m assay_graph build --plant tablets --task 8 --lot B-0360 --out examples/tablets-0008-B-0360.ttl`. It holds the batch, its drug substance lot, its seven steps with every value, the tools and instruments used, the events on that equipment, and the limits those values are checked against. It still passes the gate on its own.
@@ -349,7 +349,7 @@ Measured on one machine, in seconds. The gate is the slow part: pySHACL runs eac
 
 - The model was written from public summaries of ISA-95 Part 2. It has not been checked against the standard's text or its current edition, and nobody who implements ISA-95 has reviewed it.
 - No AI model has used the graph tools. The numbers for them come from scripts.
-- With the graph tools on, a guesser that has been told which values to disregard solves 180 of the environment's 450 tasks. Its gate checks the guessers that read nothing, and cannot fail this one.
+- With the graph tools on, a guesser that has been told which values to disregard solves 180 of the environment's 660 tasks. Its gate checks the guessers that read nothing, and cannot fail this one.
 - The tools answer the ten set questions. An agent cannot send its own query, and a report still cites evidence by the name of its source, not as a thing in the graph.
 - The moulding plant's records come from the twin's export, because it is not in the environment.
 - The twin's own records for the fastener plant still show station records dated after the complaint for lots on the line. Only the environment's tools were fixed.

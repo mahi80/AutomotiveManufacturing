@@ -27,6 +27,9 @@ const CSS = `
   #title .sub { font-size: 28px; line-height: 1.22; font-weight: 600; max-width: 420px; }
   #title .what { font-size: 17px; margin-top: 16px; color: #7dd3fc; font-weight: 600; letter-spacing: .02em; }
   #fade { position: fixed; inset: 0; background: #000; z-index: 99999; pointer-events: none; }
+  #tags { position: fixed; right: 14px; top: 104px; z-index: 99996; pointer-events: none; background: rgba(6,10,15,.93); border: 1px solid #334155; border-top: 4px solid #38bdf8;
+    border-radius: 8px; padding: 9px 13px 10px; color: #e2e8f0; font: 500 13px/1.5 ui-monospace, Menlo, Consolas, monospace; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #tags b { display: block; font: 700 13px/1.3 Inter, ui-sans-serif, system-ui, sans-serif; color: #7dd3fc; margin-bottom: 4px; letter-spacing: .02em; }
 `;
 const HIDE = 'header, aside, nav[aria-label="Views"], .twin-tag, .twin-note { display: none !important; }';
 
@@ -107,6 +110,12 @@ async function film(browser, sc, dt, shoot, sink) {
         document.getElementById('fade').style.opacity = black;
       };
     }, sc.title === true ? TITLE : sc.title || null);
+    if (sc.tagbox) await page.evaluate((lines) => {
+      const el = document.createElement('div'); el.id = 'tags';
+      const head = document.createElement('b'); head.textContent = lines[0]; el.appendChild(head);
+      for (const l of lines.slice(1)) { const d = document.createElement('div'); d.textContent = l; el.appendChild(d); }
+      document.body.appendChild(el);
+    }, sc.tagbox);
     await page.waitForTimeout(7000);                                   // real time: shaders compile, the camera settles
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 8000);
   } else {

@@ -4,6 +4,7 @@
 |---|---|---|---|
 | `docs/media/assay-for-pharma.mp4` | Pharma quality heads: the tablet plant, a dissolution failure traced to its cause, which batches to hold | 1 min 21 s | `films/pharma.json` |
 | `docs/media/assay-for-auto.mp4` | Automotive component plants: the fastener plant, cracked bolts traced to the oven, the moulding plant | 1 min 31 s | `films/auto.json` |
+| Not kept in the repo: render with `FILM=ignition` | Plants that run Ignition: how tags, history and alarms feed the twin, and the oven fault traced through tag history. Simulated plant, illustrative tag names, no brand | 1 min 20 s | `films/ignition.json`; its `tagbox` lists show the Ignition tags beside the twin |
 | `docs/media/assay-overview.mp4` | AI labs and investors: the first overview, made before the tablet plant | 1 min 44 s | `record.js` |
 
 A film kept in `films/<name>.json` holds its scenes, captions and spoken lines in one file. Make one with `FILM=<name>` in front of each command below: `FILM=pharma node record.js render`, then `FILM=pharma ./voice.sh`.

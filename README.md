@@ -14,9 +14,9 @@ https://github.com/user-attachments/assets/f423b075-e22a-4c61-b320-cb4def5e464b
 
 ### For plants that run Ignition
 
-[![The fastener plant twin with its Ignition tags shown beside it](docs/media/ignition-twin.jpg)](docs/media/ignition-twin.mp4)
+https://github.com/user-attachments/assets/650ac351-56dd-4a9c-8c1c-59a37754ec22
 
-*1 min 20 s, with voice-over. How a plant's Ignition tags, tag history and alarms would feed the twin through a read-only adapter, and the oven fault traced through that history to the lots to hold. Click the picture to open [the video file](docs/media/ignition-twin.mp4). The plant is simulated, the tag names are illustrative, and the Ignition adapter is designed but not yet connected to a live gateway.*
+*1 min 20 s, with voice-over. How a plant's Ignition tags, tag history and alarms would feed the twin through a read-only adapter, and the oven fault traced through that history to the lots to hold. Turn the sound on. If the player does not load, open [the video file](docs/media/ignition-twin.mp4). The plant is simulated, the tag names are illustrative, and the Ignition adapter is designed but not yet connected to a live gateway.*
 
 *Everything shown is simulated. The first overview, for AI labs and investors, is [here](docs/media/assay-overview.mp4).*
 

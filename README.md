@@ -12,6 +12,12 @@ https://github.com/user-attachments/assets/f423b075-e22a-4c61-b320-cb4def5e464b
 
 *1 min 31 s, with voice-over. A digital twin of a fastener plant: cracked bolts traced back to the baking oven, the lots to hold, a moulding plant, and what partner plants get. Turn the sound on. If the player does not load, open [the video file](docs/media/assay-for-auto.mp4).*
 
+### For plants that run Ignition
+
+[![The fastener plant twin with its Ignition tags shown beside it](docs/media/ignition-twin.jpg)](docs/media/ignition-twin.mp4)
+
+*1 min 20 s, with voice-over. How a plant's Ignition tags, tag history and alarms would feed the twin through a read-only adapter, and the oven fault traced through that history to the lots to hold. Click the picture to open [the video file](docs/media/ignition-twin.mp4). The plant is simulated, the tag names are illustrative, and the Ignition adapter is designed but not yet connected to a live gateway.*
+
 *Everything shown is simulated. The first overview, for AI labs and investors, is [here](docs/media/assay-overview.mp4).*
 
 ![Status: pre-launch](https://img.shields.io/badge/status-pre--launch-f59e0b) ![Simulator: Python 3.12+](https://img.shields.io/badge/simulator-Python%203.12%2B-3776ab) ![Twin: Next.js and Three.js](https://img.shields.io/badge/twin-Next.js%20%2B%20Three.js-111827) ![Data in this repository: simulated](https://img.shields.io/badge/data%20in%20this%20repository-simulated-64748b)

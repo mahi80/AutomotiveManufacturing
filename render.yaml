@@ -1,0 +1,22 @@
+# Render blueprint: one web service, one Google sign-in, investigation prototype at /, 3D twin at /twin.
+# Secrets are set by the owner in the Render dashboard (sync: false) and never committed.
+services:
+  - type: web
+    name: quality-investigation
+    runtime: docker
+    dockerfilePath: ./investigation/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ALLOWED_DOMAINS        # anyone with a verified Google account on these domains
+        value: aelumconsulting.com
+      - key: ALLOWED_EMAILS         # plus these approved addresses, comma-separated; add your own here
+        value: hussein@abraenergy.com
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

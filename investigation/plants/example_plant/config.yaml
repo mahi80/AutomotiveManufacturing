@@ -1,0 +1,17 @@
+# Plant config: ONLY the differences from the standard pack. Written by the discovery scan,
+# proposed by LLM-assisted mapping, approved by the plant's quality engineer before publishing.
+plant_id: PLANT-EXAMPLE
+sap_release: ECC6            # or S4HANA_2023 etc.
+access: file_export          # file_export | odata | rfc_readonly
+notification_types:
+  customer_complaint: [Q1]   # from TQ80
+  supplier_complaint: [Q2]
+  internal: [Q3]
+defect_catalog: {catalog: "9", code_groups: [ZFAST]}
+cause_catalog: {catalog: "5", code_groups: [ZCAUSE]}
+lot_link:
+  heat_or_batch_field: MCH1.CHARG       # e.g. a Z field such as AFKO.ZZ_HEAT on some plants
+  approved_by: null                     # quality engineer, filled at approval
+z_fields: []                            # e.g. {table: AFKO, field: ZZ_HEAT, means: heat_id}
+z_tables: []
+free_text_causes: true                  # many plants type causes as text instead of codes

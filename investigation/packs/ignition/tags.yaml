@@ -1,0 +1,15 @@
+# Ignition: how a plant's tag tree maps to twin stations and ontology machines (phase 2).
+# Read-only. Sources, in order of preference: MQTT Sparkplug B subscription, a read-only WebDev
+# endpoint, or the tag historian's database with the plant's written permission.
+source: ignition
+read_paths: [mqtt_sparkplug_b, webdev_readonly, historian_db_readonly]
+writes: never
+udt_to_machine:            # one Ignition UDT instance per machine; filled per plant
+  example:
+    tag_folder: "[default]Plant/Oven01"
+    machine_id: OVEN-01
+    equipment_id: "10004711"   # SAP EQUI.EQUNR, bridges tags to SAP orders and maintenance
+    signals:
+      Temp_C: {unit: degC, limit_from: control_plan}
+      HeaterState: {type: state}
+alarms: alarm_journal

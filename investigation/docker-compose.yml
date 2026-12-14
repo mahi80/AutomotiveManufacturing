@@ -1,0 +1,21 @@
+# Pilot stack: staging store + Ontop virtual knowledge graph + the API. No SAP or Ignition connection
+# is made from here; extracts arrive as files (pilot 1) or through read-only OData (later).
+services:
+  staging:
+    image: postgres:16
+    environment: {POSTGRES_DB: staging, POSTGRES_USER: qinv, POSTGRES_PASSWORD: change-me}
+    ports: ["5432:5432"]
+  ontop:
+    image: ontop/ontop:5.5.0
+    depends_on: [staging]
+    environment:
+      ONTOP_ONTOLOGY_FILE: /opt/ontop/input/ontology.ttl
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mappings.r2rml.ttl
+      ONTOP_PROPERTIES_FILE: /opt/ontop/input/staging.properties
+    volumes: ["./ontology/build:/opt/ontop/input:ro"]
+    ports: ["8080:8080"]
+  api:
+    build: {context: .., dockerfile: investigation/Dockerfile}
+    environment: {AUTH_MODE: "off"}
+    depends_on: [staging, ontop]
+    ports: ["8000:8000"]

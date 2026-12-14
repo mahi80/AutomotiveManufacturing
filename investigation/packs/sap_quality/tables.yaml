@@ -1,0 +1,194 @@
+# SAP quality pack: standard tables and fields we read, mapped once and reused at every plant.
+# status: standard = SAP-delivered table/field, same in every ECC system
+#         confirm  = standard but usage varies; confirm on the plant's system during the discovery scan
+# On S/4HANA we read the same business objects through released CDS views / OData services,
+# never through direct HANA SQL. The CDS/OData names are filled in per plant from its API catalog.
+version: 0.1
+source_systems: [ECC, S4HANA]
+
+tables:
+  QMEL:   # quality notification header (complaint, supplier, internal)
+    module: QM
+    status: standard
+    key: [QMNUM]
+    fields:
+      QMNUM: notification_id
+      QMART: notification_type        # values come from TQ80; plant config says which mean "customer complaint"
+      QMTXT: short_text
+      MATNR: material_id
+      CHARG: batch_id
+      MAWERK: plant_id
+      KUNUM: customer_id
+      LIFNUM: supplier_id
+      PRUEFLOS: inspection_lot_id
+      AUFNR: order_id
+      ERDAT: created_on
+      RKMNG: complaint_quantity
+  QMFE:   # notification items: defects
+    module: QM
+    status: standard
+    key: [QMNUM, FENUM]
+    fields:
+      QMNUM: notification_id
+      FENUM: defect_item
+      FEKAT: defect_catalog
+      FEGRP: defect_code_group
+      FECOD: defect_code
+      OTGRP: object_part_group
+      OTEIN: object_part_code
+  QMUR:   # causes per defect item
+    module: QM
+    status: standard
+    key: [QMNUM, FENUM, URNUM]
+    fields:
+      QMNUM: notification_id
+      FENUM: defect_item
+      URNUM: cause_item
+      URKAT: cause_catalog
+      URGRP: cause_code_group
+      URCOD: cause_code
+  QMSM:   # tasks (containment, corrective action)
+    module: QM
+    status: standard
+    key: [QMNUM, MANUM]
+    fields:
+      QMNUM: notification_id
+      MANUM: task_item
+      MNGRP: task_code_group
+      MNCOD: task_code
+      PETER: planned_finish
+      ERLDAT: completed_on
+  QALS:   # inspection lot
+    module: QM
+    status: standard
+    key: [PRUEFLOS]
+    fields:
+      PRUEFLOS: inspection_lot_id
+      ART: inspection_type
+      MATNR: material_id
+      CHARG: batch_id
+      WERK: plant_id
+      AUFNR: order_id
+  QAVE:   # usage decision on an inspection lot
+    module: QM
+    status: standard
+    key: [PRUEFLOS]
+    fields:
+      PRUEFLOS: inspection_lot_id
+      VCODE: decision_code
+      VDATUM: decided_on
+  QAMR:   # characteristic results
+    module: QM
+    status: confirm
+    key: [PRUEFLOS, VORGLFNR, MERKNR]
+    fields:
+      PRUEFLOS: inspection_lot_id
+      VORGLFNR: operation_counter
+      MERKNR: characteristic_id
+      MITTELWERT: mean_value
+      MBEWERTG: valuation
+  MCH1:   # batch (cross-plant)
+    module: MM
+    status: standard
+    key: [MATNR, CHARG]
+    fields:
+      MATNR: material_id
+      CHARG: batch_id
+      LIFNR: supplier_id
+      LICHA: supplier_batch_id
+      HSDAT: produced_on
+  MCHA:   # batch per plant
+    module: MM
+    status: standard
+    key: [MATNR, WERKS, CHARG]
+    fields:
+      MATNR: material_id
+      WERKS: plant_id
+      CHARG: batch_id
+  CHVW:   # batch where-used: the genealogy backbone
+    module: MM
+    status: confirm
+    key: [MATNR, WERKS, CHARG]
+    fields:
+      MATNR: material_id
+      WERKS: plant_id
+      CHARG: batch_id
+      AUFNR: order_id
+      MBLNR: material_document_id
+      VBELN: delivery_id
+  AFKO:   # production order header
+    module: PP
+    status: standard
+    key: [AUFNR]
+    fields:
+      AUFNR: order_id
+      GSTRP: planned_start
+      GLTRP: planned_finish
+  AFPO:   # production order item: what the order produced
+    module: PP
+    status: standard
+    key: [AUFNR, POSNR]
+    fields:
+      AUFNR: order_id
+      POSNR: order_item
+      MATNR: material_id
+      CHARG: batch_id
+      PSMNG: order_quantity
+  MSEG:   # material document items (ECC). S/4HANA: MATDOC
+    module: MM
+    status: standard
+    key: [MBLNR, MJAHR, ZEILE]
+    fields:
+      MBLNR: material_document_id
+      MJAHR: material_document_year
+      ZEILE: material_document_item
+      BWART: movement_type          # 101 goods receipt, 261 issue to order, 601 goods issue for delivery
+      MATNR: material_id
+      WERKS: plant_id
+      CHARG: batch_id
+      AUFNR: order_id
+      LIFNR: supplier_id
+      KUNNR: customer_id
+  LIKP:   # delivery header
+    module: SD
+    status: standard
+    key: [VBELN]
+    fields:
+      VBELN: delivery_id
+      KUNNR: customer_id
+      WADAT_IST: goods_issued_on
+  LIPS:   # delivery item: which batch went to which customer
+    module: SD
+    status: standard
+    key: [VBELN, POSNR]
+    fields:
+      VBELN: delivery_id
+      POSNR: delivery_item
+      MATNR: material_id
+      CHARG: batch_id
+      LFIMG: delivered_quantity
+  MARA:
+    module: MM
+    status: standard
+    key: [MATNR]
+    fields:
+      MATNR: material_id
+      MTART: material_type
+  EQUI:   # equipment master: the bridge to machines and Ignition tags
+    module: PM
+    status: standard
+    key: [EQUNR]
+    fields:
+      EQUNR: equipment_id
+  PNWTYH: # warranty claim header (only where warranty runs in SAP)
+    module: WTY
+    status: confirm
+    key: [CLMNO]
+    fields:
+      CLMNO: warranty_claim_id
+  PNWTYV: # warranty claim version
+    module: WTY
+    status: confirm
+    key: [CLMNO]
+    fields:
+      CLMNO: warranty_claim_id

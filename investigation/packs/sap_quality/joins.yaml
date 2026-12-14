@@ -1,0 +1,17 @@
+# Standard joins, validated empirically on each plant during the discovery scan (join_hit_rate).
+joins:
+  - {name: notification_defects, from: QMEL.QMNUM, to: QMFE.QMNUM}
+  - {name: defect_causes,        from: [QMFE.QMNUM, QMFE.FENUM], to: [QMUR.QMNUM, QMUR.FENUM]}
+  - {name: notification_tasks,   from: QMEL.QMNUM, to: QMSM.QMNUM}
+  - {name: notification_batch,   from: [QMEL.MATNR, QMEL.CHARG], to: [MCH1.MATNR, MCH1.CHARG]}
+  - {name: lot_decision,         from: QALS.PRUEFLOS, to: QAVE.PRUEFLOS}
+  - {name: lot_results,          from: QALS.PRUEFLOS, to: QAMR.PRUEFLOS}
+  - {name: lot_batch,            from: [QALS.MATNR, QALS.CHARG], to: [MCH1.MATNR, MCH1.CHARG]}
+  - {name: order_output_batch,   from: AFPO.AUFNR, to: AFKO.AUFNR}
+  - {name: batch_consumed_by,    from: [MSEG.MATNR, MSEG.CHARG], to: [MCH1.MATNR, MCH1.CHARG], where: "BWART = '261'"}
+  - {name: batch_shipped_in,     from: [LIPS.MATNR, LIPS.CHARG], to: [MCH1.MATNR, MCH1.CHARG]}
+  - {name: delivery_header,      from: LIPS.VBELN, to: LIKP.VBELN}
+  - {name: batch_where_used,     from: [CHVW.MATNR, CHVW.CHARG], to: [MCH1.MATNR, MCH1.CHARG]}
+# Genealogy (lot -> heat/batch -> order -> input batches -> supplier batch) is materialised
+# into staging as batch_edges(parent, child, via, source_record) because recursive path queries
+# through a virtual graph are slow. Ontop then serves the materialised edges.

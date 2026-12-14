@@ -1,0 +1,14 @@
+**/node_modules
+**/.next
+**/out
+**/__pycache__
+**/.pytest_cache
+docs/media
+twin/video
+twin/sim
+environments
+research
+intake
+qms-kit
+graph
+*.mp4

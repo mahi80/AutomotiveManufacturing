@@ -1,0 +1,32 @@
+# ISA-95-style terms. Every instance keeps source_system + record_id so evidence can re-fetch it.
+classes:
+  Plant: {}
+  Machine: {bridges: [SAP EQUI, Ignition UDT]}
+  Material: {sap: MARA}
+  Batch: {sap: [MCH1, MCHA], note: "lot / heat / coil, per plant config"}
+  ProductionOrder: {sap: [AFKO, AFPO]}
+  InspectionLot: {sap: QALS}
+  UsageDecision: {sap: QAVE}
+  InspectionResult: {sap: QAMR}
+  Complaint: {sap: QMEL, filter: "notification type in plant config customer_complaint"}
+  Defect: {sap: QMFE}
+  Cause: {sap: QMUR}
+  Task: {sap: QMSM}
+  Delivery: {sap: [LIKP, LIPS]}
+  Customer: {}
+  Supplier: {}
+  WarrantyClaim: {sap: [PNWTYH, PNWTYV], or: "dealer portal / Excel export"}
+  ProcessSignal: {ignition: tag_history}
+  Alarm: {ignition: alarm_journal}
+object_properties:
+  hasDefect: [Complaint, Defect]
+  hasCause: [Defect, Cause]
+  aboutBatch: [Complaint, Batch]
+  producedBy: [Batch, ProductionOrder]
+  consumed: [ProductionOrder, Batch]
+  shippedIn: [Batch, Delivery]
+  deliveredTo: [Delivery, Customer]
+  suppliedBy: [Batch, Supplier]
+  ranOn: [ProductionOrder, Machine]
+  inspectedBy: [Batch, InspectionLot]
+  signalOf: [ProcessSignal, Machine]

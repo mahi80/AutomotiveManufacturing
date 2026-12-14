@@ -1,5 +1,14 @@
 # Assay – Verified Industrial Know-How
 
+### Working prototype: investigation desk + 3D twin
+
+[`investigation/`](investigation/) holds the build: an SAP quality pack, a LangGraph investigation loop that
+tests competing causes, an evidence ledger that re-checks every cited record, and an 8D draft a quality
+engineer approves. It runs on a simulated plant whose records are shaped like SAP tables (QMEL, AFRU,
+MSEG, QALS, LIPS…) and Ignition tag history. Hosted on Render behind Google sign-in, with the 3D twin at
+`/twin`; see [investigation/DEPLOY.md](investigation/DEPLOY.md) and
+[investigation/docs/architecture.md](investigation/docs/architecture.md).
+
 ### For pharma quality heads
 
 https://github.com/user-attachments/assets/e90026e0-42eb-4da0-a24e-ab24c96ac38d

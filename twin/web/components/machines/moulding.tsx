@@ -6,6 +6,7 @@ import { useRef, type ReactElement } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useTwin } from "@/lib/store";
 import { CameraGantry, Dispatch } from "./fasteners";
+import { SX } from "@/lib/plants";
 import { C, Cabinet, Cyl, Part, Rod, Screen, glow, smooth } from "./kit";
 
 const HALF = Math.PI / 2;
@@ -273,14 +274,22 @@ function ToolRoom() {
 }
 
 /** Pipes that carry granules from the store to the dryer and on to the press. World positions. */
+// Pipes are drawn at SX = 1; each end moves with the station it belongs to (resin store, dryer, press).
+const ANCHORS = [-10.5, -5.2, 2.0];
+const mx = (x: number) => { const a = ANCHORS.reduce((b, c) => (Math.abs(c - x) < Math.abs(b - x) ? c : b)); return x + a * (SX - 1); };
+function Run({ c, h, y }: { c: number; h: number; y: number }) {
+  const a = mx(c - h / 2), b = mx(c + h / 2);
+  return <Rod r={0.055} h={b - a} p={[(a + b) / 2, y, -5]} rot={[0, 0, HALF]} />;
+}
+
 export function MouldingPipes() {
   return (
     <group>
-      <Rod r={0.055} h={5.3} p={[-7.75, 4.2, -5]} rot={[0, 0, HALF]} />
-      <Rod r={0.055} h={3.15} p={[-4.3, 2.575, -5]} />
-      <Rod r={0.055} h={4.12} p={[-2.24, 4.15, -5]} rot={[0, 0, HALF]} />
-      <Rod r={0.055} h={0.55} p={[-0.18, 3.875, -5]} />
-      <Rod r={0.055} h={0.9} p={[-4.72, 1.02, -5]} rot={[0, 0, HALF]} />
+      <Run c={-7.75} h={5.3} y={4.2} />
+      <Rod r={0.055} h={3.15} p={[mx(-4.3), 2.575, -5]} />
+      <Run c={-2.24} h={4.12} y={4.15} />
+      <Rod r={0.055} h={0.55} p={[mx(-0.18), 3.875, -5]} />
+      <Run c={-4.72} h={0.9} y={1.02} />
     </group>
   );
 }

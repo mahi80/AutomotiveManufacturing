@@ -6,7 +6,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { CameraControls, Environment, Lightformer, useGLTF } from "@react-three/drei";
 import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { LEVEL_COLOR, PATH_LEN, levelFor, pathAt, type Level, type Plant, type V3 } from "@/lib/plants";
+import { LEVEL_COLOR, PATH_LEN, SX, levelFor, pathAt, type Level, type Plant, type V3 } from "@/lib/plants";
 import { labels } from "@/lib/labels";
 import { MODELS, type ModelSlot } from "@/lib/models";
 import { useClaim, usePlant, useTwin } from "@/lib/store";
@@ -159,12 +159,12 @@ function Hall() {
         <planeGeometry args={[400, 400]} />
         <meshStandardMaterial color="#9aa3ad" roughness={0.6} metalness={0.15} />
       </mesh>
-      <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, -2.3]} />
-      <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, 2.3]} />
-      <Part s={[48, 4.4, 0.4]} p={[3, 2.2, -11.6]} c="#8a939d" m={0.15} r={0.8} />
-      <Part s={[0.4, 4.4, 27]} p={[22.6, 2.2, 1.7]} c="#8a939d" m={0.15} r={0.8} />
-      {[-18, -9, 0, 9, 18].map((x) => <Part key={x} s={[0.6, 5.4, 0.6]} p={[x, 2.7, -11.2]} c={C.steelDark} m={0.7} r={0.4} />)}
-      {[-13.5, -4.5, 4.5, 13.5].map((x) => (
+      <Line s={[30 * SX, 0.012, 0.12]} p={[0.5 * SX, 0.006, -2.3]} />
+      <Line s={[30 * SX, 0.012, 0.12]} p={[0.5 * SX, 0.006, 2.3]} />
+      <Part s={[48 * SX, 4.4, 0.4]} p={[3 * SX, 2.2, -11.6]} c="#8a939d" m={0.15} r={0.8} />
+      <Part s={[0.4, 4.4, 27]} p={[12.5 * SX + 10.1, 2.2, 1.7]} c="#8a939d" m={0.15} r={0.8} />
+      {[-18, -9, 0, 9, 18].map((x) => <Part key={x} s={[0.6, 5.4, 0.6]} p={[x * SX, 2.7, -11.2]} c={C.steelDark} m={0.7} r={0.4} />)}
+      {[-13.5, -4.5, 4.5, 13.5].map((x) => x * SX).map((x) => (
         <mesh key={x} position={[x, 3.7, -11.36]}>
           <boxGeometry args={[5.2, 0.1, 0.06]} />
           <meshBasicMaterial color={glow("#cfe8ff", 2.4)} toneMapped={false} />
@@ -178,11 +178,12 @@ function Conveyor({ from }: { from: number }) {
   const arc = useMemo(
     () => Array.from({ length: 12 }, (_, k) => {
       const a = ((k + 0.5) / 12) * Math.PI;
-      return { x: 12.5 + 5 * Math.sin(a), z: -5 * Math.cos(a), r: -a };
+      return { x: 12.5 * SX + 5 * Math.sin(a), z: -5 * Math.cos(a), r: -a };
     }),
     [],
   );
-  const len = 25 - from, cx = from / 2; // row 1 starts where this plant's belt starts
+  const len = 25 * SX - from, cx = from / 2; // row 1 starts where this plant's belt starts
+  const len2 = 23 * SX, cx2 = SX;
   return (
     <group>
       <Part s={[len, 0.56, 1.0]} p={[cx, 0.4, -5]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
@@ -195,10 +196,10 @@ function Conveyor({ from }: { from: number }) {
           <Part s={[1.44, 0.1, 1.3]} p={[0, 0.75, 0]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
         </group>
       ))}
-      <Part s={[23, 0.56, 1.0]} p={[1, 0.4, 5]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
-      <Part s={[23, 0.1, 1.3]} p={[1, 0.75, 5]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
-      <Part s={[23, 0.07, 0.05]} p={[1, 0.86, 5.68]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
-      <Part s={[23, 0.07, 0.05]} p={[1, 0.86, 4.32]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+      <Part s={[len2, 0.56, 1.0]} p={[cx2, 0.4, 5]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+      <Part s={[len2, 0.1, 1.3]} p={[cx2, 0.75, 5]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+      <Part s={[len2, 0.07, 0.05]} p={[cx2, 0.86, 5.68]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
+      <Part s={[len2, 0.07, 0.05]} p={[cx2, 0.86, 4.32]} c={C.steel} m={0.9} r={0.25} shadow={false} radius={0.01} />
     </group>
   );
 }
@@ -382,7 +383,8 @@ function Rig() {
   const agentStep = useTwin((s) => s.agentStep);
   const drift = useTwin((s) => s.drift);
   const tall = size.width / Math.max(1, size.height) < 1.05;
-  const wide = size.width >= 1000;
+  const panelOpen = useTwin((s) => s.panelOpen);
+  const wide = size.width >= 1000 && panelOpen;
 
   useEffect(() => {
     const cc = ref.current;
@@ -413,8 +415,8 @@ function Rig() {
       const dist = tall ? fit(need - 1, 17, 30) : fit(need, 14, 30);
       view = { v: orbit(plant.nightView.target, dist, plant.nightView.az, plant.nightView.el ?? (tall ? 36 : 30)), dist };
     } else {
-      const dist = tall ? fit(35, 40, 72) : fit(41, 40, 82);
-      view = { v: tall ? orbit([3, 0, 0.3], dist, -68, 42) : orbit([2.5, y, 0.3], dist, -24, 36), dist };
+      const dist = tall ? fit(35 * SX, 40, 90) : fit(45 * SX, 40, 110);
+      view = { v: tall ? orbit([3 * SX, 0, 0.3], dist, -68, 42) : orbit([2.5 * SX, y, 0.3], dist, -24, 36), dist };
     }
     const animate = !first.current;
     first.current = false;

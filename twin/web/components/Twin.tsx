@@ -43,11 +43,12 @@ export default function Twin() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   const view = useTwin((s) => s.view);
+  const panelOpen = useTwin((s) => s.panelOpen);
   if (view === "home") return <Home />;
   if (view === "arch") return <Arch />;
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-[#b6bec7] text-slate-100">
-      <div className="absolute inset-x-0 top-0 bottom-[44dvh] lg:bottom-0">
+      <div className={`absolute inset-x-0 top-0 lg:bottom-0 ${panelOpen ? "bottom-[44dvh]" : "bottom-0"}`}>
         <Scene />
         <Labels />
       </div>

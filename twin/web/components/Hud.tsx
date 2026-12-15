@@ -682,6 +682,8 @@ export default function Hud() {
   const issues = useTwin((s) => s.issues);
   const openIssue = useTwin((s) => s.openIssue);
   const chatOpen = useTwin((s) => s.chatOpen);
+  const panelOpen = useTwin((s) => s.panelOpen);
+  const setPanelOpen = useTwin((s) => s.setPanelOpen);
   useEffect(() => { loadFeed(); }, [loadFeed]);
   // clicking a station that has a detected issue opens the "Issue detected" pop-up
   useEffect(() => {
@@ -698,9 +700,16 @@ export default function Hud() {
   return (
     <>
       <TopBar />
-      <ModePills className="twin-scroll absolute inset-x-0 bottom-[44dvh] z-30 flex gap-2 overflow-x-auto bg-gradient-to-t from-slate-950/90 to-transparent px-3 pb-2 pt-6 lg:hidden" />
-      <aside className="absolute inset-x-0 bottom-0 z-30 flex h-[44dvh] flex-col border-t border-slate-700 bg-slate-950 lg:inset-x-auto lg:bottom-4 lg:left-4 lg:top-[7.5rem] lg:h-auto lg:w-[400px] lg:rounded-xl lg:border lg:bg-slate-950/88 lg:backdrop-blur">
-        <div className="twin-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3">
+      <ModePills className={`twin-scroll absolute inset-x-0 ${panelOpen ? "bottom-[44dvh]" : "bottom-16"} z-30 flex gap-2 overflow-x-auto bg-gradient-to-t from-slate-950/90 to-transparent px-3 pb-2 pt-6 lg:hidden`} />
+      {!panelOpen && (
+        <button type="button" onClick={() => setPanelOpen(true)} className="absolute bottom-4 left-4 z-30 flex items-center gap-2 rounded-full border border-slate-600 bg-slate-950/92 px-4 py-2 text-sm font-semibold text-slate-100 shadow-lg backdrop-blur hover:border-sky-400">
+          <span aria-hidden>☰</span> Show details
+        </button>
+      )}
+      <aside className={`${panelOpen ? "flex" : "hidden"} absolute inset-x-0 bottom-0 z-30 h-[44dvh] flex-col border-t border-slate-700 bg-slate-950 lg:inset-x-auto lg:bottom-4 lg:left-4 lg:top-[7.5rem] lg:h-auto lg:w-[380px] lg:rounded-xl lg:border lg:bg-slate-950/88 lg:backdrop-blur`}>
+        <button type="button" onClick={() => setPanelOpen(false)} aria-label="Hide the details panel" title="Hide panel"
+          className="absolute right-2 top-2 z-10 grid h-7 w-7 place-items-center rounded-md border border-slate-700 bg-slate-900 text-slate-300 hover:text-white">«</button>
+        <div className="twin-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3 pr-10">
           {selected && mode !== "feed" ? <StationPanel id={selected} /> : (
             <>
               {mode === "feed" && <FeedPanel />}
@@ -720,7 +729,7 @@ export default function Hud() {
       </aside>
       {mode === "feed" && <IssuePopup />}
       {chatOpen && <ChatDock />}
-      <Maya className="absolute bottom-[calc(44dvh+0.75rem)] right-3 lg:bottom-4 lg:right-4" />
+      <Maya className={`absolute right-3 lg:bottom-4 lg:right-4 ${panelOpen ? "bottom-[calc(44dvh+0.75rem)]" : "bottom-4"}`} />
     </>
   );
 }

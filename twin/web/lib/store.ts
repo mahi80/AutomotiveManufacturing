@@ -9,6 +9,8 @@ export interface ArchCtx { section: "flow" | "cloud"; cloud: string; picked: str
 interface TwinState {
   archCtx: ArchCtx;
   setArchCtx: (c: ArchCtx) => void;
+  panelOpen: boolean;
+  setPanelOpen: (open: boolean) => void;
   view: View;
   setView: (view: View) => void;
   openPlant: (plant: PlantId) => void;
@@ -52,6 +54,8 @@ interface TwinState {
 export const useTwin = create<TwinState>((set, get) => ({
   archCtx: { section: "flow", cloud: "azure", picked: null, step: -1 },
   setArchCtx: (archCtx) => set({ archCtx }),
+  panelOpen: typeof window === "undefined" || window.innerWidth >= 1500,
+  setPanelOpen: (panelOpen) => set({ panelOpen }),
   view: "home",
   setView: (view) => set({ view, selected: null, popup: null }),
   openPlant: (plant) => { get().setPlant(plant); set({ view: "plant" }); },
@@ -76,7 +80,7 @@ export const useTwin = create<TwinState>((set, get) => ({
       agentPlaying: false,
     })),
   setMoment: (moment) => set({ moment, selected: null }),
-  select: (selected) => set({ selected }),
+  select: (selected) => set((s) => ({ selected, panelOpen: selected ? true : s.panelOpen })),
   setClaim: (claimId) => set({ claimId, selected: null }),
   playAgent: () => set({ agentStep: 0, agentPlaying: true, selected: null }),
   stepAgent: () => {

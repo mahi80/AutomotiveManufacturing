@@ -28,17 +28,36 @@ export const LEVEL_COLOR: Record<Level, string> = {
 };
 
 // The floor path every plant shares: row 1 (+x), a half circle, row 2 (-x).
-const R = 5, ROW1 = 25, ARC = Math.PI * R, ROW2 = 23;
+// SX spreads the stations apart along each row, so their labels have room; the layouts below are written at SX = 1.
+export const SX = 1.32;
+const R = 5, ROW1 = 25 * SX, ARC = Math.PI * R, ROW2 = 23 * SX, X0 = 12.5 * SX;
 export const PATH_LEN = ROW1 + ARC + ROW2;
 export function pathAt(d: number): V3 {
-  if (d < ROW1) return [-12.5 + d, -5, 0];
-  if (d < ROW1 + ARC) { const a = (d - ROW1) / R; return [12.5 + R * Math.sin(a), -R * Math.cos(a), -a]; }
-  return [12.5 - (d - ROW1 - ARC), 5, -Math.PI];
+  if (d < ROW1) return [-X0 + d, -5, 0];
+  if (d < ROW1 + ARC) { const a = (d - ROW1) / R; return [X0 + R * Math.sin(a), -R * Math.cos(a), -a]; }
+  return [X0 - (d - ROW1 - ARC), 5, -Math.PI];
 }
-export const spotDistance = (s: Spot) => (s.z < 0 ? s.x + 12.5 : ROW1 + ARC + (12.5 - s.x));
+export const spotDistance = (s: Spot) => (s.z < 0 ? s.x + X0 : ROW1 + ARC + (X0 - s.x));
+/** A distance along the unstretched path, moved onto the stretched one. */
+const dmap = (d: number) => (d < 25 ? d * SX : d < 25 + ARC ? ROW1 + (d - 25) : ROW1 + ARC + (d - 25 - ARC) * SX);
+const sx = (v: V3): V3 => [v[0] * SX, v[1], v[2]];
 
-function build(id: PlantId, label: string, json: unknown, rest: Omit<Plant, "id" | "label" | "data" | "station">): Plant {
+function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" | "label" | "data" | "station">): Plant {
   const data = json as Snapshot;
+  const rest: typeof raw = {
+    ...raw,
+    spots: Object.fromEntries(Object.entries(raw.spots).map(([k, v]) => [k, { ...v, x: v.x * SX }])),
+    beltFrom: dmap(raw.beltFrom),
+    hideAfter: raw.hideAfter ? { ...raw.hideAfter, d: dmap(raw.hideAfter.d) } : null,
+    rejectAt: raw.rejectAt === null ? null : dmap(raw.rejectAt),
+    nightView: { ...raw.nightView, target: sx(raw.nightView.target) },
+    nightLights: raw.nightLights.map(sx),
+    marks: raw.marks.map((m) => {
+      if (!m) return null;
+      const shift = m.zone.cx * (SX - 1);
+      return { at: (i: number) => { const v = m.at(i); return [v[0] + shift, v[1], v[2]] as V3; }, note: [m.note[0] + shift, m.note[1], m.note[2]] as V3, zone: { ...m.zone, cx: m.zone.cx + shift } };
+    }) as typeof raw.marks,
+  };
   const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
   for (const s of data.stations) if (!rest.spots[s.id]) throw new Error(`${id}: no floor position for station "${s.id}"`);
   return { id, label, data, station, ...rest };

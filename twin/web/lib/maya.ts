@@ -3,7 +3,8 @@
 // go to the investigation service when it is reachable.
 import { PLANTS, PLANT_LIST, rpn, type Mode, type Moment, type PlantId } from "./plants";
 import { NODES, STORY } from "./arch";
-import { CLOUDS, CNODES, cloudStory, type CloudId } from "./cloud";
+import { CLOUDS, type CloudId } from "./cloud";
+import { findItem, pick, zoneStory } from "./cloudzones";
 import type { ArchCtx, View } from "./store";
 
 export type Action =
@@ -43,13 +44,13 @@ function adviseArch(a: ArchCtx): Tip {
   const cloud = a.cloud as CloudId;
   if (a.section === "cloud") {
     const cl = CLOUDS.find((x) => x.id === cloud)!;
-    const n = a.picked ? CNODES.find((x) => x.id === a.picked) : null;
-    if (n) return {
-      key: `cloud-${cloud}-${n.id}`, title: n.services[cloud].name,
-      text: `${n.why} For you this means: ${cloudBenefit(n.id)}`,
+    const f = a.picked ? findItem(a.picked) : null;
+    if (f) return {
+      key: `cloud-${cloud}-${f.item.id}`, title: pick(f.item.name, cloud),
+      text: `${f.item.what} It sits in ${f.zone.title.toLowerCase()}.${cloudBenefit(f.item.id) ? " For you this means: " + cloudBenefit(f.item.id) : ""}`,
       chips: [{ label: "Play the cloud tour", action: { kind: "play" } }, { label: "Is our data safe?", action: { kind: "ask", q: "Is our data safe?" } }],
     };
-    if (a.step >= 0) { const st = cloudStory(cloud)[a.step]; return { key: `cloud-step-${cloud}-${a.step}`, title: st.title, text: st.text, chips: [] }; }
+    if (a.step >= 0) { const st = zoneStory(cloud)[a.step]; return { key: `cloud-step-${cloud}-${a.step}`, title: st.title, text: st.text, chips: [] }; }
     return {
       key: `cloud-${cloud}`, title: `Deploying on ${cl.label}`,
       text: `Everything runs inside your own ${cl.label} account, so your security team reviews it like any other workload. Switch between Azure, AWS and Google Cloud to compare the services. Your IT team usually picks the cloud you already have a contract with.`,
@@ -101,7 +102,14 @@ function cloudBenefit(id: string): string {
     kv: "no secrets in code or emails.", pl: "databases and the model are invisible from the internet.",
     mon: "you can see the cost and duration of every investigation.", reg: "only signed, scanned releases run.",
     ci: "repeatable deployments to a second plant or region.",
-  } as Record<string, string>)[id] ?? "it follows your cloud team's standard patterns.";
+    link: "plant data never crosses the public internet.", pe: "databases and the model are invisible from the internet.",
+    fd: "one protected front door instead of many exposed services.", apim: "every call is checked against the user's role.",
+    pg: "standard Postgres, so your data is never locked in.", lake: "raw records are kept for audits and reprocessing.",
+    stream: "machine alarms reach the AI within seconds.", vec: "the agent finds the right tables and past 8Ds quickly.",
+    ast: "no query can change data.", sandbox: "a runaway query can't slow your systems.", ledger: "every statement in the 8D can be traced to a record.",
+    hitl: "your engineers stay in control.", mask: "personal data never reaches the model.", region: "data stays in the country you choose.",
+    gh: "repeatable, auditable releases.", plc: "no change on the line.", scada: "you reuse the data you already collect.",
+  } as Record<string, string>)[id] ?? "";
 }
 
 function advisePlant(c: Ctx): Tip {

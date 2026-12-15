@@ -183,3 +183,8 @@ button:hover > .maya-avatar .maya-hand, .maya-avatar.is-talking .maya-hand { ani
 @media (prefers-reduced-motion: reduce) {
   .maya-avatar .maya-lids, .maya-avatar .maya-hand, .maya-avatar.is-talking .maya-mouth { animation: none !important; }
 }
+
+/* Cloud diagram connectors */
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+.flow-dash { animation: flow-dash 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }

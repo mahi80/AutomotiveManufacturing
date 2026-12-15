@@ -15,8 +15,8 @@ from pydantic import BaseModel
 from . import PLANTS, pg, read, schema, status, write
 
 router = APIRouter()
-LINES = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A"}
-UNIT = {"steel": "coil", "car": "batch", "moulding": "lot", "fasteners": "lot", "tablets": "batch"}
+LINES = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A", "tractor": "Tractor line 1", "backhoe": "BHL line 1"}
+UNIT = {"steel": "coil", "car": "batch", "moulding": "lot", "fasteners": "lot", "tablets": "batch", "tractor": "batch", "backhoe": "batch"}
 PLURAL = {"coil": "coils", "batch": "batches", "lot": "lots"}
 
 
@@ -236,10 +236,17 @@ def plant_ask(p: str, body: Ask):
                          WHERE (t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi) ORDER BY h.ts""", limit=200)
         if not rows:
             return {"answer": "No tag readings outside their control-plan limits in this plant's history.", "sql": [f"{s}.ign_history"], "rows": 0}
-        lots = sorted({r["lot"] for r in rows})
-        tag = rows[0]["tag_path"].rsplit("/", 1)[-1]
+        from collections import Counter
+        by_tag = Counter(r["tag_path"].rsplit("/", 1)[-1] for r in rows)
+        main = by_tag.most_common(1)[0][0]
+        rows = [r for r in rows if r["tag_path"].endswith("/" + main)] + [r for r in rows if not r["tag_path"].endswith("/" + main)]
+        lots = sorted({r["lot"] for r in rows if r["tag_path"].endswith("/" + main)})
+        others = [f"{t} ({n})" for t, n in by_tag.most_common()[1:]]
+        tag = main + (f"; also {', '.join(others)}" if others else "")
+        main_rows = [r for r in rows if r["tag_path"].endswith("/" + main)]
+        rows_ts = sorted(r["ts"] for r in main_rows)
         _, shipped = read(f"SELECT charg, kunnr FROM {s}.sap_likp WHERE charg IN ({', '.join(':l' + str(i) for i in range(len(lots)))})", {f"l{i}": l for i, l in enumerate(lots)})
-        return {"answer": f"{len(rows)} readings outside limits on {len(lots)} {PLURAL[unit]} ({tag}), from {rows[0]['ts']} to {rows[-1]['ts']}: {', '.join(lots)}. "
+        return {"answer": f"{len(main_rows)} readings outside limits on {len(lots)} {PLURAL[unit]} ({tag}), from {rows_ts[0]} to {rows_ts[-1]}: {', '.join(lots)}. "
                           f"{len(shipped)} of them already shipped ({', '.join(sorted({r['kunnr'] for r in shipped})) or 'none'}); {len(lots) - len(shipped)} still in the plant.",
                 "sql": [f"{s}.ign_history", f"{s}.ign_tags", f"{s}.sap_likp"], "rows": len(rows)}
     if "oee" in ql or "efficiency" in ql or "downtime" in ql:

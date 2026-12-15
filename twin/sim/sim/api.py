@@ -13,9 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel
 
-from . import car, core, fasteners, moulding, steel, tablets, vision
+from . import backhoe, car, core, fasteners, moulding, steel, tablets, tractor, vision
 
-PLANTS = {"fasteners": fasteners, "moulding": moulding, "tablets": tablets, "steel": steel, "car": car}
+PLANTS = {"fasteners": fasteners, "moulding": moulding, "tablets": tablets, "steel": steel, "car": car, "tractor": tractor, "backhoe": backhoe}
 PART = {"fasteners": "bolt", "moulding": "cover"}
 
 app = FastAPI(title="Virtual plant simulator")

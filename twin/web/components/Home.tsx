@@ -147,7 +147,7 @@ export default function Home() {
 
         <section id="plants" aria-labelledby="plants-h" className="py-12">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="plants-h" className="text-[28px] font-semibold tracking-tight">Five plants, one fault each</h2>
+            <h2 id="plants-h" className="text-[28px] font-semibold tracking-tight">Seven plants, one fault each</h2>
             <p className="max-w-md text-[15px] text-[#4a525c]">Each twin shows a normal shift, the fault nobody notices, the customer rejection and the investigation.</p>
           </div>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

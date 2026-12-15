@@ -23,9 +23,9 @@ from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import Engine
 
 log = logging.getLogger("qinv.plantdb")
-PLANTS = ["steel", "car", "moulding", "fasteners", "tablets"]
+PLANTS = ["steel", "car", "tractor", "backhoe", "moulding", "fasteners", "tablets"]
 SEED_DIR = Path(__file__).resolve().parent / "seed"
-SEED_VERSION = "2026-12-15.2"
+SEED_VERSION = "2026-12-15.4"
 TS_COLS = {"ts", "budat", "erdat", "wadat", "gstrp", "shift_start", "active_ts", "clear_ts", "start_ts", "created_at"}
 SAFE = re.compile(r"^[a-z_][a-z0-9_]*$")
 

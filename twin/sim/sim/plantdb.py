@@ -14,7 +14,7 @@ import random
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from . import car, fasteners, moulding, steel, tablets
+from . import backhoe, car, fasteners, line, moulding, steel, tablets, tractor
 
 OUT = Path(__file__).resolve().parents[3] / "investigation" / "src" / "qinv" / "plantdb" / "seed"
 
@@ -58,24 +58,23 @@ FIELDS = {
         "hardness": ("inspect", "Hardness", "HRB", "Hardness", "lab"),
         "elong": ("inspect", "Elongation", "%", "Elongation", "lab"),
     },
-    "car": {
-        "gap_mm": ("body", "DoorGap", "mm", "Door gap from the laser gauge", "tag"),
-        "since_dress": ("respot", "R14.WeldsSinceDress", "welds", "Robot R-14 welds since tip dressing", "tag"),
-        "film_um": ("paint", "FilmThickness", "µm", "Paint film thickness", "tag"),
-        "nugget_mm": ("inspect", "WeldNugget", "mm", "Ultrasonic weld nugget size", "lab"),
-    },
+    "car": line.fields(car),
+    "tractor": line.fields(tractor),
+    "backhoe": line.fields(backhoe),
 }
 # control-plan limits for tags that have one: (low, high)
 LIMITS = {
     "steel": {"strip_c": (1040, 1100), "cast_speed": (0.8, 1.2), "finish_c": (950, None), "thick_mm": (0.76, 0.84)},
-    "car": {"since_dress": (None, 250), "gap_mm": (3.5, 4.5), "film_um": (95, None)},
+    "car": line.limits(car),
+    "tractor": line.limits(tractor),
+    "backhoe": line.limits(backhoe),
     "fasteners": {"wait_h": (None, 4)},
     "tablets": {"kneading_s": (180, 240)},
     "moulding": {},
 }
-MODULES = {"fasteners": fasteners, "moulding": moulding, "tablets": tablets, "steel": steel, "car": car}
-MATERIAL = {"fasteners": "M10-109-ZN", "moulding": "FBC-4CAV-PA66", "tablets": "MET-500-FC", "steel": "SS304-2B-0.8", "car": "CMP-SEDAN-B"}
-LINE = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A"}
+MODULES = {"fasteners": fasteners, "moulding": moulding, "tablets": tablets, "steel": steel, "car": car, "tractor": tractor, "backhoe": backhoe}
+MATERIAL = {"fasteners": "M10-109-ZN", "moulding": "FBC-4CAV-PA66", "tablets": "MET-500-FC", "steel": "SS304-2B-0.8", "car": "CMP-SEDAN-B", "tractor": "TR-50HP-4WD", "backhoe": "BHL-3DX-90"}
+LINE = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A", "tractor": "Tractor line 1", "backhoe": "BHL line 1"}
 
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S") if isinstance(t, datetime) else None
 
@@ -110,7 +109,7 @@ def tables(plant: str) -> dict[str, list[dict]]:
             continue
         aufnr = f"{100000 + n:07d}"
         rej = l.get("rejects", {})
-        qty = 200 if plant == "steel" else 40 if plant == "car" else 5000 if plant == "fasteners" else 885 if plant == "moulding" else 300000
+        qty = 200 if plant == "steel" else MODULES[plant].BATCH if plant in ("car", "tractor", "backhoe") else 5000 if plant == "fasteners" else 885 if plant == "moulding" else 300000
         out["sap_afpo"].append({"aufnr": aufnr, "matnr": MATERIAL[plant], "charg": lot, "kunnr": l.get("order") or l.get("shipped_to"),
                                 "psmng": qty, "gstrp": iso(first), "werks": "1000"})
         for k, sid in enumerate(sids):

@@ -2,11 +2,12 @@
 
 import * as THREE from "three";
 import { Suspense, useEffect, useMemo, useRef, type ComponentRef } from "react";
+import type { ReactElement } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { CameraControls, Environment, Lightformer, useGLTF } from "@react-three/drei";
 import { Bloom, EffectComposer, N8AO, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
-import { LEVEL_COLOR, PATH_LEN, SX, levelFor, pathAt, type Level, type Plant, type V3 } from "@/lib/plants";
+import { LEVEL_COLOR, SX, levelFor, type Level, type Plant, type Track, type V3 } from "@/lib/plants";
 import { labels } from "@/lib/labels";
 import { MODELS, type ModelSlot } from "@/lib/models";
 import { useClaim, usePlant, useTwin } from "@/lib/store";
@@ -16,8 +17,9 @@ import { MOULDING_MACHINES, MouldingPipes } from "./machines/moulding";
 import { TABLET_MACHINES } from "./machines/tablets";
 import { STEEL_MACHINES } from "./machines/steel";
 import { CAR_MACHINES } from "./machines/car";
+import { lineMachine } from "./machines/line";
 
-const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES, steel: STEEL_MACHINES, car: CAR_MACHINES };
+const MACHINES: Partial<Record<string, Record<string, () => ReactElement>>> = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES, steel: STEEL_MACHINES, car: CAR_MACHINES };
 
 /** The shapes that make up one carrier: a box, a coil lying on its side, or a car body with its cabin. */
 function carrierGeoms(plant: Plant): THREE.BufferGeometry[] {
@@ -26,6 +28,19 @@ function carrierGeoms(plant: Plant): THREE.BufferGeometry[] {
   if (plant.carrier.shape === "car") return [
     new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0),
     new THREE.BoxGeometry(w * 0.54, h * 0.8, d * 0.88).translate(-w * 0.05, h * 1.4, 0),
+  ];
+  if (plant.carrier.shape === "tractor") return [
+    new THREE.BoxGeometry(w * 0.85, h * 0.7, d * 0.6).translate(w * 0.05, h * 0.75, 0),
+    new THREE.BoxGeometry(w * 0.3, h * 1.1, d * 0.66).translate(-w * 0.25, h * 1.45, 0),
+    new THREE.CylinderGeometry(h * 0.7, h * 0.7, d, 18).rotateX(Math.PI / 2).translate(-w * 0.27, h * 0.7, 0),
+    new THREE.CylinderGeometry(h * 0.4, h * 0.4, d * 0.9, 16).rotateX(Math.PI / 2).translate(w * 0.36, h * 0.4, 0),
+  ];
+  if (plant.carrier.shape === "backhoe") return [
+    new THREE.BoxGeometry(w * 0.85, h * 0.6, d * 0.7).translate(0, h * 0.8, 0),
+    new THREE.BoxGeometry(w * 0.3, h * 1.0, d * 0.6).translate(-w * 0.08, h * 1.6, 0),
+    new THREE.BoxGeometry(w * 0.16, h * 0.4, d).translate(w * 0.55, h * 0.4, 0),
+    new THREE.BoxGeometry(w * 0.08, h * 1.5, w * 0.08).rotateZ(0.9).translate(-w * 0.58, h * 1.3, 0),
+    new THREE.CylinderGeometry(h * 0.5, h * 0.5, d, 16).rotateX(Math.PI / 2).translate(-w * 0.25, h * 0.5, 0),
   ];
   return [new THREE.BoxGeometry(w, h, d)];
 }
@@ -105,7 +120,7 @@ function StationGroup({ plant, id }: { plant: Plant; id: string }) {
   const spot = plant.spots[id];
   const select = useTwin((st) => st.select);
   const slot = MODELS[`${plant.id}/${id}`];
-  const Machine = MACHINES[plant.id][id];
+  const Machine = (plant.track.kind === "loop" || plant.id === "car" ? MACHINES[plant.id]?.[id] : undefined) ?? lineMachine(plant.station[id].kind, id);
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     if (e.delta > 6) return;
     e.stopPropagation();
@@ -152,7 +167,30 @@ function Zone({ cx, cz, w, d }: { cx: number; cz: number; w: number; d: number }
   );
 }
 
-function Hall() {
+function Hall({ track }: { track: Track }) {
+  if (track.kind === "snake") {
+    const { x0, x1, z0, z1 } = track.bounds, w = x1 - x0;
+    const xs = Array.from({ length: 7 }, (_, i) => x0 + (w * (i + 0.5)) / 7);
+    return (
+      <group>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+          <planeGeometry args={[500, 500]} />
+          <meshStandardMaterial color="#9aa3ad" roughness={0.6} metalness={0.15} />
+        </mesh>
+        <Part s={[w, 4.4, 0.4]} p={[(x0 + x1) / 2, 2.2, z0 - 0.2]} c="#8a939d" m={0.15} r={0.8} />
+        <Part s={[0.4, 4.4, z1 - z0]} p={[x1 + 0.2, 2.2, (z0 + z1) / 2]} c="#8a939d" m={0.15} r={0.8} />
+        {xs.map((x) => <Part key={x} s={[0.6, 5.4, 0.6]} p={[x, 2.7, z0 + 0.2]} c={C.steelDark} m={0.7} r={0.4} />)}
+        {xs.map((x) => (
+          <mesh key={`l${x}`} position={[x, 3.7, z0 + 0.03]}>
+            <boxGeometry args={[5.2, 0.1, 0.06]} />
+            <meshBasicMaterial color={glow("#cfe8ff", 2.4)} toneMapped={false} />
+          </mesh>
+        ))}
+        {track.rows.map((r) => <Line key={`a${r.z}`} s={[Math.abs(r.x1 - r.x0), 0.012, 0.1]} p={[(r.x0 + r.x1) / 2, 0.006, r.z - 3.1]} />)}
+        {track.rows.map((r) => <Line key={`b${r.z}`} s={[Math.abs(r.x1 - r.x0), 0.012, 0.1]} p={[(r.x0 + r.x1) / 2, 0.006, r.z + 3.1]} />)}
+      </group>
+    );
+  }
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
@@ -204,6 +242,33 @@ function Conveyor({ from }: { from: number }) {
   );
 }
 
+/** The belt for a snake track: straight rows and half-circle turns. */
+function SnakeConveyor({ track }: { track: Track }) {
+  const turns = useMemo(() => track.turns.flatMap((t, k) => Array.from({ length: 14 }, (_, i) => {
+    const a = ((i + 0.5) / 14) * Math.PI;
+    return { k: `${k}-${i}`, x: t.cx + t.side * t.r * Math.sin(a), z: t.cz - t.r * Math.cos(a), r: -t.side * a };
+  })), [track]);
+  return (
+    <group>
+      {track.rows.map((r) => {
+        const len = Math.abs(r.x1 - r.x0), cx = (r.x0 + r.x1) / 2;
+        return (
+          <group key={r.z}>
+            <Part s={[len, 0.56, 1.0]} p={[cx, 0.4, r.z]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+            <Part s={[len, 0.1, 1.3]} p={[cx, 0.75, r.z]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+          </group>
+        );
+      })}
+      {turns.map((g) => (
+        <group key={g.k} position={[g.x, 0, g.z]} rotation={[0, g.r, 0]}>
+          <Part s={[1.44, 0.56, 1.0]} p={[0, 0.4, 0]} c={C.steelDark} m={0.75} r={0.4} radius={0.03} />
+          <Part s={[1.44, 0.1, 1.3]} p={[0, 0.75, 0]} c={C.belt} m={0.1} r={0.9} radius={0.02} shadow={false} />
+        </group>
+      ))}
+    </group>
+  );
+}
+
 /** Bins of bolts, single covers, or bins of tablets, riding the belt. */
 function Carriers({ plant }: { plant: Plant }) {
   const ref = useRef<THREE.InstancedMesh>(null);
@@ -219,11 +284,11 @@ function Carriers({ plant }: { plant: Plant }) {
   useFrame((_, dt) => {
     const mesh = ref.current;
     if (!mesh) return;
-    const span = PATH_LEN - plant.beltFrom;
+    const span = plant.track.len - plant.beltFrom;
     travelled.current += Math.min(dt, 0.05) * 1.5;
     for (let i = 0; i < count; i++) {
       const d = plant.beltFrom + (((i * span) / count + travelled.current) % span);
-      const [x, z, r] = pathAt(d);
+      const [x, z, r] = plant.track.at(d);
       const reject = covers && moment === 1 && i % 5 === 0; // during the scrap spike the camera takes these off the belt
       const hidden = (plant.hideAfter !== null && moment === plant.hideAfter.moment && d > plant.hideAfter.d) || (reject && plant.rejectAt !== null && d > plant.rejectAt);
       dummy.position.set(x, y, z);
@@ -291,19 +356,19 @@ function Marks({ plant }: { plant: Plant }) {
   );
 }
 
-function Trace() {
+function Trace({ plant }: { plant: Plant }) {
   const mode = useTwin((s) => s.mode);
   const claim = useClaim();
   const dot = useRef<THREE.Mesh>(null);
   const tube = useMemo(() => {
     const pts: THREE.Vector3[] = [];
-    for (let d = 0; d <= PATH_LEN; d += 0.5) { const [x, z] = pathAt(d); pts.push(new THREE.Vector3(x, 1.72, z)); }
-    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 180, 0.045, 8, false);
-  }, []);
+    for (let d = 0; d <= plant.track.len; d += 0.5) { const [x, z] = plant.track.at(d); pts.push(new THREE.Vector3(x, 1.72, z)); }
+    return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 360, 0.045, 8, false);
+  }, [plant]);
   useEffect(() => () => tube.dispose(), [tube]);
   useFrame(({ clock }) => {
     if (!dot.current) return;
-    const [x, z] = pathAt((clock.elapsedTime * 9) % PATH_LEN);
+    const [x, z] = plant.track.at((clock.elapsedTime * 9) % plant.track.len);
     dot.current.position.set(x, 1.72, z);
   });
   if (mode !== "warranty" || !claim) return null;
@@ -322,10 +387,10 @@ function PlantFloor({ plant }: { plant: Plant }) {
   return (
     <>
       {plant.marks.map((m, i) => (m ? <Zone key={i} {...m.zone} /> : null))}
-      <Conveyor from={plant.beltFrom} />
+      {plant.track.kind === "loop" ? <Conveyor from={plant.beltFrom} /> : <SnakeConveyor track={plant.track} />}
       <Carriers plant={plant} />
       <Marks plant={plant} />
-      <Trace />
+      <Trace plant={plant} />
       {plant.id === "moulding" ? <MouldingPipes /> : null}
       {plant.data.stations.map((s) => <StationGroup key={s.id} plant={plant} id={s.id} />)}
     </>
@@ -415,8 +480,9 @@ function Rig() {
       const dist = tall ? fit(need - 1, 17, 30) : fit(need, 14, 30);
       view = { v: orbit(plant.nightView.target, dist, plant.nightView.az, plant.nightView.el ?? (tall ? 36 : 30)), dist };
     } else {
-      const dist = tall ? fit(35 * SX, 40, 90) : fit(45 * SX, 40, 110);
-      view = { v: tall ? orbit([3 * SX, 0, 0.3], dist, -68, 42) : orbit([2.5 * SX, y, 0.3], dist, -24, 36), dist };
+      const o = plant.track.overview, snakeTrack = plant.track.kind === "snake";
+      const dist = tall ? fit(o.needTall, 40, snakeTrack ? 130 : 90) : fit(o.need, 40, snakeTrack ? 140 : 110);
+      view = { v: tall ? orbit([o.target[0] + 0.5, 0, o.target[2]], dist, -68, 42) : orbit(o.target, dist, -24, snakeTrack ? 44 : 36), dist };
     }
     const animate = !first.current;
     first.current = false;
@@ -426,7 +492,7 @@ function Rig() {
 
   useFrame((_, dt) => { if (drift) ref.current?.rotate(dt * 0.028, 0, true); });
 
-  return <CameraControls ref={ref} makeDefault minDistance={7} maxDistance={95} maxPolarAngle={1.45} smoothTime={0.55} />;
+  return <CameraControls ref={ref} makeDefault minDistance={7} maxDistance={plant.track.kind === "snake" ? 150 : 95} maxPolarAngle={1.45} smoothTime={0.55} />;
 }
 
 function LabelProjector() {
@@ -484,7 +550,7 @@ export default function Scene() {
         <Lightformer form="rect" intensity={1.3} color="#ffd9b0" position={[18, 5, -12]} target={[0, 1, 0]} scale={[14, 6, 1]} />
         <Lightformer form="ring" intensity={2.2} position={[0, 9, 16]} target={[0, 1, 0]} scale={3.5} />
       </Environment>
-      <Hall />
+      <Hall track={plant.track} />
       <PlantFloor key={plant.id} plant={plant} />
       <Rig />
       <LabelProjector />

@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import car, core, fasteners, moulding, steel, tablets
+from . import backhoe, car, core, fasteners, moulding, steel, tablets, tractor
 
 OUT = Path(__file__).resolve().parents[2] / "web" / "lib" / "plants" / "data"
 
@@ -32,7 +32,7 @@ def check(module, world: dict, snap: dict) -> None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for module in (fasteners, moulding, tablets, steel, car):
+    for module in (fasteners, moulding, tablets, steel, car, tractor, backhoe):
         world = module.simulate()
         snap = module.snapshot(world)
         check(module, world, snap)

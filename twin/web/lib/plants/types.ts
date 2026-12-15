@@ -1,7 +1,7 @@
 // The shape of a plant snapshot. twin/sim writes one JSON file per plant in
 // this shape (python -m sim.export), and the same content is served by its API.
 
-export type PlantId = "fasteners" | "moulding" | "tablets" | "steel" | "car";
+export type PlantId = "fasteners" | "moulding" | "tablets" | "steel" | "car" | "tractor" | "backhoe";
 export type Mode = "feed" | "live" | "yield" | "fmea" | "capa" | "warranty" | "agent";
 export type Moment = 0 | 1 | 2;
 export type Level = "ok" | "warn" | "bad" | "info" | "none";
@@ -20,6 +20,8 @@ export interface StationData {
   id: string;
   name: string;
   tag?: string; // a shorter name for the label in the 3D scene, when the full name is long
+  kind?: string; // which placeholder machine to draw, for plants built on the shared line engine
+  shop?: string; // the shop the station belongs to (stamping, body, paint...)
   system: string;
   facts: Tri<[string, string][]>;
   records: Tri<Table>;
@@ -66,8 +68,21 @@ export interface Snapshot {
 export interface Spot { x: number; z: number; tagY: number; tagX?: number; tagZ?: number; beacon: V3; offPath?: boolean; el?: number }
 export interface MarkSpot { at: (i: number) => V3; note: V3; zone: { cx: number; cz: number; w: number; d: number } }
 
+/** The path the conveyor follows. "loop": the older two-row U; "snake": three or more rows joined by U-turns. */
+export interface Track {
+  kind: "loop" | "snake";
+  len: number;
+  at: (d: number) => V3; // x, z and heading at a distance along the path
+  rows: { x0: number; x1: number; z: number }[];
+  turns: { cx: number; cz: number; r: number; side: 1 | -1 }[];
+  bounds: { x0: number; x1: number; z0: number; z1: number };
+  overview: { target: V3; need: number; needTall: number };
+  shops: { name: string; x0: number; x1: number; z: number }[];
+}
+
 export interface Plant {
   id: PlantId;
+  track: Track;
   label: string;
   data: Snapshot;
   station: Record<string, StationData>;
@@ -82,7 +97,7 @@ export interface Plant {
   traceLabel: string; // this plant's name for the view that follows a failed lot back
   trigger: string; // what starts an investigation here
   fmeaNote: string; // how this industry treats the risk number
-  carrier: { count: number; size: V3; y: number; color: string; metal: number; rough: number; shape?: "box" | "coil" | "car" }; // what rides the belt
+  carrier: { count: number; size: V3; y: number; color: string; metal: number; rough: number; shape?: "box" | "coil" | "car" | "tractor" | "backhoe" }; // what rides the belt
   feed?: boolean; // the investigation service's live feed (SAP + Ignition demo data) is wired to this plant
   blurb: { flow: string; fault: string; systems: string; accent: string }; // the plant's block on the home screen
 }

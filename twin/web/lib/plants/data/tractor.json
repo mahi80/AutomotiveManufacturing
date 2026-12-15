@@ -1,0 +1,7200 @@
+{
+ "plant": "tractor",
+ "name": "Virtual tractor assembly plant",
+ "product": "45–55 hp tractors, 2WD and 4WD",
+ "seed": 5,
+ "moments": [
+  {
+   "clock": "Day 1 · 10:00",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 02:30",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 5 · 11:00",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "castings",
+   "name": "Castings receiving",
+   "system": "ERP · incoming",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Transmission case, axle housings, centre housing"
+     ],
+     [
+      "Check",
+      "Porosity sample per heat"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Transmission case, axle housings, centre housing"
+     ],
+     [
+      "Check",
+      "Porosity sample per heat"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Transmission case, axle housings, centre housing"
+     ],
+     [
+      "Check",
+      "Porosity sample per heat"
+     ]
+    ]
+   ],
+   "shop": "Machining",
+   "kind": "rack",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0637",
+       "Day 1 09:30",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0636",
+       "Day 1 08:40",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0635",
+       "Day 1 07:50",
+       "Lot released",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0657",
+       "Day 2 02:10",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0656",
+       "Day 2 01:20",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0655",
+       "Day 2 00:30",
+       "Lot released",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0754",
+       "Day 5 11:00",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0753",
+       "Day 5 10:10",
+       "Lot released",
+       "OK"
+      ],
+      [
+       "T-0752",
+       "Day 5 09:20",
+       "Lot released",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.7,
+    99.7,
+    100.0
+   ],
+   "scrap": [
+    0.3,
+    0.3,
+    0.0
+   ],
+   "copq": [
+    18,
+    18,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Porosity",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Porosity",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Porous casting",
+    "effect": "Oil seep",
+    "cause": "Foundry",
+    "control": "X-ray sample per heat",
+    "s": 6,
+    "d": 4,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Release a casting lot only after its porosity check",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "machining",
+   "name": "Transmission case machining",
+   "system": "MES · machining · Ignition",
+   "facts": [
+    [
+     [
+      "Cell",
+      "Two horizontal machining centres"
+     ],
+     [
+      "Faces",
+      "Mating faces milled flat"
+     ]
+    ],
+    [
+     [
+      "Cell",
+      "Two horizontal machining centres"
+     ],
+     [
+      "Faces",
+      "Mating faces milled flat"
+     ]
+    ],
+    [
+     [
+      "Cell",
+      "Two horizontal machining centres"
+     ],
+     [
+      "Faces",
+      "Mating faces milled flat"
+     ]
+    ]
+   ],
+   "shop": "Machining",
+   "kind": "machining",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Mating-face flatness, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0637",
+       "Day 1 10:00",
+       "15",
+       "OK"
+      ],
+      [
+       "T-0636",
+       "Day 1 09:10",
+       "21",
+       "OK"
+      ],
+      [
+       "T-0635",
+       "Day 1 08:20",
+       "26",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Mating-face flatness, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0656",
+       "Day 2 01:50",
+       "16",
+       "OK"
+      ],
+      [
+       "T-0655",
+       "Day 2 01:00",
+       "21",
+       "OK"
+      ],
+      [
+       "T-0654",
+       "Day 2 00:10",
+       "21",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Mating-face flatness, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0753",
+       "Day 5 10:40",
+       "15",
+       "OK"
+      ],
+      [
+       "T-0752",
+       "Day 5 09:50",
+       "17",
+       "OK"
+      ],
+      [
+       "T-0751",
+       "Day 5 09:00",
+       "21",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.1,
+    99.7
+   ],
+   "scrap": [
+    0.3,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    26,
+    6,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Bore oversize",
+        "pct": 67
+       },
+       {
+        "name": "Face flatness",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Face flatness",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Face flatness",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Mating-face flatness",
+     "unit": "µm",
+     "lo": null,
+     "hi": 40,
+     "points": [
+      {
+       "x": "T-0624",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 24.0,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 10.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "T-0633",
+       "y": 14.0,
+       "bad": false
+      },
+      {
+       "x": "T-0634",
+       "y": 8.0,
+       "bad": false
+      },
+      {
+       "x": "T-0635",
+       "y": 26.0,
+       "bad": false
+      },
+      {
+       "x": "T-0636",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0637",
+       "y": 15.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Mating-face flatness",
+     "unit": "µm",
+     "lo": null,
+     "hi": 40,
+     "points": [
+      {
+       "x": "T-0643",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 23.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 13.0,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "T-0653",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0654",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0655",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0656",
+       "y": 16.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Mating-face flatness",
+     "unit": "µm",
+     "lo": null,
+     "hi": 40,
+     "points": [
+      {
+       "x": "T-0740",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 22.0,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "T-0749",
+       "y": 14.0,
+       "bad": false
+      },
+      {
+       "x": "T-0750",
+       "y": 20.0,
+       "bad": false
+      },
+      {
+       "x": "T-0751",
+       "y": 21.0,
+       "bad": false
+      },
+      {
+       "x": "T-0752",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "T-0753",
+       "y": 15.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Mating face not flat",
+    "effect": "Oil leak at the joint",
+    "cause": "Fixture chip",
+    "control": "In-machine probe",
+    "s": 7,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Probe the mating-face flatness on every case",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "gears",
+   "name": "Gears and shafts",
+   "system": "MES · transmission",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Gear sets, shafts, synchronisers"
+     ],
+     [
+      "Press fits",
+      "Force recorded"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Gear sets, shafts, synchronisers"
+     ],
+     [
+      "Press fits",
+      "Force recorded"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Gear sets, shafts, synchronisers"
+     ],
+     [
+      "Press fits",
+      "Force recorded"
+     ]
+    ]
+   ],
+   "shop": "Transmission",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bearing press force, kN",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0636",
+       "Day 1 09:40",
+       "41.5",
+       "OK"
+      ],
+      [
+       "T-0635",
+       "Day 1 08:50",
+       "43.4",
+       "OK"
+      ],
+      [
+       "T-0634",
+       "Day 1 08:00",
+       "40.7",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bearing press force, kN",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0656",
+       "Day 2 02:20",
+       "40.5",
+       "OK"
+      ],
+      [
+       "T-0655",
+       "Day 2 01:30",
+       "45.0",
+       "OK"
+      ],
+      [
+       "T-0654",
+       "Day 2 00:40",
+       "40.3",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bearing press force, kN",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0752",
+       "Day 5 10:20",
+       "42.2",
+       "OK"
+      ],
+      [
+       "T-0751",
+       "Day 5 09:30",
+       "41.9",
+       "OK"
+      ],
+      [
+       "T-0750",
+       "Day 5 08:40",
+       "41.1",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Wrong part",
+        "pct": 50
+       },
+       {
+        "name": "Press force",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Bearing press force",
+     "unit": "kN",
+     "lo": 38,
+     "hi": 46,
+     "points": [
+      {
+       "x": "T-0623",
+       "y": 40.1,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 39.2,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 41.7,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 42.1,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 41.6,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 42.4,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 41.2,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 40.2,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 43.9,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 40.5,
+       "bad": false
+      },
+      {
+       "x": "T-0633",
+       "y": 41.9,
+       "bad": false
+      },
+      {
+       "x": "T-0634",
+       "y": 40.7,
+       "bad": false
+      },
+      {
+       "x": "T-0635",
+       "y": 43.4,
+       "bad": false
+      },
+      {
+       "x": "T-0636",
+       "y": 41.5,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Bearing press force",
+     "unit": "kN",
+     "lo": 38,
+     "hi": 46,
+     "points": [
+      {
+       "x": "T-0643",
+       "y": 41.5,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 43.9,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 42.2,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 42.4,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 42.3,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 43.4,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 43.3,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 43.7,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 43.3,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 42.8,
+       "bad": false
+      },
+      {
+       "x": "T-0653",
+       "y": 41.4,
+       "bad": false
+      },
+      {
+       "x": "T-0654",
+       "y": 40.3,
+       "bad": false
+      },
+      {
+       "x": "T-0655",
+       "y": 45.0,
+       "bad": false
+      },
+      {
+       "x": "T-0656",
+       "y": 40.5,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Bearing press force",
+     "unit": "kN",
+     "lo": 38,
+     "hi": 46,
+     "points": [
+      {
+       "x": "T-0739",
+       "y": 42.2,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 45.6,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 44.9,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 41.4,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 41.3,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 40.5,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 43.2,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 41.3,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 42.0,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 41.6,
+       "bad": false
+      },
+      {
+       "x": "T-0749",
+       "y": 40.9,
+       "bad": false
+      },
+      {
+       "x": "T-0750",
+       "y": 41.1,
+       "bad": false
+      },
+      {
+       "x": "T-0751",
+       "y": 41.9,
+       "bad": false
+      },
+      {
+       "x": "T-0752",
+       "y": 42.2,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Bearing press-fit loose",
+    "effect": "Noise, wear",
+    "cause": "Worn press tool",
+    "control": "Force monitoring",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Press-fit force inside its window",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "trans",
+   "name": "Transmission assembly",
+   "system": "MES · transmission",
+   "facts": [
+    [
+     [
+      "Gearbox",
+      "8 forward, 2 reverse"
+     ],
+     [
+      "Test",
+      "Shift check on a rig"
+     ]
+    ],
+    [
+     [
+      "Gearbox",
+      "8 forward, 2 reverse"
+     ],
+     [
+      "Test",
+      "Shift check on a rig"
+     ]
+    ],
+    [
+     [
+      "Gearbox",
+      "8 forward, 2 reverse"
+     ],
+     [
+      "Test",
+      "Shift check on a rig"
+     ]
+    ]
+   ],
+   "shop": "Transmission",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0635",
+       "Day 1 09:20",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0634",
+       "Day 1 08:30",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0633",
+       "Day 1 07:40",
+       "Shift test passed",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0655",
+       "Day 2 02:00",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0654",
+       "Day 2 01:10",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0653",
+       "Day 2 00:20",
+       "Shift test passed",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0752",
+       "Day 5 10:50",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0751",
+       "Day 5 10:00",
+       "Shift test passed",
+       "OK"
+      ],
+      [
+       "T-0750",
+       "Day 5 09:10",
+       "Shift test passed",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.1,
+    99.1
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    9,
+    9,
+    9
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Hard shift",
+        "pct": 67
+       },
+       {
+        "name": "Noise",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Hard shift",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Noise",
+        "pct": 67
+       },
+       {
+        "name": "Hard shift",
+        "pct": 33
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Hard shift",
+    "effect": "Driver complaint",
+    "cause": "Selector setting",
+    "control": "Shift rig",
+    "s": 5,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Shift test on every gearbox",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "raxle",
+   "name": "Rear axle assembly",
+   "system": "MES · axle",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Bull gears, final drives, brakes"
+     ],
+     [
+      "Brakes",
+      "Oil-immersed discs"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Bull gears, final drives, brakes"
+     ],
+     [
+      "Brakes",
+      "Oil-immersed discs"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Bull gears, final drives, brakes"
+     ],
+     [
+      "Brakes",
+      "Oil-immersed discs"
+     ]
+    ]
+   ],
+   "shop": "Transmission",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Final-drive backlash, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0635",
+       "Day 1 09:50",
+       "0.24",
+       "OK"
+      ],
+      [
+       "T-0634",
+       "Day 1 09:00",
+       "0.25",
+       "OK"
+      ],
+      [
+       "T-0633",
+       "Day 1 08:10",
+       "0.25",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Final-drive backlash, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0655",
+       "Day 2 02:30",
+       "0.23",
+       "OK"
+      ],
+      [
+       "T-0654",
+       "Day 2 01:40",
+       "0.20",
+       "OK"
+      ],
+      [
+       "T-0653",
+       "Day 2 00:50",
+       "0.23",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Final-drive backlash, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0751",
+       "Day 5 10:30",
+       "0.19",
+       "OK"
+      ],
+      [
+       "T-0750",
+       "Day 5 09:40",
+       "0.26",
+       "OK"
+      ],
+      [
+       "T-0749",
+       "Day 5 08:50",
+       "0.25",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.7,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    9,
+    3,
+    6
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Backlash",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Backlash",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Backlash",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Final-drive backlash",
+     "unit": "mm",
+     "lo": 0.15,
+     "hi": 0.3,
+     "points": [
+      {
+       "x": "T-0622",
+       "y": 0.18,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 0.23,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 0.16,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 0.24,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 0.18,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 0.16,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 0.19,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "T-0633",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "T-0634",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "T-0635",
+       "y": 0.24,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Final-drive backlash",
+     "unit": "mm",
+     "lo": 0.15,
+     "hi": 0.3,
+     "points": [
+      {
+       "x": "T-0642",
+       "y": 0.23,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 0.24,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 0.19,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 0.23,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 0.16,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "T-0653",
+       "y": 0.23,
+       "bad": false
+      },
+      {
+       "x": "T-0654",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0655",
+       "y": 0.23,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Final-drive backlash",
+     "unit": "mm",
+     "lo": 0.15,
+     "hi": 0.3,
+     "points": [
+      {
+       "x": "T-0738",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 0.28,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 0.19,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 0.18,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 0.24,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 0.24,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 0.19,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "T-0749",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "T-0750",
+       "y": 0.26,
+       "bad": false
+      },
+      {
+       "x": "T-0751",
+       "y": 0.19,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Backlash out",
+    "effect": "Noise, wear",
+    "cause": "Shim error",
+    "control": "Backlash gauge",
+    "s": 5,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Backlash measured on every final drive",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "axle",
+   "name": "Transmission to rear axle joint",
+   "system": "Ignition · nutrunner NR-07",
+   "facts": [
+    [
+     [
+      "Bolts",
+      "12 bolts, 300 N·m"
+     ],
+     [
+      "Tool",
+      "Nutrunner NR-07 with torque and angle"
+     ]
+    ],
+    [
+     [
+      "Bolts",
+      "12 bolts, 300 N·m"
+     ],
+     [
+      "Tool",
+      "Nutrunner NR-07 with torque and angle"
+     ],
+     [
+      "Nutrunner NR-07",
+      "Transducer calibration fault after restart Day 1 22:30"
+     ]
+    ],
+    [
+     [
+      "Bolts",
+      "12 bolts, 300 N·m"
+     ],
+     [
+      "Tool",
+      "Nutrunner NR-07 with torque and angle"
+     ],
+     [
+      "Nutrunner NR-07",
+      "Transducer calibration fault after restart Day 1 22:30, cleared Day 2 03:40"
+     ]
+    ]
+   ],
+   "shop": "Tractor build",
+   "kind": "torque",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Joint bolt torque (NR-07)",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0634",
+       "Day 1 09:30",
+       "298",
+       "OK"
+      ],
+      [
+       "T-0633",
+       "Day 1 08:40",
+       "305",
+       "OK"
+      ],
+      [
+       "T-0632",
+       "Day 1 07:50",
+       "301",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Joint bolt torque (NR-07)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "T-0654",
+       "Day 2 02:10",
+       "265",
+       "Out of limit"
+      ],
+      [
+       "T-0653",
+       "Day 2 01:20",
+       "255",
+       "Out of limit"
+      ],
+      [
+       "T-0652",
+       "Day 2 00:30",
+       "256",
+       "Out of limit"
+      ],
+      [
+       "T-0651",
+       "Day 1 23:40",
+       "257",
+       "Out of limit"
+      ],
+      [
+       "T-0650",
+       "Day 1 22:50",
+       "260",
+       "Out of limit"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Joint bolt torque (NR-07)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "T-0655",
+       "Day 2 03:00",
+       "249",
+       "Out of limit"
+      ],
+      [
+       "T-0654",
+       "Day 2 02:10",
+       "265",
+       "Out of limit"
+      ],
+      [
+       "T-0653",
+       "Day 2 01:20",
+       "255",
+       "Out of limit"
+      ],
+      [
+       "T-0652",
+       "Day 2 00:30",
+       "256",
+       "Out of limit"
+      ],
+      [
+       "T-0651",
+       "Day 1 23:40",
+       "257",
+       "Out of limit"
+      ],
+      [
+       "T-0650",
+       "Day 1 22:50",
+       "260",
+       "Out of limit"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Joint bolts under-torqued on 6 batches: nutrunner NR-07 lost its calibration at 22:30 and kept running."
+    },
+    {
+     "tone": "bad",
+     "text": "Joint bolts under-torqued on 6 batches: nutrunner NR-07 lost its calibration at 22:30 and kept running."
+    }
+   ],
+   "fpy": [
+    99.4,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    5,
+    0,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thread damage",
+        "pct": 50
+       },
+       {
+        "name": "Re-torque",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Re-torque",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Joint bolt torque (NR-07)",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": 315,
+     "points": [
+      {
+       "x": "T-0621",
+       "y": 296.0,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 303.0,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 298.0,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 307.0,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 295.0,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 289.0,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 296.0,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0633",
+       "y": 305.0,
+       "bad": false
+      },
+      {
+       "x": "T-0634",
+       "y": 298.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Joint bolt torque (NR-07)",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": 315,
+     "points": [
+      {
+       "x": "T-0646",
+       "y": 300.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 260.0,
+       "bad": true
+      },
+      {
+       "x": "T-0651",
+       "y": 257.0,
+       "bad": true
+      },
+      {
+       "x": "T-0652",
+       "y": 256.0,
+       "bad": true
+      },
+      {
+       "x": "T-0653",
+       "y": 255.0,
+       "bad": true
+      },
+      {
+       "x": "T-0654",
+       "y": 265.0,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Joint bolt torque (NR-07)",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": 315,
+     "points": [
+      {
+       "x": "T-0646",
+       "y": 300.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 260.0,
+       "bad": true
+      },
+      {
+       "x": "T-0651",
+       "y": 257.0,
+       "bad": true
+      },
+      {
+       "x": "T-0652",
+       "y": 256.0,
+       "bad": true
+      },
+      {
+       "x": "T-0653",
+       "y": 255.0,
+       "bad": true
+      },
+      {
+       "x": "T-0654",
+       "y": 265.0,
+       "bad": true
+      },
+      {
+       "x": "T-0655",
+       "y": 249.0,
+       "bad": true
+      },
+      {
+       "x": "T-0656",
+       "y": 296.0,
+       "bad": false
+      },
+      {
+       "x": "T-0657",
+       "y": 308.0,
+       "bad": false
+      },
+      {
+       "x": "T-0658",
+       "y": 304.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Joint bolts under-torqued",
+    "effect": "Oil leak, joint loosens",
+    "cause": "Nutrunner out of calibration",
+    "control": "Day-shift dial-wrench audit",
+    "s": 8,
+    "d": 7,
+    "o": [
+     2,
+     5,
+     5
+    ]
+   },
+   "rule": "Joint bolts at 285–315 N·m, every tractor recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 6 batches"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 6 batches"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "NR-07 calibration fault"
+    },
+    null
+   ]
+  },
+  {
+   "id": "engine",
+   "name": "Engine dressing",
+   "system": "MES · engine",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Alternator, starter, radiator brackets"
+     ],
+     [
+      "Engine",
+      "3-cylinder diesel"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Alternator, starter, radiator brackets"
+     ],
+     [
+      "Engine",
+      "3-cylinder diesel"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Alternator, starter, radiator brackets"
+     ],
+     [
+      "Engine",
+      "3-cylinder diesel"
+     ]
+    ]
+   ],
+   "shop": "Tractor build",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0634",
+       "Day 1 10:00",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0633",
+       "Day 1 09:10",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0632",
+       "Day 1 08:20",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0653",
+       "Day 2 01:50",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0652",
+       "Day 2 01:00",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0651",
+       "Day 2 00:10",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0750",
+       "Day 5 10:40",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0749",
+       "Day 5 09:50",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "T-0748",
+       "Day 5 09:00",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    99.7,
+    99.7
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    2,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Variant",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Variant",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong engine variant",
+    "effect": "Wrong power",
+    "cause": "Picking",
+    "control": "Serial scan",
+    "s": 5,
+    "d": 2,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Engine serial married to the chassis number",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "split",
+   "name": "Engine to transmission coupling",
+   "system": "MES · build",
+   "facts": [
+    [
+     [
+      "Build",
+      "Engine bolted to the transmission: the tractor has no separate frame"
+     ],
+     [
+      "Torque",
+      "Recorded"
+     ]
+    ],
+    [
+     [
+      "Build",
+      "Engine bolted to the transmission: the tractor has no separate frame"
+     ],
+     [
+      "Torque",
+      "Recorded"
+     ]
+    ],
+    [
+     [
+      "Build",
+      "Engine bolted to the transmission: the tractor has no separate frame"
+     ],
+     [
+      "Torque",
+      "Recorded"
+     ]
+    ]
+   ],
+   "shop": "Tractor build",
+   "kind": "hoist",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Coupling bolt torque, N·m",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0633",
+       "Day 1 09:40",
+       "221",
+       "OK"
+      ],
+      [
+       "T-0632",
+       "Day 1 08:50",
+       "223",
+       "OK"
+      ],
+      [
+       "T-0631",
+       "Day 1 08:00",
+       "220",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Coupling bolt torque, N·m",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0653",
+       "Day 2 02:20",
+       "219",
+       "OK"
+      ],
+      [
+       "T-0652",
+       "Day 2 01:30",
+       "216",
+       "OK"
+      ],
+      [
+       "T-0651",
+       "Day 2 00:40",
+       "218",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Coupling bolt torque, N·m",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0749",
+       "Day 5 10:20",
+       "220",
+       "OK"
+      ],
+      [
+       "T-0748",
+       "Day 5 09:30",
+       "218",
+       "OK"
+      ],
+      [
+       "T-0747",
+       "Day 5 08:40",
+       "221",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    98.9,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    6,
+    12,
+    6
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 50
+       },
+       {
+        "name": "Alignment",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 50
+       },
+       {
+        "name": "Alignment",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Coupling bolt torque",
+     "unit": "N·m",
+     "lo": 210,
+     "hi": 230,
+     "points": [
+      {
+       "x": "T-0620",
+       "y": 217.0,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 220.0,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 220.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 220.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 226.0,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 220.0,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 223.0,
+       "bad": false
+      },
+      {
+       "x": "T-0633",
+       "y": 221.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coupling bolt torque",
+     "unit": "N·m",
+     "lo": 210,
+     "hi": 230,
+     "points": [
+      {
+       "x": "T-0640",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 224.0,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 213.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 225.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 216.0,
+       "bad": false
+      },
+      {
+       "x": "T-0653",
+       "y": 219.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Coupling bolt torque",
+     "unit": "N·m",
+     "lo": 210,
+     "hi": 230,
+     "points": [
+      {
+       "x": "T-0736",
+       "y": 213.0,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 224.0,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 223.0,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 217.0,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 219.0,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 221.0,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 218.0,
+       "bad": false
+      },
+      {
+       "x": "T-0749",
+       "y": 220.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Coupling misaligned",
+    "effect": "Clutch judder",
+    "cause": "Hoist positioning",
+    "control": "Alignment pins",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Coupling bolts recorded for every tractor",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "faxle",
+   "name": "Front axle and steering",
+   "system": "MES · build",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Front axle (2WD or 4WD), power steering"
+     ],
+     [
+      "Toe-in",
+      "Set on the line"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front axle (2WD or 4WD), power steering"
+     ],
+     [
+      "Toe-in",
+      "Set on the line"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front axle (2WD or 4WD), power steering"
+     ],
+     [
+      "Toe-in",
+      "Set on the line"
+     ]
+    ]
+   ],
+   "shop": "Tractor build",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Toe-in, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0632",
+       "Day 1 09:20",
+       "2.9",
+       "OK"
+      ],
+      [
+       "T-0631",
+       "Day 1 08:30",
+       "4.6",
+       "OK"
+      ],
+      [
+       "T-0630",
+       "Day 1 07:40",
+       "5.1",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Toe-in, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0652",
+       "Day 2 02:00",
+       "4.6",
+       "OK"
+      ],
+      [
+       "T-0651",
+       "Day 2 01:10",
+       "5.2",
+       "OK"
+      ],
+      [
+       "T-0650",
+       "Day 2 00:20",
+       "3.5",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Toe-in, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0749",
+       "Day 5 10:50",
+       "4.5",
+       "OK"
+      ],
+      [
+       "T-0748",
+       "Day 5 10:00",
+       "3.6",
+       "OK"
+      ],
+      [
+       "T-0747",
+       "Day 5 09:10",
+       "3.3",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Toe-in",
+     "unit": "mm",
+     "lo": 2,
+     "hi": 6,
+     "points": [
+      {
+       "x": "T-0619",
+       "y": 4.6,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 3.6,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 5.1,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 3.9,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 3.8,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 3.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 3.7,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 4.7,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 3.7,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 4.5,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 3.1,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 5.1,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 4.6,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 2.9,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Toe-in",
+     "unit": "mm",
+     "lo": 2,
+     "hi": 6,
+     "points": [
+      {
+       "x": "T-0639",
+       "y": 4.5,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 4.2,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 5.0,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 3.7,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 4.1,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 3.9,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 4.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 3.4,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 4.5,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 3.9,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 3.2,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 3.5,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 5.2,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 4.6,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Toe-in",
+     "unit": "mm",
+     "lo": 2,
+     "hi": 6,
+     "points": [
+      {
+       "x": "T-0736",
+       "y": 3.4,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 3.4,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 3.5,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 5.6,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 2.7,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 3.8,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 4.5,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 4.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 3.7,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 3.4,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 4.4,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 3.3,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 3.6,
+       "bad": false
+      },
+      {
+       "x": "T-0749",
+       "y": 4.5,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Toe-in wrong",
+    "effect": "Tyre wear",
+    "cause": "Setting error",
+    "control": "Toe gauge",
+    "s": 4,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Toe-in set to 2–6 mm",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "hyd",
+   "name": "Hydraulic lift and linkage",
+   "system": "MES · build",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Lift, 3-point linkage, control valve"
+     ],
+     [
+      "Lift",
+      "About 1,800 kg"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Lift, 3-point linkage, control valve"
+     ],
+     [
+      "Lift",
+      "About 1,800 kg"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Lift, 3-point linkage, control valve"
+     ],
+     [
+      "Lift",
+      "About 1,800 kg"
+     ]
+    ]
+   ],
+   "shop": "Tractor build",
+   "kind": "hydraulic",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Lift relief pressure, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0632",
+       "Day 1 09:50",
+       "193",
+       "OK"
+      ],
+      [
+       "T-0631",
+       "Day 1 09:00",
+       "184",
+       "OK"
+      ],
+      [
+       "T-0630",
+       "Day 1 08:10",
+       "192",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Lift relief pressure, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0652",
+       "Day 2 02:30",
+       "188",
+       "OK"
+      ],
+      [
+       "T-0651",
+       "Day 2 01:40",
+       "184",
+       "OK"
+      ],
+      [
+       "T-0650",
+       "Day 2 00:50",
+       "187",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Lift relief pressure, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0748",
+       "Day 5 10:30",
+       "185",
+       "OK"
+      ],
+      [
+       "T-0747",
+       "Day 5 09:40",
+       "185",
+       "OK"
+      ],
+      [
+       "T-0746",
+       "Day 5 08:50",
+       "191",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.7,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    5,
+    2,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Leak",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Relief setting",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Relief setting",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Lift relief pressure",
+     "unit": "bar",
+     "lo": 180,
+     "hi": 200,
+     "points": [
+      {
+       "x": "T-0619",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 186.0,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 194.0,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 193.0,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 194.0,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 193.0,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 192.0,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 184.0,
+       "bad": false
+      },
+      {
+       "x": "T-0632",
+       "y": 193.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Lift relief pressure",
+     "unit": "bar",
+     "lo": 180,
+     "hi": 200,
+     "points": [
+      {
+       "x": "T-0639",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 190.0,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 194.0,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 188.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 193.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 194.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 184.0,
+       "bad": false
+      },
+      {
+       "x": "T-0652",
+       "y": 188.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Lift relief pressure",
+     "unit": "bar",
+     "lo": 180,
+     "hi": 200,
+     "points": [
+      {
+       "x": "T-0735",
+       "y": 195.0,
+       "bad": false
+      },
+      {
+       "x": "T-0736",
+       "y": 192.0,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 189.0,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 186.0,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 192.0,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 190.0,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 192.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 187.0,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 191.0,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 185.0,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 185.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Low lift pressure",
+    "effect": "Implement drops",
+    "cause": "Relief valve setting",
+    "control": "Pressure check",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Lift pressure checked on every tractor",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "paint",
+   "name": "Chassis painting",
+   "system": "MES · paint",
+   "facts": [
+    [
+     [
+      "Paint",
+      "Primer and top coat on the assembled chassis"
+     ],
+     [
+      "Masking",
+      "Shafts and seals"
+     ]
+    ],
+    [
+     [
+      "Paint",
+      "Primer and top coat on the assembled chassis"
+     ],
+     [
+      "Masking",
+      "Shafts and seals"
+     ]
+    ],
+    [
+     [
+      "Paint",
+      "Primer and top coat on the assembled chassis"
+     ],
+     [
+      "Masking",
+      "Shafts and seals"
+     ]
+    ]
+   ],
+   "shop": "Paint",
+   "kind": "booth",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0631",
+       "Day 1 09:30",
+       "79",
+       "OK"
+      ],
+      [
+       "T-0630",
+       "Day 1 08:40",
+       "87",
+       "OK"
+      ],
+      [
+       "T-0629",
+       "Day 1 07:50",
+       "85",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0651",
+       "Day 2 02:10",
+       "76",
+       "OK"
+      ],
+      [
+       "T-0650",
+       "Day 2 01:20",
+       "83",
+       "OK"
+      ],
+      [
+       "T-0649",
+       "Day 2 00:30",
+       "79",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0748",
+       "Day 5 11:00",
+       "74",
+       "OK"
+      ],
+      [
+       "T-0747",
+       "Day 5 10:10",
+       "78",
+       "OK"
+      ],
+      [
+       "T-0746",
+       "Day 5 09:20",
+       "72",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    100.0,
+    98.9
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    12,
+    0,
+    16
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thin film",
+        "pct": 67
+       },
+       {
+        "name": "Run",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Run",
+        "pct": 50
+       },
+       {
+        "name": "Thin film",
+        "pct": 25
+       },
+       {
+        "name": "Overspray",
+        "pct": 25
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 65,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0618",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0619",
+       "y": 85.0,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 71.0,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 75.0,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 76.0,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 73.0,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 81.0,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 85.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 87.0,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 79.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 65,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0638",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "T-0639",
+       "y": 76.0,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 73.0,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 81.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 72.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 92.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 78.0,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 83.0,
+       "bad": false
+      },
+      {
+       "x": "T-0651",
+       "y": 76.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 65,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0735",
+       "y": 74.0,
+       "bad": false
+      },
+      {
+       "x": "T-0736",
+       "y": 81.0,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 88.0,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 81.0,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 86.0,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 85.0,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 82.0,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 85.0,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 87.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 78.0,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 75.0,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 72.0,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 78.0,
+       "bad": false
+      },
+      {
+       "x": "T-0748",
+       "y": 74.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Thin paint",
+    "effect": "Rust",
+    "cause": "Gun setting",
+    "control": "Film gauge",
+    "s": 4,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Film thickness on one tractor per hour",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "oven",
+   "name": "Paint oven",
+   "system": "Ignition · oven",
+   "facts": [
+    [
+     [
+      "Cure",
+      "80 °C low-bake, 30 minutes"
+     ]
+    ],
+    [
+     [
+      "Cure",
+      "80 °C low-bake, 30 minutes"
+     ]
+    ],
+    [
+     [
+      "Cure",
+      "80 °C low-bake, 30 minutes"
+     ]
+    ]
+   ],
+   "shop": "Paint",
+   "kind": "oven",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0631",
+       "Day 1 10:00",
+       "80.2",
+       "OK"
+      ],
+      [
+       "T-0630",
+       "Day 1 09:10",
+       "80.8",
+       "OK"
+      ],
+      [
+       "T-0629",
+       "Day 1 08:20",
+       "79.0",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0650",
+       "Day 2 01:50",
+       "81.4",
+       "OK"
+      ],
+      [
+       "T-0649",
+       "Day 2 01:00",
+       "79.3",
+       "OK"
+      ],
+      [
+       "T-0648",
+       "Day 2 00:10",
+       "81.2",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0747",
+       "Day 5 10:40",
+       "79.7",
+       "OK"
+      ],
+      [
+       "T-0746",
+       "Day 5 09:50",
+       "80.4",
+       "OK"
+      ],
+      [
+       "T-0745",
+       "Day 5 09:00",
+       "80.8",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    99.1
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    6
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Soft paint",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "T-0618",
+       "y": 82.1,
+       "bad": false
+      },
+      {
+       "x": "T-0619",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 80.2,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 81.3,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 78.1,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 81.0,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 81.1,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 79.7,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 78.2,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 83.1,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 78.5,
+       "bad": false
+      },
+      {
+       "x": "T-0629",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "T-0630",
+       "y": 80.8,
+       "bad": false
+      },
+      {
+       "x": "T-0631",
+       "y": 80.2,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "T-0637",
+       "y": 79.8,
+       "bad": false
+      },
+      {
+       "x": "T-0638",
+       "y": 80.1,
+       "bad": false
+      },
+      {
+       "x": "T-0639",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 80.4,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 81.7,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 81.2,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 79.8,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 81.8,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 79.6,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 80.3,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 80.7,
+       "bad": false
+      },
+      {
+       "x": "T-0648",
+       "y": 81.2,
+       "bad": false
+      },
+      {
+       "x": "T-0649",
+       "y": 79.3,
+       "bad": false
+      },
+      {
+       "x": "T-0650",
+       "y": 81.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "T-0734",
+       "y": 82.5,
+       "bad": false
+      },
+      {
+       "x": "T-0735",
+       "y": 79.7,
+       "bad": false
+      },
+      {
+       "x": "T-0736",
+       "y": 82.2,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 78.8,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 80.7,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 77.7,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 80.6,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 77.2,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 79.9,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 79.3,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 79.1,
+       "bad": false
+      },
+      {
+       "x": "T-0745",
+       "y": 80.8,
+       "bad": false
+      },
+      {
+       "x": "T-0746",
+       "y": 80.4,
+       "bad": false
+      },
+      {
+       "x": "T-0747",
+       "y": 79.7,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Paint not cured",
+    "effect": "Soft paint",
+    "cause": "Burner fault",
+    "control": "Oven tags",
+    "s": 4,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Hold 80 °C for 30 minutes",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "tank",
+   "name": "Fuel tank and wiring",
+   "system": "MES · final",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Fuel tank, harness, battery, lights"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Fuel tank, harness, battery, lights"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Fuel tank, harness, battery, lights"
+     ]
+    ]
+   ],
+   "shop": "Final assembly",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0630",
+       "Day 1 09:40",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0629",
+       "Day 1 08:50",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0628",
+       "Day 1 08:00",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0650",
+       "Day 2 02:20",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0649",
+       "Day 2 01:30",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0648",
+       "Day 2 00:40",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0746",
+       "Day 5 10:20",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0745",
+       "Day 5 09:30",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "T-0744",
+       "Day 5 08:40",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.4,
+    98.2
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    4,
+    4,
+    12
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Connector",
+        "pct": 50
+       },
+       {
+        "name": "Clip",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Connector",
+        "pct": 50
+       },
+       {
+        "name": "Clip",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Connector",
+        "pct": 50
+       },
+       {
+        "name": "Clip",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Connector loose",
+    "effect": "Electrical fault",
+    "cause": "Hidden connector",
+    "control": "Circuit tester",
+    "s": 5,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Circuit test on every harness",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "sheet",
+   "name": "Bonnet, fenders and grille",
+   "system": "MES · final",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Bonnet, fenders, grille, decals"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Bonnet, fenders, grille, decals"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Bonnet, fenders, grille, decals"
+     ]
+    ]
+   ],
+   "shop": "Final assembly",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0629",
+       "Day 1 09:20",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0628",
+       "Day 1 08:30",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0627",
+       "Day 1 07:40",
+       "Fit checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0649",
+       "Day 2 02:00",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0648",
+       "Day 2 01:10",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0647",
+       "Day 2 00:20",
+       "Fit checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0746",
+       "Day 5 10:50",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0745",
+       "Day 5 10:00",
+       "Fit checked",
+       "OK"
+      ],
+      [
+       "T-0744",
+       "Day 5 09:10",
+       "Fit checked",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.7,
+    99.4,
+    98.9
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    2,
+    4,
+    8
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Gap",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Gap",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Scratch",
+        "pct": 75
+       },
+       {
+        "name": "Gap",
+        "pct": 25
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Panel misfit",
+    "effect": "Looks poor",
+    "cause": "Bracket position",
+    "control": "Template",
+    "s": 3,
+    "d": 2,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Gap and flush checked by template",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "cabin",
+   "name": "Platform, ROPS or cabin",
+   "system": "MES · final",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Operator platform, roll-over frame or cabin, seat"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Operator platform, roll-over frame or cabin, seat"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Operator platform, roll-over frame or cabin, seat"
+     ]
+    ]
+   ],
+   "shop": "Final assembly",
+   "kind": "cab",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0629",
+       "Day 1 09:50",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0628",
+       "Day 1 09:00",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0627",
+       "Day 1 08:10",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0649",
+       "Day 2 02:30",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0648",
+       "Day 2 01:40",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0647",
+       "Day 2 00:50",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0745",
+       "Day 5 10:30",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0744",
+       "Day 5 09:40",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "T-0743",
+       "Day 5 08:50",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.7,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    4,
+    2,
+    4
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "ROPS bolt loose",
+    "effect": "Safety risk",
+    "cause": "Tool error",
+    "control": "Torque record",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "ROPS bolts torqued and recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "wheels",
+   "name": "Wheels and tyres",
+   "system": "MES · final",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ],
+     [
+      "Nuts",
+      "Torque recorded"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ],
+     [
+      "Nuts",
+      "Torque recorded"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ],
+     [
+      "Nuts",
+      "Torque recorded"
+     ]
+    ]
+   ],
+   "shop": "Final assembly",
+   "kind": "wheels",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0628",
+       "Day 1 09:30",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0627",
+       "Day 1 08:40",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0626",
+       "Day 1 07:50",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0648",
+       "Day 2 02:10",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0647",
+       "Day 2 01:20",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0646",
+       "Day 2 00:30",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0745",
+       "Day 5 11:00",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0744",
+       "Day 5 10:10",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "T-0743",
+       "Day 5 09:20",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    99.7
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Loose wheel nut",
+    "effect": "Safety risk",
+    "cause": "Nutrunner fault",
+    "control": "Torque record",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Wheel-nut torque recorded for every wheel",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "fill",
+   "name": "Fluid fill",
+   "system": "MES · final",
+   "facts": [
+    [
+     [
+      "Fluids",
+      "Transmission oil, coolant, diesel"
+     ],
+     [
+      "Fill",
+      "Metered by machine"
+     ]
+    ],
+    [
+     [
+      "Fluids",
+      "Transmission oil, coolant, diesel"
+     ],
+     [
+      "Fill",
+      "Metered by machine"
+     ]
+    ],
+    [
+     [
+      "Fluids",
+      "Transmission oil, coolant, diesel"
+     ],
+     [
+      "Fill",
+      "Metered by machine"
+     ]
+    ]
+   ],
+   "shop": "Final assembly",
+   "kind": "fill",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Transmission oil fill, L",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0628",
+       "Day 1 10:00",
+       "27.9",
+       "OK"
+      ],
+      [
+       "T-0627",
+       "Day 1 09:10",
+       "27.8",
+       "OK"
+      ],
+      [
+       "T-0626",
+       "Day 1 08:20",
+       "28.3",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Transmission oil fill, L",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0647",
+       "Day 2 01:50",
+       "28.0",
+       "OK"
+      ],
+      [
+       "T-0646",
+       "Day 2 01:00",
+       "27.6",
+       "OK"
+      ],
+      [
+       "T-0645",
+       "Day 2 00:10",
+       "28.0",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Transmission oil fill, L",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0744",
+       "Day 5 10:40",
+       "27.6",
+       "OK"
+      ],
+      [
+       "T-0743",
+       "Day 5 09:50",
+       "28.0",
+       "OK"
+      ],
+      [
+       "T-0742",
+       "Day 5 09:00",
+       "27.6",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.4,
+    98.9
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    4,
+    4,
+    8
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Volume",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Volume",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Volume",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Transmission oil fill",
+     "unit": "L",
+     "lo": 27.5,
+     "hi": 28.5,
+     "points": [
+      {
+       "x": "T-0615",
+       "y": 28.1,
+       "bad": false
+      },
+      {
+       "x": "T-0616",
+       "y": 28.2,
+       "bad": false
+      },
+      {
+       "x": "T-0617",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0618",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0619",
+       "y": 28.4,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 27.9,
+       "bad": false
+      },
+      {
+       "x": "T-0621",
+       "y": 27.7,
+       "bad": false
+      },
+      {
+       "x": "T-0622",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0623",
+       "y": 27.9,
+       "bad": false
+      },
+      {
+       "x": "T-0624",
+       "y": 28.4,
+       "bad": false
+      },
+      {
+       "x": "T-0625",
+       "y": 27.9,
+       "bad": false
+      },
+      {
+       "x": "T-0626",
+       "y": 28.3,
+       "bad": false
+      },
+      {
+       "x": "T-0627",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0628",
+       "y": 27.9,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Transmission oil fill",
+     "unit": "L",
+     "lo": 27.5,
+     "hi": 28.5,
+     "points": [
+      {
+       "x": "T-0634",
+       "y": 27.9,
+       "bad": false
+      },
+      {
+       "x": "T-0635",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0636",
+       "y": 28.2,
+       "bad": false
+      },
+      {
+       "x": "T-0637",
+       "y": 28.4,
+       "bad": false
+      },
+      {
+       "x": "T-0638",
+       "y": 28.2,
+       "bad": false
+      },
+      {
+       "x": "T-0639",
+       "y": 28.3,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 27.7,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 28.1,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 27.6,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 28.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Transmission oil fill",
+     "unit": "L",
+     "lo": 27.5,
+     "hi": 28.5,
+     "points": [
+      {
+       "x": "T-0731",
+       "y": 28.1,
+       "bad": false
+      },
+      {
+       "x": "T-0732",
+       "y": 27.9,
+       "bad": false
+      },
+      {
+       "x": "T-0733",
+       "y": 28.1,
+       "bad": false
+      },
+      {
+       "x": "T-0734",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0735",
+       "y": 28.2,
+       "bad": false
+      },
+      {
+       "x": "T-0736",
+       "y": 28.2,
+       "bad": false
+      },
+      {
+       "x": "T-0737",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0738",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0739",
+       "y": 28.4,
+       "bad": false
+      },
+      {
+       "x": "T-0740",
+       "y": 27.8,
+       "bad": false
+      },
+      {
+       "x": "T-0741",
+       "y": 28.1,
+       "bad": false
+      },
+      {
+       "x": "T-0742",
+       "y": 27.6,
+       "bad": false
+      },
+      {
+       "x": "T-0743",
+       "y": 28.0,
+       "bad": false
+      },
+      {
+       "x": "T-0744",
+       "y": 27.6,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Under-filled oil",
+    "effect": "Wear",
+    "cause": "Meter fault",
+    "control": "Fill record",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Fill volumes recorded for every tractor",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "eol",
+   "name": "End-of-line run test",
+   "system": "QMS · test",
+   "facts": [
+    [
+     [
+      "Run",
+      "Engine, gears, PTO, hydraulics, brakes on rollers"
+     ],
+     [
+      "Torque audit",
+      "Dial wrench on one tractor per day shift"
+     ]
+    ],
+    [
+     [
+      "Run",
+      "Engine, gears, PTO, hydraulics, brakes on rollers"
+     ],
+     [
+      "Torque audit",
+      "Dial wrench on one tractor per day shift"
+     ]
+    ],
+    [
+     [
+      "Run",
+      "Engine, gears, PTO, hydraulics, brakes on rollers"
+     ],
+     [
+      "Torque audit",
+      "Dial wrench on one tractor per day shift"
+     ]
+    ]
+   ],
+   "shop": "Test",
+   "kind": "dyno",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Dial-wrench torque audit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "T-0627",
+       "Day 1 09:40",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "T-0626",
+       "Day 1 08:50",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "T-0625",
+       "Day 1 08:00",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Dial-wrench torque audit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "T-0647",
+       "Day 2 02:20",
+       "297.0 N·m",
+       "Pass"
+      ],
+      [
+       "T-0646",
+       "Day 2 01:30",
+       "301.0 N·m",
+       "Pass"
+      ],
+      [
+       "T-0645",
+       "Day 2 00:40",
+       "295.0 N·m",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Dial-wrench torque audit",
+      "Result"
+     ],
+     "rows": [
+      [
+       "T-0743",
+       "Day 5 10:20",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "T-0742",
+       "Day 5 09:30",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "T-0741",
+       "Day 5 08:40",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    98.9,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    7,
+    14,
+    7
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Oil seep",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Oil seep",
+        "pct": 75
+       },
+       {
+        "name": "Brake balance",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "PTO noise",
+        "pct": 50
+       },
+       {
+        "name": "Brake balance",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Dial-wrench torque audit, sampled batches",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0614",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0615",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0616",
+       "y": 297.0,
+       "bad": false
+      },
+      {
+       "x": "T-0617",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0618",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0619",
+       "y": 298.0,
+       "bad": false
+      },
+      {
+       "x": "T-0620",
+       "y": 300.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Dial-wrench torque audit, sampled batches",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0634",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0635",
+       "y": 307.0,
+       "bad": false
+      },
+      {
+       "x": "T-0636",
+       "y": 294.0,
+       "bad": false
+      },
+      {
+       "x": "T-0637",
+       "y": 297.0,
+       "bad": false
+      },
+      {
+       "x": "T-0638",
+       "y": 300.0,
+       "bad": false
+      },
+      {
+       "x": "T-0639",
+       "y": 298.0,
+       "bad": false
+      },
+      {
+       "x": "T-0640",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0641",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "T-0642",
+       "y": 300.0,
+       "bad": false
+      },
+      {
+       "x": "T-0643",
+       "y": 298.0,
+       "bad": false
+      },
+      {
+       "x": "T-0644",
+       "y": 297.0,
+       "bad": false
+      },
+      {
+       "x": "T-0645",
+       "y": 295.0,
+       "bad": false
+      },
+      {
+       "x": "T-0646",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0647",
+       "y": 297.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Dial-wrench torque audit, sampled batches",
+     "unit": "N·m",
+     "lo": 285,
+     "hi": null,
+     "points": [
+      {
+       "x": "T-0730",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0731",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "T-0732",
+       "y": 298.0,
+       "bad": false
+      },
+      {
+       "x": "T-0733",
+       "y": 301.0,
+       "bad": false
+      },
+      {
+       "x": "T-0734",
+       "y": 297.0,
+       "bad": false
+      },
+      {
+       "x": "T-0735",
+       "y": 301.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Defect not detected",
+    "effect": "Defect reaches the customer",
+    "cause": "Sampling misses a fault window",
+    "control": "Daily audit",
+    "s": 7,
+    "d": 6,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Torque audit on one tractor per day shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pdi",
+   "name": "Final inspection and PDI",
+   "system": "QMS · inspection",
+   "facts": [
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, documents"
+     ]
+    ],
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, documents"
+     ]
+    ],
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, documents"
+     ]
+    ]
+   ],
+   "shop": "Test",
+   "kind": "test",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0626",
+       "Day 1 09:20",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0625",
+       "Day 1 08:30",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0624",
+       "Day 1 07:40",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0646",
+       "Day 2 02:00",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0645",
+       "Day 2 01:10",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0644",
+       "Day 2 00:20",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "T-0743",
+       "Day 5 10:50",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0742",
+       "Day 5 10:00",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "T-0741",
+       "Day 5 09:10",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.5,
+    98.9,
+    98.9
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    10,
+    8,
+    8
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Paint touch-up",
+        "pct": 60
+       },
+       {
+        "name": "Leak",
+        "pct": 40
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Leak",
+        "pct": 75
+       },
+       {
+        "name": "Paint touch-up",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Leak",
+        "pct": 75
+       },
+       {
+        "name": "Paint touch-up",
+        "pct": 25
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Leak missed",
+    "effect": "Customer finds it",
+    "cause": "Too short to seep",
+    "control": "Walk-round",
+    "s": 6,
+    "d": 5,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Every tractor signed off",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dispatch",
+   "name": "Dispatch yard",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Shipping",
+      "Trucks to dealers, containers for export"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Trucks to dealers, containers for export"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Trucks to dealers, containers for export"
+     ]
+    ]
+   ],
+   "shop": "Shipping",
+   "kind": "yard",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Tractors"
+     ],
+     "rows": [
+      [
+       "T-0618",
+       "North dealers",
+       "Day 1 09:00",
+       "12"
+      ],
+      [
+       "T-0617",
+       "North dealers",
+       "Day 1 09:00",
+       "12"
+      ],
+      [
+       "T-0616",
+       "North dealers",
+       "Day 1 09:00",
+       "12"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Tractors"
+     ],
+     "rows": [
+      [
+       "T-0625",
+       "Central dealers",
+       "Day 1 15:00",
+       "12"
+      ],
+      [
+       "T-0620",
+       "Central dealers",
+       "Day 1 15:00",
+       "12"
+      ],
+      [
+       "T-0619",
+       "Central dealers",
+       "Day 1 15:00",
+       "12"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Tractors"
+     ],
+     "rows": [
+      [
+       "T-0652 to T-0654",
+       "North dealers",
+       "Day 3 09:00",
+       "36"
+      ],
+      [
+       "T-0650, T-0655",
+       "Central dealers",
+       "Day 2 15:00",
+       "24"
+      ],
+      [
+       "T-0651",
+       "Export",
+       "Day 3 11:00",
+       "12"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong tractor shipped",
+    "effect": "Delay",
+    "cause": "Manual moves",
+    "control": "Chassis scan",
+    "s": 3,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Scan every chassis at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  97,
+  94
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "Castings become a transmission and axle, then a whole tractor, across 20 stations. Tap a station to read its records, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "Nutrunner NR-07 lost its torque calibration at 22:30. Its screen still shows 300 N·m, but the tag history reads as low as 265 N·m against 285–315 N·m. The torque audit is day shift only."
+  },
+  {
+   "title": "The customer finds it",
+   "tone": "bad",
+   "text": "North dealers report transmission oil leaks at the rear axle joint on 1 tractors from batch T-0652."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Transmission to rear axle joint shows 100.0%. Low torque looks normal from outside, so the fault does not show here."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Transmission to rear axle joint shows 99.4%. The fault never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹13 lakh for field service visits, joint reseals, transport and downtime claims (assumed costs). That is about 12 days of all internal rework."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Under-torqued joint bolts already ranks first at 112: severe, and only day shift is checked."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Under-torqued joint bolts jumped from 112 to 280. The tag history shows the rule broken on 6 batches."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Under-torqued joint bolts stays at 280 until the corrective action is proven."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open actions",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at transmission to rear axle joint",
+   "open": "axle",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Joint bolts at 285–315 N·m, every tractor recorded” is broken on 6 batches. Nobody has raised a deviation. The twin found it from the Ignition tags."
+    }
+   ],
+   "table": {
+    "title": "Batches with low joint torque",
+    "cols": [
+     "Batch",
+     "At",
+     "Joint bolt torque (NR-07)"
+    ],
+    "rows": [
+     [
+      "T-0650",
+      "Day 1 22:50",
+      "260"
+     ],
+     [
+      "T-0651",
+      "Day 1 23:40",
+      "257"
+     ],
+     [
+      "T-0652",
+      "Day 2 00:30",
+      "256"
+     ],
+     [
+      "T-0653",
+      "Day 2 01:20",
+      "255"
+     ],
+     [
+      "T-0654",
+      "Day 2 02:10",
+      "265"
+     ],
+     [
+      "T-0655",
+      "Day 2 03:00",
+      "249"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-061",
+  "station": "axle",
+  "title": "Under-torqued axle joint on 6 batches",
+  "complaint": "North dealers: 1 tractors from batch T-0652 leak transmission oil at the rear axle joint within the first 50 hours.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "5 of 6 affected batches held or recalled. T-0651 in Export."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "NR-07 lost its calibration from 22:30 to 03:40 after a controller restart; it kept running and reported target torque; the dial-wrench audit is day shift only."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Lock the nutrunner out on any calibration fault. Audit one night tractor per hour. Add a torque-and-angle window."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review joint torque for every batch for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Batch",
+    "Joint bolt torque (NR-07)",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "T-0650",
+     "260",
+     "Central dealers dealers",
+     "Held"
+    ],
+    [
+     "T-0651",
+     "257",
+     "Export dealers",
+     "Not held"
+    ],
+    [
+     "T-0652",
+     "256",
+     "North dealers (complaint)",
+     "Held"
+    ],
+    [
+     "T-0653",
+     "255",
+     "North dealers dealers",
+     "Held"
+    ],
+    [
+     "T-0654",
+     "265",
+     "North dealers dealers",
+     "Held"
+    ],
+    [
+     "T-0655",
+     "249",
+     "Central dealers dealers",
+     "Held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "WC-4118",
+   "lot": "T-0652",
+   "title": "Oil leak at the rear axle joint",
+   "detail": "North dealers. 1 tractors from batch T-0652 leak transmission oil at the rear axle joint within the first 50 hours.",
+   "cause": "NR-07 torqued batch T-0652 to 256 N·m against 285–315 N·m.",
+   "stops": [
+    {
+     "station": "castings",
+     "when": "Day 1 22:00",
+     "note": "Lot released"
+    },
+    {
+     "station": "machining",
+     "when": "Day 1 22:30",
+     "note": "Mating-face flatness 18 µm"
+    },
+    {
+     "station": "axle",
+     "when": "Day 2 00:30",
+     "note": "Joint bolts at 256 N·m. The window is 285–315 N·m",
+     "flag": "bad"
+    },
+    {
+     "station": "split",
+     "when": "Day 2 01:30",
+     "note": "Coupling bolt torque 216 N·m"
+    },
+    {
+     "station": "cabin",
+     "when": "Day 2 05:00",
+     "note": "Torque recorded"
+    },
+    {
+     "station": "eol",
+     "when": "Day 2 06:30",
+     "note": "Passed. Night tractors get no torque audit",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Day 3 09:00",
+     "note": "Shipped to North dealers"
+    }
+   ]
+  },
+  {
+   "id": "WC-3902",
+   "lot": "T-0412",
+   "title": "Hydraulic lift drops under load",
+   "detail": "From the archive. Central dealers: the lift lowered a plough slowly while parked, 3 weeks after delivery.",
+   "cause": "Relief valves from one supplier lot were set low; the lift pressure check used a gauge that was out of calibration that week.",
+   "stops": [
+    {
+     "station": "castings",
+     "when": "2 months ago",
+     "note": "Castings released"
+    },
+    {
+     "station": "hyd",
+     "when": "+1 day",
+     "note": "Relief valve from lot RV-22, set low",
+     "flag": "bad"
+    },
+    {
+     "station": "eol",
+     "when": "+1 day",
+     "note": "Lift test passed on an out-of-calibration gauge",
+     "flag": "bad"
+    },
+    {
+     "station": "dispatch",
+     "when": "+2 days",
+     "note": "Shipped to Central dealers"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 6 affected batches, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "dispatch",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "North dealers: oil leaking at the rear axle joint within 50 hours."
+   },
+   {
+    "station": "machining",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Mating faces probed flat on these cases."
+   },
+   {
+    "station": "castings",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Casting heat had no porosity findings."
+   },
+   {
+    "station": "eol",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Batch T-0652 was built at 00:30: no torque audit at night."
+   },
+   {
+    "station": "axle",
+    "system": "Ignition tag history",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "NR-07 actual torque 256 N·m on batch T-0652. The window is 285–315 N·m."
+   },
+   {
+    "station": "axle",
+    "system": "Tool alarm log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Calibration fault at 22:30, cleared at 03:40. The tool never locked out."
+   },
+   {
+    "station": "eol",
+    "system": "Teardown ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Breakaway torque on one returned tractor: 269.0 N·m. ₹25,000, half a day.",
+    "keepTag": true
+   },
+   {
+    "station": "dispatch",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "6 batches with low joint torque. Held 5. T-0651 in export missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Nutrunner out of calibration, bolts under-torqued",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 5 of 6 affected batches. Missed T-0651",
+    "got": 13,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added the lock-out and night audits, but not the torque-angle window",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "8 record pulls, 1 teardown (₹25,000, half a day)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": null,
+ "marks": [
+  null,
+  {
+   "text": "5 batches with low joint torque",
+   "held": null,
+   "count": 5
+  },
+  {
+   "text": "0 suspect batches in our yard",
+   "held": "0 batches held in our yard",
+   "count": 0
+  }
+ ]
+}

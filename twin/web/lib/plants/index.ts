@@ -3,7 +3,9 @@ import mouldingJson from "./data/moulding.json";
 import tabletsJson from "./data/tablets.json";
 import steelJson from "./data/steel.json";
 import carJson from "./data/car.json";
-import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, StationData, V3 } from "./types";
+import tractorJson from "./data/tractor.json";
+import backhoeJson from "./data/backhoe.json";
+import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, StationData, Track, V3 } from "./types";
 
 export * from "./types";
 
@@ -42,7 +44,69 @@ export const spotDistance = (s: Spot) => (s.z < 0 ? s.x + X0 : ROW1 + ARC + (X0 
 const dmap = (d: number) => (d < 25 ? d * SX : d < 25 + ARC ? ROW1 + (d - 25) : ROW1 + ARC + (d - 25 - ARC) * SX);
 const sx = (v: V3): V3 => [v[0] * SX, v[1], v[2]];
 
-function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" | "label" | "data" | "station">): Plant {
+export const LOOP: Track = {
+  kind: "loop", len: PATH_LEN, at: pathAt,
+  rows: [{ x0: -X0, x1: X0, z: -5 }, { x0: X0, x1: -X0 + 2 * SX, z: 5 }], turns: [{ cx: X0, cz: 0, r: R, side: 1 }],
+  bounds: { x0: -X0 - 4, x1: X0 + R + 4, z0: -11.6, z1: 11 },
+  overview: { target: [2.5 * SX, 0.8, 0.3], need: 45 * SX, needTall: 35 * SX }, shops: [],
+};
+
+/** A snake of rows joined by U-turns, for plants with many stations. Stations sit on the path, in order. */
+export function snake(rows: number, perRow: number, spacing = 8.5, gap = 12): Track & { spotAt: (i: number) => [number, number] } {
+  const half = (spacing * (perRow - 1)) / 2, xe = half + 4.5, L = 2 * xe, r = gap / 2, arc = Math.PI * r;
+  const z0 = (-gap * (rows - 1)) / 2;
+  const at = (d: number): V3 => {
+    for (let k = 0; k < rows; k++) {
+      const z = z0 + k * gap, fwd = k % 2 === 0;
+      if (d < L || k === rows - 1) { const t = Math.min(d, L); return fwd ? [-xe + t, z, 0] : [xe - t, z, -Math.PI]; }
+      d -= L;
+      if (d < arc) { const a = d / r; return fwd ? [xe + r * Math.sin(a), z + r - r * Math.cos(a), -a] : [-xe - r * Math.sin(a), z + r - r * Math.cos(a), -Math.PI + a]; }
+      d -= arc;
+    }
+    return [xe, z0 + (rows - 1) * gap, 0];
+  };
+  return {
+    kind: "snake", len: rows * L + (rows - 1) * arc, at,
+    rows: Array.from({ length: rows }, (_, k) => ({ x0: k % 2 ? xe : -xe, x1: k % 2 ? -xe : xe, z: z0 + k * gap })),
+    turns: Array.from({ length: rows - 1 }, (_, k) => ({ cx: k % 2 ? -xe : xe, cz: z0 + k * gap + r, r, side: (k % 2 ? -1 : 1) as 1 | -1 })),
+    bounds: { x0: -xe - r - 3, x1: xe + r + 3, z0: z0 - 7.5, z1: z0 + (rows - 1) * gap + 7.5 },
+    overview: { target: [0, 0.8, 1], need: 2 * xe + 14, needTall: 2 * xe - 6 },
+    shops: [],
+    spotAt: (i: number) => { const k = Math.floor(i / perRow), j = i % perRow; return [k % 2 ? half - j * spacing : -half + j * spacing, z0 + k * gap]; },
+  };
+}
+
+type LineCfg = { beltFrom: number; carrier: Plant["carrier"]; blurb: Plant["blurb"]; unit: string; traceLabel: string; trigger: string; fmeaNote: string; perRow?: number };
+/** A plant from the shared line engine: stations placed along a snake, marks beside the fault station and the yard. */
+function line(id: PlantId, label: string, json: unknown, cfg: LineCfg): Plant {
+  const data = json as Snapshot;
+  const n = data.stations.length, perRow = cfg.perRow ?? 7;
+  const track = snake(Math.ceil(n / perRow), perRow);
+  const spots: Record<string, Spot> = {};
+  data.stations.forEach((s, i) => { const [x, z] = track.spotAt(i); spots[s.id] = { x, z, tagY: 3.7, beacon: [0, 3.3, 0] }; });
+  const shops: Track["shops"] = [];
+  data.stations.forEach((s) => {
+    const sp = spots[s.id], last = shops[shops.length - 1];
+    if (last && last.name === s.shop && last.z === sp.z) { last.x0 = Math.min(last.x0, sp.x); last.x1 = Math.max(last.x1, sp.x); }
+    else shops.push({ name: s.shop ?? "", x0: sp.x, x1: sp.x, z: sp.z });
+  });
+  const fault = data.capa.station, f = spots[fault], y = spots[data.stations[n - 1].id];
+  const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
+  return {
+    id, label, data, station, track: { ...track, shops }, spots,
+    beltFrom: cfg.beltFrom, hideAfter: null, rejectAt: null,
+    nightView: { target: [f.x, 0.8, f.z], az: -28, el: 38, need: 17 },
+    nightLights: [[f.x, 7, f.z + 2]],
+    marks: [
+      null,
+      { at: (i) => [f.x - 1.8 + 1.8 * (i % 3), 0.21, f.z - 4.4 - 1.2 * Math.floor(i / 3)], note: [f.x, 1.4, f.z - 4.9], zone: { cx: f.x, cz: f.z - 5.0, w: 6.0, d: 3.0 } },
+      { at: (i) => [y.x - 2.7 + 1.8 * (i % 4), 0.21, y.z + 4.4 + 1.2 * Math.floor(i / 4)], note: [y.x, 1.7, y.z + 4.9], zone: { cx: y.x, cz: y.z + 5.0, w: 7.4, d: 3.0 } },
+    ],
+    unit: cfg.unit, traceLabel: cfg.traceLabel, trigger: cfg.trigger, fmeaNote: cfg.fmeaNote, carrier: cfg.carrier, blurb: cfg.blurb,
+  };
+}
+
+function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" | "label" | "data" | "station" | "track">): Plant {
   const data = json as Snapshot;
   const rest: typeof raw = {
     ...raw,
@@ -60,7 +124,7 @@ function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" 
   };
   const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
   for (const s of data.stations) if (!rest.spots[s.id]) throw new Error(`${id}: no floor position for station "${s.id}"`);
-  return { id, label, data, station, ...rest };
+  return { id, label, data, station, ...rest, track: LOOP };
 }
 
 const hold = (n: number): V3 => [-8.4 + 0.9 * n, 0.25, 8.3];
@@ -178,35 +242,29 @@ export const PLANTS: Record<PlantId, Plant> = {
     blurb: { flow: "Melt shop → continuous caster → hot strip mill → anneal & pickle → cold rolling → cold annealing → testing → coil dispatch",
       fault: "Annealing burner trips at night: coils ship under-annealed and crack in deep drawing", systems: "SAP QM · PP · MM (heat → slab → coil genealogy), furnace tags, lab", accent: "#f59e0b" },
   }),
-  car: build("car", "Car assembly", carJson, {
-    spots: {
-      parts: { x: -10.5, z: -5, tagY: 3.4, beacon: [2.4, 1.9, 1.2] },
-      press: { x: -3.5, z: -5, tagY: 4.6, beacon: [0.7, 4.0, -0.6] },
-      body: { x: 3.5, z: -5, tagY: 3.6, beacon: [0, 2.7, 0] },
-      respot: { x: 10, z: -5, tagY: 3.4, tagX: -0.6, beacon: [1.8, 2.1, -2.05] },
-      paint: { x: 10.2, z: 5, tagY: 4.0, beacon: [0, 3.25, 0] },
-      assembly: { x: 3.5, z: 5, tagY: 4.4, beacon: [0, 3.65, 0] },
-      inspect: { x: -3.5, z: 5, tagY: 3.6, beacon: [0, 2.95, 0] },
-      ship: { x: -10.5, z: 5, tagY: 3.8, beacon: [-3.6, 3.0, -1.6] },
-    },
-    beltFrom: 13, // bodies start at the framing line
-    hideAfter: null,
-    rejectAt: null,
-    nightView: { target: [9.2, 0.8, -3.2], az: -28, el: 38, need: 15 },
-    nightLights: [[10, 7, -1.4]],
-    marks: [
-      null,
-      { at: (i) => [6.2 + 1.8 * (i % 3), 0.21, -1.6 + 1.1 * Math.floor(i / 3)], note: [8.0, 1.4, -1.1], zone: { cx: 8.0, cz: -1.05, w: 5.6, d: 2.4 } },
-      { at: (i) => [-8.4 + 1.8 * i, 0.21, 8.3], note: [-7.4, 1.7, 8.3], zone: { cx: -7.4, cz: 8.3, w: 3.6, d: 1.6 } },
-    ],
-    unit: "batch", traceLabel: "Vehicle trace", trigger: "the dealer complaint",
+  car: line("car", "Car assembly", carJson, {
+    beltFrom: 38, unit: "batch", traceLabel: "Vehicle trace", trigger: "the dealer complaint",
     fmeaNote: "Car makers and their suppliers use AIAG-VDA FMEA with action priority; the risk number is shown here for comparison.",
-    carrier: { count: 16, size: [1.6, 0.42, 0.76], y: 0.81, color: "#b9c2cb", metal: 0.85, rough: 0.35, shape: "car" },
-    blurb: { flow: "Supplier parts → press shop → body welding (about 4,000 welds) → added welds & closures → paint → trim & final assembly → final inspection → yard",
+    carrier: { count: 30, size: [1.6, 0.42, 0.76], y: 0.81, color: "#b9c2cb", metal: 0.85, rough: 0.35, shape: "car" },
+    blurb: { flow: "Stamping (coil, blanking, 4-stage press) → body (underbody, framing with about 4,000 welds, added robot welds, closures) → paint (e-coat, sealing, coats, 150 °C oven) → assembly → 1,500-point inspection → yard",
       fault: "Robot's tip dresser jams at night: rear-floor welds come out undersize and creak at dealers", systems: "SAP PP · QM · SD (VIN genealogy), weld controller tags via Ignition", accent: "#ef4444" },
   }),
+  tractor: line("tractor", "Tractor assembly", tractorJson, {
+    beltFrom: 44, unit: "batch", traceLabel: "Tractor trace", trigger: "the dealer complaint",
+    fmeaNote: "Tractor makers often follow AIAG-VDA FMEA with action priority; the risk number is shown here for comparison.",
+    carrier: { count: 22, size: [1.7, 0.6, 0.9], y: 0.82, color: "#c0392b", metal: 0.4, rough: 0.45, shape: "tractor" },
+    blurb: { flow: "Castings → transmission case machining → gears, transmission, rear axle → joint → engine coupling → front axle, hydraulics → paint → sheet metal, cabin, wheels → fluids → run test → PDI → dispatch",
+      fault: "A nutrunner loses calibration at night: axle joint bolts under-torqued, tractors leak oil at dealers", systems: "SAP PP · QM · SD (chassis genealogy), nutrunner and test-bed tags via Ignition", accent: "#c0392b" },
+  }),
+  backhoe: line("backhoe", "Backhoe loader", backhoeJson, {
+    beltFrom: 60, unit: "batch", traceLabel: "Machine trace", trigger: "the dealer complaint",
+    fmeaNote: "Construction equipment makers often follow AIAG-VDA FMEA with action priority; the risk number is shown here for comparison.",
+    carrier: { count: 18, size: [1.9, 0.7, 0.95], y: 0.86, color: "#e0a31c", metal: 0.35, rough: 0.5, shape: "backhoe" },
+    blurb: { flow: "Plate cutting → robot-welded frame, loader, boom → kingpost machining → blast and paint → axles, engine, pump and valves → hoses → cylinders → loader and backhoe → cab, wheels → flush → function test → PDI",
+      fault: "A hose crimper's die is changed at night without its size check: hoses blow off at customer sites", systems: "SAP PP · QM · SD (machine genealogy), crimper and test-rig tags via Ignition", accent: "#e0a31c" },
+  }),
 };
-export const PLANT_LIST: Plant[] = [PLANTS.steel, PLANTS.car, PLANTS.moulding, PLANTS.fasteners, PLANTS.tablets];
+export const PLANT_LIST: Plant[] = [PLANTS.steel, PLANTS.car, PLANTS.tractor, PLANTS.backhoe, PLANTS.moulding, PLANTS.fasteners, PLANTS.tablets];
 
 /** Views this plant offers: the live feed only where the investigation service has its data. */
 export const modesFor = (p: Plant) => MODES.filter((m) => m.id !== "feed" || p.feed);

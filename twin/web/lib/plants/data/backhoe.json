@@ -1,0 +1,7024 @@
+{
+ "plant": "backhoe",
+ "name": "Virtual backhoe loader plant",
+ "product": "Backhoe loaders, 75–90 hp",
+ "seed": 5,
+ "moments": [
+  {
+   "clock": "Day 1 · 10:00",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 02:30",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 5 · 11:00",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "plates",
+   "name": "Plate cutting",
+   "system": "MES · fabrication",
+   "facts": [
+    [
+     [
+      "Cut",
+      "Plasma and laser, plates up to 40 mm"
+     ],
+     [
+      "Nesting",
+      "Parts nested per batch"
+     ]
+    ],
+    [
+     [
+      "Cut",
+      "Plasma and laser, plates up to 40 mm"
+     ],
+     [
+      "Nesting",
+      "Parts nested per batch"
+     ]
+    ],
+    [
+     [
+      "Cut",
+      "Plasma and laser, plates up to 40 mm"
+     ],
+     [
+      "Nesting",
+      "Parts nested per batch"
+     ]
+    ]
+   ],
+   "shop": "Fabrication",
+   "kind": "blank",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0637",
+       "Day 1 09:15",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0636",
+       "Day 1 08:20",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0635",
+       "Day 1 07:25",
+       "First part checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0655",
+       "Day 2 01:45",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0654",
+       "Day 2 00:50",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0653",
+       "Day 1 23:55",
+       "First part checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0743",
+       "Day 5 10:25",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0742",
+       "Day 5 09:30",
+       "First part checked",
+       "OK"
+      ],
+      [
+       "L-0741",
+       "Day 5 08:35",
+       "First part checked",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    99.4,
+    98.7
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.6
+   ],
+   "copq": [
+    0,
+    2,
+    8
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Size",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Size",
+        "pct": 50
+       },
+       {
+        "name": "Bevel",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Part out of size",
+    "effect": "Fit-up gaps at welding",
+    "cause": "Torch wear",
+    "control": "First-part check",
+    "s": 5,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "First part of each nest checked against the drawing",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "frame",
+   "name": "Main frame welding",
+   "system": "MES · fabrication · Ignition",
+   "facts": [
+    [
+     [
+      "Robots",
+      "Two-robot cell on a positioner"
+     ],
+     [
+      "Weld",
+      "About 60 m of weld per frame"
+     ]
+    ],
+    [
+     [
+      "Robots",
+      "Two-robot cell on a positioner"
+     ],
+     [
+      "Weld",
+      "About 60 m of weld per frame"
+     ]
+    ],
+    [
+     [
+      "Robots",
+      "Two-robot cell on a positioner"
+     ],
+     [
+      "Weld",
+      "About 60 m of weld per frame"
+     ]
+    ]
+   ],
+   "shop": "Fabrication",
+   "kind": "weldcell",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Weld current, A",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0637",
+       "Day 1 09:43",
+       "306",
+       "OK"
+      ],
+      [
+       "L-0636",
+       "Day 1 08:48",
+       "312",
+       "OK"
+      ],
+      [
+       "L-0635",
+       "Day 1 07:53",
+       "312",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Weld current, A",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0655",
+       "Day 2 02:13",
+       "309",
+       "OK"
+      ],
+      [
+       "L-0654",
+       "Day 2 01:18",
+       "310",
+       "OK"
+      ],
+      [
+       "L-0653",
+       "Day 2 00:23",
+       "315",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Weld current, A",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0743",
+       "Day 5 10:53",
+       "315",
+       "OK"
+      ],
+      [
+       "L-0742",
+       "Day 5 09:58",
+       "308",
+       "OK"
+      ],
+      [
+       "L-0741",
+       "Day 5 09:03",
+       "315",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Weld current",
+     "unit": "A",
+     "lo": 290,
+     "hi": 330,
+     "points": [
+      {
+       "x": "L-0624",
+       "y": 314.0,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 316.0,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 314.0,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 299.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 321.0,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 315.0,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 308.0,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 319.0,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 310.0,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 302.0,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 300.0,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 312.0,
+       "bad": false
+      },
+      {
+       "x": "L-0636",
+       "y": 312.0,
+       "bad": false
+      },
+      {
+       "x": "L-0637",
+       "y": 306.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Weld current",
+     "unit": "A",
+     "lo": 290,
+     "hi": 330,
+     "points": [
+      {
+       "x": "L-0642",
+       "y": 306.0,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 305.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 305.0,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 312.0,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 297.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 306.0,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 310.0,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 308.0,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 309.0,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 319.0,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 307.0,
+       "bad": false
+      },
+      {
+       "x": "L-0653",
+       "y": 315.0,
+       "bad": false
+      },
+      {
+       "x": "L-0654",
+       "y": 310.0,
+       "bad": false
+      },
+      {
+       "x": "L-0655",
+       "y": 309.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Weld current",
+     "unit": "A",
+     "lo": 290,
+     "hi": 330,
+     "points": [
+      {
+       "x": "L-0730",
+       "y": 306.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 314.0,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 324.0,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 314.0,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 308.0,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 305.0,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 312.0,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 309.0,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 303.0,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 305.0,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 318.0,
+       "bad": false
+      },
+      {
+       "x": "L-0741",
+       "y": 315.0,
+       "bad": false
+      },
+      {
+       "x": "L-0742",
+       "y": 308.0,
+       "bad": false
+      },
+      {
+       "x": "L-0743",
+       "y": 315.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Lack of fusion",
+    "effect": "Frame crack",
+    "cause": "Parameter drift",
+    "control": "Weld parameter log and dye check",
+    "s": 8,
+    "d": 4,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Weld current and wire speed inside the procedure",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "loader",
+   "name": "Loader arm and bucket welding",
+   "system": "MES · fabrication",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Loader arms, bucket, cross tube"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Loader arms, bucket, cross tube"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Loader arms, bucket, cross tube"
+     ]
+    ]
+   ],
+   "shop": "Fabrication",
+   "kind": "weldcell",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bore misalignment, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0636",
+       "Day 1 09:17",
+       "0.26",
+       "OK"
+      ],
+      [
+       "L-0635",
+       "Day 1 08:22",
+       "0.39",
+       "OK"
+      ],
+      [
+       "L-0634",
+       "Day 1 07:27",
+       "0.39",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bore misalignment, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0654",
+       "Day 2 01:47",
+       "0.38",
+       "OK"
+      ],
+      [
+       "L-0653",
+       "Day 2 00:52",
+       "0.35",
+       "OK"
+      ],
+      [
+       "L-0652",
+       "Day 1 23:57",
+       "0.39",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Bore misalignment, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0742",
+       "Day 5 10:27",
+       "0.32",
+       "OK"
+      ],
+      [
+       "L-0741",
+       "Day 5 09:32",
+       "0.31",
+       "OK"
+      ],
+      [
+       "L-0740",
+       "Day 5 08:37",
+       "0.26",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.7,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.6,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    44,
+    0,
+    4
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Porosity",
+        "pct": 50
+       },
+       {
+        "name": "Distortion",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Distortion",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Bore misalignment",
+     "unit": "mm",
+     "lo": null,
+     "hi": 0.6,
+     "points": [
+      {
+       "x": "L-0623",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 0.37,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 0.33,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 0.2,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 0.32,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 0.37,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 0.4,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 0.34,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 0.37,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 0.26,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 0.39,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 0.39,
+       "bad": false
+      },
+      {
+       "x": "L-0636",
+       "y": 0.26,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Bore misalignment",
+     "unit": "mm",
+     "lo": null,
+     "hi": 0.6,
+     "points": [
+      {
+       "x": "L-0641",
+       "y": 0.3,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 0.29,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 0.48,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 0.35,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 0.26,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 0.3,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 0.45,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 0.31,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 0.36,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 0.37,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 0.39,
+       "bad": false
+      },
+      {
+       "x": "L-0653",
+       "y": 0.35,
+       "bad": false
+      },
+      {
+       "x": "L-0654",
+       "y": 0.38,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Bore misalignment",
+     "unit": "mm",
+     "lo": null,
+     "hi": 0.6,
+     "points": [
+      {
+       "x": "L-0729",
+       "y": 0.3,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 0.29,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 0.32,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 0.21,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 0.25,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 0.37,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 0.36,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 0.31,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 0.22,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 0.38,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 0.26,
+       "bad": false
+      },
+      {
+       "x": "L-0741",
+       "y": 0.31,
+       "bad": false
+      },
+      {
+       "x": "L-0742",
+       "y": 0.32,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Pin bores misaligned",
+    "effect": "Bushing wear",
+    "cause": "Distortion",
+    "control": "Bore gauge",
+    "s": 6,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Bore alignment checked after welding",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "boom",
+   "name": "Backhoe boom and dipper welding",
+   "system": "MES · fabrication",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Boom, dipper, bucket"
+     ],
+     [
+      "Robots",
+      "Long-reach cell"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Boom, dipper, bucket"
+     ],
+     [
+      "Robots",
+      "Long-reach cell"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Boom, dipper, bucket"
+     ],
+     [
+      "Robots",
+      "Long-reach cell"
+     ]
+    ]
+   ],
+   "shop": "Fabrication",
+   "kind": "weldcell",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0636",
+       "Day 1 09:45",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0635",
+       "Day 1 08:50",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0634",
+       "Day 1 07:55",
+       "UT passed",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0654",
+       "Day 2 02:15",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0653",
+       "Day 2 01:20",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0652",
+       "Day 2 00:25",
+       "UT passed",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0742",
+       "Day 5 10:55",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0741",
+       "Day 5 10:00",
+       "UT passed",
+       "OK"
+      ],
+      [
+       "L-0740",
+       "Day 5 09:05",
+       "UT passed",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.7,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    10,
+    5,
+    5
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Undercut",
+        "pct": 50
+       },
+       {
+        "name": "Root fusion",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Undercut",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Undercut",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Boom weld crack",
+    "effect": "Boom failure",
+    "cause": "Root fusion",
+    "control": "Ultrasonic test",
+    "s": 9,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Ultrasonic test on the boom's root welds",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "kingpost",
+   "name": "Kingpost machining",
+   "system": "MES · machining",
+   "facts": [
+    [
+     [
+      "Part",
+      "Kingpost and swing frame"
+     ],
+     [
+      "Bores",
+      "Line-bored after welding"
+     ]
+    ],
+    [
+     [
+      "Part",
+      "Kingpost and swing frame"
+     ],
+     [
+      "Bores",
+      "Line-bored after welding"
+     ]
+    ],
+    [
+     [
+      "Part",
+      "Kingpost and swing frame"
+     ],
+     [
+      "Bores",
+      "Line-bored after welding"
+     ]
+    ]
+   ],
+   "shop": "Fabrication",
+   "kind": "machining",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Kingpost bore, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0635",
+       "Day 1 09:18",
+       "70.03",
+       "OK"
+      ],
+      [
+       "L-0634",
+       "Day 1 08:23",
+       "70.04",
+       "OK"
+      ],
+      [
+       "L-0633",
+       "Day 1 07:28",
+       "70.02",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Kingpost bore, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0653",
+       "Day 2 01:48",
+       "70.01",
+       "OK"
+      ],
+      [
+       "L-0652",
+       "Day 2 00:53",
+       "70.02",
+       "OK"
+      ],
+      [
+       "L-0651",
+       "Day 1 23:58",
+       "70.02",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Kingpost bore, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0741",
+       "Day 5 10:28",
+       "70.01",
+       "OK"
+      ],
+      [
+       "L-0740",
+       "Day 5 09:33",
+       "70.01",
+       "OK"
+      ],
+      [
+       "L-0739",
+       "Day 5 08:38",
+       "70.01",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Kingpost bore",
+     "unit": "mm",
+     "lo": 70.0,
+     "hi": 70.05,
+     "points": [
+      {
+       "x": "L-0622",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 70.03,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Kingpost bore",
+     "unit": "mm",
+     "lo": 70.0,
+     "hi": 70.05,
+     "points": [
+      {
+       "x": "L-0640",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 70.0,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0653",
+       "y": 70.01,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Kingpost bore",
+     "unit": "mm",
+     "lo": 70.0,
+     "hi": 70.05,
+     "points": [
+      {
+       "x": "L-0728",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 70.03,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 70.04,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 70.02,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 70.01,
+       "bad": false
+      },
+      {
+       "x": "L-0741",
+       "y": 70.01,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Bore oversize",
+    "effect": "Swing play",
+    "cause": "Tool wear",
+    "control": "In-machine probe",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Bore diameter probed on every kingpost",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "blast",
+   "name": "Shot blasting",
+   "system": "MES · paint",
+   "facts": [
+    [
+     [
+      "Finish",
+      "Sa 2.5 clean steel"
+     ],
+     [
+      "Profile",
+      "50–75 µm"
+     ]
+    ],
+    [
+     [
+      "Finish",
+      "Sa 2.5 clean steel"
+     ],
+     [
+      "Profile",
+      "50–75 µm"
+     ]
+    ],
+    [
+     [
+      "Finish",
+      "Sa 2.5 clean steel"
+     ],
+     [
+      "Profile",
+      "50–75 µm"
+     ]
+    ]
+   ],
+   "shop": "Paint",
+   "kind": "booth",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Surface profile, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0635",
+       "Day 1 09:47",
+       "60",
+       "OK"
+      ],
+      [
+       "L-0634",
+       "Day 1 08:52",
+       "59",
+       "OK"
+      ],
+      [
+       "L-0633",
+       "Day 1 07:57",
+       "64",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Surface profile, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0653",
+       "Day 2 02:17",
+       "73",
+       "OK"
+      ],
+      [
+       "L-0652",
+       "Day 2 01:22",
+       "66",
+       "OK"
+      ],
+      [
+       "L-0651",
+       "Day 2 00:27",
+       "60",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Surface profile, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0741",
+       "Day 5 10:57",
+       "69",
+       "OK"
+      ],
+      [
+       "L-0740",
+       "Day 5 10:02",
+       "58",
+       "OK"
+      ],
+      [
+       "L-0739",
+       "Day 5 09:07",
+       "62",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Surface profile",
+     "unit": "µm",
+     "lo": 50,
+     "hi": 75,
+     "points": [
+      {
+       "x": "L-0622",
+       "y": 69.0,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 66.0,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 64.0,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 59.0,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 65.0,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 63.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 73.0,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 65.0,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 62.0,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 57.0,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 59.0,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 64.0,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 59.0,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 60.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Surface profile",
+     "unit": "µm",
+     "lo": 50,
+     "hi": 75,
+     "points": [
+      {
+       "x": "L-0640",
+       "y": 54.0,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 58.0,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 57.0,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 61.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 66.0,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 69.0,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 60.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 59.0,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 56.0,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 66.0,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 61.0,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 60.0,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 66.0,
+       "bad": false
+      },
+      {
+       "x": "L-0653",
+       "y": 73.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Surface profile",
+     "unit": "µm",
+     "lo": 50,
+     "hi": 75,
+     "points": [
+      {
+       "x": "L-0728",
+       "y": 61.0,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 74.0,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 57.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 64.0,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 59.0,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 72.0,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 60.0,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 53.0,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 61.0,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 61.0,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 55.0,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 62.0,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 58.0,
+       "bad": false
+      },
+      {
+       "x": "L-0741",
+       "y": 69.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Poor surface prep",
+    "effect": "Paint flaking",
+    "cause": "Worn shot",
+    "control": "Profile gauge",
+    "s": 5,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Surface profile measured on the first part each shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "paint",
+   "name": "Primer and top coat",
+   "system": "MES · paint",
+   "facts": [
+    [
+     [
+      "Paint",
+      "Zinc primer and yellow top coat"
+     ],
+     [
+      "Booth",
+      "Down-draught"
+     ]
+    ],
+    [
+     [
+      "Paint",
+      "Zinc primer and yellow top coat"
+     ],
+     [
+      "Booth",
+      "Down-draught"
+     ]
+    ],
+    [
+     [
+      "Paint",
+      "Zinc primer and yellow top coat"
+     ],
+     [
+      "Booth",
+      "Down-draught"
+     ]
+    ]
+   ],
+   "shop": "Paint",
+   "kind": "booth",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0634",
+       "Day 1 09:20",
+       "125",
+       "OK"
+      ],
+      [
+       "L-0633",
+       "Day 1 08:25",
+       "124",
+       "OK"
+      ],
+      [
+       "L-0632",
+       "Day 1 07:30",
+       "119",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0652",
+       "Day 2 01:50",
+       "116",
+       "OK"
+      ],
+      [
+       "L-0651",
+       "Day 2 00:55",
+       "115",
+       "OK"
+      ],
+      [
+       "L-0650",
+       "Day 2 00:00",
+       "116",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Paint film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0740",
+       "Day 5 10:30",
+       "122",
+       "OK"
+      ],
+      [
+       "L-0739",
+       "Day 5 09:35",
+       "121",
+       "OK"
+      ],
+      [
+       "L-0738",
+       "Day 5 08:40",
+       "127",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    98.7,
+    95.5
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    5,
+    10,
+    35
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Dirt",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thin film",
+        "pct": 50
+       },
+       {
+        "name": "Run",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Run",
+        "pct": 57
+       },
+       {
+        "name": "Thin film",
+        "pct": 29
+       },
+       {
+        "name": "Dirt",
+        "pct": 14
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 100,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0621",
+       "y": 117.0,
+       "bad": false
+      },
+      {
+       "x": "L-0622",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 121.0,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 120.0,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 119.0,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 121.0,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 126.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 123.0,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 127.0,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 122.0,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 117.0,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 119.0,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 124.0,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 125.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 100,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0639",
+       "y": 124.0,
+       "bad": false
+      },
+      {
+       "x": "L-0640",
+       "y": 122.0,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 122.0,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 121.0,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 117.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 123.0,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 133.0,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 115.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 120.0,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 124.0,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 131.0,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 115.0,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 116.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Paint film",
+     "unit": "µm",
+     "lo": 100,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0727",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0728",
+       "y": 115.0,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 125.0,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 122.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 122.0,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 114.0,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 120.0,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 117.0,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 116.0,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 127.0,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 121.0,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 122.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Thin paint",
+    "effect": "Rust",
+    "cause": "Gun setting",
+    "control": "Film gauge",
+    "s": 4,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Film thickness on one part per hour",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "oven",
+   "name": "Paint oven",
+   "system": "Ignition · oven",
+   "facts": [
+    [
+     [
+      "Cure",
+      "80 °C, 40 minutes"
+     ]
+    ],
+    [
+     [
+      "Cure",
+      "80 °C, 40 minutes"
+     ]
+    ],
+    [
+     [
+      "Cure",
+      "80 °C, 40 minutes"
+     ]
+    ]
+   ],
+   "shop": "Paint",
+   "kind": "oven",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0634",
+       "Day 1 09:49",
+       "80.9",
+       "OK"
+      ],
+      [
+       "L-0633",
+       "Day 1 08:54",
+       "79.2",
+       "OK"
+      ],
+      [
+       "L-0632",
+       "Day 1 07:59",
+       "83.6",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0652",
+       "Day 2 02:19",
+       "78.3",
+       "OK"
+      ],
+      [
+       "L-0651",
+       "Day 2 01:24",
+       "76.4",
+       "OK"
+      ],
+      [
+       "L-0650",
+       "Day 2 00:29",
+       "82.0",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oven temperature, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0740",
+       "Day 5 10:59",
+       "78.1",
+       "OK"
+      ],
+      [
+       "L-0739",
+       "Day 5 10:04",
+       "79.0",
+       "OK"
+      ],
+      [
+       "L-0738",
+       "Day 5 09:09",
+       "81.8",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    2,
+    2,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Soft paint",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Soft paint",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Soft paint",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "L-0621",
+       "y": 78.4,
+       "bad": false
+      },
+      {
+       "x": "L-0622",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 80.3,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 77.6,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 78.8,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 78.6,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 77.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 81.5,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 80.6,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 80.2,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 79.6,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 83.6,
+       "bad": false
+      },
+      {
+       "x": "L-0633",
+       "y": 79.2,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 80.9,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "L-0639",
+       "y": 79.9,
+       "bad": false
+      },
+      {
+       "x": "L-0640",
+       "y": 78.5,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 79.7,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 78.7,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 78.5,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 81.5,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 78.7,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 80.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 80.4,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 83.3,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 82.1,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 82.0,
+       "bad": false
+      },
+      {
+       "x": "L-0651",
+       "y": 76.4,
+       "bad": false
+      },
+      {
+       "x": "L-0652",
+       "y": 78.3,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oven temperature",
+     "unit": "°C",
+     "lo": 75,
+     "hi": 90,
+     "points": [
+      {
+       "x": "L-0727",
+       "y": 80.1,
+       "bad": false
+      },
+      {
+       "x": "L-0728",
+       "y": 80.5,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 77.7,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 80.2,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 80.6,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 78.9,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 80.5,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 81.7,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 80.1,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 77.8,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 81.8,
+       "bad": false
+      },
+      {
+       "x": "L-0739",
+       "y": 79.0,
+       "bad": false
+      },
+      {
+       "x": "L-0740",
+       "y": 78.1,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Paint not cured",
+    "effect": "Soft paint",
+    "cause": "Burner fault",
+    "control": "Oven tags",
+    "s": 4,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Hold 80 °C for 40 minutes",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "axles",
+   "name": "Front and rear axles",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "4WD front axle, rear axle with brakes"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "4WD front axle, rear axle with brakes"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "4WD front axle, rear axle with brakes"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "manual",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0633",
+       "Day 1 09:22",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0632",
+       "Day 1 08:27",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0631",
+       "Day 1 07:32",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0651",
+       "Day 2 01:52",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0650",
+       "Day 2 00:57",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0649",
+       "Day 2 00:02",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0739",
+       "Day 5 10:32",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0738",
+       "Day 5 09:37",
+       "Torque recorded",
+       "OK"
+      ],
+      [
+       "L-0737",
+       "Day 5 08:42",
+       "Torque recorded",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    99.4,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    2,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Loose axle bolt",
+    "effect": "Safety risk",
+    "cause": "Tool error",
+    "control": "Torque record",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Axle mounting bolts torqued and recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "power",
+   "name": "Engine and transmission",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Diesel engine, powershift transmission, cooling pack"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Diesel engine, powershift transmission, cooling pack"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Diesel engine, powershift transmission, cooling pack"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hoist",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0633",
+       "Day 1 09:50",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0632",
+       "Day 1 08:55",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0631",
+       "Day 1 08:00",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0651",
+       "Day 2 02:20",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0650",
+       "Day 2 01:25",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0649",
+       "Day 2 00:30",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0738",
+       "Day 5 10:05",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0737",
+       "Day 5 09:10",
+       "Serial married",
+       "OK"
+      ],
+      [
+       "L-0736",
+       "Day 5 08:15",
+       "Serial married",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    3,
+    3
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Alignment",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Alignment",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong engine variant",
+    "effect": "Wrong power",
+    "cause": "Picking",
+    "control": "Serial scan",
+    "s": 5,
+    "d": 2,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Engine serial married to the machine number",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pump",
+   "name": "Hydraulic pump and main valve",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Gear pump, loader valve, backhoe valve"
+     ],
+     [
+      "Pressure",
+      "Relief set to 210 bar"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Gear pump, loader valve, backhoe valve"
+     ],
+     [
+      "Pressure",
+      "Relief set to 210 bar"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Gear pump, loader valve, backhoe valve"
+     ],
+     [
+      "Pressure",
+      "Relief set to 210 bar"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hydraulic",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Main relief, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0632",
+       "Day 1 09:24",
+       "208",
+       "OK"
+      ],
+      [
+       "L-0631",
+       "Day 1 08:29",
+       "211",
+       "OK"
+      ],
+      [
+       "L-0630",
+       "Day 1 07:34",
+       "209",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Main relief, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0650",
+       "Day 2 01:54",
+       "213",
+       "OK"
+      ],
+      [
+       "L-0649",
+       "Day 2 00:59",
+       "210",
+       "OK"
+      ],
+      [
+       "L-0648",
+       "Day 2 00:04",
+       "206",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Main relief, bar",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0738",
+       "Day 5 10:34",
+       "210",
+       "OK"
+      ],
+      [
+       "L-0737",
+       "Day 5 09:39",
+       "209",
+       "OK"
+      ],
+      [
+       "L-0736",
+       "Day 5 08:44",
+       "210",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.1,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    6,
+    2,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Relief setting",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Relief setting",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Relief setting",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Main relief",
+     "unit": "bar",
+     "lo": 205,
+     "hi": 215,
+     "points": [
+      {
+       "x": "L-0619",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0620",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0621",
+       "y": 207.0,
+       "bad": false
+      },
+      {
+       "x": "L-0622",
+       "y": 207.0,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 213.0,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 212.0,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 206.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 208.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Main relief",
+     "unit": "bar",
+     "lo": 205,
+     "hi": 215,
+     "points": [
+      {
+       "x": "L-0637",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0638",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0639",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0640",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 207.0,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 206.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 208.0,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0648",
+       "y": 206.0,
+       "bad": false
+      },
+      {
+       "x": "L-0649",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0650",
+       "y": 213.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Main relief",
+     "unit": "bar",
+     "lo": 205,
+     "hi": 215,
+     "points": [
+      {
+       "x": "L-0725",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0726",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0727",
+       "y": 208.0,
+       "bad": false
+      },
+      {
+       "x": "L-0728",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 212.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 208.0,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 213.0,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0735",
+       "y": 211.0,
+       "bad": false
+      },
+      {
+       "x": "L-0736",
+       "y": 210.0,
+       "bad": false
+      },
+      {
+       "x": "L-0737",
+       "y": 209.0,
+       "bad": false
+      },
+      {
+       "x": "L-0738",
+       "y": 210.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Relief set wrong",
+    "effect": "Weak or burst system",
+    "cause": "Setting error",
+    "control": "Pressure record",
+    "s": 7,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Relief valve set and recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "hose",
+   "name": "Hose crimping and routing",
+   "system": "Ignition · crimper CP-02",
+   "facts": [
+    [
+     [
+      "Hoses",
+      "About 60 per machine"
+     ],
+     [
+      "Crimp",
+      "Diameter set by die, checked at each die change"
+     ]
+    ],
+    [
+     [
+      "Hoses",
+      "About 60 per machine"
+     ],
+     [
+      "Crimp",
+      "Diameter set by die, checked at each die change"
+     ],
+     [
+      "Crimper CP-02",
+      "Die changed, size check skipped Day 1 22:20"
+     ]
+    ],
+    [
+     [
+      "Hoses",
+      "About 60 per machine"
+     ],
+     [
+      "Crimp",
+      "Diameter set by die, checked at each die change"
+     ],
+     [
+      "Crimper CP-02",
+      "Die changed, size check skipped Day 1 22:20, cleared Day 2 03:50"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hose",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Crimp diameter (CP-02)",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0632",
+       "Day 1 09:52",
+       "25.51",
+       "OK"
+      ],
+      [
+       "L-0631",
+       "Day 1 08:57",
+       "25.51",
+       "OK"
+      ],
+      [
+       "L-0630",
+       "Day 1 08:02",
+       "25.47",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Crimp diameter (CP-02)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "L-0650",
+       "Day 2 02:22",
+       "25.79",
+       "Out of limit"
+      ],
+      [
+       "L-0649",
+       "Day 2 01:27",
+       "25.74",
+       "Out of limit"
+      ],
+      [
+       "L-0648",
+       "Day 2 00:32",
+       "25.81",
+       "Out of limit"
+      ],
+      [
+       "L-0647",
+       "Day 1 23:37",
+       "25.79",
+       "Out of limit"
+      ],
+      [
+       "L-0646",
+       "Day 1 22:42",
+       "25.86",
+       "Out of limit"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "At",
+      "Crimp diameter (CP-02)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "L-0651",
+       "Day 2 03:17",
+       "25.82",
+       "Out of limit"
+      ],
+      [
+       "L-0650",
+       "Day 2 02:22",
+       "25.79",
+       "Out of limit"
+      ],
+      [
+       "L-0649",
+       "Day 2 01:27",
+       "25.74",
+       "Out of limit"
+      ],
+      [
+       "L-0648",
+       "Day 2 00:32",
+       "25.81",
+       "Out of limit"
+      ],
+      [
+       "L-0647",
+       "Day 1 23:37",
+       "25.79",
+       "Out of limit"
+      ],
+      [
+       "L-0646",
+       "Day 1 22:42",
+       "25.86",
+       "Out of limit"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Hoses crimped oversize on 6 batches: CP-02's die was changed at 22:20 without the size check."
+    },
+    {
+     "tone": "bad",
+     "text": "Hoses crimped oversize on 6 batches: CP-02's die was changed at 22:20 without the size check."
+    }
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    1
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Re-crimp",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Crimp diameter (CP-02)",
+     "unit": "mm",
+     "lo": 25.4,
+     "hi": 25.6,
+     "points": [
+      {
+       "x": "L-0619",
+       "y": 25.53,
+       "bad": false
+      },
+      {
+       "x": "L-0620",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0621",
+       "y": 25.53,
+       "bad": false
+      },
+      {
+       "x": "L-0622",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 25.45,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 25.52,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 25.47,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 25.48,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 25.46,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 25.55,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0630",
+       "y": 25.47,
+       "bad": false
+      },
+      {
+       "x": "L-0631",
+       "y": 25.51,
+       "bad": false
+      },
+      {
+       "x": "L-0632",
+       "y": 25.51,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Crimp diameter (CP-02)",
+     "unit": "mm",
+     "lo": 25.4,
+     "hi": 25.6,
+     "points": [
+      {
+       "x": "L-0642",
+       "y": 25.48,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 25.46,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 25.53,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 25.86,
+       "bad": true
+      },
+      {
+       "x": "L-0647",
+       "y": 25.79,
+       "bad": true
+      },
+      {
+       "x": "L-0648",
+       "y": 25.81,
+       "bad": true
+      },
+      {
+       "x": "L-0649",
+       "y": 25.74,
+       "bad": true
+      },
+      {
+       "x": "L-0650",
+       "y": 25.79,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Crimp diameter (CP-02)",
+     "unit": "mm",
+     "lo": 25.4,
+     "hi": 25.6,
+     "points": [
+      {
+       "x": "L-0642",
+       "y": 25.48,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 25.46,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 25.53,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 25.86,
+       "bad": true
+      },
+      {
+       "x": "L-0647",
+       "y": 25.79,
+       "bad": true
+      },
+      {
+       "x": "L-0648",
+       "y": 25.81,
+       "bad": true
+      },
+      {
+       "x": "L-0649",
+       "y": 25.74,
+       "bad": true
+      },
+      {
+       "x": "L-0650",
+       "y": 25.79,
+       "bad": true
+      },
+      {
+       "x": "L-0651",
+       "y": 25.82,
+       "bad": true
+      },
+      {
+       "x": "L-0652",
+       "y": 25.49,
+       "bad": false
+      },
+      {
+       "x": "L-0653",
+       "y": 25.5,
+       "bad": false
+      },
+      {
+       "x": "L-0654",
+       "y": 25.47,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Oversize crimp",
+    "effect": "Hose blows off its fitting",
+    "cause": "Wrong die or skipped size check",
+    "control": "Day-shift pull test",
+    "s": 9,
+    "d": 7,
+    "o": [
+     2,
+     5,
+     5
+    ]
+   },
+   "rule": "Crimp diameter 25.40–25.60 mm, checked after every die change",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 6 batches"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 6 batches"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Crimp oversize"
+    },
+    null
+   ]
+  },
+  {
+   "id": "cyl",
+   "name": "Cylinders",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Loader, backhoe and stabiliser cylinders"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Loader, backhoe and stabiliser cylinders"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Loader, backhoe and stabiliser cylinders"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hydraulic",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0631",
+       "Day 1 09:25",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0630",
+       "Day 1 08:30",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0629",
+       "Day 1 07:35",
+       "Retainers checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0649",
+       "Day 2 01:55",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0648",
+       "Day 2 01:00",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0647",
+       "Day 2 00:05",
+       "Retainers checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0737",
+       "Day 5 10:35",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0736",
+       "Day 5 09:40",
+       "Retainers checked",
+       "OK"
+      ],
+      [
+       "L-0735",
+       "Day 5 08:45",
+       "Retainers checked",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    2,
+    2,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Retainer",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Retainer",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Retainer",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Pin retainer missing",
+    "effect": "Pin walks out",
+    "cause": "Missed clip",
+    "control": "Checklist",
+    "s": 7,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Pin retainers checked on every cylinder",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "lmount",
+   "name": "Loader arm mounting",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Loader arms and bucket on the frame"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Loader arms and bucket on the frame"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Loader arms and bucket on the frame"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hoist",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0631",
+       "Day 1 09:54",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0630",
+       "Day 1 08:59",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0629",
+       "Day 1 08:04",
+       "Greased",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0649",
+       "Day 2 02:24",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0648",
+       "Day 2 01:29",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0647",
+       "Day 2 00:34",
+       "Greased",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0736",
+       "Day 5 10:09",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0735",
+       "Day 5 09:14",
+       "Greased",
+       "OK"
+      ],
+      [
+       "L-0734",
+       "Day 5 08:19",
+       "Greased",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    2,
+    0,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Grease",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Grease",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Dry pin",
+    "effect": "Bushing wear",
+    "cause": "Missed grease",
+    "control": "Checklist",
+    "s": 4,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Pin greasing recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "bmount",
+   "name": "Backhoe and stabilisers",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Kingpost, boom, dipper, stabiliser legs"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Kingpost, boom, dipper, stabiliser legs"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Kingpost, boom, dipper, stabiliser legs"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "hoist",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0630",
+       "Day 1 09:27",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0629",
+       "Day 1 08:32",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0628",
+       "Day 1 07:37",
+       "Swing checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0648",
+       "Day 2 01:57",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0647",
+       "Day 2 01:02",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0646",
+       "Day 2 00:07",
+       "Swing checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0736",
+       "Day 5 10:37",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0735",
+       "Day 5 09:42",
+       "Swing checked",
+       "OK"
+      ],
+      [
+       "L-0734",
+       "Day 5 08:47",
+       "Swing checked",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Swing stop wrong",
+    "effect": "Boom hits the machine",
+    "cause": "Setting error",
+    "control": "Swing check",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Swing stops set and recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "cab",
+   "name": "Cab and electrics",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "ROPS/FOPS cab, joysticks, harness, lights"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "ROPS/FOPS cab, joysticks, harness, lights"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "ROPS/FOPS cab, joysticks, harness, lights"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "cab",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0630",
+       "Day 1 09:56",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0629",
+       "Day 1 09:01",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0628",
+       "Day 1 08:06",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0648",
+       "Day 2 02:26",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0647",
+       "Day 2 01:31",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0646",
+       "Day 2 00:36",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0735",
+       "Day 5 10:11",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0734",
+       "Day 5 09:16",
+       "Circuits tested",
+       "OK"
+      ],
+      [
+       "L-0733",
+       "Day 5 08:21",
+       "Circuits tested",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    98.8,
+    98.7
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    4,
+    4
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 50
+       },
+       {
+        "name": "Connector",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "ROPS bolt loose",
+    "effect": "Safety risk",
+    "cause": "Tool error",
+    "control": "Torque record",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "ROPS bolts torqued; circuit test",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "wheels",
+   "name": "Wheels and tyres",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ]
+    ],
+    [
+     [
+      "Fit",
+      "Front and rear wheels"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "wheels",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0629",
+       "Day 1 09:29",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0628",
+       "Day 1 08:34",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0627",
+       "Day 1 07:39",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0647",
+       "Day 2 01:59",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0646",
+       "Day 2 01:04",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0645",
+       "Day 2 00:09",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0735",
+       "Day 5 10:39",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0734",
+       "Day 5 09:44",
+       "Torque complete",
+       "OK"
+      ],
+      [
+       "L-0733",
+       "Day 5 08:49",
+       "Torque complete",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Torque redo",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Loose wheel nut",
+    "effect": "Safety risk",
+    "cause": "Nutrunner fault",
+    "control": "Torque record",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Wheel-nut torque recorded",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "fill",
+   "name": "Fluid fill and flush",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Fluids",
+      "Hydraulic oil, engine oil, coolant, diesel"
+     ],
+     [
+      "Flush",
+      "Hydraulic circuit flushed through filters"
+     ]
+    ],
+    [
+     [
+      "Fluids",
+      "Hydraulic oil, engine oil, coolant, diesel"
+     ],
+     [
+      "Flush",
+      "Hydraulic circuit flushed through filters"
+     ]
+    ],
+    [
+     [
+      "Fluids",
+      "Hydraulic oil, engine oil, coolant, diesel"
+     ],
+     [
+      "Flush",
+      "Hydraulic circuit flushed through filters"
+     ]
+    ]
+   ],
+   "shop": "Assembly",
+   "kind": "fill",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oil cleanliness (ISO 4406, 4 µm code), code",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0629",
+       "Day 1 09:58",
+       "18",
+       "OK"
+      ],
+      [
+       "L-0628",
+       "Day 1 09:03",
+       "18",
+       "OK"
+      ],
+      [
+       "L-0627",
+       "Day 1 08:08",
+       "18",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oil cleanliness (ISO 4406, 4 µm code), code",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0647",
+       "Day 2 02:28",
+       "18",
+       "OK"
+      ],
+      [
+       "L-0646",
+       "Day 2 01:33",
+       "17",
+       "OK"
+      ],
+      [
+       "L-0645",
+       "Day 2 00:38",
+       "17",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Oil cleanliness (ISO 4406, 4 µm code), code",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0734",
+       "Day 5 10:13",
+       "18",
+       "OK"
+      ],
+      [
+       "L-0733",
+       "Day 5 09:18",
+       "17",
+       "OK"
+      ],
+      [
+       "L-0732",
+       "Day 5 08:23",
+       "17",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.8,
+    99.4,
+    99.4
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    4,
+    2,
+    2
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Re-flush",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Re-flush",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Re-flush",
+        "pct": 100
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Oil cleanliness (ISO 4406, 4 µm code)",
+     "unit": "code",
+     "lo": null,
+     "hi": 18,
+     "points": [
+      {
+       "x": "L-0616",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0617",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0618",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0619",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0620",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0621",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0622",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0623",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0624",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0625",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0626",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0627",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0629",
+       "y": 18.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oil cleanliness (ISO 4406, 4 µm code)",
+     "unit": "code",
+     "lo": null,
+     "hi": 18,
+     "points": [
+      {
+       "x": "L-0634",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0636",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0637",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0638",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0639",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0640",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0646",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0647",
+       "y": 18.0,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Oil cleanliness (ISO 4406, 4 µm code)",
+     "unit": "code",
+     "lo": null,
+     "hi": 18,
+     "points": [
+      {
+       "x": "L-0721",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0722",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0723",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0724",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0725",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0726",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0727",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0728",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0729",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0730",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0731",
+       "y": 16.0,
+       "bad": false
+      },
+      {
+       "x": "L-0732",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 17.0,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 18.0,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Dirty hydraulic oil",
+    "effect": "Pump wear",
+    "cause": "Flush too short",
+    "control": "Particle counter",
+    "s": 6,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Oil cleanliness ISO 18/16/13 or better after flushing",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "eol",
+   "name": "Function test",
+   "system": "QMS · test",
+   "facts": [
+    [
+     [
+      "Test",
+      "Pressures, cycle times, brakes, steering, lights"
+     ],
+     [
+      "Hose pull test",
+      "One hose per day shift"
+     ]
+    ],
+    [
+     [
+      "Test",
+      "Pressures, cycle times, brakes, steering, lights"
+     ],
+     [
+      "Hose pull test",
+      "One hose per day shift"
+     ]
+    ],
+    [
+     [
+      "Test",
+      "Pressures, cycle times, brakes, steering, lights"
+     ],
+     [
+      "Hose pull test",
+      "One hose per day shift"
+     ]
+    ]
+   ],
+   "shop": "Test",
+   "kind": "dyno",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Hose pull test",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0628",
+       "Day 1 09:31",
+       "17.7 kN",
+       "Pass"
+      ],
+      [
+       "L-0627",
+       "Day 1 08:36",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "L-0626",
+       "Day 1 07:41",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Hose pull test",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0646",
+       "Day 2 02:01",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "L-0645",
+       "Day 2 01:06",
+       "17.6 kN",
+       "Pass"
+      ],
+      [
+       "L-0644",
+       "Day 2 00:11",
+       "18.8 kN",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Checked",
+      "Hose pull test",
+      "Result"
+     ],
+     "rows": [
+      [
+       "L-0734",
+       "Day 5 10:41",
+       "18.2 kN",
+       "Pass"
+      ],
+      [
+       "L-0733",
+       "Day 5 09:46",
+       "18.1 kN",
+       "Pass"
+      ],
+      [
+       "L-0732",
+       "Day 5 08:51",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    97.4,
+    98.1,
+    98.1
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    12,
+    9,
+    9
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Slow cycle",
+        "pct": 50
+       },
+       {
+        "name": "Leak",
+        "pct": 25
+       },
+       {
+        "name": "Brake",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Leak",
+        "pct": 67
+       },
+       {
+        "name": "Slow cycle",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Brake",
+        "pct": 67
+       },
+       {
+        "name": "Leak",
+        "pct": 33
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Hose pull test, sampled batches",
+     "unit": "kN",
+     "lo": 14,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0615",
+       "y": 18.7,
+       "bad": false
+      },
+      {
+       "x": "L-0616",
+       "y": 18.6,
+       "bad": false
+      },
+      {
+       "x": "L-0617",
+       "y": 18.7,
+       "bad": false
+      },
+      {
+       "x": "L-0618",
+       "y": 18.2,
+       "bad": false
+      },
+      {
+       "x": "L-0619",
+       "y": 18.9,
+       "bad": false
+      },
+      {
+       "x": "L-0628",
+       "y": 17.7,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hose pull test, sampled batches",
+     "unit": "kN",
+     "lo": 14,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0633",
+       "y": 18.5,
+       "bad": false
+      },
+      {
+       "x": "L-0634",
+       "y": 18.6,
+       "bad": false
+      },
+      {
+       "x": "L-0635",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0636",
+       "y": 18.8,
+       "bad": false
+      },
+      {
+       "x": "L-0637",
+       "y": 18.5,
+       "bad": false
+      },
+      {
+       "x": "L-0638",
+       "y": 18.0,
+       "bad": false
+      },
+      {
+       "x": "L-0639",
+       "y": 18.5,
+       "bad": false
+      },
+      {
+       "x": "L-0640",
+       "y": 18.9,
+       "bad": false
+      },
+      {
+       "x": "L-0641",
+       "y": 18.8,
+       "bad": false
+      },
+      {
+       "x": "L-0642",
+       "y": 19.6,
+       "bad": false
+      },
+      {
+       "x": "L-0643",
+       "y": 19.0,
+       "bad": false
+      },
+      {
+       "x": "L-0644",
+       "y": 18.8,
+       "bad": false
+      },
+      {
+       "x": "L-0645",
+       "y": 17.6,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hose pull test, sampled batches",
+     "unit": "kN",
+     "lo": 14,
+     "hi": null,
+     "points": [
+      {
+       "x": "L-0721",
+       "y": 18.3,
+       "bad": false
+      },
+      {
+       "x": "L-0722",
+       "y": 17.7,
+       "bad": false
+      },
+      {
+       "x": "L-0723",
+       "y": 19.1,
+       "bad": false
+      },
+      {
+       "x": "L-0733",
+       "y": 18.1,
+       "bad": false
+      },
+      {
+       "x": "L-0734",
+       "y": 18.2,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Defect not detected",
+    "effect": "Defect reaches the customer",
+    "cause": "Sampling misses a fault window",
+    "control": "Daily pull test",
+    "s": 7,
+    "d": 6,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Hose pull test on one hose per day shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pdi",
+   "name": "Final inspection and PDI",
+   "system": "QMS · inspection",
+   "facts": [
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, decals, documents"
+     ]
+    ],
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, decals, documents"
+     ]
+    ],
+    [
+     [
+      "Check",
+      "Walk-round, leaks, paint, decals, documents"
+     ]
+    ]
+   ],
+   "shop": "Test",
+   "kind": "test",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0628",
+       "Day 1 10:00",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0627",
+       "Day 1 09:05",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0626",
+       "Day 1 08:10",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0646",
+       "Day 2 02:30",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0645",
+       "Day 2 01:35",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0644",
+       "Day 2 00:40",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Done",
+      "Check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "L-0733",
+       "Day 5 10:15",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0732",
+       "Day 5 09:20",
+       "Signed off",
+       "OK"
+      ],
+      [
+       "L-0731",
+       "Day 5 08:25",
+       "Signed off",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    98.8,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    2,
+    4,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Touch-up",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Touch-up",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Leak missed",
+    "effect": "Customer finds it",
+    "cause": "Too short to show",
+    "control": "Walk-round",
+    "s": 6,
+    "d": 5,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Every machine signed off",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dispatch",
+   "name": "Dispatch yard",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Shipping",
+      "Low-bed trucks to dealers, containers for export"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Low-bed trucks to dealers, containers for export"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Low-bed trucks to dealers, containers for export"
+     ]
+    ]
+   ],
+   "shop": "Shipping",
+   "kind": "yard",
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Machines"
+     ],
+     "rows": [
+      [
+       "L-0618",
+       "North dealers",
+       "Day 1 09:00",
+       "6"
+      ],
+      [
+       "L-0617",
+       "North dealers",
+       "Day 1 09:00",
+       "6"
+      ],
+      [
+       "L-0616",
+       "North dealers",
+       "Day 1 09:00",
+       "6"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Machines"
+     ],
+     "rows": [
+      [
+       "L-0626",
+       "West dealers",
+       "Day 1 15:00",
+       "6"
+      ],
+      [
+       "L-0625",
+       "West dealers",
+       "Day 1 15:00",
+       "6"
+      ],
+      [
+       "L-0620",
+       "West dealers",
+       "Day 1 15:00",
+       "6"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Machines"
+     ],
+     "rows": [
+      [
+       "L-0646 to L-0648",
+       "North dealers",
+       "Day 2 09:00",
+       "18"
+      ],
+      [
+       "L-0649 to L-0650",
+       "West dealers",
+       "Day 2 15:00",
+       "12"
+      ],
+      [
+       "L-0651",
+       "Export",
+       "Day 3 11:00",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong machine shipped",
+    "effect": "Delay",
+    "cause": "Manual moves",
+    "control": "Machine scan",
+    "s": 3,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Scan every machine at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  97,
+  94
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "Steel plate becomes a frame, loader and backhoe, then a finished machine, across 21 stations. Tap a station to read its records, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "Crimper CP-02's die was changed at 22:20 and its size check was skipped. Crimps now read up to 25.86 mm against 25.4–25.6 mm. They hold test pressure, and the pull test is day shift only."
+  },
+  {
+   "title": "The customer finds it",
+   "tone": "bad",
+   "text": "North dealers report backhoe hoses blowing off their fittings on 2 machines from batch L-0646."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Hose crimping and routing shows 100.0%. Oversize crimps still hold test pressure, so the fault does not show here."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Hose crimping and routing shows 99.4%. The fault never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹16 lakh for field hose replacement, downtime claims and oil clean-up (assumed costs). That is about 19 days of all internal rework."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Oversize crimps already ranks first at 126: severe, and only day shift is checked."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Oversize crimps jumped from 126 to 315. The tag history shows the rule broken on 6 batches."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Oversize crimps stays at 315 until the corrective action is proven."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open actions",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at hose crimping and routing",
+   "open": "hose",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Crimp diameter 25.40–25.60 mm, checked after every die change” is broken on 6 batches. Nobody has raised a deviation. The twin found it from the Ignition tags."
+    }
+   ],
+   "table": {
+    "title": "Batches with oversize crimps",
+    "cols": [
+     "Batch",
+     "At",
+     "Crimp diameter (CP-02)"
+    ],
+    "rows": [
+     [
+      "L-0646",
+      "Day 1 22:42",
+      "25.86"
+     ],
+     [
+      "L-0647",
+      "Day 1 23:37",
+      "25.79"
+     ],
+     [
+      "L-0648",
+      "Day 2 00:32",
+      "25.81"
+     ],
+     [
+      "L-0649",
+      "Day 2 01:27",
+      "25.74"
+     ],
+     [
+      "L-0650",
+      "Day 2 02:22",
+      "25.79"
+     ],
+     [
+      "L-0651",
+      "Day 2 03:17",
+      "25.82"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-074",
+  "station": "hose",
+  "title": "Oversize hose crimps on 6 batches",
+  "complaint": "North dealers: 2 machines from batch L-0646 had a backhoe hose blow off its fitting within 100 hours.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "5 of 6 affected batches held or recalled. L-0651 in Export."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "CP-02's die was changed at 22:20 without the size check; crimps ran oversize until 03:50; the pull test is day shift only."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Interlock the crimper until the die size is verified. Pull-test one night hose per hour. Alarm on the crimp diameter tag."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review crimp diameters for every batch for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Batch",
+    "Crimp diameter (CP-02)",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "L-0646",
+     "25.86",
+     "North dealers (complaint)",
+     "Held"
+    ],
+    [
+     "L-0647",
+     "25.79",
+     "North dealers dealers",
+     "Held"
+    ],
+    [
+     "L-0648",
+     "25.81",
+     "North dealers dealers",
+     "Held"
+    ],
+    [
+     "L-0649",
+     "25.74",
+     "West dealers dealers",
+     "Held"
+    ],
+    [
+     "L-0650",
+     "25.79",
+     "West dealers dealers",
+     "Held"
+    ],
+    [
+     "L-0651",
+     "25.82",
+     "Export dealers",
+     "Not held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "WC-5203",
+   "lot": "L-0646",
+   "title": "Hose blew off at the backhoe",
+   "detail": "North dealers. 2 machines from batch L-0646 had a backhoe hose blow off its fitting within 100 hours.",
+   "cause": "CP-02 crimped batch L-0646 at 25.86 mm against 25.4–25.6 mm.",
+   "stops": [
+    {
+     "station": "plates",
+     "when": "Day 1 17:30",
+     "note": "First part checked"
+    },
+    {
+     "station": "frame",
+     "when": "Day 1 17:58",
+     "note": "Weld current 297 A"
+    },
+    {
+     "station": "axles",
+     "when": "Day 1 21:17",
+     "note": "Torque recorded"
+    },
+    {
+     "station": "hose",
+     "when": "Day 1 22:42",
+     "note": "Crimps at 25.86 mm. The window is 25.4–25.6 mm",
+     "flag": "bad"
+    },
+    {
+     "station": "bmount",
+     "when": "Day 2 00:07",
+     "note": "Swing checked"
+    },
+    {
+     "station": "eol",
+     "when": "Day 2 02:01",
+     "note": "Passed. Night hoses get no pull test",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Day 2 09:00",
+     "note": "Shipped to North dealers"
+    }
+   ]
+  },
+  {
+   "id": "WC-4410",
+   "lot": "L-0412",
+   "title": "Boom crack near the kingpost",
+   "detail": "From the archive. West dealers: a crack at the boom root after 900 hours of trenching.",
+   "cause": "The long-reach robot's wire feed slipped on one shift; the ultrasonic test was done on the next part, not the slipped one.",
+   "stops": [
+    {
+     "station": "plates",
+     "when": "8 months ago",
+     "note": "Plates cut to size"
+    },
+    {
+     "station": "boom",
+     "when": "+1 day",
+     "note": "Wire feed slipped on the root pass",
+     "flag": "bad"
+    },
+    {
+     "station": "eol",
+     "when": "+3 days",
+     "note": "Function test passed"
+    },
+    {
+     "station": "dispatch",
+     "when": "+4 days",
+     "note": "Shipped to West dealers"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 6 affected batches, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "dispatch",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "North dealers: backhoe hoses blowing off their fittings within 100 hours."
+   },
+   {
+    "station": "pump",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Main relief set to 210 bar on these machines: no over-pressure."
+   },
+   {
+    "station": "plates",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Hose and fitting lots from the usual supplier, no incoming findings."
+   },
+   {
+    "station": "eol",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Batch L-0646 hoses were crimped at 22:42: no pull test at night."
+   },
+   {
+    "station": "hose",
+    "system": "Ignition tag history",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "CP-02 crimp diameter 25.86 mm on batch L-0646. The window is 25.4–25.6 mm."
+   },
+   {
+    "station": "hose",
+    "system": "Die change log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Die changed at 22:20; size check not signed until 03:50."
+   },
+   {
+    "station": "eol",
+    "system": "Burst test ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Pull test on one returned hose: 9.9 kN against 14 kN minimum. ₹8,000, 2 hours.",
+    "keepTag": true
+   },
+   {
+    "station": "dispatch",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "6 batches with oversize crimps. Held 5. L-0651 in export missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Crimper die changed without the size check",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 5 of 6 affected batches. Missed L-0651",
+    "got": 13,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added the die interlock and night pull tests, but not the tag alarm",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "8 record pulls, 1 pull test (₹8,000, 2 hours)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": null,
+ "marks": [
+  null,
+  {
+   "text": "5 batches with oversize crimps",
+   "held": null,
+   "count": 5
+  },
+  {
+   "text": "0 suspect batches in our yard",
+   "held": "0 batches held in our yard",
+   "count": 0
+  }
+ ]
+}

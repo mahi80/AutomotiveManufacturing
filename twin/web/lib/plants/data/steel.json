@@ -3110,7 +3110,7 @@
     },
     {
      "tone": "bad",
-     "text": "External failure from this one escape: about ₹23 lakh for sorting, returns, replacement coils and press downtime (assumed costs). That is about 0 days of all internal scrap and rework."
+     "text": "External failure from this one escape: about ₹23 lakh for sorting, returns, replacement coils and press downtime (assumed costs). That is about 0.5 days of all internal scrap and rework, from one night's fault."
     }
    ]
   }

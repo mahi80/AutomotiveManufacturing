@@ -11,6 +11,8 @@ import { CLINKS, CLOUDS, CNODES, CZ, cloudStory, type CloudId } from "@/lib/clou
 import CloudScene from "./CloudScene";
 import { CloudIcon } from "./CloudIcons";
 import Account from "./Account";
+import Maya from "./Maya";
+import { useTwin } from "@/lib/store";
 
 const NODE = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<string, ArchNode>;
 const glow = tint;
@@ -300,6 +302,16 @@ export default function Arch() {
   }, [step, picked, playing, voice, canSpeak, cloud, story, st, node, cnode]);
   useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel(); }, [canSpeak]);
 
+  // Tell Maya where we are, and let her start the tour or switch tabs.
+  useEffect(() => { useTwin.getState().setArchCtx({ section, cloud, picked, step }); }, [section, cloud, picked, step]);
+  useEffect(() => {
+    const play = () => start();
+    const sec = (e: Event) => { const id = (e as CustomEvent).detail as "flow" | "cloud"; reset(); setSection(id); };
+    window.addEventListener("maya-play", play);
+    window.addEventListener("maya-section", sec);
+    return () => { window.removeEventListener("maya-play", play); window.removeEventListener("maya-section", sec); };
+  });
+
   const toggleVoice = () => { hush(); setVoice((v) => !v); };
   const start = () => { hush(); setPicked(null); setStep(0); setPlaying(true); };
   const move = (d: number) => { setPicked(null); setPlaying(false); setStep((s) => Math.max(0, Math.min(story.length - 1, s + d))); };
@@ -455,6 +467,7 @@ export default function Arch() {
           <Controls />
         </div>
       ) : null}
+      <Maya className={`absolute right-3 ${st && !panel ? "bottom-36" : "bottom-3"}`} />
     </main>
   );
 }

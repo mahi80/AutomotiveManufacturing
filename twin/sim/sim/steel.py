@@ -339,7 +339,7 @@ def snapshot(world: dict) -> dict:
             {"notes": []},
             {"notes": [{"tone": "warn", "text": f"The cold annealing line shows {cal['fpy'][1]}%. Under-annealed strip looks normal, so the fault does not appear in these numbers."}]},
             {"notes": [{"tone": "warn", "text": f"The cold annealing line shows {cal['fpy'][2]}%. Under-annealing never appeared in these numbers."},
-                       {"tone": "bad", "text": f"External failure from this one escape: about ₹{escape / 100:.0f} lakh for sorting, returns, replacement coils and press downtime (assumed costs). That is about {round(escape / copq_day[2])} days of all internal scrap and rework."}]},
+                       {"tone": "bad", "text": f"External failure from this one escape: about ₹{escape / 100:.0f} lakh for sorting, returns, replacement coils and press downtime (assumed costs). That is about {escape / copq_day[2]:.1f} days of all internal scrap and rework, from one night's fault."}]},
         ],
         "fmeaView": [
             {"notes": [{"tone": "warn", "text": f"Under-annealed strip already ranks first at {rpn[0]}: severe, and night coils are not lab-tested, so detection is poor."}]},

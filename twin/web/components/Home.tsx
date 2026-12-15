@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PLANT_LIST, type Plant } from "@/lib/plants";
 import { go } from "@/lib/nav";
 import Account from "./Account";
+import Maya from "./Maya";
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 
@@ -84,6 +85,7 @@ export default function Home() {
         </section>
         <p className="mt-10 text-xs text-slate-500">All plant data on this site is simulated. No customer system is connected.</p>
       </div>
+      <Maya className="fixed bottom-4 right-4" />
     </main>
   );
 }

@@ -5,7 +5,10 @@ import { api, type ChatReply, type Investigation, type Issue } from "./live";
 export type Fx = "high" | "medium" | "low";
 export type View = "home" | "plant" | "arch";
 
+export interface ArchCtx { section: "flow" | "cloud"; cloud: string; picked: string | null; step: number }
 interface TwinState {
+  archCtx: ArchCtx;
+  setArchCtx: (c: ArchCtx) => void;
   view: View;
   setView: (view: View) => void;
   openPlant: (plant: PlantId) => void;
@@ -47,6 +50,8 @@ interface TwinState {
 }
 
 export const useTwin = create<TwinState>((set, get) => ({
+  archCtx: { section: "flow", cloud: "azure", picked: null, step: -1 },
+  setArchCtx: (archCtx) => set({ archCtx }),
   view: "home",
   setView: (view) => set({ view, selected: null, popup: null }),
   openPlant: (plant) => { get().setPlant(plant); set({ view: "plant" }); },

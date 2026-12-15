@@ -9,6 +9,7 @@ import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
 import { ChatDock, FeedPanel, IssuePopup } from "./Live";
 import { go } from "@/lib/nav";
 import Account from "./Account";
+import Maya from "./Maya";
 
 /* ---------- small pieces ---------- */
 
@@ -680,6 +681,7 @@ export default function Hud() {
   const loadFeed = useTwin((s) => s.loadFeed);
   const issues = useTwin((s) => s.issues);
   const openIssue = useTwin((s) => s.openIssue);
+  const chatOpen = useTwin((s) => s.chatOpen);
   useEffect(() => { loadFeed(); }, [loadFeed]);
   // clicking a station that has a detected issue opens the "Issue detected" pop-up
   useEffect(() => {
@@ -717,7 +719,8 @@ export default function Hud() {
         </footer>
       </aside>
       {mode === "feed" && <IssuePopup />}
-      <ChatDock />
+      {chatOpen && <ChatDock />}
+      <Maya className="absolute bottom-[calc(44dvh+0.75rem)] right-3 lg:bottom-4 lg:right-4" />
     </>
   );
 }

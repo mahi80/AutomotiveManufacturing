@@ -2,16 +2,15 @@
 
 | Video | For | Length | Scenes |
 |---|---|---|---|
-| `docs/media/assay-for-pharma.mp4` | Pharma quality heads: the tablet plant, a dissolution failure traced to its cause, which batches to hold | 1 min 21 s | `films/pharma.json` |
-| `docs/media/assay-for-auto.mp4` | Automotive component plants: the fastener plant, cracked bolts traced to the oven, the moulding plant | 1 min 31 s | `films/auto.json` |
-| `docs/media/ignition-twin.mp4` | Plants that run Ignition: how tags, history and alarms feed the twin, and the oven fault traced through tag history. Simulated plant, illustrative tag names, no brand | 1 min 20 s | `films/ignition.json`; its `tagbox` lists show the Ignition tags beside the twin |
-| `docs/media/assay-overview.mp4` | AI labs and investors: the first overview, made before the tablet plant | 1 min 44 s | `record.js` |
+| `twin/web/public/media/demo.mp4` | Plant CTOs and quality heads: the car, tractor and backhoe plants, a live AI investigation, uploads and the audit pack, infrastructure. Plays on the sign-in page and the landing page | 2 min | `films/client2.json` |
+
+Earlier films (pharma, fasteners, Ignition, first overview) were retired; their scene files stay in `films/` and can be re-rendered.
 
 A film kept in `films/<name>.json` holds its scenes, captions and spoken lines in one file. Make one with `FILM=<name>` in front of each command below: `FILM=pharma node record.js render`, then `FILM=pharma ./voice.sh`.
 
 ## Overview video
 
-The overview video at the top of the repository README is filmed from the running twin, so it can be re-made whenever the twin or the pitch changes.
+The first overview video was filmed from the running twin, so it can be re-made whenever the twin or the pitch changes.
 
 | File | What it holds |
 |---|---|

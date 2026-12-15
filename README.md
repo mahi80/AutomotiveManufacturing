@@ -29,8 +29,6 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 | [`twin/`](twin/) | 3D twin web app (`twin/web`), plant simulators (`twin/sim`) and the video tooling (`twin/video`) |
 | [`intake/`](intake/) | Reads a plant's quality files as they come (Excel, Word, PDF, scans) into standard records |
 | [`qms-kit/`](qms-kit/) | IATF 16949, ISO 9001 and ISO 14001 documentation kit with Excel formats |
-| [`environments/`](environments/) | The fastener and tablet plants as tasks for testing AI agents, with a scorer that resists shortcuts |
-| [`graph/`](graph/) | ISA-95 plant model in RDF, SHACL data-quality gate and SPARQL tracing |
 | [`research/`](research/) | Standards and record types by industry |
 
 ## Run it locally
@@ -55,24 +53,7 @@ The simulator, its API and the camera feed are optional. See [twin/README.md](tw
 cd intake && pip install -r requirements.txt && python -m intake demo --serve      # http://127.0.0.1:8000
 ```
 
-This reads the test files of two demo plants into memory and opens the review page. See [intake/README.md](intake/README.md).
-
-## Run the environment
-
-```bash
-cd environments && python -m assay_env brief --plant tablets --task 8 && python -m assay_env gate
-```
-
-The first command shows what an agent is told and the tools it has, here for an out-of-specification result in the tablet plant. The second runs the reference solvers and the cheats over all 660 tasks of both plants. Nothing to install. See [environments/README.md](environments/README.md).
-
-## Run the plant graph
-
-```bash
-cd graph && pip install -r requirements.txt
-python -m assay_graph check --plant tablets --task 8 && python -m assay_graph contain --plant tablets --task 8
-```
-
-The first command builds the graph of the same tablet investigation, runs the data-quality gate over it and lists the records that break one of the plant's rules. The second lists the batches that went through the granulator while its timer card was faulty, and where each one is now. See [graph/README.md](graph/README.md).
+For bulk quality files (Excel, Word, PDF, scans): reads them into standard records and opens a review page. See [intake/README.md](intake/README.md).
 
 ## Status
 

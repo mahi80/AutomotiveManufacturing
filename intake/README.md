@@ -45,7 +45,7 @@ python -m intake demo --serve          # then open http://127.0.0.1:8000
 | Link | Problem records that share a lot or document number become a case, with the routine records of those lots | [`link.py`](intake/link.py) |
 | Export | Only coded copies that a person approved are written out | [`pipeline.py`](intake/pipeline.py) |
 
-All of it runs at the plant. This is how the partner terms in [`docs/PARTNER_PROFILES.md`](../docs/PARTNER_PROFILES.md) are kept: raw records stay on site, and coding happens before anything leaves.
+All of it runs at the plant: raw records stay on site, and coding happens before anything leaves.
 
 ## The standard records
 

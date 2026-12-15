@@ -64,4 +64,4 @@ VOICE=am_michael ./voice.sh     # another voice
 
 The video is 1280 × 720 at 30 frames a second with a mono voice track. To play inside the README, GitHub needs the file uploaded through its web editor (drag `docs/media/assay-overview.mp4` into the README editor or an issue box, then put the link it returns on its own line in the README), and the file must be under 10 MB on a free plan. `voice.sh` encodes to about 9 MB for that reason.
 
-Everything the video claims about partner terms comes from `docs/PARTNER_PROFILES.md`. If those terms change, change `cards.html` to match.
+The partner-terms cards belong to the retired films and are kept only so those films can be re-rendered.

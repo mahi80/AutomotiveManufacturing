@@ -18,6 +18,8 @@ services:
         value: f9149b8c-1d95-4ecf-b57b-ae01fbdaabdc
       # MS_CLIENT_ID and MS_CLIENT_SECRET are added by the owner in the Render dashboard (see investigation/DEPLOY.md);
       # the Microsoft button appears only once both are set.
+      - key: MAIL_FROM              # sender for emailed sign-in codes; RESEND_API_KEY is added by the owner in the dashboard
+        value: "Quality investigation <signin@vajra.ink>"
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET

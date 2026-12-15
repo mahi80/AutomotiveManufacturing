@@ -42,3 +42,12 @@ Google Workspace and works with the Google button.
 stations, clicking one opens an "Issue detected" pop-up, and "Investigate root cause" runs the investigation. The
 **Ask the plant** assistant answers from the records (no AI key needed). Set `ANTHROPIC_API_KEY` in Render to let Claude
 choose the tool for free-form questions; answers still come only from the records. The plain pages remain at `/classic`.
+
+## Email sign-in codes (any company, no Google or Microsoft account needed)
+
+1. Create a free account at resend.com and add the domain `vajra.ink`. Resend shows 2-3 DNS records (a DKIM TXT
+   record and an SPF/MX pair on `send.vajra.ink`); add them in GoDaddy. They do not touch the `app`, `*` or `www` records.
+2. When Resend shows the domain as verified, create an API key with "Sending access" only.
+3. In Render → Environment, add `RESEND_API_KEY`. `MAIL_FROM` is already set to `signin@vajra.ink`.
+   The "Email me a sign-in code" box then appears. Codes are 6 digits, last 10 minutes, allow 5 tries and at most
+   3 emails per address per 15 minutes, and are only sent to approved addresses.

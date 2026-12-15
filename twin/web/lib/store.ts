@@ -1,5 +1,6 @@
+import { useMemo } from "react";
 import { create } from "zustand";
-import { PLANTS, type LiveTags, type Mode, type Moment, type PlantId } from "./plants";
+import { PLANTS, type LiveTags, type Mode, type Moment, type PlantId, type Snapshot } from "./plants";
 import { api, type ChatReply, type Investigation, type Issue } from "./live";
 
 export type Fx = "high" | "medium" | "low";
@@ -7,6 +8,8 @@ export type View = "home" | "plant" | "arch";
 
 export interface ArchCtx { section: "flow" | "cloud" | "infra"; cloud: string; picked: string | null; step: number }
 interface TwinState {
+  liveAgent: Partial<Record<PlantId, Snapshot["agent"]>>; // a live run replaces the scripted example for that plant
+  setLiveAgent: (p: PlantId, a: Snapshot["agent"] | null) => void;
   archCtx: ArchCtx;
   setArchCtx: (c: ArchCtx) => void;
   panelOpen: boolean;
@@ -66,6 +69,8 @@ export const useTwin = create<TwinState>((set, get) => ({
   claimId: null,
   agentStep: -1,
   agentPlaying: false,
+  liveAgent: {},
+  setLiveAgent: (p, a) => set((s) => { const next = { ...s.liveAgent }; if (a) next[p] = a; else delete next[p]; return { liveAgent: next, agentStep: -1, agentPlaying: false }; }),
   fx: "high",
   drift: false,
   setPlant: (plant) => set({ plant, popup: null, mode: "live", moment: 0, selected: null, claimId: null, agentStep: -1, agentPlaying: false }),
@@ -84,8 +89,8 @@ export const useTwin = create<TwinState>((set, get) => ({
   setClaim: (claimId) => set({ claimId, selected: null }),
   playAgent: () => set({ agentStep: 0, agentPlaying: true, selected: null }),
   stepAgent: () => {
-    const { agentStep, plant } = get();
-    const last = PLANTS[plant].data.agent.steps.length - 1;
+    const { agentStep, plant, liveAgent } = get();
+    const last = (liveAgent[plant] ?? PLANTS[plant].data.agent).steps.length - 1;
     if (agentStep >= last) set({ agentPlaying: false, agentStep: last + 1 });
     else set({ agentStep: agentStep + 1 });
   },
@@ -142,7 +147,11 @@ export const useTwin = create<TwinState>((set, get) => ({
   },
 }));
 
-export const usePlant = () => PLANTS[useTwin((s) => s.plant)];
+export const usePlant = () => {
+  const id = useTwin((s) => s.plant);
+  const live = useTwin((s) => s.liveAgent[id]);
+  return useMemo(() => (live ? { ...PLANTS[id], data: { ...PLANTS[id].data, agent: live } } : PLANTS[id]), [id, live]);
+};
 
 export const useClaim = () => {
   const plant = usePlant();

@@ -340,31 +340,38 @@ def sample_report(p: str):
 
 # ---------- audit evidence ----------
 
+def _rows(sql: str, params: dict | None = None, limit: int = 500) -> list[dict]:
+    try:
+        return read(sql, params, limit)[1]
+    except Exception:  # a table this plant has no rows for is not created
+        return []
+
+
 def _facts(p: str) -> dict:
     s = _p(p)
     unit = UNIT.get(p, "batch")
-    tags = read(f"SELECT tag_path, station, unit, description, lo, hi FROM {s}.ign_tags", limit=200)[1]
-    breaches = read(f"""SELECT h.lot, h.ts, h.tag_path, h.value, t.lo, t.hi, t.unit FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path
-                        WHERE (t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi) ORDER BY h.ts""", limit=500)[1]
+    tags = _rows(f"SELECT tag_path, station, unit, description, lo, hi FROM {s}.ign_tags", limit=200)
+    breaches = _rows(f"""SELECT h.lot, h.ts, h.tag_path, h.value, t.lo, t.hi, t.unit FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path
+                        WHERE (t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi) ORDER BY h.ts""", limit=500)
     main = Counter(b["tag_path"] for b in breaches).most_common(1)
     main_tag = main[0][0] if main else None
     bad_lots = sorted({b["lot"] for b in breaches if b["tag_path"] == main_tag})
-    stations = {r["station"]: r["name"] for r in read(f"SELECT station, name FROM {s}.stations")[1]}
+    stations = {r["station"]: r["name"] for r in _rows(f"SELECT station, name FROM {s}.stations")}
     tag_station = next((t["station"] for t in tags if t["tag_path"] == main_tag), None)
-    complaints = read(f"SELECT qmnum, charg, kunnr, erdat, qmtxt FROM {s}.sap_qmel", limit=50)[1]
-    alarms = read(f"SELECT source, event, active_ts, clear_ts FROM {s}.ign_alarms", limit=50)[1]
-    shipped = read(f"SELECT charg, kunnr, wadat FROM {s}.sap_likp", limit=5000)[1] if bad_lots else []
+    complaints = _rows(f"SELECT qmnum, charg, kunnr, erdat, qmtxt FROM {s}.sap_qmel", limit=50)
+    alarms = _rows(f"SELECT source, event, active_ts, clear_ts FROM {s}.ign_alarms", limit=50)
+    shipped = _rows(f"SELECT charg, kunnr, wadat FROM {s}.sap_likp", limit=5000) if bad_lots else []
     ship_map = {r["charg"]: r for r in shipped}
     clot = complaints[0]["charg"] if complaints else None
-    genealogy = read(f"SELECT p.station, st.name, p.ts FROM {s}.mes_passes p JOIN {s}.stations st ON st.station = p.station WHERE p.lot = :l ORDER BY p.ts", {"l": clot})[1] if clot else []
-    tag_for_lot = read(f"SELECT h.tag_path, h.value, t.unit, t.lo, t.hi FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path WHERE h.lot = :l", {"l": clot})[1] if clot else []
-    labs = read(f"SELECT test, value, unit, ts FROM {s}.lab_results WHERE lot = :l", {"l": clot})[1] if clot else []
+    genealogy = _rows(f"SELECT p.station, st.name, p.ts FROM {s}.mes_passes p JOIN {s}.stations st ON st.station = p.station WHERE p.lot = :l ORDER BY p.ts", {"l": clot}) if clot else []
+    tag_for_lot = _rows(f"SELECT h.tag_path, h.value, t.unit, t.lo, t.hi FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path WHERE h.lot = :l", {"l": clot}) if clot else []
+    labs = _rows(f"SELECT test, value, unit, ts FROM {s}.lab_results WHERE lot = :l", {"l": clot}) if clot else []
     try:
-        problems = read("SELECT number, kind, short_description, lot, created_by, created_at, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at", {"p": p})[1]
+        problems = _rows("SELECT number, kind, short_description, lot, created_by, created_at, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at", {"p": p})
     except Exception:
         problems = []
-    oee = read(f"SELECT ROUND(CAST(AVG(oee) AS NUMERIC), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[1][0] if pg() else read(f"SELECT ROUND(AVG(oee), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[1][0]
-    first = read(f"SELECT MIN(gstrp) AS first, MAX(gstrp) AS last, COUNT(*) AS n FROM {s}.sap_afpo")[1][0]
+    oee = _rows(f"SELECT ROUND(CAST(AVG(oee) AS NUMERIC), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[0] if pg() else _rows(f"SELECT ROUND(AVG(oee), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[0]
+    first = _rows(f"SELECT MIN(gstrp) AS first, MAX(gstrp) AS last, COUNT(*) AS n FROM {s}.sap_afpo")[0]
     ups = _uploads(p)
     return {"unit": unit, "tags": tags, "breaches": breaches, "main_tag": main_tag, "bad_lots": bad_lots, "stations": stations, "tag_station": tag_station,
             "complaints": complaints, "alarms": alarms, "ship_map": ship_map, "clot": clot, "genealogy": genealogy, "tag_for_lot": tag_for_lot, "labs": labs,

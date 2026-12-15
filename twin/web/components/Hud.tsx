@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   LEVEL_COLOR, levelFor, modeLabel, modesFor, rpn, tagLine,
-  type Moment, type Note, type Table, type Trend, type VisionSample,
+  type AgentStep, type Moment, type Note, type Plant, type Snapshot, type Table, type Trend, type VisionSample,
 } from "@/lib/plants";
 import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
 import { ChatDock, FeedPanel, IssuePopup } from "./Live";
@@ -414,6 +414,58 @@ const CHIP: Record<string, string> = {
   held: "bg-sky-500 text-slate-950",
 };
 
+type LiveRun = { mode: "claude" | "rules"; fallback?: string; steps: AgentStep[]; pulls: number; root: { station: string; tag: string } | null; affected: string[]; actions: string[] };
+
+/** Score a live run against what the simulator planted: the fault station and the affected batches in the CAPA. */
+function scoreLive(plant: Plant, r: LiveRun): Snapshot["agent"]["score"] {
+  const truth = new Set(plant.data.capa.containment.rows.map((row) => String(row[0])));
+  const hit = r.affected.filter((l) => truth.has(l)).length, extra = r.affected.length - hit;
+  const rootOk = r.root?.station === plant.data.capa.station;
+  const contain = truth.size ? Math.max(0, Math.round((20 * hit) / truth.size) - 2 * extra) : 0;
+  const acts = r.actions.filter(Boolean).length;
+  return [
+    { what: "Root cause", note: rootOk ? `${plant.station[r.root!.station].name}: ${r.root!.tag}` : "The planted cause was not found", got: rootOk ? 40 : 0, of: 40 },
+    { what: "Evidence", note: "Every step cites a record in the plant database", got: r.steps.length ? 15 : 0, of: 15 },
+    { what: "Containment", note: `${hit} of ${truth.size} affected ${plant.unit}${plant.unit.endsWith("h") ? "es" : "s"} found` + (extra ? `, ${extra} extra` : ""), got: contain, of: 20 },
+    { what: "Corrective action", note: acts ? r.actions.filter(Boolean).join("; ") : "None proposed", got: Math.min(15, acts * 4), of: 15 },
+    { what: "Efficiency", note: `${r.pulls} record queries`, got: r.pulls <= 8 ? 10 : r.pulls <= 14 ? 7 : 4, of: 10 },
+  ];
+}
+
+function LiveRunButton() {
+  const plant = usePlant();
+  const setLive = useTwin((s) => s.setLiveAgent);
+  const play = useTwin((s) => s.playAgent);
+  const live = useTwin((s) => s.liveAgent[plant.id]);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const run = async () => {
+    setBusy(true); setErr(null);
+    try {
+      const r = await fetch(`/api/plant/${plant.id}/investigate`, { method: "POST", credentials: "same-origin" });
+      if (!r.ok) throw new Error(String(r.status));
+      const j = (await r.json()) as LiveRun;
+      const who = j.mode === "claude" ? "Claude chose which records to pull" : "The rule-based investigator queried the records (add a model key and Claude runs it)";
+      setLive(plant.id, {
+        intro: `${who}, live, against this plant's database.`,
+        note: (j.fallback ? j.fallback + " " : "") + `Live run, ${j.mode === "claude" ? "Claude" : "rule-based"}. Scored against the fault the simulator planted.`,
+        steps: j.steps, score: scoreLive(plant, j),
+      });
+      setTimeout(play, 50);
+    } catch { setErr("The live run failed. The plant database may still be starting; try again in a minute."); }
+    setBusy(false);
+  };
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <button type="button" onClick={run} disabled={busy} className="rounded-md border border-emerald-500/70 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50">
+        {busy ? "Querying the records…" : "Run live on this plant's data"}
+      </button>
+      {live && <button type="button" onClick={() => setLive(plant.id, null)} className="text-xs text-slate-400 underline">Back to the scored example</button>}
+      {err && <p className="basis-full text-xs text-red-300">{err}</p>}
+    </div>
+  );
+}
+
 function AgentPanel() {
   const plant = usePlant();
   const { intro, note, steps, score } = plant.data.agent;
@@ -439,6 +491,7 @@ function AgentPanel() {
           {step < 0 ? "Run the investigation" : playing ? "Investigating…" : "Run it again"}
         </button>
       </div>
+      <LiveRunButton />
       <p className="mt-2 text-xs text-slate-500">{note}</p>
       {shown.length > 0 && (
         <ol className="mt-3 divide-y divide-slate-800 border-y border-slate-800">

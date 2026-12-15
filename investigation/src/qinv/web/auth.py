@@ -24,6 +24,7 @@ OPEN_PATHS = ("/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static
 
 # Microsoft sign-in (for Microsoft 365 companies such as aelumconsulting.com): only these Entra tenants.
 # A tenant can only own a domain it has verified, so the tenant check is what makes the domain trustworthy.
+AELUM_TENANT = "f9149b8c-1d95-4ecf-b57b-ae01fbdaabdc"  # aelumconsulting.com, used when ALLOWED_MS_TENANTS is not set
 MS_AUTHORIZE = "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize"
 MS_TOKEN = "https://login.microsoftonline.com/organizations/oauth2/v2.0/token"
 
@@ -173,7 +174,7 @@ def install(app: FastAPI, page, on_login=None) -> None:
             me = (await oauth.microsoft.get("me", token=token)).json()
             org = (await oauth.microsoft.get("organization", token=token)).json().get("value", [{}])[0]
             email = (me.get("mail") or me.get("userPrincipalName") or "").lower()
-            tenant_ok = org.get("id") in _list("ALLOWED_MS_TENANTS")
+            tenant_ok = org.get("id") in (_list("ALLOWED_MS_TENANTS") or {AELUM_TENANT})
             return finish(request, email, me.get("displayName", email), tenant_ok and allowed(email, True))
 
     if email_enabled():

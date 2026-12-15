@@ -2,7 +2,7 @@
 
 One web service: the investigation prototype at `/`, the 3D twin at `/twin`, both behind Google sign-in.
 Who gets in: verified Google accounts on `aelumconsulting.com`, plus the addresses in `ALLOWED_EMAILS`
-(set to `hussein@abraenergy.com` to start; add yourself and anyone else you approve).
+(set to `hussein@abraenergy.com,kmsb80@gmail.com` to start; add yourself and anyone else you approve).
 
 1. **Google OAuth client** (Google Cloud Console → APIs & Services):
    - OAuth consent screen: External, app name, your support email.

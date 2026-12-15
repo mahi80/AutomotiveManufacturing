@@ -13,7 +13,7 @@ services:
       - key: ALLOWED_DOMAINS        # anyone with a verified Google account on these domains
         value: aelumconsulting.com
       - key: ALLOWED_EMAILS         # plus these approved addresses, comma-separated; add your own here
-        value: hussein@abraenergy.com
+        value: hussein@abraenergy.com,kmsb80@gmail.com
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET

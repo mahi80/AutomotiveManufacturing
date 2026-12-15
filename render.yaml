@@ -11,7 +11,7 @@ services:
     autoDeploy: true
     envVars:
       - key: ALLOWED_DOMAINS        # anyone with a verified Google account on these domains
-        value: aelumconsulting.com
+        value: aelumconsulting.com,gmail.com
       - key: ALLOWED_EMAILS         # plus these approved addresses, comma-separated; add your own here
         value: hussein@abraenergy.com,kmsb80@gmail.com
       - key: ALLOWED_MS_TENANTS     # Microsoft 365 tenants allowed to use "Sign in with Microsoft" (Aelum Consulting)

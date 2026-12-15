@@ -14,11 +14,14 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 
 | Capability | What happens |
 |---|---|
-| **Live AI investigation** | Starting from the complaint alone, the AI pulls genealogy, machine tag history, lab results, alarms and deliveries; tests competing causes; finds the root cause; lists every affected batch and who has it. Rule-based run when no model key is set |
-| **Seven plants in 3D** | Car, tractor and backhoe-loader assembly (20–21 stations each), steel, injection moulding, fasteners and pharma tablets. Each hides one fault and scores any investigation of it |
-| **Engineering (PLM) layer** | ECO impact with a change-point test against the batches, BOM compare (is / is-not), BOM material wastage against the drawing's GD&T and actual goods receipts, drawing checks, cited engineering search, assembly instructions with a validator, design-review release gate |
+| **Live AI investigation** | Starting from the complaint alone, the AI pulls genealogy, machine tag history, lab results, alarms, engineering changes and deliveries; tests competing causes; finds the root cause; lists every affected batch and who has it. Rule-based run when no model key is set |
+| **Your plant, your line** | A client builds its own plant from the car, tractor or backhoe line: rename, remove, reorder or add machines (5–40), with measured parameters and limits. The 3D twin, synthetic records and the investigation follow that line |
+| **Seven demo plants in 3D** | Car, tractor and backhoe-loader assembly, steel, injection moulding, fasteners and pharma tablets. Each hides one fault and scores any investigation of it |
+| **Real connectors** | ServiceNow, SAP / OData (S/4HANA, SAP sandbox), SQL databases (MES, historian), OPC UA (Ignition, Kepware) and REST APIs: test, browse, preview, pull. Credentials encrypted; private addresses refused. Pulled rows kept as received in a schemaless store (MongoDB with `MONGO_URL`, else PostgreSQL JSONB) |
+| **Mapping and syncs** | Pulled rows become the plant's own batches, station passes, machine readings, alarms, lab results, complaints and deliveries (batch found from the passes when a reading has none); syncs repeat it on a schedule, newer rows only |
+| **Workspaces, team and roles** | Each organisation works in its own workspace. Admin names it, invites people (any domain) and sets roles: admin, quality / design / manufacturing sign-off, member, viewer. Sign-offs carry name, reason and a chained hash; every change and download is logged |
+| **Engineering (PLM) layer** | ECO impact with a change-point test, BOM compare, BOM material wastage against the drawing's GD&T and actual receipts, drawing checks, cited engineering search, assembly instructions with a validator, design-review release gate; imports of the plant's own BOM, ECO list, control plan, specs and weights |
 | **Uploads and audit evidence** | Warranty claims, CAPA and 8D reports, handwritten notes, camera frames and drawings, read by a vision model; IATF 16949 and ISO 9001 clause checks, an 8D drafted from records, and a zipped evidence pack with SHA-256 manifest |
-| **Connections** | SAP, Ignition, MES, LIMS, ServiceNow (OAuth) and line cameras per workstation. Shown with simulated data; no live plant system is connected |
 | **ROI and pilot** | ROI calculator per plant type, a 4-week pilot plan, and an infrastructure table per cloud (Azure, AWS) |
 
 ## Where the code is
@@ -59,10 +62,35 @@ For bulk quality files (Excel, Word, PDF, scans): reads them into standard recor
 
 | Piece | State |
 |---|---|
-| Backend, plant database, live investigation, engineering tools, uploads and audit | Working on simulated data; deployed on Render with PostgreSQL |
-| 3D twin, seven plants | Working, with simplified machine models |
-| SAP, Ignition, MES, ServiceNow, cameras | Designed and shown with simulated data; not connected to a live system |
-| Customer data | None. No plant has supplied records yet |
+| Backend, plant database, live investigation, engineering tools, uploads and audit | Working; deployed on Render with PostgreSQL |
+| Workspaces, team and roles, activity log | Working; workspace from the sign-in domain or an invitation |
+| Plant builder | Working; synthetic records generated per line |
+| Connectors, mapping and syncs | Working; tested against local stand-ins and a real OPC UA server. Not yet run against a client's live SAP, Ignition or ServiceNow |
+| 3D twin | Working, with simplified machine models; a built plant's twin shows its synthetic run, not live readings yet |
+| Customer data | None yet |
+
+## To do
+
+**Before the first client pilot**
+- [ ] Set a separate `CONNECTOR_KEY` on Render (connector credentials are encrypted with it)
+- [ ] Paid Render instance, so the site and the sync scheduler do not sleep
+- [x] Client workspaces, plant builder, real connectors, mapping and syncs
+- [x] Team, roles, named sign-offs and activity log
+- [ ] Saved investigation cases: list, owner, status, D1–D8 history, effectiveness check
+- [ ] Replay of the plant's closed cases, scored against what its engineers found (the pilot's success measure)
+- [ ] Invitation emails (today the admin shares the sign-in link)
+
+**To win and run the pilot**
+- [ ] Supplier cost recovery: debit note with its evidence when the cause is a supplier lot
+- [ ] The twin shows live readings from synced tags on a built plant
+- [ ] MQTT (Sparkplug B) connector for Ignition MQTT setups
+- [ ] Security pack: data retention and deletion, backups, error monitoring, answers to a client security questionnaire
+
+**After the pilot converts**
+- [ ] Early warnings: a tag drifting towards its limit raises an alert (email, Teams, ServiceNow)
+- [ ] Choice of AI model: Claude, Amazon Ergo on Bedrock, or on the client's own servers
+- [ ] Usage metering per workspace, for usage-based pricing
+- [ ] Reading STEP CAD files (needs a CAD kernel on the server)
 
 ## Research library
 

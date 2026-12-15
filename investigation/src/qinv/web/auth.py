@@ -43,7 +43,13 @@ def allowed(email: str, verified: bool) -> bool:
     email = (email or "").lower()
     if not verified or "@" not in email:
         return False
-    return email in _list("ALLOWED_EMAILS") or email.rsplit("@", 1)[1] in _domains()
+    if email in _list("ALLOWED_EMAILS") or email.rsplit("@", 1)[1] in _domains():
+        return True
+    try:   # invited into a workspace by its admin
+        from ..plantdb.team import invited
+        return invited(email)
+    except Exception:
+        return False
 
 
 def auth_enabled() -> bool:
@@ -175,7 +181,8 @@ def install(app: FastAPI, page, on_login=None) -> None:
             org = (await oauth.microsoft.get("organization", token=token)).json().get("value", [{}])[0]
             email = (me.get("mail") or me.get("userPrincipalName") or "").lower()
             tenant_ok = org.get("id") in (_list("ALLOWED_MS_TENANTS") or {AELUM_TENANT})
-            return finish(request, email, me.get("displayName", email), tenant_ok and allowed(email, True))
+            from ..plantdb.team import invited
+            return finish(request, email, me.get("displayName", email), (tenant_ok or invited(email)) and allowed(email, True))
 
     if email_enabled():
         @app.post("/login/email")
@@ -207,7 +214,10 @@ def install(app: FastAPI, page, on_login=None) -> None:
     def me(request: Request):
         from ..plantdb import tenant_for
         user = request.session.get("user") or {}
-        return {"email": user.get("email"), "name": user.get("name"), "workspace": tenant_for(user.get("email")) if user else None}
+        from ..plantdb.team import roles_of, workspace_name
+        ws = tenant_for(user.get("email")) if user else None
+        return {"email": user.get("email"), "name": user.get("name"), "workspace": ws, "workspace_name": workspace_name(ws) if ws else None,
+                "roles": sorted(roles_of(user.get("email"))) if user else []}
 
     @app.get("/logout")
     def logout(request: Request):

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { go } from "@/lib/nav";
 import { loadPlant, ws, type TemplateStation, type WsPlant } from "@/lib/workspace";
+import { TeamButton } from "./Team";
 
 type Row = { key: number; from_id: string | null; name: string; shop: string; kind: string; required: string | null;
   measure: { label: string; unit: string; lo: string; hi: string } | null; tmplMeasure: TemplateStation["measure"] };
@@ -39,7 +40,8 @@ export function YourPlants() {
           <h2 id="yours-h" className="text-[28px] font-semibold tracking-tight">Your plants</h2>
           <p className={`mt-1 max-w-xl text-[15px] ${muted}`}>Lay out your own line, with as many or as few machines as it has. Workspace <b className={ink}>{workspace}</b>: only people from your organisation see what you build, upload and import here.</p>
         </div>
-        <button type="button" onClick={reset} className="text-[13px] font-semibold text-[#4a525c] underline decoration-[#c9ced5] underline-offset-4 hover:text-[#14181d]">Clear workspace data</button>
+        <div className="flex gap-4"><TeamButton />
+        <button type="button" onClick={reset} className="text-[13px] font-semibold text-[#4a525c] underline decoration-[#c9ced5] underline-offset-4 hover:text-[#14181d]">Clear workspace data</button></div>
       </div>
       {msg && <p className={`mt-2 text-[13px] ${muted}`}>{msg}</p>}
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -86,23 +86,40 @@ function Panel({ plant, onClose }: { plant: string; onClose: () => void }) {
 
 function Approvals({ plant, item, initial }: { plant: string; item: string; initial: Record<string, string> }) {
   const [ap, setAp] = useState(initial);
-  const [busy, setBusy] = useState<string | null>(null);
-  const sign = async (role: string) => {
-    setBusy(role);
-    try { const j = await get(`/api/plant/${plant}/eng/approve`, { method: "POST", body: JSON.stringify({ item, role, decision: "Approved" }) }); setAp(j.approvals); } catch { /* shown unchanged */ }
-    setBusy(null);
+  const [role, setRole] = useState<string | null>(null);
+  const [name, setName] = useState("");
+  const [reason, setReason] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const sign = async () => {
+    setBusy(true); setErr(null);
+    try { const j = await get(`/api/plant/${plant}/eng/approve`, { method: "POST", body: JSON.stringify({ item, role, decision: "Approved", reason, signed_name: name }) }); setAp(j.approvals); setRole(null); setReason(""); }
+    catch (e) { setErr((e as Error).message); }
+    setBusy(false);
   };
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[12.5px]">
-      <span className="font-semibold text-slate-300">Approvals</span>
-      {Object.entries(ap).map(([r, v]) => (
-        <span key={r} className="flex items-center gap-1.5">
-          <span className="text-slate-400">{r}:</span>
-          {String(v).startsWith("Approved") ? <Chip s="pass">{v}</Chip> : (
-            <button type="button" disabled={busy === r} onClick={() => sign(r)} className="rounded border border-slate-600 px-2 py-0.5 text-[11.5px] font-semibold text-slate-200 hover:border-sky-400">{busy === r ? "Signing…" : `Pending · sign as ${r}`}</button>
-          )}
-        </span>
-      ))}
+    <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[12.5px]">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="font-semibold text-slate-300">Sign-offs</span>
+        {Object.entries(ap).map(([r, v]) => (
+          <span key={r} className="flex items-center gap-1.5">
+            <span className="text-slate-400">{r}:</span>
+            {String(v).startsWith("Approved") ? <Chip s="pass">{v}</Chip> : (
+              <button type="button" onClick={() => { setRole(r); setErr(null); }} className="rounded border border-slate-600 px-2 py-0.5 text-[11.5px] font-semibold text-slate-200 hover:border-sky-400">Pending · sign as {r}</button>
+            )}
+          </span>
+        ))}
+      </div>
+      {role && (
+        <div className="mt-2 flex flex-wrap items-end gap-2 border-t border-slate-800 pt-2">
+          <label className="text-[11.5px] text-slate-400">Your full name<input value={name} onChange={(e) => setName(e.target.value)} className="mt-0.5 block w-44 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[12.5px]" /></label>
+          <label className="min-w-[220px] flex-1 text-[11.5px] text-slate-400">Reason for signing as {role}<input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Reviewed the drawings and the PFMEA" className="mt-0.5 block w-full rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[12.5px]" /></label>
+          <button type="button" disabled={busy} onClick={sign} className="rounded bg-sky-500 px-3 py-1 text-[12.5px] font-semibold text-slate-950">{busy ? "Signing…" : "Sign"}</button>
+          <button type="button" onClick={() => setRole(null)} className="rounded border border-slate-700 px-2 py-1 text-[12px] text-slate-300">Cancel</button>
+          <p className="basis-full text-[11px] text-slate-500">Your signature records your sign-in address, the name you type, the reason and the time, chained to the workspace&apos;s previous sign-off. Needs the {role.toLowerCase()} role.</p>
+          {err && <p className="basis-full text-[12px] text-red-300">{err}</p>}
+        </div>
+      )}
     </div>
   );
 }

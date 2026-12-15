@@ -49,6 +49,13 @@ def tenant_for(email: str | None) -> str:
     address on a public mail service gets a workspace of its own."""
     if not email or "@" not in email:
         return "demo"
+    try:   # an invitation wins over the address's domain
+        from .team import membership
+        m = membership(email)
+        if m:
+            return m["workspace"]
+    except Exception:
+        pass
     local, domain = email.lower().rsplit("@", 1)
     for pair in os.environ.get("TENANT_MAP", "").split(","):
         if "=" in pair:
@@ -242,6 +249,9 @@ def ensure() -> dict:
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.connections (plant TEXT, station TEXT, source_type TEXT, endpoint TEXT, items TEXT, created_by TEXT, created_at {ts})"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.uploads (id TEXT, plant TEXT, kind TEXT, filename TEXT, mime TEXT, size INTEGER, sha256 TEXT, station TEXT, lot TEXT, uploaded_by TEXT, uploaded_at {ts}, status TEXT, summary TEXT, content TEXT)"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.audit_log (plant TEXT, standard TEXT, generated_by TEXT, generated_at {ts}, manifest_sha256 TEXT)"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.workspaces (id TEXT, name TEXT, created_at {ts})"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.members (workspace TEXT, email TEXT, roles TEXT, invited_by TEXT, at {ts})"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.activity (workspace TEXT, email TEXT, method TEXT, path TEXT, status INTEGER, at {ts})"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.plants (id TEXT, tenant TEXT, name TEXT, template TEXT, location TEXT, config TEXT, snapshot TEXT, created_by TEXT, created_at {ts})"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.sn_records (number TEXT, kind TEXT, plant TEXT, short_description TEXT, description TEXT, lot TEXT, station TEXT, created_by TEXT, created_at {ts}, mode TEXT)"))
             migrate_scopes()

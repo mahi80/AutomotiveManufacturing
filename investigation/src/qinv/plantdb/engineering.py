@@ -117,8 +117,13 @@ def approvals(p: str, item: str, defaults: dict | None = None) -> dict:
     out = {r: (defaults or {}).get(r, "Pending") for r in ROLES}
     try:
         _ensure()
-        for r in read("SELECT role, decision, by_user, at FROM qi_app.eng_approvals WHERE plant = :p AND item = :i ORDER BY at", {"p": scope(p), "i": item}, 200)[1]:
-            out[r["role"]] = f"{r['decision']} by {r['by_user']}"
+        for r in read("SELECT role, decision, by_user, note, at FROM qi_app.eng_approvals WHERE plant = :p AND item = :i ORDER BY at", {"p": scope(p), "i": item}, 200)[1]:
+            try:
+                n = json.loads(r["note"] or "{}")
+            except ValueError:
+                n = {}
+            who = n.get("name") or r["by_user"]
+            out[r["role"]] = f"{r['decision']} by {who}" + (f" ({str(r['at'])[:10]}): {n['reason']}" if n.get("reason") else "")
     except Exception:
         pass
     return out
@@ -128,18 +133,27 @@ class Approve(BaseModel):
     item: str
     role: str
     decision: str = "Approved"
-    note: str = ""
+    reason: str = ""
+    signed_name: str = ""
 
 
 @router.post("/api/plant/{p}/eng/approve")
 def approve(p: str, body: Approve, request: Request):
     pack(p)
+    from .team import can_sign, chain
     if body.role not in ROLES or body.decision not in ("Approved", "Rejected"):
         raise HTTPException(400, "role must be Design, Quality or Manufacturing; decision Approved or Rejected")
+    email = _user(request)
+    if not can_sign(None if email == "demo" else email, body.role):
+        raise HTTPException(403, f"Signing as {body.role} needs the {body.role.lower()} role. Ask your workspace admin.")
+    if len(body.reason.strip()) < 3 or len(body.signed_name.strip()) < 2:
+        raise HTTPException(400, "Type your full name and the reason for signing.")
     _ensure()
     now = datetime.utcnow().replace(microsecond=0)
+    rec = {"role": body.role, "decision": body.decision, "by": email, "name": body.signed_name.strip()[:80], "reason": body.reason.strip()[:400], "at": now.isoformat()}
+    note = json.dumps({**rec, "hash": chain(body.item[:80], rec)})
     write("INSERT INTO qi_app.eng_approvals VALUES (:p, :i, :r, :d, :n, :u, :t)",
-          {"p": scope(p), "i": body.item[:80], "r": body.role, "d": body.decision, "n": body.note[:400], "u": _user(request), "t": now if pg() else now.isoformat()})
+          {"p": scope(p), "i": body.item[:80], "r": body.role, "d": body.decision, "n": note, "u": email, "t": now if pg() else now.isoformat()})
     return {"ok": True, "approvals": approvals(p, body.item)}
 
 

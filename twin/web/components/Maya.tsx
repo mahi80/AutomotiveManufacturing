@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPE } from "react";
 import { advise, localAnswer, type Action, type Chip, type Ctx } from "@/lib/maya";
 import { useTwin } from "@/lib/store";
-import { api } from "@/lib/live";
+import { api, plantApi } from "@/lib/live";
 import { go } from "@/lib/nav";
 import MayaAvatar from "./MayaAvatar";
 
@@ -128,8 +128,16 @@ export default function Maya({ className = "" }: { className?: string }) {
     if (!question || busy) return;
     setOpen(true);
     setMsgs((m) => [...m, { who: "you", text: question }]);
-    const local = localAnswer(question, ctx);
-    let answer = local;
+    let answer = localAnswer(question, ctx);
+    // in a plant, questions about lots, limits, OEE, complaints and alarms are answered from that plant's database
+    if (ctx.view === "plant" && !/save|worth|roi|cost|benefit|secure|safe|setup|cloud|azure|aws|gcp/i.test(question)) {
+      setBusy(true);
+      try {
+        const r = await plantApi.ask(ctx.plant, question);
+        if (r.answer) answer = r.answer + (r.sql.length ? `\n\nSource: ${r.sql.join(", ")} · ${r.rows} rows` : "");
+      } catch { /* fall through */ }
+      setBusy(false);
+    }
     if (!answer) {
       setBusy(true);
       try {

@@ -124,8 +124,8 @@ function advisePlant(c: Ctx): Tip {
         ? `This is where it went wrong. ${s.alert[m]?.text ?? ""} The rule "${s.rule}" was broken and nobody was told. A rule check on the ${s.system} data would have raised it the same night, before any ${unit} shipped.`
         : `Data here comes from ${s.system}. The rule that matters is "${s.rule}". Its risk score is ${rpn(s, m)}${s.fmea.d >= 6 ? ", mainly because the problem is hard to detect here" : ""}. ${s.ruleState[m].level === "ok" ? "Nothing is outside the rule right now." : s.ruleState[m].text + "."}`,
       chips: isFault
-        ? [{ label: "Watch the AI find it", action: { kind: "mode", mode: "agent" } }, { label: "Which lots are at risk?", action: { kind: "mode", mode: "capa" } }, { label: BENEFIT, action: { kind: "ask", q: "What would this save us?" } }]
-        : [{ label: `Show ${faultName}`, action: { kind: "station", id: capa } }, { label: "Back to the line", action: { kind: "station", id: "" } }],
+        ? [{ label: "Watch the AI find it", action: { kind: "mode", mode: "agent" } }, { label: `Which ${unit}s broke the limit?`, action: { kind: "ask", q: "Show readings outside limits" } }, { label: BENEFIT, action: { kind: "ask", q: "What would this save us?" } }]
+        : [{ label: `Show ${faultName}`, action: { kind: "station", id: capa } }, { label: "Which station has the lowest OEE?", action: { kind: "ask", q: "Which station has the lowest OEE?" } }],
     };
   }
   const m = c.moment;
@@ -141,7 +141,7 @@ function advisePlant(c: Ctx): Tip {
     } : {
       key: `live2-${c.plant}`, title: "The customer finds it",
       text: `${d.live[2].text} This is where engineers usually spend days pulling records. Let me show you the AI doing it.`,
-      chips: [{ label: "Run the AI investigation", action: { kind: "mode", mode: "agent" } }, { label: `Follow the ${unit} back`, action: { kind: "mode", mode: "warranty" } }, { label: BENEFIT, action: { kind: "ask", q: "What would this save us?" } }],
+      chips: [{ label: "Run the AI investigation", action: { kind: "mode", mode: "agent" } }, { label: `Ask about ${d.claims[0]?.lot}`, action: { kind: "ask", q: `What happened to ${d.claims[0]?.lot}?` } }, { label: BENEFIT, action: { kind: "ask", q: "What would this save us?" } }],
     },
     yield: {
       key: `yield-${c.plant}-${m}`, title: "Yield and scrap",

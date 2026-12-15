@@ -1,0 +1,282 @@
+"""HTTP endpoints for the plant database: data sources per station, connecting them, OEE, questions per plant,
+and raising a ServiceNow record from an approved finding."""
+from __future__ import annotations
+
+import json
+import os
+import re
+import time
+from datetime import datetime
+
+import httpx
+from fastapi import APIRouter, HTTPException, Request
+from pydantic import BaseModel
+
+from . import PLANTS, pg, read, schema, status, write
+
+router = APIRouter()
+LINES = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A"}
+UNIT = {"steel": "coil", "car": "batch", "moulding": "lot", "fasteners": "lot", "tablets": "batch"}
+PLURAL = {"coil": "coils", "batch": "batches", "lot": "lots"}
+
+
+def _plant(p: str) -> str:
+    if p not in PLANTS:
+        raise HTTPException(404, "unknown plant")
+    return schema(p)
+
+
+def _station(p: str, sid: str) -> dict:
+    s = _plant(p)
+    rows = read(f"SELECT * FROM {s}.stations WHERE station = :s", {"s": sid})[1]
+    if not rows:
+        raise HTTPException(404, "unknown station")
+    return rows[0]
+
+
+def _user(request: Request) -> str:
+    u = request.session.get("user") if "session" in request.scope else None
+    return (u or {}).get("email") or "demo"
+
+
+# ---------- data sources a station can connect to ----------
+
+def _sources(p: str, sid: str) -> list[dict]:
+    s, st = _plant(p), _station(p, sid)
+    tags = read(f"SELECT tag_path, unit, description, lo, hi FROM {s}.ign_tags WHERE station = :s", {"s": sid})[1]
+    wc = st["work_center"]
+    line = LINES[p]
+    device = re.sub(r"[^A-Za-z0-9]", "", st["name"])
+    out = []
+    if tags:
+        out.append({"type": "ignition", "label": "Ignition tags", "system": "Ignition gateway · Tag Historian",
+                    "endpoint": "https://ignition.plant.local:8043 (Gateway Network)",
+                    "items": [{"id": t["tag_path"], "label": t["tag_path"], "detail": f"{t['description']} ({t['unit']})" + (f" · limit {t['lo'] if t['lo'] is not None else ''}–{t['hi'] if t['hi'] is not None else ''}" if (t["lo"] is not None or t["hi"] is not None) else "")} for t in tags]})
+        out.append({"type": "opcua", "label": "Kepware / OPC UA", "system": "KEPServerEX OPC UA server",
+                    "endpoint": "opc.tcp://kepware.plant.local:49320",
+                    "items": [{"id": t["tag_path"], "label": f"ns=2;s={line.replace(' ', '')}.{device}.{t['tag_path'].rsplit('/', 1)[-1]}", "detail": t["description"]} for t in tags]})
+        out.append({"type": "mqtt", "label": "MQTT Sparkplug B", "system": "Ignition MQTT Transmission → broker",
+                    "endpoint": "mqtts://broker.plant.local:8883",
+                    "items": [{"id": t["tag_path"], "label": f"spBv1.0/{line.replace(' ', '')}/DDATA/Edge1/{device} · {t['tag_path'].rsplit('/', 1)[-1]}", "detail": t["description"]} for t in tags]})
+    out.append({"type": "sap", "label": "SAP S/4HANA (OData / CDS)", "system": "SAP S/4HANA · read-only user QI_READER",
+                "endpoint": "https://s4.company.local/sap/opu/odata/sap/ (API_PRODUCTION_ORDER_2_SRV, API_QUALITYNOTIFICATION)",
+                "items": [{"id": "sap_afru", "label": "AFRU · order confirmations", "detail": f"Work center {wc}: yield and scrap per operation"},
+                          {"id": "sap_afpo", "label": "AFPO · production orders", "detail": f"Orders and batches ({UNIT[p]}s)"},
+                          {"id": "sap_mseg", "label": "MSEG · goods movements", "detail": "101 goods receipt, 601 delivery"},
+                          {"id": "sap_qmel", "label": "QMEL · quality notifications", "detail": "Customer complaints (Q1)"},
+                          {"id": "sap_likp", "label": "LIKP / LIPS · deliveries", "detail": "Which customer got which batch"}]})
+    out.append({"type": "postgres", "label": "MES / LIMS database", "system": "PostgreSQL · read-only role",
+                "endpoint": "postgresql://mes.plant.local:5432/mes",
+                "items": [{"id": "mes_passes", "label": "mes_passes", "detail": f"Each {UNIT[p]} passing this station"},
+                          {"id": "lab_results", "label": "lab_results", "detail": "Lab tests per batch"},
+                          {"id": "oee_shift", "label": "oee_shift", "detail": "OEE per station and shift"},
+                          {"id": "downtime", "label": "downtime", "detail": "Stops and their reasons"}]})
+    return out
+
+
+def _preview(p: str, sid: str, typ: str, items: list[str]) -> dict:
+    s = _plant(p)
+    if typ in ("ignition", "opcua", "mqtt"):
+        tags = [i for i in items][:6] or [r["tag_path"] for r in read(f"SELECT tag_path FROM {s}.ign_tags WHERE station=:s", {"s": sid})[1]]
+        cols, rows = read(f"SELECT ts, tag_path, value, lot, quality FROM {s}.ign_history WHERE tag_path IN ({', '.join(':t' + str(i) for i in range(len(tags)))}) ORDER BY ts DESC",
+                          {f"t{i}": t for i, t in enumerate(tags)}, limit=8)
+        src = "ign_history"
+    elif typ == "sap":
+        table = next((i for i in items if i.startswith("sap_")), "sap_afru")
+        where = " WHERE station = :s" if table == "sap_afru" else ""
+        order = {"sap_afru": "budat", "sap_afpo": "gstrp", "sap_mseg": "budat", "sap_qmel": "erdat", "sap_likp": "wadat"}[table]
+        cols, rows = read(f"SELECT * FROM {s}.{table}{where} ORDER BY {order} DESC", {"s": sid}, limit=8)
+        src = table
+    else:
+        table = next((i for i in items if i in ("mes_passes", "lab_results", "oee_shift", "downtime")), "mes_passes")
+        has_station = table in ("mes_passes", "oee_shift", "downtime")
+        order = {"mes_passes": "ts", "lab_results": "ts", "oee_shift": "shift_start", "downtime": "start_ts"}[table]
+        cols, rows = read(f"SELECT * FROM {s}.{table}{' WHERE station = :s' if has_station else ''} ORDER BY {order} DESC", {"s": sid}, limit=8)
+        src = table
+    return {"source_table": f"{s}.{src}", "cols": cols, "rows": rows}
+
+
+class Connect(BaseModel):
+    type: str
+    items: list[str] = []
+
+
+@router.get("/api/plantdb/status")
+def plantdb_status():
+    return status()
+
+
+@router.get("/api/plant/{p}/station/{sid}/sources")
+def station_sources(p: str, sid: str):
+    return {"station": _station(p, sid), "sources": _sources(p, sid), "connections": _connections(p, sid)}
+
+
+@router.post("/api/plant/{p}/station/{sid}/connect")
+def station_connect(p: str, sid: str, body: Connect, request: Request):
+    src = next((x for x in _sources(p, sid) if x["type"] == body.type), None)
+    if not src:
+        raise HTTPException(400, "unknown source type")
+    t0 = time.perf_counter()
+    preview = _preview(p, sid, body.type, body.items)
+    ms = round((time.perf_counter() - t0) * 1000)
+    write("INSERT INTO qi_app.connections VALUES (:p, :s, :t, :e, :i, :u, :c)",
+          {"p": p, "s": sid, "t": body.type, "e": src["endpoint"], "i": json.dumps(body.items), "u": _user(request), "c": datetime.utcnow() if pg() else datetime.utcnow().isoformat()})
+    return {"ok": True, "latency_ms": ms, "source": src["label"], "endpoint": src["endpoint"], "preview": preview, "connections": _connections(p, sid)}
+
+
+def _connections(p: str, sid: str | None = None) -> list[dict]:
+    q = "SELECT station, source_type, endpoint, items, created_by, created_at FROM qi_app.connections WHERE plant = :p" + (" AND station = :s" if sid else "") + " ORDER BY created_at DESC"
+    try:
+        rows = read(q, {"p": p, "s": sid})[1]
+    except Exception:
+        return []
+    seen, out = set(), []
+    for r in rows:
+        k = (r["station"], r["source_type"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
+
+
+@router.get("/api/plant/{p}/connections")
+def plant_connections(p: str):
+    _plant(p)
+    return {"connections": _connections(p)}
+
+
+@router.get("/api/plant/{p}/station/{sid}/oee")
+def station_oee(p: str, sid: str):
+    s = _plant(p)
+    _, rows = read(f"SELECT shift_start, availability, performance, quality, oee, downtime_min, total_count, good_count FROM {s}.oee_shift WHERE station = :s ORDER BY shift_start DESC", {"s": sid}, limit=9)
+    _, down = read(f"SELECT reason, SUM(minutes) AS minutes FROM {s}.downtime WHERE station = :s GROUP BY reason ORDER BY minutes DESC", {"s": sid}, limit=5)
+    return {"shifts": rows, "downtime": down, "source": f"{s}.oee_shift"}
+
+
+# ---------- questions about one plant, answered from its tables ----------
+
+class Ask(BaseModel):
+    q: str
+
+
+def _fmt(rows: list[dict], cols: list[str], n: int = 8) -> str:
+    return "\n".join("· " + ", ".join(f"{c} {r[c]}" for c in cols if r.get(c) is not None) for r in rows[:n])
+
+
+@router.post("/api/plant/{p}/ask")
+def plant_ask(p: str, body: Ask):
+    s = _plant(p)
+    q = body.q.strip()
+    ql = q.lower()
+    unit = UNIT[p]
+    m = re.search(r"\b([A-Z]{1,3}-\d{3,5})\b", q.upper())
+    if m:
+        lot = m.group(1)
+        _, passes = read(f"SELECT station, ts FROM {s}.mes_passes WHERE lot = :l ORDER BY ts", {"l": lot})
+        if not passes:
+            return {"answer": f"I can't find {lot} in this plant's records.", "sql": [], "rows": 0}
+        _, tags = read(f"SELECT h.tag_path, h.value, t.unit, t.lo, t.hi FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path WHERE h.lot = :l", {"l": lot})
+        _, labs = read(f"SELECT test, value, unit FROM {s}.lab_results WHERE lot = :l", {"l": lot})
+        _, dlv = read(f"SELECT vbeln, kunnr, wadat FROM {s}.sap_likp WHERE charg = :l", {"l": lot})
+        bad = [t for t in tags if (t["lo"] is not None and t["value"] < t["lo"]) or (t["hi"] is not None and t["value"] > t["hi"])]
+        lines = [f"{unit.capitalize()} {lot} passed {len(passes)} stations, from {passes[0]['ts']} to {passes[-1]['ts']}."]
+        if tags:
+            lines.append("Machine values: " + "; ".join(f"{t['tag_path'].rsplit('/', 1)[-1]} {t['value']:g} {t['unit']}" for t in tags) + ".")
+        if bad:
+            lines.append("Outside the control plan: " + "; ".join(f"{t['tag_path'].rsplit('/', 1)[-1]} {t['value']:g} (limit {t['lo'] if t['lo'] is not None else '–'} to {t['hi'] if t['hi'] is not None else '–'})" for t in bad) + ".")
+        lines.append("Lab: " + ("; ".join(f"{x['test']} {x['value']:g} {x['unit']}" for x in labs) if labs else "not tested (released on the line record)") + ".")
+        lines.append(f"Delivered to {dlv[0]['kunnr']} on {dlv[0]['wadat']}, delivery {dlv[0]['vbeln']}." if dlv else "Not shipped yet; still in the plant.")
+        return {"answer": " ".join(lines), "sql": [f"{s}.mes_passes", f"{s}.ign_history", f"{s}.lab_results", f"{s}.sap_likp"], "rows": len(passes) + len(tags) + len(labs) + len(dlv)}
+    if re.search(r"breach|outside|below|above|limit|out of spec|over", ql):
+        _, rows = read(f"""SELECT h.lot, h.ts, h.tag_path, h.value, t.lo, t.hi, t.unit FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path
+                         WHERE (t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi) ORDER BY h.ts""", limit=200)
+        if not rows:
+            return {"answer": "No tag readings outside their control-plan limits in this plant's history.", "sql": [f"{s}.ign_history"], "rows": 0}
+        lots = sorted({r["lot"] for r in rows})
+        tag = rows[0]["tag_path"].rsplit("/", 1)[-1]
+        _, shipped = read(f"SELECT charg, kunnr FROM {s}.sap_likp WHERE charg IN ({', '.join(':l' + str(i) for i in range(len(lots)))})", {f"l{i}": l for i, l in enumerate(lots)})
+        return {"answer": f"{len(rows)} readings outside limits on {len(lots)} {PLURAL[unit]} ({tag}), from {rows[0]['ts']} to {rows[-1]['ts']}: {', '.join(lots)}. "
+                          f"{len(shipped)} of them already shipped ({', '.join(sorted({r['kunnr'] for r in shipped})) or 'none'}); {len(lots) - len(shipped)} still in the plant.",
+                "sql": [f"{s}.ign_history", f"{s}.ign_tags", f"{s}.sap_likp"], "rows": len(rows)}
+    if "oee" in ql or "efficiency" in ql or "downtime" in ql:
+        _, rows = read(f"""SELECT o.station, st.name, ROUND(CAST(AVG(o.oee) AS NUMERIC), 3) AS oee, ROUND(CAST(AVG(o.availability) AS NUMERIC), 3) AS a,
+                          ROUND(CAST(AVG(o.performance) AS NUMERIC), 3) AS pf, ROUND(CAST(AVG(o.quality) AS NUMERIC), 3) AS ql
+                          FROM {s}.oee_shift o JOIN {s}.stations st ON st.station = o.station GROUP BY o.station, st.name ORDER BY oee""" if pg() else
+                        f"""SELECT o.station, st.name, ROUND(AVG(o.oee), 3) AS oee, ROUND(AVG(o.availability), 3) AS a, ROUND(AVG(o.performance), 3) AS pf, ROUND(AVG(o.quality), 3) AS ql
+                          FROM {s}.oee_shift o JOIN {s}.stations st ON st.station = o.station GROUP BY o.station, st.name ORDER BY oee""")
+        _, down = read(f"SELECT reason, SUM(minutes) AS minutes FROM {s}.downtime GROUP BY reason ORDER BY minutes DESC", limit=3)
+        low = rows[0]
+        return {"answer": f"Lowest OEE over the last three days: {low['name']} at {float(low['oee']) * 100:.1f}% (availability {float(low['a']) * 100:.0f}%, performance {float(low['pf']) * 100:.0f}%, quality {float(low['ql']) * 100:.1f}%).\n"
+                          + "\n".join(f"· {r['name']}: {float(r['oee']) * 100:.1f}%" for r in rows)
+                          + "\nTop downtime reasons: " + ", ".join(f"{d['reason']} {d['minutes']} min" for d in down) + ".",
+                "sql": [f"{s}.oee_shift", f"{s}.downtime"], "rows": len(rows)}
+    if re.search(r"complaint|notification|qmel|customer", ql):
+        _, rows = read(f"SELECT qmnum, charg, kunnr, erdat, qmtxt FROM {s}.sap_qmel ORDER BY erdat DESC")
+        return {"answer": "Open quality notifications:\n" + "\n".join(f"· {r['qmnum']} on {unit} {r['charg']} from {r['kunnr']} ({r['erdat']}): {r['qmtxt']}" for r in rows),
+                "sql": [f"{s}.sap_qmel"], "rows": len(rows)}
+    if re.search(r"alarm", ql):
+        _, rows = read(f"SELECT source, event, active_ts, clear_ts FROM {s}.ign_alarms ORDER BY active_ts DESC")
+        return {"answer": ("Alarms:\n" + "\n".join(f"· {r['source']}: {r['event']}, {r['active_ts']} to {r['clear_ts']}" for r in rows)) if rows else "No alarms in this plant's Ignition history.",
+                "sql": [f"{s}.ign_alarms"], "rows": len(rows)}
+    if re.search(r"table|data|source|what can|connected", ql):
+        st = status()["plants"].get(p, {})
+        return {"answer": f"This plant's database has: " + ", ".join(f"{k} ({v} rows)" for k, v in st.items() if v) + f". Ask about a {unit} by its ID, readings outside limits, OEE, complaints or alarms.",
+                "sql": [], "rows": 0}
+    return {"answer": None, "sql": [], "rows": 0}
+
+
+# ---------- ServiceNow ----------
+
+class Raise(BaseModel):
+    plant: str
+    short_description: str
+    description: str = ""
+    lot: str = ""
+    station: str = ""
+    kind: str = "problem"  # problem or incident
+
+
+async def _sn_token(client: httpx.AsyncClient, base: str) -> str:
+    form = {"grant_type": "client_credentials", "client_id": os.environ["SN_CLIENT_ID"], "client_secret": os.environ["SN_CLIENT_SECRET"]}
+    if os.environ.get("SN_USERNAME"):  # password grant, for instances without the client credentials grant enabled
+        form.update(grant_type="password", username=os.environ["SN_USERNAME"], password=os.environ.get("SN_PASSWORD", ""))
+    r = await client.post(f"{base}/oauth_token.do", data=form, timeout=20)
+    r.raise_for_status()
+    return r.json()["access_token"]
+
+
+@router.get("/api/servicenow/status")
+def sn_status():
+    inst = os.environ.get("SN_INSTANCE", "")
+    return {"mode": "live" if inst and os.environ.get("SN_CLIENT_ID") else "mock", "instance": inst or None}
+
+
+@router.post("/api/servicenow/raise")
+async def sn_raise(body: Raise, request: Request):
+    if body.plant not in PLANTS or body.kind not in ("problem", "incident"):
+        raise HTTPException(400, "bad request")
+    inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
+    user = _user(request)
+    now = datetime.utcnow()
+    if inst and os.environ.get("SN_CLIENT_ID") and os.environ.get("SN_CLIENT_SECRET"):
+        base = inst if inst.startswith("http") else f"https://{inst}.service-now.com"
+        async with httpx.AsyncClient() as client:
+            token = await _sn_token(client, base)
+            r = await client.post(f"{base}/api/now/table/{body.kind}", timeout=20,
+                                  headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+                                  json={"short_description": body.short_description[:160], "description": body.description,
+                                        "category": "Quality", "impact": "2", "urgency": "2"})
+            r.raise_for_status()
+            rec = r.json()["result"]
+        number, link, mode = rec.get("number"), f"{base}/nav_to.do?uri={body.kind}.do?sys_id={rec.get('sys_id')}", "live"
+    else:
+        prefix = "PRB" if body.kind == "problem" else "INC"
+        try:
+            n = read("SELECT COUNT(*) AS n FROM qi_app.sn_records")[1][0]["n"]
+        except Exception:
+            n = 0
+        number, link, mode = f"{prefix}{40100 + int(n) + 1:07d}", None, "mock"
+    write("INSERT INTO qi_app.sn_records VALUES (:n, :k, :p, :sd, :d, :l, :s, :u, :c, :m)",
+          {"n": number, "k": body.kind, "p": body.plant, "sd": body.short_description, "d": body.description, "l": body.lot, "s": body.station,
+           "u": user, "c": now if pg() else now.isoformat(), "m": mode})
+    return {"number": number, "kind": body.kind, "mode": mode, "link": link, "created_by": user}

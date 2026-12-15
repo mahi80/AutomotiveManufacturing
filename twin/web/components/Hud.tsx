@@ -10,6 +10,7 @@ import { ChatDock, FeedPanel, IssuePopup } from "./Live";
 import { go } from "@/lib/nav";
 import Account from "./Account";
 import Maya from "./Maya";
+import { RaiseServiceNow, StationData } from "./Connect";
 
 /* ---------- small pieces ---------- */
 
@@ -356,6 +357,8 @@ function CapaPanel() {
       </ol>
       <H3>Containment</H3>
       <DataTable t={capa.containment} />
+      <RaiseServiceNow plant={plant.id} station={capa.station} lot={plant.data.claims[0]?.lot ?? ""} title={`${capa.id}: ${capa.title}`}
+        description={[capa.complaint, ...capa.steps.map((st) => `${st.name} (${st.status}): ${st.text}`)].join("\n")} />
     </>
   );
 }
@@ -604,6 +607,8 @@ function StationPanel({ id }: { id: string }) {
       </div>
 
       {alert ? <Callout tone={alert.tone}>{alert.text}</Callout> : null}
+
+      <StationData plant={plant.id} station={id} name={s.name} />
 
       {mode === "yield" && (
         <>

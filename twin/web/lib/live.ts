@@ -33,3 +33,20 @@ export const api = {
     call<Investigation>(`/api/decide/${run}`, { method: "POST", body: JSON.stringify({ decision }) }),
   chat: (message: string) => call<ChatReply>("/api/chat", { method: "POST", body: JSON.stringify({ message }) }),
 };
+
+// ---- the plant database: sources per station, connections, OEE, questions, ServiceNow ----
+export interface Source { type: string; label: string; system: string; endpoint: string; items: { id: string; label: string; detail: string }[] }
+export interface Conn { station: string; source_type: string; endpoint: string; items: string; created_by: string; created_at: string }
+export interface Oee { shifts: { shift_start: string; availability: number; performance: number; quality: number; oee: number; downtime_min: number }[]; downtime: { reason: string; minutes: number }[]; source: string }
+export interface Preview { source_table: string; cols: string[]; rows: Record<string, unknown>[] }
+
+export const plantApi = {
+  sources: (p: string, s: string) => call<{ sources: Source[]; connections: Conn[] }>(`/api/plant/${p}/station/${s}/sources`),
+  connect: (p: string, s: string, type: string, items: string[]) =>
+    call<{ ok: boolean; latency_ms: number; source: string; endpoint: string; preview: Preview; connections: Conn[] }>(`/api/plant/${p}/station/${s}/connect`, { method: "POST", body: JSON.stringify({ type, items }) }),
+  connections: (p: string) => call<{ connections: Conn[] }>(`/api/plant/${p}/connections`),
+  oee: (p: string, s: string) => call<Oee>(`/api/plant/${p}/station/${s}/oee`),
+  ask: (p: string, q: string) => call<{ answer: string | null; sql: string[]; rows: number }>(`/api/plant/${p}/ask`, { method: "POST", body: JSON.stringify({ q }) }),
+  raise: (body: { plant: string; short_description: string; description: string; lot: string; station: string }) =>
+    call<{ number: string; mode: string; link: string | null }>("/api/servicenow/raise", { method: "POST", body: JSON.stringify({ ...body, kind: "problem" }) }),
+};

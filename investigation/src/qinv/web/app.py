@@ -21,6 +21,8 @@ from ..agent.tools.records import fetch_field
 from ..api.app import ApprovalLog
 from ..demo.transform import demo_staging
 from . import auth as site_auth
+from .. import plantdb
+from ..plantdb.api import router as plant_router
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
               ("AFRU", "Order confirmations: station times"), ("MSEG", "Goods movements"), ("QALS", "Inspection lots"),
@@ -123,6 +125,13 @@ db = demo_staging()
 graph, log, runs = build_graph(), ApprovalLog(), itertools.count(1)
 traces: dict[str, list[str]] = {}
 app = FastAPI(title="Quality investigation prototype")
+app.include_router(plant_router)
+
+
+@app.on_event("startup")
+def _seed_plant_db() -> None:
+    plantdb.start_background()
+
 site_auth.install(app, PAGE, on_login=lambda email: log.append({"event": "sign_in", "user": email}))
 app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
 TWIN_DIR = Path(os.environ.get("TWIN_STATIC_DIR", Path(__file__).resolve().parents[3] / "twin_static"))

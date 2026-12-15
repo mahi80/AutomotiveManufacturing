@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { PLANT_LIST, type Plant } from "@/lib/plants";
 import { go } from "@/lib/nav";
+import Account from "./Account";
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 
@@ -69,8 +70,11 @@ export default function Home() {
   return (
     <main className="min-h-dvh w-full overflow-y-auto bg-[#070c12] text-slate-100">
       <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 lg:px-8 lg:pt-12">
-        <header className="max-w-3xl">
+        <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-amber-300">AI quality investigation · plant twins</p>
+          <Account />
+        </div>
+        <header className="max-w-3xl">
           <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-slate-50 lg:text-[44px]">A fault on the night shift, a complaint a week later. Watch the AI trace it back.</h1>
           <p className="mt-3 text-base leading-relaxed text-slate-400">Each plant below is a 3D twin running on simulated SAP and Ignition data. Open one to see the line, the fault nobody noticed, the customer rejection and the investigation that finds the cause and the affected lots.</p>
         </header>

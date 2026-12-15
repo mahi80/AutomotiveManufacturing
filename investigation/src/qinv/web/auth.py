@@ -190,6 +190,11 @@ def install(app: FastAPI, page, on_login=None) -> None:
             return HTMLResponse(login_html(microsoft, step_email=email).replace(
                 "<!--msg-->", '<p class="err">That code is wrong or has expired. Check the latest email, or start again.</p>'), status_code=401)
 
+    @app.get("/api/me")
+    def me(request: Request):
+        user = request.session.get("user") or {}
+        return {"email": user.get("email"), "name": user.get("name")}
+
     @app.get("/logout")
     def logout(request: Request):
         request.session.clear()

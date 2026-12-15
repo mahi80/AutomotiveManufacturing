@@ -8,6 +8,7 @@ import {
 import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
 import { ChatDock, FeedPanel, IssuePopup } from "./Live";
 import { go } from "@/lib/nav";
+import Account from "./Account";
 
 /* ---------- small pieces ---------- */
 
@@ -168,6 +169,7 @@ function TopBar() {
             <span aria-hidden>←</span> All plants
           </button>
           <span className="flex flex-1 items-center px-1 text-[13px] font-semibold text-slate-100 lg:hidden">{plant.label}</span>
+          <Account className="ml-auto lg:ml-2" />
         </div>
       </div>
       <div className="hidden flex-col items-end gap-2 lg:flex">

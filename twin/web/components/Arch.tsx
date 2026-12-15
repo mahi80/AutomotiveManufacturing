@@ -9,6 +9,7 @@ import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postp
 import { ToneMappingMode } from "postprocessing";
 import { KIND_COLOR, LAYERS, LINKS, NODES, STORY, type ArchLink, type ArchNode, type Kind } from "@/lib/arch";
 import { go } from "@/lib/nav";
+import Account from "./Account";
 
 const NODE = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<string, ArchNode>;
 const glow = (hex: string, k: number) => new THREE.Color(hex).multiplyScalar(k);
@@ -288,6 +289,7 @@ export default function Arch() {
           <p className="text-xs text-slate-400">Read-only by design: nothing is written to SAP or the PLCs</p>
         </div>
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+          <Account />
           <button type="button" onClick={start} className="rounded-full bg-sky-400 px-4 py-1.5 text-sm font-semibold text-slate-950 hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{step >= 0 ? "Replay the story" : "Play the story"}</button>
           <button type="button" onClick={() => setLabels((v) => !v)} aria-pressed={labels} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${labels ? "border-sky-400 text-sky-200" : "border-slate-600 text-slate-300 hover:text-white"}`}>Show what flows</button>
         </div>

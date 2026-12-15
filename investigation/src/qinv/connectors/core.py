@@ -175,6 +175,9 @@ class RawStore:
         rows = read("SELECT payload FROM qi_app.raw_records WHERE scope = :s AND batch = :b", {"s": scope, "b": batch}, limit)[1]
         return [r["payload"] if isinstance(r["payload"], dict) else json.loads(r["payload"]) for r in rows]
 
+    def rows(self, scope: str, batch: str, limit: int = 50000) -> list[dict]:
+        return self.sample(scope, batch, limit)
+
     def delete_scope(self, prefix: str) -> int:
         if self.url:
             return self._col().delete_many({"scope": {"$regex": "^" + prefix.replace("|", "\\|")}}).deleted_count

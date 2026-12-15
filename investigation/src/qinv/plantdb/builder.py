@@ -248,7 +248,7 @@ def remove(pid: str):
     write("DELETE FROM qi_app.plants WHERE id = :i AND tenant = :t", {"i": pid, "t": tenant()})
     from ..connectors.core import store
     store.delete_scope(f"{tenant()}|{pid}")
-    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "connector"):
+    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "connector", "sync"):
         try:
             write(f"DELETE FROM qi_app.{table} WHERE plant = :p", {"p": f"{tenant()}|{pid}"})
         except Exception:

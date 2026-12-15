@@ -32,7 +32,7 @@ function Panel({ plant, onClose }: { plant: string; onClose: () => void }) {
   const [types, setTypes] = useState<J[]>([]);
   const [list, setList] = useState<J[]>([]);
   const [storeName, setStore] = useState("");
-  const [sel, setSel] = useState<string | "new" | "raw" | null>(null);
+  const [sel, setSel] = useState<string | "new" | "raw" | "syncs" | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const load = useCallback(() => {
     call(`/api/plant/${plant}/connectors`).then((j) => { setList(j.connectors); setStore(j.store); setSel((s) => s ?? (j.connectors[0]?.id ?? "new")); }).catch((e) => setErr(e.message));
@@ -59,12 +59,14 @@ function Panel({ plant, onClose }: { plant: string; onClose: () => void }) {
                 <p className="text-[11.5px] text-slate-500">{c.type_label}</p>
               </button>
             ))}
+            <button type="button" onClick={() => setSel("syncs")} className={`mt-2 w-full rounded-lg border px-3 py-2 text-left text-[13px] font-semibold ${sel === "syncs" ? "border-sky-400 bg-sky-500/10" : "border-slate-800 hover:border-slate-600"}`}>Syncs</button>
             <button type="button" onClick={() => setSel("raw")} className={`mt-2 w-full rounded-lg border px-3 py-2 text-left text-[13px] font-semibold ${sel === "raw" ? "border-sky-400 bg-sky-500/10" : "border-slate-800 hover:border-slate-600"}`}>Pulled data</button>
           </nav>
           <div className="twin-scroll min-h-0 overflow-y-auto px-5 py-4">
             {err && <p className="mb-3 rounded border border-red-700/60 bg-red-500/10 px-3 py-2 text-sm text-red-200">{err}</p>}
             {sel === "new" && <AddForm plant={plant} types={types} onSaved={(id) => { load(); setSel(id); }} />}
             {sel === "raw" && <Raw plant={plant} />}
+            {sel === "syncs" && <Syncs plant={plant} names={Object.fromEntries(list.map((c) => [c.id, c.name]))} />}
             {cur && <Detail key={cur.id} plant={plant} c={cur} onChange={load} onDeleted={() => { setSel("new"); load(); }} />}
           </div>
         </div>
@@ -175,7 +177,7 @@ function Detail({ plant, c, onChange, onDeleted }: { plant: string; c: J; onChan
               {shown.map((i) => {
                 const on = picked.includes(i.id);
                 return (
-                  <li key={i.id}><button type="button" onClick={() => setPicked(multi ? (on ? picked.filter((x) => x !== i.id) : [...picked, i.id].slice(0, 50)) : [i.id])}
+                  <li key={i.id}><button type="button" onClick={() => { setData(null); setPulled(null); setPicked(multi ? (on ? picked.filter((x) => x !== i.id) : [...picked, i.id].slice(0, 50)) : [i.id]); }}
                     className={`w-full border-b border-slate-800 px-2.5 py-1.5 text-left text-[12.5px] ${on ? "bg-sky-500/15 text-white" : "text-slate-300 hover:bg-slate-900"}`}>
                     {i.label}<span className="block text-[11px] text-slate-500">{i.detail}{i.id !== i.label ? ` · ${i.id}` : ""}</span></button></li>);
               })}
@@ -191,6 +193,7 @@ function Detail({ plant, c, onChange, onDeleted }: { plant: string; c: J; onChan
             </div>
             {pulled && <p className="mt-2 rounded border border-emerald-700/60 bg-emerald-500/10 px-3 py-2 text-[12.5px] text-emerald-100">Stored {pulled.stored} rows as batch {pulled.batch} in {STORE[pulled.backend] ?? pulled.backend} ({pulled.latency_ms} ms to read).</p>}
             {data && <Rows data={data} note={`${data.count} rows read in ${data.latency_ms} ms`} />}
+            {data && <MapBox plant={plant} c={c} item={item} data={data} batch={pulled?.batch ?? null} onPulled={(p) => setPulled(p)} />}
           </div>
         </div>
       )}
@@ -231,6 +234,138 @@ function Raw({ plant }: { plant: string }) {
         </ul>
       )}
       {rows && <Rows data={{ rows: rows.rows }} note={`First ${rows.rows.length} rows of ${rows.batch}`} />}
+    </div>
+  );
+}
+
+function MapBox({ plant, c, item, data, batch, onPulled }: { plant: string; c: J; item: string; data: J; batch: string | null; onPulled: (p: J) => void }) {
+  const [targets, setTargets] = useState<J | null>(null);
+  const [ctx, setCtx] = useState<J | null>(null);
+  const [target, setTarget] = useState("");
+  const [fields, setFields] = useState<Record<string, string>>({});
+  const [tags, setTags] = useState<Record<string, J>>({});
+  const [mode, setMode] = useState("replace");
+  const [every, setEvery] = useState("60");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [msg, setMsg] = useState<J | null>(null);
+  const cols: string[] = data.columns ?? [];
+  useEffect(() => { call("/api/map-targets").then((j) => setTargets(j.targets)); call(`/api/plant/${plant}/map-context`).then(setCtx).catch(() => setCtx({ writable: false })); }, [plant]);
+  const pickTarget = async (t: string) => {
+    setTarget(t); setMsg(null); setTags({});
+    if (!t) return;
+    const j = await call(`/api/plant/${plant}/map/suggest`, { method: "POST", body: JSON.stringify({ target: t, columns: cols }) });
+    setFields(j.fields);
+  };
+  const srcTags = useMemo(() => (target === "readings" && fields.tag_path ? Array.from(new Set((data.rows ?? []).map((r: J) => String(r[fields.tag_path] ?? "")).filter(Boolean))).slice(0, 40) as string[] : []), [target, fields.tag_path, data.rows]);
+  const spec = () => ({ target, fields, mode, tags: Object.fromEntries(Object.entries(tags).filter(([, v]) => v.tag_path || v.station)) });
+  const apply = async () => {
+    setBusy("apply"); setMsg(null);
+    try {
+      let b = batch;
+      if (!b) { const p = await call(`/api/plant/${plant}/connectors/${c.id}/pull`, { method: "POST", body: JSON.stringify({ item, limit: 5000 }) }); b = p.batch; onPulled(p); }
+      const r = await call(`/api/plant/${plant}/map/apply`, { method: "POST", body: JSON.stringify({ batch: b, spec: spec() }) });
+      setMsg({ ok: true, text: `Wrote ${r.written} rows into ${r.table}${r.new_tags ? `, ${r.new_tags} new tags` : ""}${r.batches_found ? `, batch found for ${r.batches_found} readings from the passes` : ""}. Skipped ${r.skipped}${Object.keys(r.why).length ? ` (${Object.entries(r.why).map(([k, v]) => `${k}: ${v}`).join("; ")})` : ""}.` });
+    } catch (e) { setMsg({ ok: false, text: (e as Error).message }); }
+    setBusy(null);
+  };
+  const save = async () => {
+    setBusy("sync"); setMsg(null);
+    try {
+      const r = await call(`/api/plant/${plant}/syncs`, { method: "POST", body: JSON.stringify({ connector_id: c.id, item, spec: spec(), every_min: Number(every) }) });
+      const f = r.first_run;
+      setMsg({ ok: f.ok, text: f.ok ? `Sync saved; first run wrote ${f.written} rows (read ${f.read}, skipped ${f.skipped}). It runs every ${every} minutes and maps only newer rows.` : `Sync saved, but the first run failed: ${f.error}` });
+    } catch (e) { setMsg({ ok: false, text: (e as Error).message }); }
+    setBusy(null);
+  };
+  if (!targets || !ctx) return null;
+  if (!ctx.writable) return <p className="mt-3 rounded border border-slate-700 bg-slate-900 px-3 py-2 text-[12.5px] text-slate-300">To use these rows in investigations, map them into a plant your workspace built (home page → Your plants → Add your plant). The demo plants stay synthetic.</p>;
+  const tgt = target ? targets[target] : null;
+  const sel2 = "rounded border border-slate-700 bg-slate-950 px-1.5 py-1 text-[12.5px] text-slate-100";
+  return (
+    <section className="mt-4 rounded-xl border border-emerald-800/60 bg-emerald-500/5 p-3">
+      <h4 className="text-[14px] font-semibold">Map into plant records</h4>
+      <p className="mt-0.5 text-[12px] text-slate-400">These rows become the plant&apos;s own records: the AI investigation, the audit pack and the engineering checks then work on them.</p>
+      <label className="mt-2 block text-[12px] text-slate-400">These rows are
+        <select value={target} onChange={(e) => pickTarget(e.target.value)} className={inp}><option value="">Choose…</option>{Object.entries(targets).map(([k, v]: [string, J]) => <option key={k} value={k}>{v.label}</option>)}</select>
+      </label>
+      {tgt && (
+        <>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {tgt.fields.map((f: J) => (
+              <label key={f.name} className="text-[12px] text-slate-400">{f.label}{f.required ? " *" : ""}
+                <select value={fields[f.name] ?? ""} onChange={(e) => setFields({ ...fields, [f.name]: e.target.value })} className={inp}><option value="">—</option>{cols.map((k) => <option key={k} value={k}>{k}</option>)}</select>
+              </label>
+            ))}
+          </div>
+          {target === "readings" && srcTags.length > 0 && (
+            <div className="mt-3">
+              <p className="text-[12.5px] font-semibold text-slate-300">Which plant tag is each source tag?</p>
+              <table className="mt-1 w-full text-left text-[12px]"><tbody>{srcTags.map((t) => {
+                const v = tags[t] ?? {};
+                return (
+                  <tr key={t} className="border-t border-slate-800 align-top">
+                    <td className="py-1 pr-2 text-slate-200">{t}</td>
+                    <td className="py-1"><select aria-label={`Plant tag for ${t}`} value={v.tag_path ?? (v.station ? "__new" : "")} onChange={(e) => setTags({ ...tags, [t]: e.target.value === "__new" ? { station: ctx.stations[0]?.id } : e.target.value ? { tag_path: e.target.value } : {} })} className={sel2}>
+                      <option value="">Skip</option>{ctx.tags.map((x: J) => <option key={x.tag_path} value={x.tag_path}>{x.description} ({x.tag_path.split("/").pop()})</option>)}<option value="__new">New tag at a station…</option></select>
+                      {v.station !== undefined && !v.tag_path && (
+                        <span className="mt-1 flex flex-wrap gap-1">
+                          <select aria-label="Station" value={v.station} onChange={(e) => setTags({ ...tags, [t]: { ...v, station: e.target.value } })} className={sel2}>{ctx.stations.map((s: J) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+                          {(["unit", "lo", "hi"] as const).map((k) => <input key={k} aria-label={k} placeholder={k === "lo" ? "min" : k === "hi" ? "max" : "unit"} value={v[k] ?? ""} onChange={(e) => setTags({ ...tags, [t]: { ...v, [k]: e.target.value } })} className={`${sel2} w-16`} />)}
+                        </span>)}
+                    </td>
+                  </tr>);
+              })}</tbody></table>
+            </div>
+          )}
+          <div className="mt-3 flex flex-wrap items-end gap-2">
+            <label className="text-[12px] text-slate-400">First load<select value={mode} onChange={(e) => setMode(e.target.value)} className={sel2 + " mt-1 block"}><option value="replace">Replace the synthetic rows in this table</option><option value="append">Add to what is there</option></select></label>
+            <button type="button" disabled={!!busy} onClick={apply} className={`${btn} bg-emerald-500 text-slate-950`}>{busy === "apply" ? "Writing…" : batch ? "Map the pulled rows" : "Pull and map"}</button>
+            <span className="text-[12px] text-slate-500">or keep it in sync:</span>
+            <select aria-label="Interval" value={every} onChange={(e) => setEvery(e.target.value)} className={sel2}><option value="15">every 15 minutes</option><option value="60">every hour</option><option value="360">every 6 hours</option><option value="1440">every day</option></select>
+            <button type="button" disabled={!!busy} onClick={save} className={`${btn} border border-emerald-600 text-emerald-100`}>{busy === "sync" ? "Saving…" : "Save as sync"}</button>
+          </div>
+        </>
+      )}
+      {msg && <p className={`mt-2 rounded border px-3 py-2 text-[12.5px] ${msg.ok ? "border-emerald-700/60 bg-emerald-500/10 text-emerald-100" : "border-red-700/60 bg-red-500/10 text-red-100"}`}>{msg.text}</p>}
+    </section>
+  );
+}
+
+function Syncs({ plant, names }: { plant: string; names: Record<string, string> }) {
+  const [d, setD] = useState<J | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = useCallback(() => { call(`/api/plant/${plant}/syncs`).then(setD).catch(() => setD({ syncs: [] })); }, [plant]);
+  useEffect(() => { load(); }, [load]);
+  if (!d) return <p className="text-sm text-slate-400">Loading…</p>;
+  const act = async (id: string, what: "run" | "pause" | "resume" | "delete") => {
+    setBusy(id + what);
+    if (what === "run") await call(`/api/plant/${plant}/syncs/${id}/run`, { method: "POST" }).catch(() => undefined);
+    if (what === "pause" || what === "resume") await call(`/api/plant/${plant}/syncs/${id}/enabled`, { method: "POST", body: JSON.stringify({ enabled: what === "resume" }) }).catch(() => undefined);
+    if (what === "delete" && window.confirm("Delete this sync? Records it already wrote stay.")) await call(`/api/plant/${plant}/syncs/${id}`, { method: "DELETE" }).catch(() => undefined);
+    setBusy(null); load();
+  };
+  const every = (m: number) => (m % 1440 === 0 ? `${m / 1440} day` : m % 60 === 0 ? `${m / 60} h` : `${m} min`);
+  return (
+    <div>
+      <h3 className="text-[16px] font-semibold">Syncs</h3>
+      <p className="mt-1 text-[12.5px] text-slate-400">Each sync pulls from a connection on a schedule, keeps the raw rows and maps only rows newer than its last run into the plant&apos;s records.</p>
+      {d.syncs.length === 0 ? <p className="mt-3 text-sm text-slate-500">No syncs yet. Open a connection, preview an item, map it, then Save as sync.</p> : (
+        <ul className="mt-3 space-y-2">{d.syncs.map((s: J) => (
+          <li key={s.id} className="rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[12.5px]">
+            <div className="flex flex-wrap items-center gap-2">
+              <Dot ok={s.last_status?.ok} /><span className="font-semibold text-slate-100">{names[s.connector_id] ?? s.connector_id} · {s.item.length > 40 ? s.item.slice(0, 40) + "…" : s.item}</span>
+              <span className="text-slate-400">→ {s.target_label}, every {every(s.every_min)}</span>{!s.enabled && <span className="rounded bg-slate-700 px-1.5 text-[11px]">paused</span>}
+              <span className="ml-auto flex gap-1.5">
+                <button type="button" disabled={!!busy} onClick={() => act(s.id, "run")} className="rounded border border-slate-600 px-2 py-0.5 text-[11.5px] hover:border-sky-400">{busy === s.id + "run" ? "Running…" : "Run now"}</button>
+                <button type="button" disabled={!!busy} onClick={() => act(s.id, s.enabled ? "pause" : "resume")} className="rounded border border-slate-600 px-2 py-0.5 text-[11.5px] hover:border-sky-400">{s.enabled ? "Pause" : "Resume"}</button>
+                <button type="button" disabled={!!busy} onClick={() => act(s.id, "delete")} className="rounded border border-slate-700 px-2 py-0.5 text-[11.5px] hover:border-red-400">Delete</button>
+              </span>
+            </div>
+            <p className="mt-1 text-slate-400">{s.last_status ? (s.last_status.ok ? `Last run ${s.last_run} UTC: read ${s.last_status.read}, wrote ${s.last_status.written}, skipped ${s.last_status.skipped}.` : `Last run ${s.last_run} UTC failed: ${s.last_status.error}`) : "Not run yet."}{s.cursor ? ` Newest record ${s.cursor.replace("T", " ")}.` : ""}</p>
+          </li>))}
+        </ul>
+      )}
+      <p className="mt-3 text-[11.5px] text-slate-500">{d.scheduler ? "The scheduler is running." : "The scheduler starts with the server."} On a server that sleeps when idle, syncs run when it wakes.</p>
     </div>
   );
 }

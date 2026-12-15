@@ -29,6 +29,7 @@ from ..plantdb.engineering import router as engineering_router
 from ..plantdb.eng_import import router as eng_import_router
 from ..plantdb.builder import router as builder_router
 from ..connectors.api import router as connectors_router
+from ..connectors.mapping import router as mapping_router, scheduler_loop
 from ..plantdb import TenantScope
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
@@ -139,11 +140,15 @@ app.include_router(engineering_router)
 app.include_router(eng_import_router)
 app.include_router(builder_router)
 app.include_router(connectors_router)
+app.include_router(mapping_router)
 
 
 @app.on_event("startup")
-def _seed_plant_db() -> None:
+async def _seed_plant_db() -> None:
     plantdb.start_background()
+    if os.environ.get("SYNC_SCHEDULER", "1") == "1":   # runs due syncs for every workspace
+        import asyncio
+        app.state.sync_task = asyncio.create_task(scheduler_loop())
 
 app.add_middleware(TenantScope)   # inside the session middleware that install() adds, so it sees the signed-in user
 site_auth.install(app, PAGE, on_login=lambda email: log.append({"event": "sign_in", "user": email}))

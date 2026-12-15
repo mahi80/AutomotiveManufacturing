@@ -14,6 +14,7 @@ import { RaiseServiceNow, StationData } from "./Connect";
 import { EvidenceButton } from "./Evidence";
 import { EngineeringButton } from "./Engineering";
 import { ConnectionsButton } from "./Connections";
+import { CasesButton, saveRunAsCase } from "./Cases";
 
 /* ---------- small pieces ---------- */
 
@@ -176,6 +177,7 @@ function TopBar() {
           <EvidenceButton plant={plant.key} stations={plant.data.stations.map((s) => ({ id: s.id, name: s.name }))} />
           <EngineeringButton plant={plant.key} kind={plant.id} />
           <ConnectionsButton plant={plant.key} />
+          <CasesButton plant={plant.key} />
           <span className="flex flex-1 items-center px-1 text-[13px] font-semibold text-slate-100 lg:hidden">{plant.label}</span>
           <Account className="ml-auto lg:ml-2" />
         </div>
@@ -443,12 +445,15 @@ function LiveRunButton() {
   const live = useTwin((s) => s.liveAgent[plant.key]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [last, setLast] = useState<LiveRun | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
   const run = async () => {
-    setBusy(true); setErr(null);
+    setBusy(true); setErr(null); setSaved(null);
     try {
       const r = await fetch(`/api/plant/${plant.key}/investigate`, { method: "POST", credentials: "same-origin" });
       if (!r.ok) throw new Error(String(r.status));
       const j = (await r.json()) as LiveRun;
+      setLast(j);
       const who = j.mode === "claude" ? "Claude chose which records to pull" : "The rule-based investigator queried the records (add a model key and Claude runs it)";
       setLive(plant.key, {
         intro: `${who}, live, against this plant's database.`,
@@ -465,6 +470,9 @@ function LiveRunButton() {
         {busy ? "Querying the records…" : "Run live on this plant's data"}
       </button>
       {live && <button type="button" onClick={() => setLive(plant.key, null)} className="text-xs text-slate-400 underline">Back to the scored example</button>}
+      {live && last && !saved && <button type="button" onClick={async () => { try { const c = await saveRunAsCase(plant.key, last); setSaved(`Saved as ${c.number}. Open Cases to work on it.`); } catch (e) { setErr((e as Error).message); } }}
+        className="rounded-md border border-slate-600 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-400">Save as case</button>}
+      {saved && <p className="basis-full text-xs text-emerald-300">{saved}</p>}
       {err && <p className="basis-full text-xs text-red-300">{err}</p>}
     </div>
   );

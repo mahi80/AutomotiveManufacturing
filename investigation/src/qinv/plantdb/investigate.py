@@ -13,6 +13,7 @@ from collections import Counter
 
 import httpx
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 
 from . import known, read, schema, template
 from .engineering import eco_summary_for_agent, search_docs
@@ -23,10 +24,10 @@ plural = lambda u: u + ("es" if u.endswith("h") else "s")
 
 
 class Ctx:
-    def __init__(self, p: str):
+    def __init__(self, p: str, focus: str | None = None):
         if not known(p):
             raise HTTPException(404, "unknown plant")
-        self.p, self.s, self.pulls = p, schema(p), 0
+        self.p, self.s, self.pulls, self.focus = p, schema(p), 0, focus
         st = read(f"SELECT station, name, seq, rule FROM {self.s}.stations ORDER BY seq")[1]
         self.stations = {r["station"]: r for r in st}
         self.order = [r["station"] for r in st]
@@ -41,6 +42,8 @@ class Ctx:
 
     # the tools, shared by Claude and the rule-based run
     def complaint(self):
+        if self.focus:   # one complaint: a case, or a closed case being replayed
+            return self.q(f"SELECT qmnum, charg, kunnr, erdat, qmtxt FROM {self.s}.sap_qmel WHERE qmnum = :q", {"q": self.focus}, limit=1)
         return self.q(f"SELECT qmnum, charg, kunnr, erdat, qmtxt FROM {self.s}.sap_qmel ORDER BY erdat DESC", limit=5)
 
     def genealogy(self, lot: str):
@@ -92,6 +95,7 @@ def rules_run(c: Ctx) -> dict:
         return {"steps": [], "message": "No complaint on record."}
     k = comp[0]
     lot = k["charg"]
+    c.complaint_no, c.lot = k["qmnum"], lot
     steps = [{"station": last, "system": "SAP QM notification", "verdict": "clue", "chip": "Clue", "text": f"{k['kunnr']}: {k['qmtxt']}."}]
     passes = c.genealogy(lot)
     vals = c.machine_values(lot)
@@ -173,7 +177,8 @@ async def claude_run(c: Ctx) -> dict:
               "When done, reply with JSON only: {\"steps\":[{\"station\":\"<station id>\",\"system\":\"<record source>\",\"verdict\":\"clue|clear|found|confirm|held\","
               "\"chip\":\"Clue|Ruled out|Found|Confirmed|Contained\",\"text\":\"<one sentence citing the record>\"}],\"root\":{\"station\":\"\",\"tag\":\"\"},"
               "\"affected\":[],\"actions\":[\"\"]}. 5 to 8 steps, in the order you found them; the last step is containment at the last station.")
-    msgs = [{"role": "user", "content": "Investigate the latest customer complaint for this plant."}]
+    ask = f"Investigate customer complaint {c.focus} for this plant." if c.focus else "Investigate the latest customer complaint for this plant."
+    msgs = [{"role": "user", "content": ask}]
     body = {"model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"), "max_tokens": 1800, "system": system, "tools": TOOLS}
     async with httpx.AsyncClient() as h:
         for _ in range(12):
@@ -203,13 +208,25 @@ async def claude_run(c: Ctx) -> dict:
     raise RuntimeError("the agent did not finish")
 
 
-@router.post("/api/plant/{p}/investigate")
-async def investigate(p: str):
-    c = Ctx(p)
-    if os.environ.get("ANTHROPIC_API_KEY"):
+async def run_investigation(p: str, complaint: str | None = None, mode: str = "auto") -> dict:
+    """One investigation: of one complaint, or of the latest. mode "rules" skips the model (for replays without a budget)."""
+    c = Ctx(p, complaint)
+    head = c.complaint()
+    meta = {"complaint": head[0]["qmnum"] if head else complaint, "lot": head[0]["charg"] if head else None}
+    if os.environ.get("ANTHROPIC_API_KEY") and mode != "rules":
         try:
-            return {"mode": "claude", **(await claude_run(c))}
+            return {"mode": "claude", **meta, **(await claude_run(c))}
         except Exception as e:
-            c = Ctx(p)
-            return {"mode": "rules", "fallback": f"Claude run failed ({type(e).__name__}); rule-based run shown.", **rules_run(c)}
-    return {"mode": "rules", **rules_run(c)}
+            c = Ctx(p, complaint)
+            return {"mode": "rules", **meta, "fallback": f"Claude run failed ({type(e).__name__}); rule-based run shown.", **rules_run(c)}
+    return {"mode": "rules", **meta, **rules_run(c)}
+
+
+class Run(BaseModel):
+    complaint: str | None = None
+    mode: str = "auto"
+
+
+@router.post("/api/plant/{p}/investigate")
+async def investigate(p: str, body: Run | None = None):
+    return await run_investigation(p, body.complaint if body else None, body.mode if body else "auto")

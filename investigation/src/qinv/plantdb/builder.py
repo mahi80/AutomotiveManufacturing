@@ -248,7 +248,7 @@ def remove(pid: str):
     write("DELETE FROM qi_app.plants WHERE id = :i AND tenant = :t", {"i": pid, "t": tenant()})
     from ..connectors.core import store
     store.delete_scope(f"{tenant()}|{pid}")
-    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "connector", "sync"):
+    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "connector", "sync", "cases", "case_events", "replays"):
         try:
             write(f"DELETE FROM qi_app.{table} WHERE plant = :p", {"p": f"{tenant()}|{pid}"})
         except Exception:
@@ -270,7 +270,7 @@ def reset():
     n = 0
     from ..connectors.core import store
     store.delete_scope(f"{tenant()}|")
-    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log"):
+    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "cases", "case_events", "replays"):
         try:
             k = read(f"SELECT COUNT(*) AS n FROM qi_app.{table} WHERE plant LIKE :p", {"p": f"{tenant()}|%"})[1][0]["n"]
             write(f"DELETE FROM qi_app.{table} WHERE plant LIKE :p", {"p": f"{tenant()}|%"})

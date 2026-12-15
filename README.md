@@ -85,8 +85,8 @@ For bulk quality files (Excel, Word, PDF, scans): reads them into standard recor
 - [ ] Paid Render instance, so the site and the sync scheduler do not sleep
 - [x] Client workspaces, plant builder, real connectors, mapping and syncs
 - [x] Team, roles, named sign-offs and activity log
-- [ ] Saved investigation cases: list, owner, status, D1–D8 history, effectiveness check
-- [ ] Replay of the plant's closed cases, scored against what its engineers found (the pilot's success measure)
+- [x] Saved investigation cases: list, owner, status, D1–D8 history, effectiveness check
+- [x] Replay of the plant's closed cases, scored against what its engineers found (the pilot's success measure)
 - [ ] Invitation emails (today the admin shares the sign-in link)
 
 **To win and run the pilot**

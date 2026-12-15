@@ -32,6 +32,7 @@ from ..connectors.api import router as connectors_router
 from ..connectors.mapping import router as mapping_router, scheduler_loop
 from ..plantdb import TenantScope
 from ..plantdb.team import Guard, on_sign_in, router as team_router
+from ..plantdb.cases import router as cases_router
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
               ("AFRU", "Order confirmations: station times"), ("MSEG", "Goods movements"), ("QALS", "Inspection lots"),
@@ -143,6 +144,7 @@ app.include_router(builder_router)
 app.include_router(connectors_router)
 app.include_router(mapping_router)
 app.include_router(team_router)
+app.include_router(cases_router)
 
 
 @app.on_event("startup")

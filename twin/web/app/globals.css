@@ -163,3 +163,23 @@ canvas {
 @keyframes maya-listen { 0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); } 50% { box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); } }
 .maya-listen { animation: maya-listen 1.2s infinite; }
 @media (prefers-reduced-motion: reduce) { .maya-pop, .maya-listen { animation: none; } }
+
+/* Maya's avatar */
+.maya-avatar .maya-lids { transform-box: fill-box; transform-origin: 50% 0%; transform: scaleY(0); animation: maya-blink 4.2s infinite; }
+@keyframes maya-blink { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+.maya-avatar .maya-mouth { opacity: 0; }
+.maya-avatar.is-talking .maya-smile { opacity: 0; }
+.maya-avatar.is-talking .maya-mouth { opacity: 1; transform-box: fill-box; transform-origin: 50% 30%; animation: maya-talk 0.32s infinite alternate; }
+@keyframes maya-talk { from { transform: scaleY(0.25); } to { transform: scaleY(1.05); } }
+.maya-avatar .maya-hand { transform-box: view-box; transform-origin: 92px 112px; transform: rotate(14deg) translateY(22px); }
+.maya-avatar.can-wave .maya-hand { animation: maya-wave 7s ease-in-out infinite; }
+@keyframes maya-wave {
+  0%, 62%, 100% { transform: rotate(14deg) translateY(22px); }
+  68% { transform: rotate(0deg) translateY(0); }
+  73% { transform: rotate(-16deg); } 78% { transform: rotate(10deg); } 83% { transform: rotate(-16deg); } 88% { transform: rotate(6deg); }
+  94% { transform: rotate(14deg) translateY(22px); }
+}
+button:hover > .maya-avatar .maya-hand, .maya-avatar.is-talking .maya-hand { animation: maya-wave 2.4s ease-in-out infinite; animation-delay: -1.6s; }
+@media (prefers-reduced-motion: reduce) {
+  .maya-avatar .maya-lids, .maya-avatar .maya-hand, .maya-avatar.is-talking .maya-mouth { animation: none !important; }
+}

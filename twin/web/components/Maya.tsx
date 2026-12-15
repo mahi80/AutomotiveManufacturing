@@ -7,6 +7,7 @@ import { advise, localAnswer, type Action, type Chip, type Ctx } from "@/lib/may
 import { useTwin } from "@/lib/store";
 import { api } from "@/lib/live";
 import { go } from "@/lib/nav";
+import MayaAvatar from "./MayaAvatar";
 
 type Msg = { who: "maya" | "you"; title?: string; text: string; chips?: Chip[] };
 
@@ -19,10 +20,14 @@ const Recognition = (): (new () => Rec) | null => {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 };
 
+let onTalk: (on: boolean) => void = () => {};
 function speak(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
+  u.onstart = () => onTalk(true);
+  u.onend = () => onTalk(false);
+  u.onerror = () => onTalk(false);
   const vs = window.speechSynthesis.getVoices();
   u.voice = vs.find((v) => /female|zira|heera|samantha|google uk english female/i.test(v.name) && v.lang.startsWith("en"))
     ?? vs.find((v) => v.lang === "en-IN") ?? vs.find((v) => v.lang.startsWith("en")) ?? null;
@@ -67,6 +72,9 @@ export default function Maya({ className = "" }: { className?: string }) {
   const last = useRef("");
   const end = useRef<HTMLDivElement>(null);
   const canListen = !!Recognition();
+  const [talking, setTalking] = useState(false);
+  const [moving, setMoving] = useState(false);
+  useEffect(() => { onTalk = setTalking; return () => { onTalk = () => {}; }; }, []);
 
   // A new click or view: Maya adds her advice once, and pops a short bubble if her panel is closed.
   useEffect(() => {
@@ -74,7 +82,10 @@ export default function Maya({ className = "" }: { className?: string }) {
     last.current = tip.key;
     setMsgs((m) => [...m.slice(-30), { who: "maya", title: tip.title, text: tip.text, chips: tip.chips }]);
     setBubble(true);
+    setMoving(true);
+    const t = setTimeout(() => setMoving(false), 1800);
     if (voice && open) speak(`${tip.title}. ${tip.text}`);
+    return () => clearTimeout(t);
   }, [tip, voice, open]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, open]);
 
@@ -120,17 +131,14 @@ export default function Maya({ className = "" }: { className?: string }) {
     r.start();
   };
 
-  const avatar = (
-    <span aria-hidden className="grid h-9 w-9 flex-none place-items-center rounded-full bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-500 text-sm font-bold text-white shadow ring-2 ring-white">M</span>
-  );
-
+  const live = talking || moving;
   if (!open) {
     return (
       <div className={`pointer-events-none z-40 flex flex-col items-end gap-2 ${className}`}>
         {bubble && (
           <div className="maya-pop pointer-events-auto w-[min(340px,calc(100vw-1.5rem))] rounded-2xl rounded-br-sm border border-slate-200 bg-white p-3 text-slate-800 shadow-xl">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-[13px] font-semibold text-violet-700">Maya · {tip.title}</p>
+              <p className="text-[13px] font-semibold text-violet-700">{tip.title}</p>
               <button type="button" onClick={() => setBubble(false)} aria-label="Hide tip" className="-mr-1 -mt-1 px-1.5 text-slate-400 hover:text-slate-700">×</button>
             </div>
             <p className="mt-1 line-clamp-4 text-[13px] leading-snug text-slate-600">{tip.text}</p>
@@ -143,7 +151,8 @@ export default function Maya({ className = "" }: { className?: string }) {
           </div>
         )}
         <button type="button" onClick={() => setOpen(true)} className="pointer-events-auto flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-4 text-sm font-semibold text-slate-800 shadow-xl hover:border-violet-300">
-          {avatar} Ask Maya
+          <MayaAvatar size={52} talking={live} />
+          <span className="flex flex-col items-start leading-tight"><span>Ask Maya</span><span className="text-[11px] font-normal text-slate-500">Your guide</span></span>
         </button>
       </div>
     );
@@ -152,7 +161,7 @@ export default function Maya({ className = "" }: { className?: string }) {
   return (
     <section aria-label="Maya, your guide" className={`z-40 flex h-[min(540px,70dvh)] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl ${className}`}>
       <header className="flex items-center gap-2.5 border-b border-slate-100 bg-gradient-to-r from-violet-50 to-sky-50 px-3 py-2">
-        {avatar}
+        <MayaAvatar size={48} talking={live} />
         <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-slate-900">Maya</p><p className="truncate text-[11px] text-slate-500">Your guide · follows your clicks</p></div>
         <button type="button" onClick={() => { if (voice) window.speechSynthesis?.cancel(); setVoice((v) => !v); }} aria-pressed={voice}
           className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${voice ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-slate-300 text-slate-500"}`}>{voice ? "Voice on" : "Voice off"}</button>

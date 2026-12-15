@@ -2,7 +2,7 @@
 
 // Maya: a guide that follows the user's clicks, says what each block means for them, suggests the next step,
 // listens (speech to text) and can read her answers aloud.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPE } from "react";
 import { advise, localAnswer, type Action, type Chip, type Ctx } from "@/lib/maya";
 import { useTwin } from "@/lib/store";
 import { api } from "@/lib/live";
@@ -62,7 +62,41 @@ export default function Maya({ className = "" }: { className?: string }) {
   const tip = useMemo(() => advise(ctx), [ctx]);
 
   const [open, setOpen] = useState(false);
-  const [bubble, setBubble] = useState(true);
+  const [unread, setUnread] = useState(false);
+  // Drag: Maya can be moved anywhere; the spot is remembered in this browser.
+  const [off, setOff] = useState<{ x: number; y: number }>(() => {
+    try { const v = JSON.parse(localStorage.getItem("maya-pos") ?? "null"); if (v && typeof v.x === "number") return v; } catch { /* no storage */ }
+    return { x: 0, y: 0 };
+  });
+  const root = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
+  const clamp = (o: { x: number; y: number }) => {
+    const el = root.current;
+    if (!el) return o;
+    const r = el.getBoundingClientRect(), bx = r.left - off.x, by = r.top - off.y; // where it sits with no offset
+    const x = Math.min(window.innerWidth - 8 - r.width - bx, Math.max(8 - bx, o.x));
+    const y = Math.min(window.innerHeight - 8 - r.height - by, Math.max(8 - by, o.y));
+    return { x, y };
+  };
+  const down = (e: RPE) => {
+    if ((e.target as HTMLElement).closest("[data-nodrag]")) return;
+    drag.current = { sx: e.clientX, sy: e.clientY, ox: off.x, oy: off.y, moved: false };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const move = (e: RPE) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    if (!d.moved && Math.hypot(dx, dy) < 5) return;
+    d.moved = true;
+    setOff(clamp({ x: d.ox + dx, y: d.oy + dy }));
+  };
+  const up = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (d?.moved) { try { localStorage.setItem("maya-pos", JSON.stringify(off)); } catch { /* no storage */ } }
+    return d?.moved ?? false;
+  };
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -76,12 +110,12 @@ export default function Maya({ className = "" }: { className?: string }) {
   const [moving, setMoving] = useState(false);
   useEffect(() => { onTalk = setTalking; return () => { onTalk = () => {}; }; }, []);
 
-  // A new click or view: Maya adds her advice once, and pops a short bubble if her panel is closed.
+  // A new click or view: Maya adds her advice once; a dot on her button says she has something new.
   useEffect(() => {
     if (last.current === tip.key) return;
     last.current = tip.key;
     setMsgs((m) => [...m.slice(-30), { who: "maya", title: tip.title, text: tip.text, chips: tip.chips }]);
-    setBubble(true);
+    setUnread(true);
     setMoving(true);
     const t = setTimeout(() => setMoving(false), 1800);
     if (voice && open) speak(`${tip.title}. ${tip.text}`);
@@ -132,40 +166,31 @@ export default function Maya({ className = "" }: { className?: string }) {
   };
 
   const live = talking || moving;
+  // keep her on screen when she opens, closes or the window changes size
+  useLayoutEffect(() => { setOff((o) => clamp(o)); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const f = () => setOff((o) => clamp(o)); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); });
+  const style = { transform: `translate(${off.x}px, ${off.y}px)`, touchAction: "none" as const };
   if (!open) {
     return (
-      <div className={`pointer-events-none z-40 flex flex-col items-end gap-2 ${className}`}>
-        {bubble && (
-          <div className="maya-pop pointer-events-auto w-[min(340px,calc(100vw-1.5rem))] rounded-2xl rounded-br-sm border border-slate-200 bg-white p-3 text-slate-800 shadow-xl">
-            <div className="flex items-start justify-between gap-2">
-              <p className="text-[13px] font-semibold text-violet-700">{tip.title}</p>
-              <button type="button" onClick={() => setBubble(false)} aria-label="Hide tip" className="-mr-1 -mt-1 px-1.5 text-slate-400 hover:text-slate-700">×</button>
-            </div>
-            <p className="mt-1 line-clamp-4 text-[13px] leading-snug text-slate-600">{tip.text}</p>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {tip.chips.slice(0, 2).map((c) => (
-                <button key={c.label} type="button" onClick={() => chip(c)} className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800 hover:bg-violet-100">{c.label}</button>
-              ))}
-              <button type="button" onClick={() => setOpen(true)} className="rounded-full px-2 py-1 text-xs font-semibold text-slate-500 underline">More</button>
-            </div>
-          </div>
-        )}
-        <button type="button" onClick={() => setOpen(true)} className="pointer-events-auto flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-4 text-sm font-semibold text-slate-800 shadow-xl hover:border-violet-300">
+      <div ref={root} style={style} className={`z-40 ${className}`}>
+        <button type="button" title="Drag to move" onClick={(e) => { if (e.detail === 0) { setOpen(true); setUnread(false); } }} onPointerDown={down} onPointerMove={move} onPointerUp={() => { if (!up()) { setOpen(true); setUnread(false); } }}
+          className="relative flex cursor-grab items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-4 text-sm font-semibold text-slate-800 shadow-xl hover:border-violet-300 active:cursor-grabbing">
           <MayaAvatar size={52} talking={live} />
-          <span className="flex flex-col items-start leading-tight"><span>Ask Maya</span><span className="text-[11px] font-normal text-slate-500">Your guide</span></span>
+          <span className="flex flex-col items-start leading-tight"><span>Ask Maya</span><span className="text-[11px] font-normal text-slate-500">{unread ? "Has a tip for you" : "Your guide"}</span></span>
+          {unread && <span aria-hidden className="absolute left-10 top-1 h-3 w-3 rounded-full border-2 border-white bg-fuchsia-500" />}
         </button>
       </div>
     );
   }
 
   return (
-    <section aria-label="Maya, your guide" className={`z-40 flex h-[min(540px,70dvh)] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl ${className}`}>
-      <header className="flex items-center gap-2.5 border-b border-slate-100 bg-gradient-to-r from-violet-50 to-sky-50 px-3 py-2">
+    <section ref={root} style={style} aria-label="Maya, your guide" className={`z-40 flex h-[min(540px,70dvh)] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl ${className}`}>
+      <header onPointerDown={down} onPointerMove={move} onPointerUp={up} title="Drag to move" className="flex cursor-grab items-center gap-2.5 border-b border-slate-100 bg-gradient-to-r from-violet-50 to-sky-50 px-3 py-2 active:cursor-grabbing">
         <MayaAvatar size={48} talking={live} />
         <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-slate-900">Maya</p><p className="truncate text-[11px] text-slate-500">Your guide · follows your clicks</p></div>
-        <button type="button" onClick={() => { if (voice) window.speechSynthesis?.cancel(); setVoice((v) => !v); }} aria-pressed={voice}
+        <button data-nodrag type="button" onClick={() => { if (voice) window.speechSynthesis?.cancel(); setVoice((v) => !v); }} aria-pressed={voice}
           className={`rounded-full border px-2.5 py-1 text-xs font-semibold ${voice ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-slate-300 text-slate-500"}`}>{voice ? "Voice on" : "Voice off"}</button>
-        <button type="button" onClick={() => { setOpen(false); setBubble(false); window.speechSynthesis?.cancel(); }} aria-label="Close Maya" className="rounded-md px-2 text-lg text-slate-400 hover:text-slate-700">×</button>
+        <button data-nodrag type="button" onClick={() => { setOpen(false); window.speechSynthesis?.cancel(); }} aria-label="Close Maya" className="rounded-md px-2 text-lg text-slate-400 hover:text-slate-700">×</button>
       </header>
       <div className="twin-scroll min-h-0 flex-1 space-y-2.5 overflow-y-auto bg-slate-50/60 px-3 py-3 text-sm">
         {msgs.map((m, i) => m.who === "you" ? (

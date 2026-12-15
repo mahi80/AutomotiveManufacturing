@@ -9,6 +9,9 @@ import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postp
 import { ToneMappingMode } from "postprocessing";
 import { KIND_COLOR, LAYERS, LINKS, NODES, STORY, type ArchLink, type ArchNode, type Kind } from "@/lib/arch";
 import { go } from "@/lib/nav";
+import { CLOUDS, CNODES, CZ, type CloudId } from "@/lib/cloud";
+import CloudScene from "./CloudScene";
+import { CloudIcon } from "./CloudIcons";
 import Account from "./Account";
 
 const NODE = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<string, ArchNode>;
@@ -226,18 +229,21 @@ function Floor() {
   );
 }
 
-function Rig({ target }: { target: ArchNode | null }) {
+function Rig({ target, cloud }: { target: ArchNode | null; cloud: boolean }) {
   const ref = useRef<ComponentRef<typeof CameraControls>>(null);
   useEffect(() => {
     const cc = ref.current;
     if (!cc) return;
     const wide = window.innerWidth >= 1000;
     const tall = window.innerWidth / window.innerHeight < 1;
-    if (target) cc.setLookAt(target.x * 0.6 - 4.5, 24, target.z * 0.5 + 28, target.x * 0.6 - (wide ? 4.5 : 0), 0, target.z * 0.5 + 0.5, true);
+    if (cloud) {
+      if (tall) cc.setLookAt(1, 52, CZ + 40, 1, 0, CZ, true);
+      else cc.setLookAt(wide ? -5 : 1, 34, CZ + 32, wide ? -5 : 1, 0, CZ - 0.5, true);
+    } else if (target) cc.setLookAt(target.x * 0.6 - 4.5, 24, target.z * 0.5 + 28, target.x * 0.6 - (wide ? 4.5 : 0), 0, target.z * 0.5 + 0.5, true);
     else if (tall) cc.setLookAt(0, 52, 44, 0, 0, 1, true);
     else if (wide) cc.setLookAt(-4.5, 30, 36, -4.5, 0, 0.5, true);
     else cc.setLookAt(0, 32, 38, 0, 0, 0.5, true);
-  }, [target]);
+  }, [target, cloud]);
   return <CameraControls ref={ref} makeDefault minDistance={8} maxDistance={80} maxPolarAngle={1.4} smoothTime={0.7} />;
 }
 
@@ -250,6 +256,10 @@ export default function Arch() {
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [labels, setLabels] = useState(false);
+  const [section, setSection] = useState<"flow" | "cloud">("flow");
+  const [cloud, setCloud] = useState<CloudId>("azure");
+  const [cpick, setCpick] = useState<string | null>(null);
+  const cnode = cpick ? CNODES.find((n) => n.id === cpick)! : null;
 
   const [voice, setVoice] = useState(true);
   const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
@@ -259,7 +269,8 @@ export default function Arch() {
   useEffect(() => {
     const st0 = step >= 0 ? STORY[step] : null;
     const n0 = picked ? NODE[picked] : null;
-    const text = n0 ? `${n0.title}. ${n0.what} ${n0.safe}` : st0 ? `Step ${step + 1}. ${st0.title}. ${st0.text}` : "";
+    const c0 = cpick ? CNODES.find((n) => n.id === cpick)! : null;
+    const text = c0 ? `${c0.role}: ${c0.services[cloud].name}. ${c0.why}` : n0 ? `${n0.title}. ${n0.what} ${n0.safe}` : st0 ? `Step ${step + 1}. ${st0.title}. ${st0.text}` : "";
     let timer: ReturnType<typeof setTimeout> | undefined;
     const next = () => {
       if (!playing || n0) return;
@@ -280,7 +291,7 @@ export default function Arch() {
       timer = setTimeout(next, Math.max(5000, text.length * 55));
     }
     return () => { if (timer) clearTimeout(timer); };
-  }, [step, picked, playing, voice, canSpeak]);
+  }, [step, picked, playing, voice, canSpeak, cpick, cloud]);
   useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel(); }, [canSpeak]);
   const toggleVoice = () => { if (voice && canSpeak) window.speechSynthesis.cancel(); said.current = ""; setVoice((v) => !v); };
 
@@ -291,13 +302,13 @@ export default function Arch() {
   const node = picked ? NODE[picked] : null;
   const camTarget = node;
 
-  const start = () => { said.current = ""; setPicked(null); setStep(0); setPlaying(true); };
+  const start = () => { said.current = ""; setSection("flow"); setCpick(null); setPicked(null); setStep(0); setPlaying(true); };
   const move = (d: number) => { setPicked(null); setPlaying(false); setStep((s) => Math.max(0, Math.min(STORY.length - 1, s + d))); };
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-[#070c12] text-slate-100">
       <div className="absolute inset-0">
-        <Canvas dpr={[1, 1.75]} camera={{ position: [-7, 22, 30], fov: 40, near: 0.5, far: 300 }} onPointerMissed={() => setPicked(null)}>
+        <Canvas dpr={[1, 1.75]} camera={{ position: [-7, 22, 30], fov: 40, near: 0.5, far: 300 }} onPointerMissed={() => { setPicked(null); setCpick(null); }}>
           <color attach="background" args={["#070c12"]} />
           <fog attach="fog" args={["#070c12", 55, 120]} />
           <ambientLight intensity={0.35} />
@@ -309,7 +320,8 @@ export default function Arch() {
           <Floor />
           {LINKS.map((l) => <Link key={key(l.from, l.to)} l={l} focus={focus} showLabel={labels} />)}
           {NODES.map((n) => <Node key={n.id} n={n} focus={focus} pick={(id) => { setPlaying(false); setPicked(id); }} picked={picked === n.id} />)}
-          <Rig target={camTarget} />
+          <CloudScene cloud={cloud} picked={cpick} pick={(id) => { setPlaying(false); setSection("cloud"); setCpick(id); }} />
+          <Rig target={camTarget} cloud={section === "cloud"} />
           <EffectComposer multisampling={4}>
             <Bloom mipmapBlur luminanceThreshold={1} intensity={0.85} radius={0.7} />
             <Vignette eskil={false} offset={0.2} darkness={0.6} />
@@ -323,6 +335,22 @@ export default function Arch() {
           <button type="button" onClick={() => go("home")} className="rounded bg-slate-800 px-2 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"><span aria-hidden>←</span> All plants</button>
           <h1 className="mt-1.5 text-lg font-semibold leading-tight text-slate-50 lg:text-xl">How plant data reaches the AI</h1>
           <p className="text-xs text-slate-400">Read-only by design: nothing is written to SAP or the PLCs</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="flex rounded-lg bg-slate-900 p-0.5" role="group" aria-label="Section">
+              {([["flow", "Data flow"], ["cloud", "Cloud deployment"]] as const).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={section === id} onClick={() => { setSection(id); setCpick(null); setPicked(null); setPlaying(false); setStep(-1); if (canSpeak) window.speechSynthesis.cancel(); }}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${section === id ? "bg-slate-100 text-slate-950" : "text-slate-300 hover:text-white"}`}>{label}</button>
+              ))}
+            </div>
+            {section === "cloud" && (
+              <div className="flex rounded-lg bg-slate-900 p-0.5" role="group" aria-label="Cloud">
+                {CLOUDS.map((c) => (
+                  <button key={c.id} type="button" aria-pressed={cloud === c.id} onClick={() => setCloud(c.id)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${cloud === c.id ? "text-slate-950" : "text-slate-300 hover:text-white"}`} style={cloud === c.id ? { background: c.color } : undefined}>{c.label}</button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <Account />
@@ -333,7 +361,32 @@ export default function Arch() {
       </header>
 
       <aside className="absolute inset-x-0 bottom-0 z-30 max-h-[46dvh] overflow-y-auto border-t border-slate-700 bg-slate-950/95 px-4 py-3 twin-scroll lg:inset-x-auto lg:bottom-4 lg:left-4 lg:top-auto lg:w-[400px] lg:max-h-[62dvh] lg:rounded-xl lg:border lg:bg-slate-950/88 lg:backdrop-blur">
-        {node ? (
+        {section === "cloud" ? (cnode ? (
+          <div>
+            <p className="text-xs font-semibold" style={{ color: CLOUDS.find((c) => c.id === cloud)!.color }}>{cnode.role}</p>
+            <div className="mt-1 flex items-center gap-2.5"><CloudIcon k={cnode.services[cloud].icon} size={36} /><h2 className="text-lg font-semibold leading-tight text-slate-50">{cnode.services[cloud].name}</h2></div>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">{cnode.why}</p>
+            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">In each cloud</h3>
+            <ul className="mt-1.5 space-y-1.5 text-sm">
+              {CLOUDS.map((c) => (
+                <li key={c.id} className="flex items-center gap-2"><CloudIcon k={cnode.services[c.id].icon} size={20} /><span className="w-24 text-xs font-semibold" style={{ color: c.color }}>{c.label}</span><span className="text-slate-300">{cnode.services[c.id].name}</span></li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => setCpick(null)} className="mt-3 text-sm text-sky-300 underline">Back to the deployment</button>
+          </div>
+        ) : (
+          <div>
+            <h2 className="text-lg font-semibold text-slate-50">Runs in your own {CLOUDS.find((c) => c.id === cloud)!.label} account</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-300">
+              <li>A small connector in the plant reads SAP and Ignition and sends out over a private link. No inbound ports at the plant.</li>
+              <li>The solution runs as containers on a private network. Database, storage, model and secrets have no public address.</li>
+              <li>Your staff sign in with their existing accounts. Secrets are read by the containers&apos; own identity.</li>
+              <li>The language model runs in your account, in a region you choose. Your records are not used to train it.</li>
+              <li>The same design runs on Azure, AWS or Google Cloud; switch above to compare.</li>
+            </ul>
+            <p className="mt-3 text-sm text-slate-400">Click any service for what it does and its equivalent in the other clouds.</p>
+          </div>
+        )) : node ? (
           <div>
             <p className="text-xs font-semibold" style={{ color: KIND_COLOR[node.kind] }}>{LAYERS[node.layer].title}</p>
             <h2 className="mt-0.5 text-lg font-semibold text-slate-50">{node.title}</h2>

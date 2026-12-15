@@ -1,6 +1,8 @@
 import fastenersJson from "./data/fasteners.json";
 import mouldingJson from "./data/moulding.json";
 import tabletsJson from "./data/tablets.json";
+import steelJson from "./data/steel.json";
+import carJson from "./data/car.json";
 import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, StationData, V3 } from "./types";
 
 export * from "./types";
@@ -69,8 +71,11 @@ export const PLANTS: Record<PlantId, Plant> = {
     unit: "lot", traceLabel: "Warranty trace", trigger: "the complaint",
     fmeaNote: "Many customers now use AIAG-VDA action priority in place of the risk number. It can be added per customer.",
     carrier: { count: 22, size: [0.95, 0.5, 0.7], y: 1.06, color: "#2f79b3", metal: 0.5, rough: 0.38 },
+    feed: true,
+    blurb: { flow: "Wire coil → cold heading → thread rolling → heat treatment → plating → baking → inspection → dispatch",
+      fault: "Baking oven heater fails at night: plated bolts wait too long and crack after tightening", systems: "SAP QM · PP · MM · SD, Ignition tags, live AI feed and assistant", accent: "#38bdf8" },
   }),
-  moulding: build("moulding", "Moulding", mouldingJson, {
+  moulding: build("moulding", "Injection moulding", mouldingJson, {
     spots: {
       resin: { x: -10.5, z: -5, tagY: 3.5, beacon: [2.0, 2.45, 0.9] },
       dryer: { x: -5.2, z: -5, tagY: 4.9, beacon: [1.5, 2.65, 0.45] },
@@ -94,6 +99,8 @@ export const PLANTS: Record<PlantId, Plant> = {
     unit: "lot", traceLabel: "Warranty trace", trigger: "the complaint",
     fmeaNote: "Many customers now use AIAG-VDA action priority in place of the risk number. It can be added per customer.",
     carrier: { count: 30, size: [0.62, 0.07, 0.36], y: 0.845, color: "#7f8a96", metal: 0.1, rough: 0.6 },
+    blurb: { flow: "Resin → dryer → injection press → camera → assembly → inspection → dispatch",
+      fault: "Short shots on one cavity; night settings add flash; clip towers fail where the camera cannot see", systems: "SAP QM · PP, press tags, vision camera", accent: "#a78bfa" },
   }),
   tablets: build("tablets", "Tablets", tabletsJson, {
     // Label heights and offsets were chosen so that no two labels overlap in the opening view, on a desktop or a phone.
@@ -122,9 +129,68 @@ export const PLANTS: Record<PlantId, Plant> = {
     unit: "batch", traceLabel: "Batch trace", trigger: "the failed result",
     fmeaNote: "In pharma this view sits under ICH Q9(R1), quality risk management. Its 2023 revision asks plants to limit subjectivity in risk scores by using their own data.",
     carrier: { count: 16, size: [0.78, 0.66, 0.78], y: 1.14, color: "#c6ced6", metal: 0.45, rough: 0.4 },
+    blurb: { flow: "Dispensing → granulation → drying → blending → compression → coating → packing → QC release",
+      fault: "Granulator timer fails: hand-timed kneading makes dense granules that fail dissolution", systems: "SAP QM batch records, LIMS, equipment tags", accent: "#34d399" },
+  }),
+  steel: build("steel", "Stainless steel", steelJson, {
+    spots: {
+      melt: { x: -10.5, z: -5, tagY: 5.4, beacon: [-1.2, 5.1, -2.3] },
+      caster: { x: -3.5, z: -5, tagY: 4.8, tagX: -1.4, beacon: [-1.6, 4.4, -0.2] },
+      hotmill: { x: 3.5, z: -5, tagY: 4.2, beacon: [-1.0, 3.75, 0] },
+      hapl: { x: 10, z: -5, tagY: 3.7, beacon: [-0.6, 2.85, 0] },
+      crm: { x: 10.2, z: 5, tagY: 4.6, beacon: [0, 4.1, 0] },
+      cal: { x: 3.5, z: 5, tagY: 4.0, beacon: [0, 3.55, 0.55] },
+      inspect: { x: -3.5, z: 5, tagY: 3.6, beacon: [0, 2.95, 0] },
+      dispatch: { x: -10.5, z: 5, tagY: 4.7, beacon: [-0.3, 4.4, 2.4] },
+    },
+    beltFrom: 18, // coils start at the hot mill's coiler
+    hideAfter: null,
+    rejectAt: null,
+    nightView: { target: [3.0, 0.8, 6.6], az: -18, el: 36, need: 15 },
+    nightLights: [[3.5, 7, 1.4]],
+    marks: [
+      null,
+      { at: (i) => [0.3 + 0.95 * (i % 5), 0.45, 7.4 + 0.85 * Math.floor(i / 5)], note: [2.2, 1.6, 8.25], zone: { cx: 2.2, cz: 8.25, w: 5.2, d: 2.6 } },
+      { at: (i) => [-8.4 + 1.0 * i, 0.45, 8.3], note: [-7.4, 1.7, 8.3], zone: { cx: -7.4, cz: 8.3, w: 3.6, d: 1.6 } },
+    ],
+    unit: "coil", traceLabel: "Coil trace", trigger: "the customer rejection",
+    fmeaNote: "Steel customers in automotive often ask for AIAG-VDA action priority in place of the risk number. It can be added per customer.",
+    carrier: { count: 14, size: [0.9, 0.9, 0.62], y: 1.26, color: "#c9d1d9", metal: 0.95, rough: 0.18, shape: "coil" },
+    blurb: { flow: "Melt shop → continuous caster → hot strip mill → anneal & pickle → cold rolling → cold annealing → testing → coil dispatch",
+      fault: "Annealing burner trips at night: coils ship under-annealed and crack in deep drawing", systems: "SAP QM · PP · MM (heat → slab → coil genealogy), furnace tags, lab", accent: "#f59e0b" },
+  }),
+  car: build("car", "Car assembly", carJson, {
+    spots: {
+      parts: { x: -10.5, z: -5, tagY: 3.4, beacon: [2.4, 1.9, 1.2] },
+      press: { x: -3.5, z: -5, tagY: 4.6, beacon: [0.7, 4.0, -0.6] },
+      body: { x: 3.5, z: -5, tagY: 3.6, beacon: [0, 2.7, 0] },
+      respot: { x: 10, z: -5, tagY: 3.4, tagX: -0.6, beacon: [1.8, 2.1, -2.05] },
+      paint: { x: 10.2, z: 5, tagY: 4.0, beacon: [0, 3.25, 0] },
+      assembly: { x: 3.5, z: 5, tagY: 4.4, beacon: [0, 3.65, 0] },
+      inspect: { x: -3.5, z: 5, tagY: 3.6, beacon: [0, 2.95, 0] },
+      ship: { x: -10.5, z: 5, tagY: 3.8, beacon: [-3.6, 3.0, -1.6] },
+    },
+    beltFrom: 13, // bodies start at the framing line
+    hideAfter: null,
+    rejectAt: null,
+    nightView: { target: [9.2, 0.8, -3.2], az: -28, el: 38, need: 15 },
+    nightLights: [[10, 7, -1.4]],
+    marks: [
+      null,
+      { at: (i) => [6.2 + 1.8 * (i % 3), 0.21, -1.6 + 1.1 * Math.floor(i / 3)], note: [8.0, 1.4, -1.1], zone: { cx: 8.0, cz: -1.05, w: 5.6, d: 2.4 } },
+      { at: (i) => [-8.4 + 1.8 * i, 0.21, 8.3], note: [-7.4, 1.7, 8.3], zone: { cx: -7.4, cz: 8.3, w: 3.6, d: 1.6 } },
+    ],
+    unit: "batch", traceLabel: "Vehicle trace", trigger: "the dealer complaint",
+    fmeaNote: "Car makers and their suppliers use AIAG-VDA FMEA with action priority; the risk number is shown here for comparison.",
+    carrier: { count: 16, size: [1.6, 0.42, 0.76], y: 0.81, color: "#b9c2cb", metal: 0.85, rough: 0.35, shape: "car" },
+    blurb: { flow: "Supplier parts → press shop → body welding (about 4,000 welds) → added welds & closures → paint → trim & final assembly → final inspection → yard",
+      fault: "Robot's tip dresser jams at night: rear-floor welds come out undersize and creak at dealers", systems: "SAP PP · QM · SD (VIN genealogy), weld controller tags via Ignition", accent: "#ef4444" },
   }),
 };
-export const PLANT_LIST: Plant[] = [PLANTS.fasteners, PLANTS.moulding, PLANTS.tablets];
+export const PLANT_LIST: Plant[] = [PLANTS.steel, PLANTS.car, PLANTS.moulding, PLANTS.fasteners, PLANTS.tablets];
+
+/** Views this plant offers: the live feed only where the investigation service has its data. */
+export const modesFor = (p: Plant) => MODES.filter((m) => m.id !== "feed" || p.feed);
 
 export const rpn = (s: StationData, m: Moment) => s.fmea.s * s.fmea.o[m] * s.fmea.d;
 

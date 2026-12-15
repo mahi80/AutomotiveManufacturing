@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  LEVEL_COLOR, MODES, PLANT_LIST, levelFor, modeLabel, rpn, tagLine,
+  LEVEL_COLOR, levelFor, modeLabel, modesFor, rpn, tagLine,
   type Moment, type Note, type Table, type Trend, type VisionSample,
 } from "@/lib/plants";
 import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
 import { ChatDock, FeedPanel, IssuePopup } from "./Live";
+import { go } from "@/lib/nav";
 
 /* ---------- small pieces ---------- */
 
@@ -140,7 +141,7 @@ function ModePills({ className }: { className: string }) {
   const setMode = useTwin((s) => s.setMode);
   return (
     <nav className={className} aria-label="Views">
-      {MODES.map((m) => (
+      {modesFor(plant).map((m) => (
         <button key={m.id} type="button" onClick={() => setMode(m.id)} aria-pressed={m.id === mode} className={pill(m.id === mode)}>{modeLabel(plant, m)}</button>
       ))}
     </nav>
@@ -150,7 +151,6 @@ function ModePills({ className }: { className: string }) {
 function TopBar() {
   const plant = usePlant();
   const moment = useTwin((s) => s.moment);
-  const setPlant = useTwin((s) => s.setPlant);
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 lg:p-4">
       {/* on a phone this box is the whole bar: the plant switch stands in for the title, and the moment stepper shares the clock's row */}
@@ -160,15 +160,14 @@ function TopBar() {
           <p className="min-w-0 text-xs leading-tight tabular-nums text-slate-400">{plant.data.moments[moment].clock} · simulated</p>
           <MomentStepper />
         </div>
-        <div className="order-first flex gap-1 lg:order-last lg:mt-1.5" role="group" aria-label="Plant">
-          {PLANT_LIST.map((p) => (
-            <button
-              key={p.id} type="button" onClick={() => setPlant(p.id)} aria-pressed={p.id === plant.id}
-              className={`flex-1 rounded px-2.5 py-1.5 text-[13px] font-semibold lg:flex-none lg:px-2 lg:py-1 lg:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${p.id === plant.id ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-300 hover:text-white"}`}
-            >
-              {p.label}
-            </button>
-          ))}
+        <div className="order-first flex gap-1 lg:order-first lg:mb-1.5">
+          <button
+            type="button" onClick={() => go("home")}
+            className="flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[13px] font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white lg:px-2 lg:py-1 lg:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"
+          >
+            <span aria-hidden>←</span> All plants
+          </button>
+          <span className="flex flex-1 items-center px-1 text-[13px] font-semibold text-slate-100 lg:hidden">{plant.label}</span>
         </div>
       </div>
       <div className="hidden flex-col items-end gap-2 lg:flex">

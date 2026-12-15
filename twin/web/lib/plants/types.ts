@@ -1,7 +1,7 @@
 // The shape of a plant snapshot. twin/sim writes one JSON file per plant in
 // this shape (python -m sim.export), and the same content is served by its API.
 
-export type PlantId = "fasteners" | "moulding" | "tablets";
+export type PlantId = "fasteners" | "moulding" | "tablets" | "steel" | "car";
 export type Mode = "feed" | "live" | "yield" | "fmea" | "capa" | "warranty" | "agent";
 export type Moment = 0 | 1 | 2;
 export type Level = "ok" | "warn" | "bad" | "info" | "none";
@@ -82,5 +82,7 @@ export interface Plant {
   traceLabel: string; // this plant's name for the view that follows a failed lot back
   trigger: string; // what starts an investigation here
   fmeaNote: string; // how this industry treats the risk number
-  carrier: { count: number; size: V3; y: number; color: string; metal: number; rough: number }; // what rides the belt
+  carrier: { count: number; size: V3; y: number; color: string; metal: number; rough: number; shape?: "box" | "coil" | "car" }; // what rides the belt
+  feed?: boolean; // the investigation service's live feed (SAP + Ignition demo data) is wired to this plant
+  blurb: { flow: string; fault: string; systems: string; accent: string }; // the plant's block on the home screen
 }

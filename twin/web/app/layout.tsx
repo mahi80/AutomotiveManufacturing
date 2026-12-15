@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Virtual plant twin",
-  description: "Simulated fastener, moulding and tablet plants with quality views and an AI investigation replay.",
+  description: "Simulated stainless steel, car assembly, injection moulding, fastener and tablet plants, with the data architecture in 3D.",
 };
 
 export const viewport: Viewport = { themeColor: "#0a0f14" };

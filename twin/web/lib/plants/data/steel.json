@@ -1,0 +1,3586 @@
+{
+ "plant": "steel",
+ "name": "Virtual stainless steel plant",
+ "product": "Grade 304 cold-rolled coils, 2B finish",
+ "seed": 11,
+ "moments": [
+  {
+   "clock": "Day 1 · 09:30",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 04:20",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 4 · 10:40",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "melt",
+   "name": "Melt shop",
+   "system": "MES · melt shop",
+   "facts": [
+    [
+     [
+      "Furnaces",
+      "Electric arc EAF-1, then AOD-1 converter"
+     ],
+     [
+      "Grade 304",
+      "Cr 18.0–20.0 %, Ni 8.0–10.5 %, C ≤ 0.07 %"
+     ],
+     [
+      "Heat size",
+      "About 80 t, four coils"
+     ]
+    ],
+    [
+     [
+      "Furnaces",
+      "Electric arc EAF-1, then AOD-1 converter"
+     ],
+     [
+      "Grade 304",
+      "Cr 18.0–20.0 %, Ni 8.0–10.5 %, C ≤ 0.07 %"
+     ],
+     [
+      "Heat size",
+      "About 80 t, four coils"
+     ]
+    ],
+    [
+     [
+      "Furnaces",
+      "Electric arc EAF-1, then AOD-1 converter"
+     ],
+     [
+      "Grade 304",
+      "Cr 18.0–20.0 %, Ni 8.0–10.5 %, C ≤ 0.07 %"
+     ],
+     [
+      "Heat size",
+      "About 80 t, four coils"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Heat",
+      "Tapped",
+      "Cr %",
+      "Ni %"
+     ],
+     "rows": [
+      [
+       "H-6146",
+       "Day 1 09:10",
+       "18.33",
+       "8.09"
+      ],
+      [
+       "H-6145",
+       "Day 1 07:30",
+       "18.23",
+       "8.14"
+      ],
+      [
+       "H-6144",
+       "Day 1 05:50",
+       "18.37",
+       "8.24"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Heat",
+      "Tapped",
+      "Cr %",
+      "Ni %"
+     ],
+     "rows": [
+      [
+       "H-6157",
+       "Day 2 03:30",
+       "18.30",
+       "8.19"
+      ],
+      [
+       "H-6156",
+       "Day 2 01:50",
+       "18.38",
+       "8.15"
+      ],
+      [
+       "H-6155",
+       "Day 2 00:10",
+       "18.32",
+       "8.21"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Heat",
+      "Tapped",
+      "Cr %",
+      "Ni %"
+     ],
+     "rows": [
+      [
+       "H-6190",
+       "Day 4 10:30",
+       "18.50",
+       "8.16"
+      ],
+      [
+       "H-6189",
+       "Day 4 08:50",
+       "18.22",
+       "8.17"
+      ],
+      [
+       "H-6188",
+       "Day 4 07:10",
+       "18.31",
+       "8.07"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.8,
+    99.8,
+    99.8
+   ],
+   "scrap": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "copq": [
+    328,
+    340,
+    354
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Chemistry correction",
+        "pct": 54
+       },
+       {
+        "name": "Temperature low at tap",
+        "pct": 46
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Chemistry correction",
+        "pct": 61
+       },
+       {
+        "name": "Temperature low at tap",
+        "pct": 39
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Chemistry correction",
+        "pct": 57
+       },
+       {
+        "name": "Temperature low at tap",
+        "pct": 43
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Chemistry outside the grade",
+    "effect": "Wrong strength or corrosion resistance",
+    "cause": "Ferro-alloy addition error",
+    "control": "Spectrometer on every heat",
+    "s": 8,
+    "d": 2,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Release a heat only with spectrometer chemistry inside the grade",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "caster",
+   "name": "Continuous caster",
+   "system": "MES · caster",
+   "facts": [
+    [
+     [
+      "Slab",
+      "200 × 1,250 mm"
+     ],
+     [
+      "Casting speed",
+      "0.8 to 1.2 m/min"
+     ],
+     [
+      "Mould level control",
+      "Automatic"
+     ]
+    ],
+    [
+     [
+      "Slab",
+      "200 × 1,250 mm"
+     ],
+     [
+      "Casting speed",
+      "0.8 to 1.2 m/min"
+     ],
+     [
+      "Mould level control",
+      "Automatic"
+     ]
+    ],
+    [
+     [
+      "Slab",
+      "200 × 1,250 mm"
+     ],
+     [
+      "Casting speed",
+      "0.8 to 1.2 m/min"
+     ],
+     [
+      "Mould level control",
+      "Automatic"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Cast at",
+      "Speed, m/min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2380",
+       "Day 1 09:30",
+       "1.03",
+       "OK"
+      ],
+      [
+       "C-2379",
+       "Day 1 09:05",
+       "0.93",
+       "OK"
+      ],
+      [
+       "C-2378",
+       "Day 1 08:40",
+       "1.05",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Cast at",
+      "Speed, m/min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2425",
+       "Day 2 04:15",
+       "0.91",
+       "OK"
+      ],
+      [
+       "C-2424",
+       "Day 2 03:50",
+       "0.95",
+       "OK"
+      ],
+      [
+       "C-2423",
+       "Day 2 03:25",
+       "1.04",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Cast at",
+      "Speed, m/min",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2555",
+       "Day 4 10:25",
+       "0.96",
+       "OK"
+      ],
+      [
+       "C-2554",
+       "Day 4 10:00",
+       "0.98",
+       "OK"
+      ],
+      [
+       "C-2553",
+       "Day 4 09:35",
+       "0.96",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.3,
+    99.4,
+    99.5
+   ],
+   "scrap": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "copq": [
+    430,
+    429,
+    478
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface crack (ground)",
+        "pct": 52
+       },
+       {
+        "name": "Oscillation marks",
+        "pct": 30
+       },
+       {
+        "name": "Inclusions",
+        "pct": 18
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface crack (ground)",
+        "pct": 48
+       },
+       {
+        "name": "Oscillation marks",
+        "pct": 34
+       },
+       {
+        "name": "Inclusions",
+        "pct": 18
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface crack (ground)",
+        "pct": 46
+       },
+       {
+        "name": "Oscillation marks",
+        "pct": 37
+       },
+       {
+        "name": "Inclusions",
+        "pct": 17
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Casting speed",
+     "unit": "m/min",
+     "lo": 0.8,
+     "hi": 1.2,
+     "points": [
+      {
+       "x": "C-2367",
+       "y": 1.02,
+       "bad": false
+      },
+      {
+       "x": "C-2368",
+       "y": 1.04,
+       "bad": false
+      },
+      {
+       "x": "C-2369",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2370",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2371",
+       "y": 0.98,
+       "bad": false
+      },
+      {
+       "x": "C-2372",
+       "y": 1.03,
+       "bad": false
+      },
+      {
+       "x": "C-2373",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "C-2374",
+       "y": 1.0,
+       "bad": false
+      },
+      {
+       "x": "C-2375",
+       "y": 1.02,
+       "bad": false
+      },
+      {
+       "x": "C-2376",
+       "y": 0.98,
+       "bad": false
+      },
+      {
+       "x": "C-2377",
+       "y": 0.99,
+       "bad": false
+      },
+      {
+       "x": "C-2378",
+       "y": 1.05,
+       "bad": false
+      },
+      {
+       "x": "C-2379",
+       "y": 0.93,
+       "bad": false
+      },
+      {
+       "x": "C-2380",
+       "y": 1.03,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Casting speed",
+     "unit": "m/min",
+     "lo": 0.8,
+     "hi": 1.2,
+     "points": [
+      {
+       "x": "C-2412",
+       "y": 0.99,
+       "bad": false
+      },
+      {
+       "x": "C-2413",
+       "y": 1.02,
+       "bad": false
+      },
+      {
+       "x": "C-2414",
+       "y": 1.03,
+       "bad": false
+      },
+      {
+       "x": "C-2415",
+       "y": 0.94,
+       "bad": false
+      },
+      {
+       "x": "C-2416",
+       "y": 0.96,
+       "bad": false
+      },
+      {
+       "x": "C-2417",
+       "y": 1.04,
+       "bad": false
+      },
+      {
+       "x": "C-2418",
+       "y": 0.95,
+       "bad": false
+      },
+      {
+       "x": "C-2419",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2420",
+       "y": 1.03,
+       "bad": false
+      },
+      {
+       "x": "C-2421",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2422",
+       "y": 1.03,
+       "bad": false
+      },
+      {
+       "x": "C-2423",
+       "y": 1.04,
+       "bad": false
+      },
+      {
+       "x": "C-2424",
+       "y": 0.95,
+       "bad": false
+      },
+      {
+       "x": "C-2425",
+       "y": 0.91,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Casting speed",
+     "unit": "m/min",
+     "lo": 0.8,
+     "hi": 1.2,
+     "points": [
+      {
+       "x": "C-2542",
+       "y": 0.96,
+       "bad": false
+      },
+      {
+       "x": "C-2543",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2544",
+       "y": 1.01,
+       "bad": false
+      },
+      {
+       "x": "C-2545",
+       "y": 0.98,
+       "bad": false
+      },
+      {
+       "x": "C-2546",
+       "y": 0.96,
+       "bad": false
+      },
+      {
+       "x": "C-2547",
+       "y": 0.93,
+       "bad": false
+      },
+      {
+       "x": "C-2548",
+       "y": 0.97,
+       "bad": false
+      },
+      {
+       "x": "C-2549",
+       "y": 0.95,
+       "bad": false
+      },
+      {
+       "x": "C-2550",
+       "y": 1.03,
+       "bad": false
+      },
+      {
+       "x": "C-2551",
+       "y": 1.05,
+       "bad": false
+      },
+      {
+       "x": "C-2552",
+       "y": 1.01,
+       "bad": false
+      },
+      {
+       "x": "C-2553",
+       "y": 0.96,
+       "bad": false
+      },
+      {
+       "x": "C-2554",
+       "y": 0.98,
+       "bad": false
+      },
+      {
+       "x": "C-2555",
+       "y": 0.96,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Slab surface crack",
+    "effect": "Slivers on the finished coil",
+    "cause": "Mould level swings",
+    "control": "Slab inspection and grinding",
+    "s": 6,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Hold casting speed within 0.8 to 1.2 m/min",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "hotmill",
+   "name": "Hot strip mill",
+   "system": "MES · hot mill",
+   "facts": [
+    [
+     [
+      "Mill",
+      "Roughing + Steckel finishing"
+     ],
+     [
+      "Finishing temperature",
+      "Above 950 °C"
+     ],
+     [
+      "Hot band",
+      "3.0 mm"
+     ]
+    ],
+    [
+     [
+      "Mill",
+      "Roughing + Steckel finishing"
+     ],
+     [
+      "Finishing temperature",
+      "Above 950 °C"
+     ],
+     [
+      "Hot band",
+      "3.0 mm"
+     ]
+    ],
+    [
+     [
+      "Mill",
+      "Roughing + Steckel finishing"
+     ],
+     [
+      "Finishing temperature",
+      "Above 950 °C"
+     ],
+     [
+      "Hot band",
+      "3.0 mm"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Finish, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2370",
+       "Day 1 09:20",
+       "989",
+       "OK"
+      ],
+      [
+       "C-2369",
+       "Day 1 08:55",
+       "977",
+       "OK"
+      ],
+      [
+       "C-2368",
+       "Day 1 08:30",
+       "998",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Finish, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2415",
+       "Day 2 04:05",
+       "1004",
+       "OK"
+      ],
+      [
+       "C-2414",
+       "Day 2 03:40",
+       "978",
+       "OK"
+      ],
+      [
+       "C-2413",
+       "Day 2 03:15",
+       "975",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Finish, °C",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2546",
+       "Day 4 10:40",
+       "987",
+       "OK"
+      ],
+      [
+       "C-2545",
+       "Day 4 10:15",
+       "982",
+       "OK"
+      ],
+      [
+       "C-2544",
+       "Day 4 09:50",
+       "978",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.2,
+    99.1
+   ],
+   "scrap": [
+    0.4,
+    0.3,
+    0.4
+   ],
+   "copq": [
+    898,
+    726,
+    918
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Edge crack",
+        "pct": 38
+       },
+       {
+        "name": "Scale pits",
+        "pct": 35
+       },
+       {
+        "name": "Thickness off",
+        "pct": 26
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Edge crack",
+        "pct": 47
+       },
+       {
+        "name": "Scale pits",
+        "pct": 28
+       },
+       {
+        "name": "Thickness off",
+        "pct": 26
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Edge crack",
+        "pct": 46
+       },
+       {
+        "name": "Scale pits",
+        "pct": 31
+       },
+       {
+        "name": "Thickness off",
+        "pct": 23
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Finishing temperature",
+     "unit": "°C",
+     "lo": 950,
+     "hi": null,
+     "points": [
+      {
+       "x": "C-2357",
+       "y": 973,
+       "bad": false
+      },
+      {
+       "x": "C-2358",
+       "y": 991,
+       "bad": false
+      },
+      {
+       "x": "C-2359",
+       "y": 989,
+       "bad": false
+      },
+      {
+       "x": "C-2360",
+       "y": 980,
+       "bad": false
+      },
+      {
+       "x": "C-2361",
+       "y": 969,
+       "bad": false
+      },
+      {
+       "x": "C-2362",
+       "y": 980,
+       "bad": false
+      },
+      {
+       "x": "C-2363",
+       "y": 985,
+       "bad": false
+      },
+      {
+       "x": "C-2364",
+       "y": 987,
+       "bad": false
+      },
+      {
+       "x": "C-2365",
+       "y": 979,
+       "bad": false
+      },
+      {
+       "x": "C-2366",
+       "y": 984,
+       "bad": false
+      },
+      {
+       "x": "C-2367",
+       "y": 989,
+       "bad": false
+      },
+      {
+       "x": "C-2368",
+       "y": 998,
+       "bad": false
+      },
+      {
+       "x": "C-2369",
+       "y": 977,
+       "bad": false
+      },
+      {
+       "x": "C-2370",
+       "y": 989,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Finishing temperature",
+     "unit": "°C",
+     "lo": 950,
+     "hi": null,
+     "points": [
+      {
+       "x": "C-2402",
+       "y": 996,
+       "bad": false
+      },
+      {
+       "x": "C-2403",
+       "y": 994,
+       "bad": false
+      },
+      {
+       "x": "C-2404",
+       "y": 978,
+       "bad": false
+      },
+      {
+       "x": "C-2405",
+       "y": 978,
+       "bad": false
+      },
+      {
+       "x": "C-2406",
+       "y": 984,
+       "bad": false
+      },
+      {
+       "x": "C-2407",
+       "y": 977,
+       "bad": false
+      },
+      {
+       "x": "C-2408",
+       "y": 991,
+       "bad": false
+      },
+      {
+       "x": "C-2409",
+       "y": 982,
+       "bad": false
+      },
+      {
+       "x": "C-2410",
+       "y": 974,
+       "bad": false
+      },
+      {
+       "x": "C-2411",
+       "y": 991,
+       "bad": false
+      },
+      {
+       "x": "C-2412",
+       "y": 986,
+       "bad": false
+      },
+      {
+       "x": "C-2413",
+       "y": 975,
+       "bad": false
+      },
+      {
+       "x": "C-2414",
+       "y": 978,
+       "bad": false
+      },
+      {
+       "x": "C-2415",
+       "y": 1004,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Finishing temperature",
+     "unit": "°C",
+     "lo": 950,
+     "hi": null,
+     "points": [
+      {
+       "x": "C-2533",
+       "y": 985,
+       "bad": false
+      },
+      {
+       "x": "C-2534",
+       "y": 974,
+       "bad": false
+      },
+      {
+       "x": "C-2535",
+       "y": 990,
+       "bad": false
+      },
+      {
+       "x": "C-2536",
+       "y": 991,
+       "bad": false
+      },
+      {
+       "x": "C-2537",
+       "y": 993,
+       "bad": false
+      },
+      {
+       "x": "C-2538",
+       "y": 994,
+       "bad": false
+      },
+      {
+       "x": "C-2539",
+       "y": 983,
+       "bad": false
+      },
+      {
+       "x": "C-2540",
+       "y": 990,
+       "bad": false
+      },
+      {
+       "x": "C-2541",
+       "y": 992,
+       "bad": false
+      },
+      {
+       "x": "C-2542",
+       "y": 982,
+       "bad": false
+      },
+      {
+       "x": "C-2543",
+       "y": 987,
+       "bad": false
+      },
+      {
+       "x": "C-2544",
+       "y": 978,
+       "bad": false
+      },
+      {
+       "x": "C-2545",
+       "y": 982,
+       "bad": false
+      },
+      {
+       "x": "C-2546",
+       "y": 987,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Edge cracks",
+    "effect": "Edge trim loss, cracks at slitting",
+    "cause": "Finishing temperature low",
+    "control": "Edge inspection at coiling",
+    "s": 6,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Finish rolling above 950 °C",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "hapl",
+   "name": "Hot annealing and pickling",
+   "system": "MES · HAPL",
+   "facts": [
+    [
+     [
+      "Annealing",
+      "1,080 °C, then shot blast"
+     ],
+     [
+      "Pickling acid",
+      "Nitric + hydrofluoric"
+     ],
+     [
+      "Acid check",
+      "Every shift"
+     ]
+    ],
+    [
+     [
+      "Annealing",
+      "1,080 °C, then shot blast"
+     ],
+     [
+      "Pickling acid",
+      "Nitric + hydrofluoric"
+     ],
+     [
+      "Acid check",
+      "Every shift"
+     ]
+    ],
+    [
+     [
+      "Annealing",
+      "1,080 °C, then shot blast"
+     ],
+     [
+      "Pickling acid",
+      "Nitric + hydrofluoric"
+     ],
+     [
+      "Acid check",
+      "Every shift"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Pickled at",
+      "Acid check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2356",
+       "Day 1 09:30",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2355",
+       "Day 1 09:05",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2354",
+       "Day 1 08:40",
+       "In range",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Pickled at",
+      "Acid check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2401",
+       "Day 2 04:15",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2400",
+       "Day 2 03:50",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2399",
+       "Day 2 03:25",
+       "In range",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Pickled at",
+      "Acid check",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2531",
+       "Day 4 10:25",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2530",
+       "Day 4 10:00",
+       "In range",
+       "OK"
+      ],
+      [
+       "C-2529",
+       "Day 4 09:35",
+       "In range",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.0,
+    98.9
+   ],
+   "scrap": [
+    0.3,
+    0.2,
+    0.2
+   ],
+   "copq": [
+    792,
+    708,
+    738
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pickling stain",
+        "pct": 52
+       },
+       {
+        "name": "Scale left",
+        "pct": 30
+       },
+       {
+        "name": "Over-pickle",
+        "pct": 17
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pickling stain",
+        "pct": 52
+       },
+       {
+        "name": "Scale left",
+        "pct": 33
+       },
+       {
+        "name": "Over-pickle",
+        "pct": 15
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Pickling stain",
+        "pct": 52
+       },
+       {
+        "name": "Scale left",
+        "pct": 34
+       },
+       {
+        "name": "Over-pickle",
+        "pct": 14
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Pickling stain or under-pickle",
+    "effect": "Surface rejects after cold rolling",
+    "cause": "Acid concentration drift",
+    "control": "Titration every shift",
+    "s": 5,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Check pickling acid concentration every shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "crm",
+   "name": "Cold rolling mill",
+   "system": "MES · cold mill",
+   "facts": [
+    [
+     [
+      "Mill",
+      "20-high Sendzimir"
+     ],
+     [
+      "Reduction",
+      "73 %, 3.0 → 0.8 mm"
+     ],
+     [
+      "Thickness limits",
+      "0.76 to 0.84 mm"
+     ]
+    ],
+    [
+     [
+      "Mill",
+      "20-high Sendzimir"
+     ],
+     [
+      "Reduction",
+      "73 %, 3.0 → 0.8 mm"
+     ],
+     [
+      "Thickness limits",
+      "0.76 to 0.84 mm"
+     ]
+    ],
+    [
+     [
+      "Mill",
+      "20-high Sendzimir"
+     ],
+     [
+      "Reduction",
+      "73 %, 3.0 → 0.8 mm"
+     ],
+     [
+      "Thickness limits",
+      "0.76 to 0.84 mm"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Thickness, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2336",
+       "Day 1 09:10",
+       "0.813",
+       "OK"
+      ],
+      [
+       "C-2335",
+       "Day 1 08:45",
+       "0.812",
+       "OK"
+      ],
+      [
+       "C-2334",
+       "Day 1 08:20",
+       "0.806",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Thickness, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2382",
+       "Day 2 04:20",
+       "0.808",
+       "OK"
+      ],
+      [
+       "C-2381",
+       "Day 2 03:55",
+       "0.813",
+       "OK"
+      ],
+      [
+       "C-2380",
+       "Day 2 03:30",
+       "0.810",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Rolled at",
+      "Thickness, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "C-2512",
+       "Day 4 10:30",
+       "0.795",
+       "OK"
+      ],
+      [
+       "C-2511",
+       "Day 4 10:05",
+       "0.788",
+       "OK"
+      ],
+      [
+       "C-2510",
+       "Day 4 09:40",
+       "0.807",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.8,
+    98.8,
+    98.8
+   ],
+   "scrap": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "copq": [
+    1005,
+    1008,
+    1095
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thickness off",
+        "pct": 45
+       },
+       {
+        "name": "Roll marks",
+        "pct": 41
+       },
+       {
+        "name": "Edge wave",
+        "pct": 15
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thickness off",
+        "pct": 50
+       },
+       {
+        "name": "Roll marks",
+        "pct": 34
+       },
+       {
+        "name": "Edge wave",
+        "pct": 16
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Thickness off",
+        "pct": 47
+       },
+       {
+        "name": "Roll marks",
+        "pct": 30
+       },
+       {
+        "name": "Edge wave",
+        "pct": 23
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Thickness",
+     "unit": "mm",
+     "lo": 0.76,
+     "hi": 0.84,
+     "points": [
+      {
+       "x": "C-2323",
+       "y": 0.801,
+       "bad": false
+      },
+      {
+       "x": "C-2324",
+       "y": 0.802,
+       "bad": false
+      },
+      {
+       "x": "C-2325",
+       "y": 0.791,
+       "bad": false
+      },
+      {
+       "x": "C-2326",
+       "y": 0.809,
+       "bad": false
+      },
+      {
+       "x": "C-2327",
+       "y": 0.792,
+       "bad": false
+      },
+      {
+       "x": "C-2328",
+       "y": 0.796,
+       "bad": false
+      },
+      {
+       "x": "C-2329",
+       "y": 0.785,
+       "bad": false
+      },
+      {
+       "x": "C-2330",
+       "y": 0.789,
+       "bad": false
+      },
+      {
+       "x": "C-2331",
+       "y": 0.797,
+       "bad": false
+      },
+      {
+       "x": "C-2332",
+       "y": 0.793,
+       "bad": false
+      },
+      {
+       "x": "C-2333",
+       "y": 0.803,
+       "bad": false
+      },
+      {
+       "x": "C-2334",
+       "y": 0.806,
+       "bad": false
+      },
+      {
+       "x": "C-2335",
+       "y": 0.812,
+       "bad": false
+      },
+      {
+       "x": "C-2336",
+       "y": 0.813,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Thickness",
+     "unit": "mm",
+     "lo": 0.76,
+     "hi": 0.84,
+     "points": [
+      {
+       "x": "C-2369",
+       "y": 0.797,
+       "bad": false
+      },
+      {
+       "x": "C-2370",
+       "y": 0.795,
+       "bad": false
+      },
+      {
+       "x": "C-2371",
+       "y": 0.788,
+       "bad": false
+      },
+      {
+       "x": "C-2372",
+       "y": 0.8,
+       "bad": false
+      },
+      {
+       "x": "C-2373",
+       "y": 0.801,
+       "bad": false
+      },
+      {
+       "x": "C-2374",
+       "y": 0.821,
+       "bad": false
+      },
+      {
+       "x": "C-2375",
+       "y": 0.787,
+       "bad": false
+      },
+      {
+       "x": "C-2376",
+       "y": 0.813,
+       "bad": false
+      },
+      {
+       "x": "C-2377",
+       "y": 0.807,
+       "bad": false
+      },
+      {
+       "x": "C-2378",
+       "y": 0.805,
+       "bad": false
+      },
+      {
+       "x": "C-2379",
+       "y": 0.793,
+       "bad": false
+      },
+      {
+       "x": "C-2380",
+       "y": 0.81,
+       "bad": false
+      },
+      {
+       "x": "C-2381",
+       "y": 0.813,
+       "bad": false
+      },
+      {
+       "x": "C-2382",
+       "y": 0.808,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Thickness",
+     "unit": "mm",
+     "lo": 0.76,
+     "hi": 0.84,
+     "points": [
+      {
+       "x": "C-2499",
+       "y": 0.798,
+       "bad": false
+      },
+      {
+       "x": "C-2500",
+       "y": 0.809,
+       "bad": false
+      },
+      {
+       "x": "C-2501",
+       "y": 0.809,
+       "bad": false
+      },
+      {
+       "x": "C-2502",
+       "y": 0.801,
+       "bad": false
+      },
+      {
+       "x": "C-2503",
+       "y": 0.802,
+       "bad": false
+      },
+      {
+       "x": "C-2504",
+       "y": 0.804,
+       "bad": false
+      },
+      {
+       "x": "C-2505",
+       "y": 0.798,
+       "bad": false
+      },
+      {
+       "x": "C-2506",
+       "y": 0.816,
+       "bad": false
+      },
+      {
+       "x": "C-2507",
+       "y": 0.788,
+       "bad": false
+      },
+      {
+       "x": "C-2508",
+       "y": 0.797,
+       "bad": false
+      },
+      {
+       "x": "C-2509",
+       "y": 0.792,
+       "bad": false
+      },
+      {
+       "x": "C-2510",
+       "y": 0.807,
+       "bad": false
+      },
+      {
+       "x": "C-2511",
+       "y": 0.788,
+       "bad": false
+      },
+      {
+       "x": "C-2512",
+       "y": 0.795,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Thickness outside tolerance",
+    "effect": "Press problems at the customer",
+    "cause": "Roll wear or gauge drift",
+    "control": "X-ray gauge along every coil",
+    "s": 6,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Gauge thickness along every coil",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "cal",
+   "name": "Cold annealing line",
+   "system": "Ignition · line PLC + MES",
+   "facts": [
+    [
+     [
+      "Furnace",
+      "Five gas-fired zones, then pickling"
+     ],
+     [
+      "Strip temperature",
+      "1,040 to 1,100 °C"
+     ],
+     [
+      "Line speed",
+      "40 m/min"
+     ]
+    ],
+    [
+     [
+      "Furnace",
+      "Five gas-fired zones, then pickling"
+     ],
+     [
+      "Strip temperature",
+      "1,040 to 1,100 °C"
+     ],
+     [
+      "Line speed",
+      "40 m/min"
+     ],
+     [
+      "Line PLC alarm",
+      "Zone 3 flame failure Day 1 23:10. Not acknowledged"
+     ]
+    ],
+    [
+     [
+      "Furnace",
+      "Five gas-fired zones, then pickling"
+     ],
+     [
+      "Strip temperature",
+      "1,040 to 1,100 °C"
+     ],
+     [
+      "Line speed",
+      "40 m/min"
+     ],
+     [
+      "Line PLC alarm",
+      "Zone 3 flame failure Day 1 23:10, burner relit Day 2 04:40"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Annealed",
+      "Strip, °C",
+      "Speed"
+     ],
+     "rows": [
+      [
+       "C-2322",
+       "Day 1 09:20",
+       "1,066",
+       "40 m/min"
+      ],
+      [
+       "C-2321",
+       "Day 1 08:55",
+       "1,063",
+       "40 m/min"
+      ],
+      [
+       "C-2320",
+       "Day 1 08:30",
+       "1,078",
+       "40 m/min"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Annealed",
+      "Strip, °C",
+      "Speed"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "C-2367",
+       "Day 2 04:05",
+       "1,008",
+       "40 m/min"
+      ],
+      [
+       "C-2366",
+       "Day 2 03:40",
+       "1,005",
+       "40 m/min"
+      ],
+      [
+       "C-2365",
+       "Day 2 03:15",
+       "1,008",
+       "40 m/min"
+      ],
+      [
+       "C-2364",
+       "Day 2 02:50",
+       "1,011",
+       "40 m/min"
+      ],
+      [
+       "C-2363",
+       "Day 2 02:25",
+       "1,016",
+       "40 m/min"
+      ],
+      [
+       "C-2362",
+       "Day 2 02:00",
+       "1,019",
+       "40 m/min"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Annealed",
+      "Strip, °C",
+      "Speed"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "C-2368",
+       "Day 2 04:30",
+       "1,008",
+       "40 m/min"
+      ],
+      [
+       "C-2367",
+       "Day 2 04:05",
+       "1,008",
+       "40 m/min"
+      ],
+      [
+       "C-2366",
+       "Day 2 03:40",
+       "1,005",
+       "40 m/min"
+      ],
+      [
+       "C-2365",
+       "Day 2 03:15",
+       "1,008",
+       "40 m/min"
+      ],
+      [
+       "C-2364",
+       "Day 2 02:50",
+       "1,011",
+       "40 m/min"
+      ],
+      [
+       "C-2363",
+       "Day 2 02:25",
+       "1,016",
+       "40 m/min"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Strip below 1,040 °C on 13 coils. Zone 3's burner tripped at 23:10 and the line kept 40 m/min."
+    },
+    {
+     "tone": "bad",
+     "text": "Strip below 1,040 °C on 13 coils. Zone 3's burner tripped at 23:10 and the line kept 40 m/min."
+    }
+   ],
+   "fpy": [
+    99.6,
+    99.6,
+    99.5
+   ],
+   "scrap": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "copq": [
+    498,
+    463,
+    560
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface stain",
+        "pct": 56
+       },
+       {
+        "name": "Strip break",
+        "pct": 44
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface stain",
+        "pct": 68
+       },
+       {
+        "name": "Strip break",
+        "pct": 32
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface stain",
+        "pct": 53
+       },
+       {
+        "name": "Strip break",
+        "pct": 47
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Strip temperature in the annealing furnace",
+     "unit": "°C",
+     "lo": 1040,
+     "hi": 1100,
+     "points": [
+      {
+       "x": "C-2309",
+       "y": 1061,
+       "bad": false
+      },
+      {
+       "x": "C-2310",
+       "y": 1072,
+       "bad": false
+      },
+      {
+       "x": "C-2311",
+       "y": 1081,
+       "bad": false
+      },
+      {
+       "x": "C-2312",
+       "y": 1071,
+       "bad": false
+      },
+      {
+       "x": "C-2313",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2314",
+       "y": 1065,
+       "bad": false
+      },
+      {
+       "x": "C-2315",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2316",
+       "y": 1064,
+       "bad": false
+      },
+      {
+       "x": "C-2317",
+       "y": 1071,
+       "bad": false
+      },
+      {
+       "x": "C-2318",
+       "y": 1073,
+       "bad": false
+      },
+      {
+       "x": "C-2319",
+       "y": 1070,
+       "bad": false
+      },
+      {
+       "x": "C-2320",
+       "y": 1078,
+       "bad": false
+      },
+      {
+       "x": "C-2321",
+       "y": 1063,
+       "bad": false
+      },
+      {
+       "x": "C-2322",
+       "y": 1066,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Strip temperature in the annealing furnace",
+     "unit": "°C",
+     "lo": 1040,
+     "hi": 1100,
+     "points": [
+      {
+       "x": "C-2352",
+       "y": 1072,
+       "bad": false
+      },
+      {
+       "x": "C-2353",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2354",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2355",
+       "y": 1066,
+       "bad": false
+      },
+      {
+       "x": "C-2356",
+       "y": 1005,
+       "bad": true
+      },
+      {
+       "x": "C-2357",
+       "y": 1007,
+       "bad": true
+      },
+      {
+       "x": "C-2358",
+       "y": 1015,
+       "bad": true
+      },
+      {
+       "x": "C-2359",
+       "y": 1007,
+       "bad": true
+      },
+      {
+       "x": "C-2360",
+       "y": 1011,
+       "bad": true
+      },
+      {
+       "x": "C-2361",
+       "y": 1006,
+       "bad": true
+      },
+      {
+       "x": "C-2362",
+       "y": 1019,
+       "bad": true
+      },
+      {
+       "x": "C-2363",
+       "y": 1016,
+       "bad": true
+      },
+      {
+       "x": "C-2364",
+       "y": 1011,
+       "bad": true
+      },
+      {
+       "x": "C-2365",
+       "y": 1008,
+       "bad": true
+      },
+      {
+       "x": "C-2366",
+       "y": 1005,
+       "bad": true
+      },
+      {
+       "x": "C-2367",
+       "y": 1008,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Strip temperature in the annealing furnace",
+     "unit": "°C",
+     "lo": 1040,
+     "hi": 1100,
+     "points": [
+      {
+       "x": "C-2352",
+       "y": 1072,
+       "bad": false
+      },
+      {
+       "x": "C-2353",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2354",
+       "y": 1069,
+       "bad": false
+      },
+      {
+       "x": "C-2355",
+       "y": 1066,
+       "bad": false
+      },
+      {
+       "x": "C-2356",
+       "y": 1005,
+       "bad": true
+      },
+      {
+       "x": "C-2357",
+       "y": 1007,
+       "bad": true
+      },
+      {
+       "x": "C-2358",
+       "y": 1015,
+       "bad": true
+      },
+      {
+       "x": "C-2359",
+       "y": 1007,
+       "bad": true
+      },
+      {
+       "x": "C-2360",
+       "y": 1011,
+       "bad": true
+      },
+      {
+       "x": "C-2361",
+       "y": 1006,
+       "bad": true
+      },
+      {
+       "x": "C-2362",
+       "y": 1019,
+       "bad": true
+      },
+      {
+       "x": "C-2363",
+       "y": 1016,
+       "bad": true
+      },
+      {
+       "x": "C-2364",
+       "y": 1011,
+       "bad": true
+      },
+      {
+       "x": "C-2365",
+       "y": 1008,
+       "bad": true
+      },
+      {
+       "x": "C-2366",
+       "y": 1005,
+       "bad": true
+      },
+      {
+       "x": "C-2367",
+       "y": 1008,
+       "bad": true
+      },
+      {
+       "x": "C-2368",
+       "y": 1008,
+       "bad": true
+      },
+      {
+       "x": "C-2369",
+       "y": 1061,
+       "bad": false
+      },
+      {
+       "x": "C-2370",
+       "y": 1075,
+       "bad": false
+      },
+      {
+       "x": "C-2371",
+       "y": 1063,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Strip under-annealed",
+    "effect": "Hard, low-elongation coil cracks in deep drawing at the customer",
+    "cause": "Burner trip while the line keeps its speed",
+    "control": "Alarm on the line PLC only. Night coils are not lab-tested",
+    "s": 8,
+    "d": 7,
+    "o": [
+     2,
+     5,
+     5
+    ]
+   },
+   "rule": "Strip temperature 1,040 to 1,100 °C; slow the line if a zone drops",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 13 coils"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 13 coils"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Zone 3 burner off"
+    },
+    null
+   ]
+  },
+  {
+   "id": "inspect",
+   "name": "Inspection and testing",
+   "system": "QMS · lab",
+   "facts": [
+    [
+     [
+      "Tests",
+      "Hardness, tensile, elongation, surface"
+     ],
+     [
+      "Release limits",
+      "Hardness ≤ 92 HRB, elongation ≥ 40 %"
+     ],
+     [
+      "Lab hours",
+      "06:00 to 22:00"
+     ]
+    ],
+    [
+     [
+      "Tests",
+      "Hardness, tensile, elongation, surface"
+     ],
+     [
+      "Release limits",
+      "Hardness ≤ 92 HRB, elongation ≥ 40 %"
+     ],
+     [
+      "Lab hours",
+      "06:00 to 22:00"
+     ]
+    ],
+    [
+     [
+      "Tests",
+      "Hardness, tensile, elongation, surface"
+     ],
+     [
+      "Release limits",
+      "Hardness ≤ 92 HRB, elongation ≥ 40 %"
+     ],
+     [
+      "Lab hours",
+      "06:00 to 22:00"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Hardness, HRB",
+      "Elongation, %",
+      "Released on"
+     ],
+     "rows": [
+      [
+       "C-2317",
+       "84",
+       "51",
+       "Lab test"
+      ],
+      [
+       "C-2316",
+       "81",
+       "54",
+       "Lab test"
+      ],
+      [
+       "C-2315",
+       "83",
+       "52",
+       "Lab test"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Hardness, HRB",
+      "Elongation, %",
+      "Released on"
+     ],
+     "rows": [
+      [
+       "C-2365",
+       "Not tested",
+       "Not tested",
+       "Line record"
+      ],
+      [
+       "C-2364",
+       "Not tested",
+       "Not tested",
+       "Line record"
+      ],
+      [
+       "C-2363",
+       "Not tested",
+       "Not tested",
+       "Line record"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Hardness, HRB",
+      "Elongation, %",
+      "Released on"
+     ],
+     "rows": [
+      [
+       "C-2493",
+       "83",
+       "52",
+       "Lab test"
+      ],
+      [
+       "C-2492",
+       "83",
+       "53",
+       "Lab test"
+      ],
+      [
+       "C-2491",
+       "84",
+       "50",
+       "Lab test"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.1,
+    99.0,
+    99.0
+   ],
+   "scrap": [
+    0.3,
+    0.2,
+    0.2
+   ],
+   "copq": [
+    868,
+    740,
+    808
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface defect (camera)",
+        "pct": 55
+       },
+       {
+        "name": "Hardness high",
+        "pct": 31
+       },
+       {
+        "name": "Flatness",
+        "pct": 14
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface defect (camera)",
+        "pct": 41
+       },
+       {
+        "name": "Hardness high",
+        "pct": 33
+       },
+       {
+        "name": "Flatness",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Surface defect (camera)",
+        "pct": 47
+       },
+       {
+        "name": "Hardness high",
+        "pct": 32
+       },
+       {
+        "name": "Flatness",
+        "pct": 21
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Hardness of lab-tested coils",
+     "unit": "HRB",
+     "lo": null,
+     "hi": 92,
+     "points": [
+      {
+       "x": "C-2314",
+       "y": 85,
+       "bad": false
+      },
+      {
+       "x": "C-2315",
+       "y": 83,
+       "bad": false
+      },
+      {
+       "x": "C-2316",
+       "y": 81,
+       "bad": false
+      },
+      {
+       "x": "C-2317",
+       "y": 84,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hardness of lab-tested coils",
+     "unit": "HRB",
+     "lo": null,
+     "hi": 92,
+     "points": [
+      {
+       "x": "C-2351",
+       "y": 82,
+       "bad": false
+      },
+      {
+       "x": "C-2352",
+       "y": 84,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Hardness of lab-tested coils",
+     "unit": "HRB",
+     "lo": null,
+     "hi": 92,
+     "points": [
+      {
+       "x": "C-2487",
+       "y": 83,
+       "bad": false
+      },
+      {
+       "x": "C-2488",
+       "y": 85,
+       "bad": false
+      },
+      {
+       "x": "C-2489",
+       "y": 84,
+       "bad": false
+      },
+      {
+       "x": "C-2490",
+       "y": 86,
+       "bad": false
+      },
+      {
+       "x": "C-2491",
+       "y": 84,
+       "bad": false
+      },
+      {
+       "x": "C-2492",
+       "y": 83,
+       "bad": false
+      },
+      {
+       "x": "C-2493",
+       "y": 83,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Bad coil released",
+    "effect": "A coil fails at the customer",
+    "cause": "Night coils not lab-tested",
+    "control": "Line record review",
+    "s": 7,
+    "d": 6,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Mechanical test before release; night coils released on the line record",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "dispatch",
+   "name": "Coil dispatch",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Customers",
+      "A (sinks) and B (exhaust) daily, C (tubes) on Friday"
+     ],
+     [
+      "Coil",
+      "20 t"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A (sinks) and B (exhaust) daily, C (tubes) on Friday"
+     ],
+     [
+      "Coil",
+      "20 t"
+     ]
+    ],
+    [
+     [
+      "Customers",
+      "A (sinks) and B (exhaust) daily, C (tubes) on Friday"
+     ],
+     [
+      "Coil",
+      "20 t"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Coil",
+      "Sent to",
+      "Shipped",
+      "Tonnes"
+     ],
+     "rows": [
+      [
+       "C-2272",
+       "Customer B",
+       "Day 0 16:30",
+       "20"
+      ],
+      [
+       "C-2265",
+       "Customer B",
+       "Day 0 16:30",
+       "20"
+      ],
+      [
+       "C-2258",
+       "Customer B",
+       "Day 0 16:30",
+       "20"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Sent to",
+      "Shipped",
+      "Tonnes"
+     ],
+     "rows": [
+      [
+       "C-2328",
+       "Customer B",
+       "Day 1 16:30",
+       "20"
+      ],
+      [
+       "C-2321",
+       "Customer B",
+       "Day 1 16:30",
+       "20"
+      ],
+      [
+       "C-2314",
+       "Customer B",
+       "Day 1 16:30",
+       "20"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Coil",
+      "Sent to",
+      "Shipped",
+      "Tonnes"
+     ],
+     "rows": [
+      [
+       "C-2357 to C-2360, C-2364 to C-2367",
+       "Customer A",
+       "Day 2 13:00",
+       "160"
+      ],
+      [
+       "C-2356, C-2363",
+       "Customer B",
+       "Day 2 16:30",
+       "40"
+      ],
+      [
+       "C-2361 to C-2362, C-2368",
+       "In our coil yard",
+       "Not shipped",
+       "60"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Coil mixed at loading",
+    "effect": "Traceability lost",
+    "cause": "Manual labels",
+    "control": "Scan check at loading",
+    "s": 6,
+    "d": 4,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Scan every coil label at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No coils outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  99,
+  98
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "Heats become slabs, hot bands and cold-rolled coils, end to end. Every line writes records as it works. Tap a line to read them, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "Zone 3's burner on the cold annealing line tripped at 23:10. The line kept 40 m/min, so the strip is running near 1,005 °C against a 1,040 °C minimum. The lab is closed at night, so these coils will be released on the line record."
+  },
+  {
+   "title": "The customer finds it",
+   "tone": "bad",
+   "text": "Customer A has rejected coil C-2367: 219 of 1,800 sink blanks cracked at the corners in deep drawing. They want containment within 24 hours."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "The cold annealing line shows 99.6%. Under-annealed strip looks normal, so the fault does not appear in these numbers."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "The cold annealing line shows 99.5%. Under-annealing never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹23 lakh for sorting, returns, replacement coils and press downtime (assumed costs). That is about 0 days of all internal scrap and rework."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Under-annealed strip already ranks first at 112: severe, and night coils are not lab-tested, so detection is poor."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Under-annealing jumped from 112 to 280. The tag history shows the strip below 1,040 °C on 13 coils."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Under-annealing stays at 280 until the corrective action is proven."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open actions",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at the cold annealing line",
+   "open": "cal",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Strip temperature 1,040 to 1,100 °C” is broken on 13 coils. Nobody has raised a deviation. The twin found it from the Ignition tag history."
+    }
+   ],
+   "table": {
+    "title": "Coils annealed below temperature",
+    "cols": [
+     "Coil",
+     "Annealed",
+     "Strip"
+    ],
+    "rows": [
+     [
+      "C-2356",
+      "Day 1 23:30",
+      "1,005 °C"
+     ],
+     [
+      "C-2357",
+      "Day 1 23:55",
+      "1,007 °C"
+     ],
+     [
+      "C-2358",
+      "Day 2 00:20",
+      "1,015 °C"
+     ],
+     [
+      "C-2359",
+      "Day 2 00:45",
+      "1,007 °C"
+     ],
+     [
+      "C-2360",
+      "Day 2 01:10",
+      "1,011 °C"
+     ],
+     [
+      "C-2361",
+      "Day 2 01:35",
+      "1,006 °C"
+     ],
+     [
+      "C-2362",
+      "Day 2 02:00",
+      "1,019 °C"
+     ],
+     [
+      "C-2363",
+      "Day 2 02:25",
+      "1,016 °C"
+     ],
+     [
+      "C-2364",
+      "Day 2 02:50",
+      "1,011 °C"
+     ],
+     [
+      "C-2365",
+      "Day 2 03:15",
+      "1,008 °C"
+     ],
+     [
+      "C-2366",
+      "Day 2 03:40",
+      "1,005 °C"
+     ],
+     [
+      "C-2367",
+      "Day 2 04:05",
+      "1,008 °C"
+     ],
+     [
+      "C-2368",
+      "Day 2 04:30",
+      "1,008 °C"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-044",
+  "station": "cal",
+  "title": "Strip under-annealed on 13 coils",
+  "complaint": "Customer A rejected coil C-2367: 219 of 1,800 blanks cracked in deep drawing.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "11 of 13 affected coils are held. C-2356, C-2363 at Customer B."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "Zone 3 burner tripped from 23:10 to 04:40. The line kept its speed and night coils were released untested."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Interlock line speed to zone temperature. Lab-test the first and last night coil. Escalate burner alarms to the shift manager."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review strip temperature for every coil for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Coil",
+    "Strip",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "C-2356",
+     "1,005 °C",
+     "Customer B",
+     "Not held"
+    ],
+    [
+     "C-2357",
+     "1,007 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2358",
+     "1,015 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2359",
+     "1,007 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2360",
+     "1,011 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2361",
+     "1,006 °C",
+     "Our coil yard",
+     "Held"
+    ],
+    [
+     "C-2362",
+     "1,019 °C",
+     "Our coil yard",
+     "Held"
+    ],
+    [
+     "C-2363",
+     "1,016 °C",
+     "Customer B",
+     "Not held"
+    ],
+    [
+     "C-2364",
+     "1,011 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2365",
+     "1,008 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2366",
+     "1,005 °C",
+     "Customer A store",
+     "Held"
+    ],
+    [
+     "C-2367",
+     "1,008 °C",
+     "Customer A press shop (rejected)",
+     "Held"
+    ],
+    [
+     "C-2368",
+     "1,008 °C",
+     "Our coil yard",
+     "Held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "CC-1031",
+   "lot": "C-2367",
+   "title": "Cracked in deep drawing",
+   "detail": "Customer A press shop. 219 of 1,800 sink blanks cracked at the corners.",
+   "cause": "The coil was annealed at 1,008 °C. The minimum is 1,040 °C.",
+   "stops": [
+    {
+     "station": "melt",
+     "when": "Day 1 02:05",
+     "note": "Heat H-6141, chemistry inside grade 304"
+    },
+    {
+     "station": "caster",
+     "when": "Day 1 04:05",
+     "note": "Cast at 1.02 m/min"
+    },
+    {
+     "station": "hotmill",
+     "when": "Day 1 08:05",
+     "note": "Finished at 989 °C"
+    },
+    {
+     "station": "hapl",
+     "when": "Day 1 14:05",
+     "note": "Annealed and pickled, acid in range"
+    },
+    {
+     "station": "crm",
+     "when": "Day 1 22:05",
+     "note": "Rolled to 0.797 mm"
+    },
+    {
+     "station": "cal",
+     "when": "Day 2 04:05",
+     "note": "Strip 1,008 °C. The limit is 1,040 °C",
+     "flag": "bad"
+    },
+    {
+     "station": "inspect",
+     "when": "Day 2 05:05",
+     "note": "Night coil: released on the line record, not lab-tested",
+     "flag": "warn"
+    },
+    {
+     "station": "dispatch",
+     "when": "Day 2 13:00",
+     "note": "Shipped to Customer A"
+    }
+   ]
+  },
+  {
+   "id": "CC-0912",
+   "lot": "C-1877",
+   "title": "Edge cracks at slitting",
+   "detail": "From the archive. Customer C found edge cracks when slitting for tubes, 5 weeks after delivery.",
+   "cause": "Finishing temperature dropped to 931 °C after a descaler fault; edge inspection at coiling was skipped on that shift.",
+   "stops": [
+    {
+     "station": "melt",
+     "when": "6 weeks ago",
+     "note": "Heat H-5880, chemistry in grade"
+    },
+    {
+     "station": "caster",
+     "when": "+2 h",
+     "note": "Cast at 1.01 m/min"
+    },
+    {
+     "station": "hotmill",
+     "when": "+6 h",
+     "note": "Finished at 931 °C. The limit is 950 °C",
+     "flag": "bad"
+    },
+    {
+     "station": "hapl",
+     "when": "+12 h",
+     "note": "Pickled, acid in range"
+    },
+    {
+     "station": "crm",
+     "when": "+20 h",
+     "note": "0.80 mm"
+    },
+    {
+     "station": "cal",
+     "when": "+26 h",
+     "note": "1,066 °C"
+    },
+    {
+     "station": "inspect",
+     "when": "+28 h",
+     "note": "Edges not inspected on that shift",
+     "flag": "bad"
+    },
+    {
+     "station": "dispatch",
+     "when": "+2 days",
+     "note": "Shipped to Customer C"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 13 affected coils, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "dispatch",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Customer A: blanks crack at the corners in deep drawing. Typical of hard, low-elongation strip."
+   },
+   {
+    "station": "melt",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Heat H-6141: chemistry inside grade 304."
+   },
+   {
+    "station": "hotmill",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Finished at 989 °C. Normal."
+   },
+   {
+    "station": "crm",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Thickness 0.797 mm. Inside limits."
+   },
+   {
+    "station": "inspect",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Coil C-2367 was never lab-tested: annealed at 04:05, when the lab is closed."
+   },
+   {
+    "station": "cal",
+    "system": "Ignition tag history",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "Strip at 1,008 °C while C-2367 was annealed. The limit is 1,040 °C."
+   },
+   {
+    "station": "cal",
+    "system": "Line PLC alarm log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Zone 3 burner tripped at 23:10, relit at 04:40. Line speed never changed."
+   },
+   {
+    "station": "inspect",
+    "system": "Retest ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Retest of C-2367: 94 HRB, 36 % elongation. Under-annealed. ₹12,000, 1 day.",
+    "keepTag": true
+   },
+   {
+    "station": "dispatch",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "13 coils annealed below temperature. Held 11. C-2356, C-2363 at Customer B were missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Strip under-annealed after a burner trip",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 11 of 13 affected coils. Missed C-2356, C-2363",
+    "got": 10,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added the speed interlock and night testing, but not the alarm escalation",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "9 record pulls, 1 retest (₹12,000, 1 day)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": null,
+ "marks": [
+  null,
+  {
+   "text": "12 coils annealed below temperature",
+   "held": null,
+   "count": 12
+  },
+  {
+   "text": "3 suspect coils in our yard",
+   "held": "3 coils held in our yard",
+   "count": 3
+  }
+ ]
+}

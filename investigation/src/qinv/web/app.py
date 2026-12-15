@@ -157,7 +157,7 @@ def render_case(complaint_id: str, run: str, user: str | None = None) -> str:
 
 @app.get("/")
 def root():
-    return RedirectResponse("/twin/?mode=feed" if TWIN_DIR.is_dir() else "/classic")
+    return RedirectResponse("/twin/" if TWIN_DIR.is_dir() else "/classic")
 
 
 @app.get("/classic", response_class=HTMLResponse)

@@ -14,8 +14,21 @@ import { FASTENER_MACHINES } from "./machines/fasteners";
 import { C, Part, Rod, glow } from "./machines/kit";
 import { MOULDING_MACHINES, MouldingPipes } from "./machines/moulding";
 import { TABLET_MACHINES } from "./machines/tablets";
+import { STEEL_MACHINES } from "./machines/steel";
+import { CAR_MACHINES } from "./machines/car";
 
-const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES };
+const MACHINES = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES, steel: STEEL_MACHINES, car: CAR_MACHINES };
+
+/** The shapes that make up one carrier: a box, a coil lying on its side, or a car body with its cabin. */
+function carrierGeoms(plant: Plant): THREE.BufferGeometry[] {
+  const [w, h, d] = plant.carrier.size;
+  if (plant.carrier.shape === "coil") return [new THREE.CylinderGeometry(w / 2, w / 2, d, 32).rotateX(Math.PI / 2)];
+  if (plant.carrier.shape === "car") return [
+    new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0),
+    new THREE.BoxGeometry(w * 0.54, h * 0.8, d * 0.88).translate(-w * 0.05, h * 1.4, 0),
+  ];
+  return [new THREE.BoxGeometry(w, h, d)];
+}
 
 /* ---------- station state shown in the scene ---------- */
 
@@ -195,7 +208,10 @@ function Carriers({ plant }: { plant: Plant }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const moment = useTwin((s) => s.moment);
   const covers = plant.id === "moulding";
-  const { count, size, y, color, metal, rough } = plant.carrier;
+  const { count, y, color, metal, rough } = plant.carrier;
+  const geoms = useMemo(() => carrierGeoms(plant), [plant]);
+  useEffect(() => () => geoms.forEach((g) => g.dispose()), [geoms]);
+  const extra = useRef<(THREE.InstancedMesh | null)[]>([]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const tint = useMemo(() => ({ good: new THREE.Color(color), bad: new THREE.Color("#e5484d") }), [color]);
   const travelled = useRef(0);
@@ -218,12 +234,22 @@ function Carriers({ plant }: { plant: Plant }) {
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    for (const m of extra.current) {
+      if (!m) continue;
+      m.instanceMatrix.copy(mesh.instanceMatrix);
+      m.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < count; i++) m.setColorAt(i, tint.good);
+      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+    }
   });
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, count]} castShadow receiveShadow frustumCulled={false}>
-      <boxGeometry args={size} />
-      <meshStandardMaterial color="#ffffff" metalness={metal} roughness={rough} />
-    </instancedMesh>
+    <>
+      {geoms.map((g, k) => (
+        <instancedMesh key={k} ref={(el) => { if (k === 0) ref.current = el; else extra.current[k - 1] = el; }} args={[g, undefined, count]} castShadow receiveShadow frustumCulled={false}>
+          <meshStandardMaterial color="#ffffff" metalness={metal} roughness={rough} />
+        </instancedMesh>
+      ))}
+    </>
   );
 }
 
@@ -232,21 +258,26 @@ function Marks({ plant }: { plant: Plant }) {
   const moment = useTwin((s) => s.moment);
   const mode = useTwin((s) => s.mode);
   const agentStep = useTwin((s) => s.agentStep);
+  const markGeoms = useMemo(() => carrierGeoms(plant), [plant]);
   const spot = plant.marks[moment], info = plant.data.marks[moment];
   if (!spot || !info) return null;
   const held = moment === 2 && (mode === "capa" || (mode === "agent" && agentStep >= plant.data.agent.steps.length - 1));
   const scrap = plant.id === "moulding" && moment === 1;
   const color = held ? LEVEL_COLOR.info : scrap ? LEVEL_COLOR.bad : LEVEL_COLOR.warn;
   const body = plant.id === "moulding" ? (scrap ? C.red : C.carton) : plant.carrier.color;
-  const [w, h, d] = plant.id === "tablets" ? plant.carrier.size : [0.8, 0.5, 0.62];
+  const [w, h, d] = plant.id === "tablets" || plant.carrier.shape ? plant.carrier.size : [0.8, 0.5, 0.62];
   return (
     <group>
       {Array.from({ length: info.count }, (_, i) => (
         <group key={i} position={spot.at(i)}>
-          <mesh castShadow receiveShadow>
+          {plant.carrier.shape ? markGeoms.map((g, k) => (
+            <mesh key={k} geometry={g} position={[0, plant.carrier.shape === "car" ? -h / 2 : 0, 0]} castShadow receiveShadow>
+              <meshStandardMaterial color={body} metalness={0.6} roughness={0.4} emissive={color} emissiveIntensity={0.45} />
+            </mesh>
+          )) : <mesh castShadow receiveShadow>
             <boxGeometry args={[w, h, d]} />
             <meshStandardMaterial color={body} metalness={plant.id === "moulding" ? 0.15 : 0.5} roughness={0.5} emissive={color} emissiveIntensity={0.45} />
-          </mesh>
+          </mesh>}
           {scrap ? null : (
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015 - h / 2, 0]}>
               <ringGeometry args={[0.58, 0.7, 36]} />

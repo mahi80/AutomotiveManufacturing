@@ -3,8 +3,12 @@ import { PLANTS, type LiveTags, type Mode, type Moment, type PlantId } from "./p
 import { api, type ChatReply, type Investigation, type Issue } from "./live";
 
 export type Fx = "high" | "medium" | "low";
+export type View = "home" | "plant" | "arch";
 
 interface TwinState {
+  view: View;
+  setView: (view: View) => void;
+  openPlant: (plant: PlantId) => void;
   plant: PlantId;
   mode: Mode;
   moment: Moment;
@@ -43,7 +47,10 @@ interface TwinState {
 }
 
 export const useTwin = create<TwinState>((set, get) => ({
-  plant: "fasteners",
+  view: "home",
+  setView: (view) => set({ view, selected: null, popup: null }),
+  openPlant: (plant) => { get().setPlant(plant); set({ view: "plant" }); },
+  plant: "steel",
   mode: "live",
   moment: 0,
   selected: null,
@@ -52,7 +59,7 @@ export const useTwin = create<TwinState>((set, get) => ({
   agentPlaying: false,
   fx: "high",
   drift: false,
-  setPlant: (plant) => set({ plant, mode: "live", moment: 0, selected: null, claimId: null, agentStep: -1, agentPlaying: false }),
+  setPlant: (plant) => set({ plant, popup: null, mode: "live", moment: 0, selected: null, claimId: null, agentStep: -1, agentPlaying: false }),
   setMode: (mode) =>
     set((s) => ({
       mode,

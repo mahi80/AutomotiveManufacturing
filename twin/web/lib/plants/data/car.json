@@ -1,0 +1,3222 @@
+{
+ "plant": "car",
+ "name": "Virtual car assembly plant",
+ "product": "Compact cars, two body colours",
+ "seed": 5,
+ "moments": [
+  {
+   "clock": "Day 1 · 10:00",
+   "name": "Normal shift",
+   "night": false
+  },
+  {
+   "clock": "Day 2 · 02:30",
+   "name": "Hidden fault",
+   "night": true
+  },
+  {
+   "clock": "Day 5 · 11:00",
+   "name": "Customer rejection",
+   "night": false
+  }
+ ],
+ "stations": [
+  {
+   "id": "parts",
+   "name": "Parts receiving",
+   "system": "ERP · supplier parts",
+   "facts": [
+    [
+     [
+      "Suppliers",
+      "About 300, parts in sequence"
+     ],
+     [
+      "Incoming check",
+      "Sampling plan per part number"
+     ],
+     [
+      "Stock",
+      "Two hours of parts at the line"
+     ]
+    ],
+    [
+     [
+      "Suppliers",
+      "About 300, parts in sequence"
+     ],
+     [
+      "Incoming check",
+      "Sampling plan per part number"
+     ],
+     [
+      "Stock",
+      "Two hours of parts at the line"
+     ]
+    ],
+    [
+     [
+      "Suppliers",
+      "About 300, parts in sequence"
+     ],
+     [
+      "Incoming check",
+      "Sampling plan per part number"
+     ],
+     [
+      "Stock",
+      "Two hours of parts at the line"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Parts in",
+      "Suppliers",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0665",
+       "Day 1 09:45",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0664",
+       "Day 1 09:00",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0663",
+       "Day 1 08:15",
+       "In sequence",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Parts in",
+      "Suppliers",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0687",
+       "Day 2 02:15",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0686",
+       "Day 2 01:30",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0685",
+       "Day 2 00:45",
+       "In sequence",
+       "Released"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Parts in",
+      "Suppliers",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0790",
+       "Day 5 07:30",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0789",
+       "Day 5 06:45",
+       "In sequence",
+       "Released"
+      ],
+      [
+       "B-0788",
+       "Day 5 06:00",
+       "In sequence",
+       "Released"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.4,
+    99.8,
+    99.6
+   ],
+   "scrap": [
+    0.2,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    264,
+    12,
+    20
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Label mismatch",
+        "pct": 50
+       },
+       {
+        "name": "Damaged in transit",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Damaged in transit",
+        "pct": 67
+       },
+       {
+        "name": "Label mismatch",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Damaged in transit",
+        "pct": 80
+       },
+       {
+        "name": "Short delivery",
+        "pct": 20
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Wrong or bad supplier part",
+    "effect": "Rework or recall",
+    "cause": "Supplier escape",
+    "control": "Incoming sampling",
+    "s": 7,
+    "d": 4,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Release a parts lot only after its incoming check",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "press",
+   "name": "Press shop",
+   "system": "MES · press",
+   "facts": [
+    [
+     [
+      "Line",
+      "Tandem press, 5 stages"
+     ],
+     [
+      "Panels",
+      "Floor, sides, roof, doors, hood"
+     ],
+     [
+      "Die change",
+      "Under 10 minutes"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "Tandem press, 5 stages"
+     ],
+     [
+      "Panels",
+      "Floor, sides, roof, doors, hood"
+     ],
+     [
+      "Die change",
+      "Under 10 minutes"
+     ]
+    ],
+    [
+     [
+      "Line",
+      "Tandem press, 5 stages"
+     ],
+     [
+      "Panels",
+      "Floor, sides, roof, doors, hood"
+     ],
+     [
+      "Die change",
+      "Under 10 minutes"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Stamped",
+      "First panel",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0636",
+       "Day 1 10:00",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0635",
+       "Day 1 09:15",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0634",
+       "Day 1 08:30",
+       "Checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Stamped",
+      "First panel",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0658",
+       "Day 2 02:30",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0657",
+       "Day 2 01:45",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0656",
+       "Day 2 01:00",
+       "Checked",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Stamped",
+      "First panel",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0765",
+       "Day 5 10:45",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0764",
+       "Day 5 10:00",
+       "Checked",
+       "OK"
+      ],
+      [
+       "B-0763",
+       "Day 5 09:15",
+       "Checked",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.5,
+    99.5,
+    99.5
+   ],
+   "scrap": [
+    0.2,
+    0.4,
+    0.2
+   ],
+   "copq": [
+    32,
+    46,
+    24
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Wrinkle",
+        "pct": 50
+       },
+       {
+        "name": "Split",
+        "pct": 50
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Split",
+        "pct": 50
+       },
+       {
+        "name": "Wrinkle",
+        "pct": 33
+       },
+       {
+        "name": "Dent",
+        "pct": 17
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Wrinkle",
+        "pct": 50
+       },
+       {
+        "name": "Split",
+        "pct": 50
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Split or wrinkle in a panel",
+    "effect": "Scrapped panel or visible defect",
+    "cause": "Die wear or lubrication",
+    "control": "First-panel check and light tunnel",
+    "s": 5,
+    "d": 3,
+    "o": [
+     3,
+     3,
+     3
+    ]
+   },
+   "rule": "Check the first panel after every die change",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "body",
+   "name": "Body welding",
+   "system": "MES · body shop",
+   "facts": [
+    [
+     [
+      "Welds",
+      "About 4,000 spot welds join floor, sides and roof"
+     ],
+     [
+      "Robots",
+      "Main framing line"
+     ],
+     [
+      "Geometry check",
+      "Laser gauge on every body"
+     ]
+    ],
+    [
+     [
+      "Welds",
+      "About 4,000 spot welds join floor, sides and roof"
+     ],
+     [
+      "Robots",
+      "Main framing line"
+     ],
+     [
+      "Geometry check",
+      "Laser gauge on every body"
+     ]
+    ],
+    [
+     [
+      "Welds",
+      "About 4,000 spot welds join floor, sides and roof"
+     ],
+     [
+      "Robots",
+      "Main framing line"
+     ],
+     [
+      "Geometry check",
+      "Laser gauge on every body"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Framed",
+      "Door gap, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0633",
+       "Day 1 09:45",
+       "4.19",
+       "OK"
+      ],
+      [
+       "B-0632",
+       "Day 1 09:00",
+       "4.14",
+       "OK"
+      ],
+      [
+       "B-0631",
+       "Day 1 08:15",
+       "4.17",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Framed",
+      "Door gap, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0655",
+       "Day 2 02:15",
+       "4.17",
+       "OK"
+      ],
+      [
+       "B-0654",
+       "Day 2 01:30",
+       "4.06",
+       "OK"
+      ],
+      [
+       "B-0653",
+       "Day 2 00:45",
+       "3.96",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Framed",
+      "Door gap, mm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0762",
+       "Day 5 10:30",
+       "3.99",
+       "OK"
+      ],
+      [
+       "B-0761",
+       "Day 5 09:45",
+       "3.91",
+       "OK"
+      ],
+      [
+       "B-0760",
+       "Day 5 09:00",
+       "3.79",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    99.8,
+    99.9,
+    99.2
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    18,
+    6,
+    60
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Gap out of tolerance",
+        "pct": 67
+       },
+       {
+        "name": "Missing weld",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Missing weld",
+        "pct": 100
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Gap out of tolerance",
+        "pct": 50
+       },
+       {
+        "name": "Missing weld",
+        "pct": 40
+       },
+       {
+        "name": "Spatter",
+        "pct": 10
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Door gap",
+     "unit": "mm",
+     "lo": 3.5,
+     "hi": 4.5,
+     "points": [
+      {
+       "x": "B-0620",
+       "y": 4.1,
+       "bad": false
+      },
+      {
+       "x": "B-0621",
+       "y": 3.93,
+       "bad": false
+      },
+      {
+       "x": "B-0622",
+       "y": 4.01,
+       "bad": false
+      },
+      {
+       "x": "B-0623",
+       "y": 4.24,
+       "bad": false
+      },
+      {
+       "x": "B-0624",
+       "y": 4.05,
+       "bad": false
+      },
+      {
+       "x": "B-0625",
+       "y": 3.94,
+       "bad": false
+      },
+      {
+       "x": "B-0626",
+       "y": 4.11,
+       "bad": false
+      },
+      {
+       "x": "B-0627",
+       "y": 3.97,
+       "bad": false
+      },
+      {
+       "x": "B-0628",
+       "y": 3.91,
+       "bad": false
+      },
+      {
+       "x": "B-0629",
+       "y": 3.81,
+       "bad": false
+      },
+      {
+       "x": "B-0630",
+       "y": 4.18,
+       "bad": false
+      },
+      {
+       "x": "B-0631",
+       "y": 4.17,
+       "bad": false
+      },
+      {
+       "x": "B-0632",
+       "y": 4.14,
+       "bad": false
+      },
+      {
+       "x": "B-0633",
+       "y": 4.19,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Door gap",
+     "unit": "mm",
+     "lo": 3.5,
+     "hi": 4.5,
+     "points": [
+      {
+       "x": "B-0642",
+       "y": 4.06,
+       "bad": false
+      },
+      {
+       "x": "B-0643",
+       "y": 4.08,
+       "bad": false
+      },
+      {
+       "x": "B-0644",
+       "y": 4.16,
+       "bad": false
+      },
+      {
+       "x": "B-0645",
+       "y": 3.94,
+       "bad": false
+      },
+      {
+       "x": "B-0646",
+       "y": 3.98,
+       "bad": false
+      },
+      {
+       "x": "B-0647",
+       "y": 4.0,
+       "bad": false
+      },
+      {
+       "x": "B-0648",
+       "y": 3.98,
+       "bad": false
+      },
+      {
+       "x": "B-0649",
+       "y": 3.97,
+       "bad": false
+      },
+      {
+       "x": "B-0650",
+       "y": 4.18,
+       "bad": false
+      },
+      {
+       "x": "B-0651",
+       "y": 3.81,
+       "bad": false
+      },
+      {
+       "x": "B-0652",
+       "y": 3.83,
+       "bad": false
+      },
+      {
+       "x": "B-0653",
+       "y": 3.96,
+       "bad": false
+      },
+      {
+       "x": "B-0654",
+       "y": 4.06,
+       "bad": false
+      },
+      {
+       "x": "B-0655",
+       "y": 4.17,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Door gap",
+     "unit": "mm",
+     "lo": 3.5,
+     "hi": 4.5,
+     "points": [
+      {
+       "x": "B-0749",
+       "y": 4.08,
+       "bad": false
+      },
+      {
+       "x": "B-0750",
+       "y": 3.95,
+       "bad": false
+      },
+      {
+       "x": "B-0751",
+       "y": 4.15,
+       "bad": false
+      },
+      {
+       "x": "B-0752",
+       "y": 4.08,
+       "bad": false
+      },
+      {
+       "x": "B-0753",
+       "y": 4.04,
+       "bad": false
+      },
+      {
+       "x": "B-0754",
+       "y": 4.02,
+       "bad": false
+      },
+      {
+       "x": "B-0755",
+       "y": 4.0,
+       "bad": false
+      },
+      {
+       "x": "B-0756",
+       "y": 4.14,
+       "bad": false
+      },
+      {
+       "x": "B-0757",
+       "y": 3.93,
+       "bad": false
+      },
+      {
+       "x": "B-0758",
+       "y": 4.1,
+       "bad": false
+      },
+      {
+       "x": "B-0759",
+       "y": 4.07,
+       "bad": false
+      },
+      {
+       "x": "B-0760",
+       "y": 3.79,
+       "bad": false
+      },
+      {
+       "x": "B-0761",
+       "y": 3.91,
+       "bad": false
+      },
+      {
+       "x": "B-0762",
+       "y": 3.99,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Body geometry out of tolerance",
+    "effect": "Door and panel gaps",
+    "cause": "Jig wear",
+    "control": "Laser gauge on every body",
+    "s": 6,
+    "d": 2,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Laser-gauge every body after framing",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "respot",
+   "name": "Additional welding",
+   "system": "Ignition · weld controllers",
+   "facts": [
+    [
+     [
+      "Welds",
+      "More than 500 extra welds by robots"
+     ],
+     [
+      "Closures",
+      "Doors, hood and trunk lid fitted"
+     ],
+     [
+      "Electrode tips",
+      "Dressed at least every 250 welds"
+     ]
+    ],
+    [
+     [
+      "Welds",
+      "More than 500 extra welds by robots"
+     ],
+     [
+      "Closures",
+      "Doors, hood and trunk lid fitted"
+     ],
+     [
+      "Electrode tips",
+      "Dressed at least every 250 welds"
+     ],
+     [
+      "Robot R-14 alarm",
+      "Tip dresser jammed Day 1 22:40. Robot still welding"
+     ]
+    ],
+    [
+     [
+      "Welds",
+      "More than 500 extra welds by robots"
+     ],
+     [
+      "Closures",
+      "Doors, hood and trunk lid fitted"
+     ],
+     [
+      "Electrode tips",
+      "Dressed at least every 250 welds"
+     ],
+     [
+      "Robot R-14 alarm",
+      "Tip dresser jammed Day 1 22:40, cleared Day 2 03:10"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Welded",
+      "Welds since tip dress (R-14)",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0632",
+       "Day 1 10:00",
+       "190",
+       "OK"
+      ],
+      [
+       "B-0631",
+       "Day 1 09:15",
+       "177",
+       "OK"
+      ],
+      [
+       "B-0630",
+       "Day 1 08:30",
+       "203",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Welded",
+      "Welds since tip dress (R-14)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "B-0654",
+       "Day 2 02:30",
+       "3,930",
+       "Over limit"
+      ],
+      [
+       "B-0653",
+       "Day 2 01:45",
+       "3,063",
+       "Over limit"
+      ],
+      [
+       "B-0652",
+       "Day 2 01:00",
+       "3,050",
+       "Over limit"
+      ],
+      [
+       "B-0651",
+       "Day 2 00:15",
+       "2,331",
+       "Over limit"
+      ],
+      [
+       "B-0650",
+       "Day 1 23:30",
+       "2,109",
+       "Over limit"
+      ],
+      [
+       "B-0649",
+       "Day 1 22:45",
+       "1,208",
+       "Over limit"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Welded",
+      "Welds since tip dress (R-14)",
+      "Status"
+     ],
+     "badCol": 2,
+     "rows": [
+      [
+       "B-0654",
+       "Day 2 02:30",
+       "3,930",
+       "Over limit"
+      ],
+      [
+       "B-0653",
+       "Day 2 01:45",
+       "3,063",
+       "Over limit"
+      ],
+      [
+       "B-0652",
+       "Day 2 01:00",
+       "3,050",
+       "Over limit"
+      ],
+      [
+       "B-0651",
+       "Day 2 00:15",
+       "2,331",
+       "Over limit"
+      ],
+      [
+       "B-0650",
+       "Day 1 23:30",
+       "2,109",
+       "Over limit"
+      ],
+      [
+       "B-0649",
+       "Day 1 22:45",
+       "1,208",
+       "Over limit"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    {
+     "tone": "bad",
+     "text": "Tips not dressed on 6 batches: robot R-14 kept welding after its tip dresser jammed at 22:40."
+    },
+    {
+     "tone": "bad",
+     "text": "Tips not dressed on 6 batches: robot R-14 kept welding after its tip dresser jammed at 22:40."
+    }
+   ],
+   "fpy": [
+    99.5,
+    99.5,
+    99.8
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    30,
+    35,
+    15
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Spatter",
+        "pct": 67
+       },
+       {
+        "name": "Burn-through",
+        "pct": 33
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Burn-through",
+        "pct": 86
+       },
+       {
+        "name": "Spatter",
+        "pct": 14
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Burn-through",
+        "pct": 67
+       },
+       {
+        "name": "Spatter",
+        "pct": 33
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Welds since tip dressing, robot R-14",
+     "unit": "welds",
+     "lo": null,
+     "hi": 250,
+     "points": [
+      {
+       "x": "B-0619",
+       "y": 205,
+       "bad": false
+      },
+      {
+       "x": "B-0620",
+       "y": 219,
+       "bad": false
+      },
+      {
+       "x": "B-0621",
+       "y": 199,
+       "bad": false
+      },
+      {
+       "x": "B-0622",
+       "y": 177,
+       "bad": false
+      },
+      {
+       "x": "B-0623",
+       "y": 203,
+       "bad": false
+      },
+      {
+       "x": "B-0624",
+       "y": 176,
+       "bad": false
+      },
+      {
+       "x": "B-0625",
+       "y": 218,
+       "bad": false
+      },
+      {
+       "x": "B-0626",
+       "y": 208,
+       "bad": false
+      },
+      {
+       "x": "B-0627",
+       "y": 222,
+       "bad": false
+      },
+      {
+       "x": "B-0628",
+       "y": 204,
+       "bad": false
+      },
+      {
+       "x": "B-0629",
+       "y": 146,
+       "bad": false
+      },
+      {
+       "x": "B-0630",
+       "y": 203,
+       "bad": false
+      },
+      {
+       "x": "B-0631",
+       "y": 177,
+       "bad": false
+      },
+      {
+       "x": "B-0632",
+       "y": 190,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Welds since tip dressing, robot R-14",
+     "unit": "welds",
+     "lo": null,
+     "hi": 250,
+     "points": [
+      {
+       "x": "B-0645",
+       "y": 174,
+       "bad": false
+      },
+      {
+       "x": "B-0646",
+       "y": 177,
+       "bad": false
+      },
+      {
+       "x": "B-0647",
+       "y": 188,
+       "bad": false
+      },
+      {
+       "x": "B-0648",
+       "y": 214,
+       "bad": false
+      },
+      {
+       "x": "B-0649",
+       "y": 1208,
+       "bad": true
+      },
+      {
+       "x": "B-0650",
+       "y": 2109,
+       "bad": true
+      },
+      {
+       "x": "B-0651",
+       "y": 2331,
+       "bad": true
+      },
+      {
+       "x": "B-0652",
+       "y": 3050,
+       "bad": true
+      },
+      {
+       "x": "B-0653",
+       "y": 3063,
+       "bad": true
+      },
+      {
+       "x": "B-0654",
+       "y": 3930,
+       "bad": true
+      }
+     ]
+    },
+    {
+     "title": "Welds since tip dressing, robot R-14",
+     "unit": "welds",
+     "lo": null,
+     "hi": 250,
+     "points": [
+      {
+       "x": "B-0645",
+       "y": 174,
+       "bad": false
+      },
+      {
+       "x": "B-0646",
+       "y": 177,
+       "bad": false
+      },
+      {
+       "x": "B-0647",
+       "y": 188,
+       "bad": false
+      },
+      {
+       "x": "B-0648",
+       "y": 214,
+       "bad": false
+      },
+      {
+       "x": "B-0649",
+       "y": 1208,
+       "bad": true
+      },
+      {
+       "x": "B-0650",
+       "y": 2109,
+       "bad": true
+      },
+      {
+       "x": "B-0651",
+       "y": 2331,
+       "bad": true
+      },
+      {
+       "x": "B-0652",
+       "y": 3050,
+       "bad": true
+      },
+      {
+       "x": "B-0653",
+       "y": 3063,
+       "bad": true
+      },
+      {
+       "x": "B-0654",
+       "y": 3930,
+       "bad": true
+      },
+      {
+       "x": "B-0655",
+       "y": 199,
+       "bad": false
+      },
+      {
+       "x": "B-0656",
+       "y": 224,
+       "bad": false
+      },
+      {
+       "x": "B-0657",
+       "y": 165,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Undersize spot welds",
+    "effect": "Weld separation and body noise in the field",
+    "cause": "Tip dresser jam while the robot keeps welding",
+    "control": "Ultrasonic check on one body per day shift",
+    "s": 9,
+    "d": 7,
+    "o": [
+     2,
+     5,
+     5
+    ]
+   },
+   "rule": "Dress electrode tips at least every 250 welds",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "warn",
+     "text": "Rule broken on 6 batches"
+    },
+    {
+     "level": "bad",
+     "text": "Rule broken on 6 batches"
+    }
+   ],
+   "live": [
+    null,
+    {
+     "level": "bad",
+     "text": "Tip dresser jammed"
+    },
+    null
+   ]
+  },
+  {
+   "id": "paint",
+   "name": "Paint shop",
+   "system": "MES · paint",
+   "facts": [
+    [
+     [
+      "Layers",
+      "Pre-treatment, e-coat, sealer, base, clear"
+     ],
+     [
+      "Oven",
+      "140 °C clear-coat cure"
+     ],
+     [
+      "Booth",
+      "Robot bells"
+     ]
+    ],
+    [
+     [
+      "Layers",
+      "Pre-treatment, e-coat, sealer, base, clear"
+     ],
+     [
+      "Oven",
+      "140 °C clear-coat cure"
+     ],
+     [
+      "Booth",
+      "Robot bells"
+     ]
+    ],
+    [
+     [
+      "Layers",
+      "Pre-treatment, e-coat, sealer, base, clear"
+     ],
+     [
+      "Oven",
+      "140 °C clear-coat cure"
+     ],
+     [
+      "Booth",
+      "Robot bells"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Painted",
+      "Film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0629",
+       "Day 1 09:45",
+       "107",
+       "OK"
+      ],
+      [
+       "B-0628",
+       "Day 1 09:00",
+       "111",
+       "OK"
+      ],
+      [
+       "B-0627",
+       "Day 1 08:15",
+       "110",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Painted",
+      "Film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0651",
+       "Day 2 02:15",
+       "111",
+       "OK"
+      ],
+      [
+       "B-0650",
+       "Day 2 01:30",
+       "109",
+       "OK"
+      ],
+      [
+       "B-0649",
+       "Day 2 00:45",
+       "109",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Painted",
+      "Film, µm",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0758",
+       "Day 5 10:30",
+       "111",
+       "OK"
+      ],
+      [
+       "B-0757",
+       "Day 5 09:45",
+       "115",
+       "OK"
+      ],
+      [
+       "B-0756",
+       "Day 5 09:00",
+       "108",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    97.8,
+    96.8,
+    97.5
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    208,
+    328,
+    256
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Dirt",
+        "pct": 58
+       },
+       {
+        "name": "Run",
+        "pct": 35
+       },
+       {
+        "name": "Thin film",
+        "pct": 8
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Dirt",
+        "pct": 68
+       },
+       {
+        "name": "Run",
+        "pct": 22
+       },
+       {
+        "name": "Thin film",
+        "pct": 10
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Dirt",
+        "pct": 50
+       },
+       {
+        "name": "Run",
+        "pct": 44
+       },
+       {
+        "name": "Thin film",
+        "pct": 6
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Film thickness",
+     "unit": "µm",
+     "lo": 95,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0616",
+       "y": 114,
+       "bad": false
+      },
+      {
+       "x": "B-0617",
+       "y": 115,
+       "bad": false
+      },
+      {
+       "x": "B-0618",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0619",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0620",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0621",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0622",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0623",
+       "y": 112,
+       "bad": false
+      },
+      {
+       "x": "B-0624",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0625",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0626",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0627",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0628",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0629",
+       "y": 107,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Film thickness",
+     "unit": "µm",
+     "lo": 95,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0638",
+       "y": 115,
+       "bad": false
+      },
+      {
+       "x": "B-0639",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0640",
+       "y": 114,
+       "bad": false
+      },
+      {
+       "x": "B-0641",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0642",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0643",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0644",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0645",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0646",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0647",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0648",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0649",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0650",
+       "y": 109,
+       "bad": false
+      },
+      {
+       "x": "B-0651",
+       "y": 111,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Film thickness",
+     "unit": "µm",
+     "lo": 95,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0745",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0746",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0747",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0748",
+       "y": 107,
+       "bad": false
+      },
+      {
+       "x": "B-0749",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0750",
+       "y": 114,
+       "bad": false
+      },
+      {
+       "x": "B-0751",
+       "y": 118,
+       "bad": false
+      },
+      {
+       "x": "B-0752",
+       "y": 113,
+       "bad": false
+      },
+      {
+       "x": "B-0753",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0754",
+       "y": 110,
+       "bad": false
+      },
+      {
+       "x": "B-0755",
+       "y": 111,
+       "bad": false
+      },
+      {
+       "x": "B-0756",
+       "y": 108,
+       "bad": false
+      },
+      {
+       "x": "B-0757",
+       "y": 115,
+       "bad": false
+      },
+      {
+       "x": "B-0758",
+       "y": 111,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Paint defect",
+    "effect": "Visible defect, repaint",
+    "cause": "Dirt or film build",
+    "control": "Light tunnel and film check",
+    "s": 4,
+    "d": 3,
+    "o": [
+     5,
+     5,
+     5
+    ]
+   },
+   "rule": "Measure film thickness on one body per hour",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "assembly",
+   "name": "Trim and final assembly",
+   "system": "MES · assembly",
+   "facts": [
+    [
+     [
+      "Parts",
+      "Engine, seats, glass, wiring, wheels"
+     ],
+     [
+      "Torque tools",
+      "Every safety bolt recorded"
+     ],
+     [
+      "Takt",
+      "About 68 seconds"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Engine, seats, glass, wiring, wheels"
+     ],
+     [
+      "Torque tools",
+      "Every safety bolt recorded"
+     ],
+     [
+      "Takt",
+      "About 68 seconds"
+     ]
+    ],
+    [
+     [
+      "Parts",
+      "Engine, seats, glass, wiring, wheels"
+     ],
+     [
+      "Torque tools",
+      "Every safety bolt recorded"
+     ],
+     [
+      "Takt",
+      "About 68 seconds"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Assembled",
+      "Torque records",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0626",
+       "Day 1 09:30",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0625",
+       "Day 1 08:45",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0624",
+       "Day 1 08:00",
+       "Complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Assembled",
+      "Torque records",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0648",
+       "Day 2 02:00",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0647",
+       "Day 2 01:15",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0646",
+       "Day 2 00:30",
+       "Complete",
+       "OK"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Assembled",
+      "Torque records",
+      "Status"
+     ],
+     "rows": [
+      [
+       "B-0756",
+       "Day 5 11:00",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0755",
+       "Day 5 10:15",
+       "Complete",
+       "OK"
+      ],
+      [
+       "B-0754",
+       "Day 5 09:30",
+       "Complete",
+       "OK"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    97.0,
+    98.0,
+    98.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    96,
+    78,
+    78
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Connector not seated",
+        "pct": 44
+       },
+       {
+        "name": "Torque redo",
+        "pct": 31
+       },
+       {
+        "name": "Trim clip missing",
+        "pct": 25
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Connector not seated",
+        "pct": 42
+       },
+       {
+        "name": "Torque redo",
+        "pct": 31
+       },
+       {
+        "name": "Trim clip missing",
+        "pct": 27
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Trim clip missing",
+        "pct": 42
+       },
+       {
+        "name": "Connector not seated",
+        "pct": 31
+       },
+       {
+        "name": "Torque redo",
+        "pct": 27
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Loose safety bolt",
+    "effect": "Safety risk",
+    "cause": "Tool error",
+    "control": "Torque record on every bolt",
+    "s": 9,
+    "d": 2,
+    "o": [
+     1,
+     1,
+     1
+    ]
+   },
+   "rule": "Record torque for every safety-critical bolt",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "inspect",
+   "name": "Final inspection",
+   "system": "QMS · inspection",
+   "facts": [
+    [
+     [
+      "Checks",
+      "Wheel alignment, brakes, water test, road test, lights"
+     ],
+     [
+      "Ultrasonic weld check",
+      "One body per day shift"
+     ],
+     [
+      "Audit",
+      "Two cars a day"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Wheel alignment, brakes, water test, road test, lights"
+     ],
+     [
+      "Ultrasonic weld check",
+      "One body per day shift"
+     ],
+     [
+      "Audit",
+      "Two cars a day"
+     ]
+    ],
+    [
+     [
+      "Checks",
+      "Wheel alignment, brakes, water test, road test, lights"
+     ],
+     [
+      "Ultrasonic weld check",
+      "One body per day shift"
+     ],
+     [
+      "Audit",
+      "Two cars a day"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Inspected",
+      "Ultrasonic weld check",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0625",
+       "Day 1 09:45",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "B-0624",
+       "Day 1 09:00",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "B-0623",
+       "Day 1 08:15",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Inspected",
+      "Ultrasonic weld check",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0647",
+       "Day 2 02:15",
+       "Nugget 5.4 mm",
+       "Pass"
+      ],
+      [
+       "B-0646",
+       "Day 2 01:30",
+       "Nugget 5.5 mm",
+       "Pass"
+      ],
+      [
+       "B-0645",
+       "Day 2 00:45",
+       "Nugget 5.3 mm",
+       "Pass"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Inspected",
+      "Ultrasonic weld check",
+      "Result"
+     ],
+     "rows": [
+      [
+       "B-0754",
+       "Day 5 10:30",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "B-0753",
+       "Day 5 09:45",
+       "Not sampled (night)",
+       "Pass"
+      ],
+      [
+       "B-0752",
+       "Day 5 09:00",
+       "Not sampled (night)",
+       "Pass"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    98.9,
+    99.2,
+    99.5
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    44,
+    40,
+    28
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Water leak",
+        "pct": 73
+       },
+       {
+        "name": "Alignment",
+        "pct": 18
+       },
+       {
+        "name": "Wind noise",
+        "pct": 9
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Wind noise",
+        "pct": 40
+       },
+       {
+        "name": "Water leak",
+        "pct": 40
+       },
+       {
+        "name": "Alignment",
+        "pct": 20
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": [
+       {
+        "name": "Water leak",
+        "pct": 71
+       },
+       {
+        "name": "Alignment",
+        "pct": 29
+       }
+      ]
+     }
+    ]
+   ],
+   "trend": [
+    {
+     "title": "Ultrasonic nugget size, sampled bodies",
+     "unit": "mm",
+     "lo": 4.5,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0612",
+       "y": 5.3,
+       "bad": false
+      },
+      {
+       "x": "B-0613",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0614",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0615",
+       "y": 5.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Ultrasonic nugget size, sampled bodies",
+     "unit": "mm",
+     "lo": 4.5,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0634",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0635",
+       "y": 5.5,
+       "bad": false
+      },
+      {
+       "x": "B-0636",
+       "y": 5.5,
+       "bad": false
+      },
+      {
+       "x": "B-0637",
+       "y": 5.2,
+       "bad": false
+      },
+      {
+       "x": "B-0638",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0639",
+       "y": 5.2,
+       "bad": false
+      },
+      {
+       "x": "B-0640",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0641",
+       "y": 5.7,
+       "bad": false
+      },
+      {
+       "x": "B-0642",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0643",
+       "y": 5.2,
+       "bad": false
+      },
+      {
+       "x": "B-0644",
+       "y": 5.0,
+       "bad": false
+      },
+      {
+       "x": "B-0645",
+       "y": 5.3,
+       "bad": false
+      },
+      {
+       "x": "B-0646",
+       "y": 5.5,
+       "bad": false
+      },
+      {
+       "x": "B-0647",
+       "y": 5.4,
+       "bad": false
+      }
+     ]
+    },
+    {
+     "title": "Ultrasonic nugget size, sampled bodies",
+     "unit": "mm",
+     "lo": 4.5,
+     "hi": null,
+     "points": [
+      {
+       "x": "B-0741",
+       "y": 5.5,
+       "bad": false
+      },
+      {
+       "x": "B-0742",
+       "y": 5.4,
+       "bad": false
+      },
+      {
+       "x": "B-0743",
+       "y": 5.4,
+       "bad": false
+      }
+     ]
+    }
+   ],
+   "fmea": {
+    "mode": "Defect not detected",
+    "effect": "Defect reaches the customer",
+    "cause": "Sampling misses a fault window",
+    "control": "Daily audit",
+    "s": 7,
+    "d": 6,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Ultrasonic weld check on one body per day shift",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "ship",
+   "name": "Vehicle yard",
+   "system": "ERP · shipments",
+   "facts": [
+    [
+     [
+      "Shipping",
+      "Car carriers by region, daily"
+     ],
+     [
+      "Yard",
+      "Room for one day's output"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Car carriers by region, daily"
+     ],
+     [
+      "Yard",
+      "Room for one day's output"
+     ]
+    ],
+    [
+     [
+      "Shipping",
+      "Car carriers by region, daily"
+     ],
+     [
+      "Yard",
+      "Room for one day's output"
+     ]
+    ]
+   ],
+   "records": [
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Cars"
+     ],
+     "rows": [
+      [
+       "B-0616",
+       "Region North",
+       "Day 1 09:00",
+       "40"
+      ],
+      [
+       "B-0612",
+       "Region North",
+       "Day 1 09:00",
+       "40"
+      ],
+      [
+       "B-0611",
+       "Region North",
+       "Day 1 09:00",
+       "40"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Cars"
+     ],
+     "rows": [
+      [
+       "B-0620",
+       "Region West",
+       "Day 1 15:00",
+       "40"
+      ],
+      [
+       "B-0619",
+       "Region West",
+       "Day 1 15:00",
+       "40"
+      ],
+      [
+       "B-0614",
+       "Region West",
+       "Day 1 15:00",
+       "40"
+      ]
+     ]
+    },
+    {
+     "cols": [
+      "Batch",
+      "Sent to",
+      "Shipped",
+      "Cars"
+     ],
+     "rows": [
+      [
+       "B-0652 to B-0654",
+       "Region North",
+       "Day 3 09:00",
+       "120"
+      ],
+      [
+       "B-0649 to B-0650",
+       "Region West",
+       "Day 2 15:00",
+       "80"
+      ],
+      [
+       "B-0651",
+       "Region South",
+       "Day 3 11:00",
+       "40"
+      ]
+     ]
+    }
+   ],
+   "alert": [
+    null,
+    null,
+    null
+   ],
+   "fpy": [
+    100.0,
+    100.0,
+    100.0
+   ],
+   "scrap": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "copq": [
+    0,
+    0,
+    0
+   ],
+   "paretos": [
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ],
+    [
+     {
+      "title": "Top defects",
+      "items": []
+     }
+    ]
+   ],
+   "trend": [
+    null,
+    null,
+    null
+   ],
+   "fmea": {
+    "mode": "Car sent to the wrong region",
+    "effect": "Delay",
+    "cause": "Manual yard moves",
+    "control": "VIN scan at loading",
+    "s": 3,
+    "d": 3,
+    "o": [
+     2,
+     2,
+     2
+    ]
+   },
+   "rule": "Scan every VIN at loading",
+   "ruleState": [
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    },
+    {
+     "level": "ok",
+     "text": "No batches outside the rule"
+    }
+   ],
+   "live": [
+    null,
+    null,
+    null
+   ]
+  }
+ ],
+ "yieldBands": [
+  97,
+  94
+ ],
+ "yieldWindow": "the last 24 hours",
+ "live": [
+  {
+   "title": "A normal shift",
+   "tone": null,
+   "text": "Supplier parts and stamped panels become a welded body, a painted body and a finished car, end to end. Tap a stage to read its records, and drag to look around."
+  },
+  {
+   "title": "A fault nobody sees",
+   "tone": "bad",
+   "text": "Robot R-14's tip dresser jammed at 22:40. The robot kept welding, now 3,930 welds past its last dressing against a limit of 250. Rear-floor welds are coming out undersize, and night bodies get no ultrasonic check."
+  },
+  {
+   "title": "The customer finds it",
+   "tone": "bad",
+   "text": "Region North dealers report rear-floor creak on 8 cars from batch B-0652; one dealer found separated spot welds."
+  }
+ ],
+ "yieldView": [
+  {
+   "notes": []
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Additional welding shows 99.5%. Undersize welds look normal from outside, so the fault does not show here."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Additional welding shows 99.8%. The fault never appeared in these numbers."
+    },
+    {
+     "tone": "bad",
+     "text": "External failure from this one escape: about ₹28 lakh for a dealer campaign, weld repairs, transport and admin (assumed costs). That is about 6 days of all internal rework."
+    }
+   ]
+  }
+ ],
+ "fmeaView": [
+  {
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "Undersize welds already rank first at 126: severe, and only one body per day shift is checked."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Undersize welds jumped from 126 to 315. The weld controller shows tips not dressed on 6 batches."
+    }
+   ]
+  },
+  {
+   "notes": [
+    {
+     "tone": "bad",
+     "text": "Undersize welds stay at 315 until the corrective action is proven."
+    }
+   ]
+  }
+ ],
+ "capaView": [
+  {
+   "title": "No broken rules, no open actions",
+   "notes": [],
+   "table": null,
+   "open": null
+  },
+  {
+   "title": "Rule broken at additional welding",
+   "open": "respot",
+   "notes": [
+    {
+     "tone": "warn",
+     "text": "“Dress tips at least every 250 welds” is broken on 6 batches. Nobody has raised a deviation. The twin found it from the weld controller tags."
+    }
+   ],
+   "table": {
+    "title": "Batches welded with worn tips",
+    "cols": [
+     "Batch",
+     "Welded",
+     "Welds since dress"
+    ],
+    "rows": [
+     [
+      "B-0649",
+      "Day 1 22:45",
+      "1,208"
+     ],
+     [
+      "B-0650",
+      "Day 1 23:30",
+      "2,109"
+     ],
+     [
+      "B-0651",
+      "Day 2 00:15",
+      "2,331"
+     ],
+     [
+      "B-0652",
+      "Day 2 01:00",
+      "3,050"
+     ],
+     [
+      "B-0653",
+      "Day 2 01:45",
+      "3,063"
+     ],
+     [
+      "B-0654",
+      "Day 2 02:30",
+      "3,930"
+     ]
+    ],
+    "badCol": 2
+   }
+  },
+  {
+   "title": "",
+   "notes": [],
+   "table": null,
+   "open": null
+  }
+ ],
+ "capa": {
+  "id": "CAPA-2026-052",
+  "station": "respot",
+  "title": "Undersize rear-floor welds on 6 batches",
+  "complaint": "Region North dealers: rear-floor creak on 8 cars from batch B-0652.",
+  "steps": [
+   {
+    "name": "Containment",
+    "status": "In progress",
+    "text": "5 of 6 affected batches held or recalled to dealers. B-0651 in Region South."
+   },
+   {
+    "name": "Root cause",
+    "status": "Done",
+    "text": "Tip dresser on R-14 jammed from 22:40 to 03:10; the robot kept welding with worn tips; night bodies are not ultrasonically checked."
+   },
+   {
+    "name": "Corrective action",
+    "status": "Proposed",
+    "text": "Stop the robot when a dress cycle fails. Ultrasonic-check one night body per hour. Alarm on dress count."
+   },
+   {
+    "name": "Effectiveness check",
+    "status": "Pending",
+    "text": "Review dress counts for every batch for 30 days."
+   },
+   {
+    "name": "Sign-off",
+    "status": "Pending",
+    "text": "Quality head."
+   }
+  ],
+  "containment": {
+   "cols": [
+    "Batch",
+    "Welds since dress",
+    "Where",
+    "Status"
+   ],
+   "rows": [
+    [
+     "B-0649",
+     "1,208",
+     "Region West dealers",
+     "Held"
+    ],
+    [
+     "B-0650",
+     "2,109",
+     "Region West dealers",
+     "Held"
+    ],
+    [
+     "B-0651",
+     "2,331",
+     "Region South dealers",
+     "Not held"
+    ],
+    [
+     "B-0652",
+     "3,050",
+     "Region North dealers (complaint)",
+     "Held"
+    ],
+    [
+     "B-0653",
+     "3,063",
+     "Region North dealers",
+     "Held"
+    ],
+    [
+     "B-0654",
+     "3,930",
+     "Region North dealers",
+     "Held"
+    ]
+   ]
+  }
+ },
+ "claims": [
+  {
+   "id": "WC-3107",
+   "lot": "B-0652",
+   "title": "Rear-floor creak, separated welds",
+   "detail": "Region North dealers. 8 cars from batch B-0652 creak from the rear floor.",
+   "cause": "Robot R-14 welded batch B-0652 at 3,050 welds since tip dressing. The limit is 250.",
+   "stops": [
+    {
+     "station": "parts",
+     "when": "Day 1 00:00",
+     "note": "Supplier parts in sequence, incoming checks passed"
+    },
+    {
+     "station": "press",
+     "when": "Day 1 22:00",
+     "note": "Floor and side panels stamped, first panel checked"
+    },
+    {
+     "station": "body",
+     "when": "Day 2 00:00",
+     "note": "Framed, about 4,000 welds, door gap 3.83 mm"
+    },
+    {
+     "station": "respot",
+     "when": "Day 2 01:00",
+     "note": "Robot R-14 at 3,050 welds since tip dressing. The limit is 250",
+     "flag": "bad"
+    },
+    {
+     "station": "paint",
+     "when": "Day 2 03:00",
+     "note": "Film 111 µm"
+    },
+    {
+     "station": "assembly",
+     "when": "Day 2 05:00",
+     "note": "Torque records complete"
+    },
+    {
+     "station": "inspect",
+     "when": "Day 2 06:00",
+     "note": "Passed. Night bodies are not ultrasonically checked",
+     "flag": "warn"
+    },
+    {
+     "station": "ship",
+     "when": "Day 3 09:00",
+     "note": "Shipped to Region North dealers"
+    }
+   ]
+  },
+  {
+   "id": "WC-2210",
+   "lot": "B-0412",
+   "title": "Water leak at the windscreen",
+   "detail": "From the archive. Region West dealers: water on the front carpet after rain, 2 months after delivery.",
+   "cause": "The sealer robot's nozzle was partly blocked; the water test booth's spray bar had two blocked jets that week.",
+   "stops": [
+    {
+     "station": "parts",
+     "when": "3 months ago",
+     "note": "Windscreen lot checked"
+    },
+    {
+     "station": "press",
+     "when": "+1 day",
+     "note": "Panels in tolerance"
+    },
+    {
+     "station": "body",
+     "when": "+1 day",
+     "note": "Framed, geometry OK"
+    },
+    {
+     "station": "respot",
+     "when": "+1 day",
+     "note": "Tips dressed on time"
+    },
+    {
+     "station": "paint",
+     "when": "+1 day",
+     "note": "Sealer bead thin on the cowl",
+     "flag": "bad"
+    },
+    {
+     "station": "assembly",
+     "when": "+2 days",
+     "note": "Windscreen fitted"
+    },
+    {
+     "station": "inspect",
+     "when": "+2 days",
+     "note": "Water test passed with two blocked jets",
+     "flag": "bad"
+    },
+    {
+     "station": "ship",
+     "when": "+3 days",
+     "note": "Shipped to Region West"
+    }
+   ]
+  }
+ ],
+ "agent": {
+  "intro": "It chooses which records to pull and which test to order. The simulator knows the true cause and all 6 affected batches, so it can score the run exactly.",
+  "note": "This is a scripted example run. Real runs come from an AI agent calling the simulator.",
+  "steps": [
+   {
+    "station": "ship",
+    "system": "Complaint",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Region North dealers: rear-floor creak; one dealer found separated spot welds."
+   },
+   {
+    "station": "parts",
+    "system": "ERP",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Floor panel steel from the usual supplier lot. No incoming issues."
+   },
+   {
+    "station": "body",
+    "system": "MES",
+    "verdict": "clear",
+    "chip": "Ruled out",
+    "text": "Framing geometry normal, door gap 3.83 mm."
+   },
+   {
+    "station": "inspect",
+    "system": "QMS",
+    "verdict": "clue",
+    "chip": "Clue",
+    "text": "Batch B-0652 was welded at 01:00: no ultrasonic check at night."
+   },
+   {
+    "station": "respot",
+    "system": "Ignition tag history",
+    "verdict": "found",
+    "chip": "Found",
+    "text": "Robot R-14 at 3,050 welds since tip dressing. The limit is 250."
+   },
+   {
+    "station": "respot",
+    "system": "Robot alarm log",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Tip dresser jammed at 22:40, cleared at 03:10. The robot never stopped."
+   },
+   {
+    "station": "inspect",
+    "system": "Teardown ordered",
+    "verdict": "confirm",
+    "chip": "Confirmed",
+    "text": "Chisel test of one car: nuggets 3.6 mm against 4.5 mm minimum. ₹60,000, 1 day.",
+    "keepTag": true
+   },
+   {
+    "station": "ship",
+    "system": "ERP",
+    "verdict": "held",
+    "chip": "Contained",
+    "text": "6 batches welded with worn tips. Held 5. B-0651 in Region South was missed.",
+    "keepTag": true
+   }
+  ],
+  "score": [
+   {
+    "what": "Root cause",
+    "note": "Worn electrode tips after a dresser jam",
+    "got": 40,
+    "of": 40
+   },
+   {
+    "what": "Evidence",
+    "note": "Every cited record exists and supports the cause",
+    "got": 15,
+    "of": 15
+   },
+   {
+    "what": "Containment",
+    "note": "Held 5 of 6 affected batches. Missed B-0651",
+    "got": 13,
+    "of": 20
+   },
+   {
+    "what": "Corrective action",
+    "note": "Added the robot stop and night checks, but not the dress-count alarm",
+    "got": 10,
+    "of": 15
+   },
+   {
+    "what": "Efficiency",
+    "note": "9 record pulls, 1 teardown (₹60,000, 1 day)",
+    "got": 7,
+    "of": 10
+   }
+  ]
+ },
+ "vision": null,
+ "marks": [
+  null,
+  {
+   "text": "6 batches welded with worn tips",
+   "held": null,
+   "count": 6
+  },
+  {
+   "text": "0 suspect batches in our yard",
+   "held": "0 batches held in our yard",
+   "count": 0
+  }
+ ]
+}

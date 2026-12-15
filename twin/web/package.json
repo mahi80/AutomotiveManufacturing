@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@likec4/icons": "^1.46.5",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",

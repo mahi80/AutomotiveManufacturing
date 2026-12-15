@@ -46,7 +46,7 @@ export default function Twin() {
   if (view === "home") return <Home />;
   if (view === "arch") return <Arch />;
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-[#0a0f14] text-slate-100">
+    <main className="relative h-dvh w-full overflow-hidden bg-[#b6bec7] text-slate-100">
       <div className="absolute inset-x-0 top-0 bottom-[44dvh] lg:bottom-0">
         <Scene />
         <Labels />

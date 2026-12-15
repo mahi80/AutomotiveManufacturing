@@ -157,12 +157,12 @@ function Hall() {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[400, 400]} />
-        <meshStandardMaterial color="#222b35" roughness={0.5} metalness={0.25} />
+        <meshStandardMaterial color="#9aa3ad" roughness={0.6} metalness={0.15} />
       </mesh>
       <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, -2.3]} />
       <Line s={[30, 0.012, 0.12]} p={[0.5, 0.006, 2.3]} />
-      <Part s={[48, 4.4, 0.4]} p={[3, 2.2, -11.6]} c="#232b35" m={0.15} r={0.8} />
-      <Part s={[0.4, 4.4, 27]} p={[22.6, 2.2, 1.7]} c="#232b35" m={0.15} r={0.8} />
+      <Part s={[48, 4.4, 0.4]} p={[3, 2.2, -11.6]} c="#8a939d" m={0.15} r={0.8} />
+      <Part s={[0.4, 4.4, 27]} p={[22.6, 2.2, 1.7]} c="#8a939d" m={0.15} r={0.8} />
       {[-18, -9, 0, 9, 18].map((x) => <Part key={x} s={[0.6, 5.4, 0.6]} p={[x, 2.7, -11.2]} c={C.steelDark} m={0.7} r={0.4} />)}
       {[-13.5, -4.5, 4.5, 13.5].map((x) => (
         <mesh key={x} position={[x, 3.7, -11.36]}>
@@ -333,6 +333,7 @@ function PlantFloor({ plant }: { plant: Plant }) {
 
 /* ---------- light, camera, effects ---------- */
 
+const DAY_BG = new THREE.Color("#b6bec7"), NIGHT_BG = new THREE.Color("#2b323b"), bg = new THREE.Color();
 function Mood() {
   const plant = usePlant();
   const night = useTwin((s) => plant.data.moments[s.moment].night);
@@ -347,10 +348,14 @@ function Mood() {
     if (hemi.current) hemi.current.intensity = 0.24 + 0.48 * day;
     work.current?.children.forEach((l) => { (l as THREE.PointLight).intensity = 22 * k.current; });
     scene.environmentIntensity = 0.42 + 0.75 * day;
+    // grey hall by day, dim at night
+    bg.copy(DAY_BG).lerp(NIGHT_BG, k.current);
+    if (scene.background instanceof THREE.Color) scene.background.copy(bg);
+    if (scene.fog) scene.fog.color.copy(bg);
   });
   return (
     <>
-      <hemisphereLight ref={hemi} args={["#cfe1ff", "#12161c", 0.5]} />
+      <hemisphereLight ref={hemi} args={["#e6eefb", "#6b7480", 0.5]} />
       <directionalLight ref={sun} position={[-16, 30, 20]} color="#fff1dc" intensity={2.6} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}>
         <orthographicCamera attach="shadow-camera" args={[-30, 30, 24, -24, 1, 90]} />
       </directionalLight>
@@ -468,8 +473,8 @@ export default function Scene() {
       camera={{ position: [-16, 26, 40], fov: 38, near: 0.5, far: 400 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
     >
-      <color attach="background" args={["#0a0f14"]} />
-      <fog attach="fog" args={["#0a0f14", 70, 170]} />
+      <color attach="background" args={["#b6bec7"]} />
+      <fog attach="fog" args={["#b6bec7", 80, 190]} />
       <Mood />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3.2} position={[0, 14, 0]} target={[0, 0, 0]} scale={[34, 9, 1]} />

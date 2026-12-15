@@ -1,67 +1,129 @@
 "use client";
 
-// The home screen: one block per plant, and one for the architecture. A block opens its own full-screen view.
+// The landing page: what the product does, one plant shown in the hero, every plant as a block, and the architecture.
 import { useState } from "react";
-import { PLANT_LIST, type Plant } from "@/lib/plants";
+import { PLANTS, PLANT_LIST, type Plant } from "@/lib/plants";
 import { go } from "@/lib/nav";
 import Account from "./Account";
 import Maya from "./Maya";
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 
-function Thumb({ src, accent, label }: { src: string; accent: string; label: string }) {
+function Shot({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   const [ok, setOk] = useState(true);
   return (
-    <div className="relative aspect-[16/9] overflow-hidden rounded-t-xl bg-slate-900" style={{ background: `radial-gradient(120% 90% at 30% 20%, ${accent}33, #0a0f14 70%)` }}>
-      {ok && <img src={src} alt={label} loading="lazy" onError={() => setOk(false)} className="h-full w-full object-cover" />}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0b1118] to-transparent" />
+    <div className={`relative overflow-hidden bg-[#c3cad2] ${className}`}>
+      {ok && <img src={src} alt={alt} loading="lazy" onError={() => setOk(false)} className="h-full w-full object-cover" />}
     </div>
   );
 }
 
+function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden>
+      <path d="M16 2 28 9v14l-12 7L4 23V9z" fill="#14181d" />
+      <path d="M16 9.5 22 13v6l-6 3.5-6-3.5v-6z" fill="none" stroke="#f5a524" strokeWidth="2.2" />
+      <circle cx="16" cy="16" r="2.2" fill="#f5a524" />
+    </svg>
+  );
+}
+
+function Hero() {
+  const steel = PLANTS.steel;
+  const fault = steel.data.live[1].text.split(". ")[0];
+  return (
+    <section className="grid items-center gap-10 pb-16 pt-6 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pt-12">
+      <div>
+        <h1 className="text-[40px] font-semibold leading-[1.05] tracking-[-0.02em] text-[#14181d] sm:text-[52px] lg:text-[60px]">
+          Find the cause before the customer does.
+        </h1>
+        <p className="mt-5 max-w-[34rem] text-[17px] leading-relaxed text-[#4a525c]">
+          A 3D twin of your line, fed read-only from SAP and Ignition. When something drifts on the night shift, an AI agent traces it to the station, the cause and every lot at risk, and cites a record for each claim. An engineer approves the 8D.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => go("steel")} className="rounded-lg bg-[#14181d] px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#2a313a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5a524]">Watch the steel plant</button>
+          <button type="button" onClick={() => go("arch")} className="rounded-lg border border-[#c9ced5] bg-white px-5 py-3 text-[15px] font-semibold text-[#14181d] transition hover:border-[#14181d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5a524]">See how data flows</button>
+        </div>
+        <p className="mt-6 text-[13px] text-[#6b737d]">Simulated plants and data. No customer system is connected.</p>
+      </div>
+
+      <button type="button" onClick={() => go("steel")} className="group relative block text-left focus-visible:outline-none" aria-label="Open the stainless steel twin">
+        <div className="overflow-hidden rounded-2xl border border-[#c9ced5] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(20,24,29,0.45)] transition group-hover:-translate-y-1 motion-reduce:transition-none">
+          <div className="flex items-center gap-1.5 px-2 pb-2 pt-1">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" />
+            <span className="ml-3 text-xs font-medium text-[#6b737d]">{steel.data.name}</span>
+          </div>
+          <Shot src={`${BASE}/thumbs/steel.jpg`} alt="3D twin of the stainless steel plant" className="aspect-[16/9] rounded-xl" />
+        </div>
+        {/* the issue the twin raised, pinned to the picture */}
+        <div className="absolute -bottom-6 left-4 right-4 rounded-xl border border-[#fecaca] bg-white px-4 py-3 shadow-lg sm:left-auto sm:right-6 sm:w-[310px]">
+          <p className="flex items-center gap-2 text-xs font-semibold text-[#b91c1c]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444] motion-reduce:animate-none" />Issue detected · Cold annealing line</p>
+          <p className="mt-1 text-[13px] leading-snug text-[#2b3138]">{fault}.</p>
+        </div>
+      </button>
+    </section>
+  );
+}
+
+const STEPS = [
+  { t: "Connect, read-only", d: "A read-only SAP user and an Ignition subscription. Nothing is written back, nothing new on the line." },
+  { t: "Model the plant once", d: "Stations, lots, readings and rules from your control plan, in one plant model that every site reuses." },
+  { t: "Investigate and approve", d: "The agent tests each possible cause against records, scopes the lots at risk and drafts the 8D for an engineer to sign." },
+];
+
+function How() {
+  return (
+    <section aria-labelledby="how" className="border-y border-[#d9dde2] py-12">
+      <h2 id="how" className="text-sm font-semibold text-[#6b737d]">How it works</h2>
+      <ol className="mt-6 grid gap-8 md:grid-cols-3">
+        {STEPS.map((s, i) => (
+          <li key={s.t} className="flex gap-4">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-full border-2 border-[#14181d] text-sm font-semibold text-[#14181d]">{i + 1}</span>
+            <div>
+              <h3 className="text-[17px] font-semibold text-[#14181d]">{s.t}</h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#4a525c]">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function PlantCard({ p }: { p: Plant }) {
-  const steps = p.blurb.flow.split(" → ");
   return (
     <button type="button" onClick={() => go(p.id)} style={{ ["--accent" as string]: p.blurb.accent }}
-      className="plant-card group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-[#0b1118] text-left focus-visible:outline-none">
-      <Thumb src={`${BASE}/thumbs/${p.id}.jpg`} accent={p.blurb.accent} label={`3D view of the ${p.label.toLowerCase()} plant`} />
-      <div className="-mt-8 relative flex flex-1 flex-col px-4 pb-4">
-        <div className="flex items-end justify-between gap-2">
-          <h2 className="text-xl font-semibold text-slate-50">{p.label}</h2>
-          <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold text-slate-950" style={{ background: p.blurb.accent }}>{p.data.stations.length} stations</span>
+      className="plant-card group flex flex-col overflow-hidden rounded-2xl border border-[#d9dde2] bg-white text-left focus-visible:outline-none">
+      <Shot src={`${BASE}/thumbs/${p.id}.jpg`} alt={`3D view of the ${p.label.toLowerCase()} plant`} className="aspect-[16/9]" />
+      <div className="h-1 w-full" style={{ background: p.blurb.accent }} />
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="text-xl font-semibold text-[#14181d]">{p.label}</h3>
+          <span className="text-xs font-medium text-[#6b737d]">{p.data.stations.length} stations</span>
         </div>
-        <p className="mt-0.5 text-[13px] text-slate-400">{p.data.product}</p>
-        <ol className="mt-3 flex flex-wrap items-center gap-x-1 gap-y-1 text-[11.5px] text-slate-300">
-          {steps.map((s, i) => (
-            <li key={s} className="flex items-center gap-1">
-              <span className="rounded bg-slate-800/80 px-1.5 py-0.5">{s}</span>
-              {i < steps.length - 1 && <span aria-hidden className="text-slate-600">›</span>}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 text-[13px] leading-snug text-slate-200"><span className="font-semibold" style={{ color: p.blurb.accent }}>Hidden fault: </span>{p.blurb.fault}</p>
-        <p className="mt-2 text-xs text-slate-500">{p.blurb.systems}</p>
-        <span className="mt-auto pt-3 text-sm font-semibold text-slate-100 group-hover:underline">Open the 3D twin</span>
+        <p className="mt-0.5 text-sm text-[#6b737d]">{p.data.product}</p>
+        <p className="mt-4 text-[14.5px] leading-snug text-[#2b3138]">{p.blurb.fault}</p>
+        <p className="mt-3 text-xs leading-relaxed text-[#6b737d]">{p.blurb.systems}</p>
+        <span className="mt-auto pt-4 text-sm font-semibold text-[#14181d] underline-offset-4 group-hover:underline">Open the 3D twin</span>
       </div>
     </button>
   );
 }
 
-function ArchCard() {
+function ArchBand() {
   return (
-    <button type="button" onClick={() => go("arch")} style={{ ["--accent" as string]: "#38bdf8" }}
-      className="plant-card group flex flex-col overflow-hidden rounded-xl border border-sky-800/70 bg-[#08131d] text-left focus-visible:outline-none">
-      <Thumb src={`${BASE}/thumbs/architecture.jpg`} accent="#38bdf8" label="3D view of the data architecture" />
-      <div className="-mt-8 relative flex flex-1 flex-col px-4 pb-4">
-        <h2 className="text-xl font-semibold text-slate-50">How the data flows</h2>
-        <p className="mt-0.5 text-[13px] text-sky-300">For the CIO and IT team</p>
-        <p className="mt-3 text-[13px] leading-snug text-slate-200">SAP and Ignition stay as they are. Read-only connectors feed one plant model (ontology over Ontop). The AI investigates over it, every claim is checked against a record, and an engineer approves.</p>
-        <ul className="mt-3 flex flex-wrap gap-1.5 text-[11.5px]">
-          {["SAP OData / CDS", "Ignition MQTT", "Ontop virtual graph", "LangGraph agent", "Evidence check", "Human approval"].map((t) => (
-            <li key={t} className="rounded border border-sky-900 bg-sky-950/40 px-1.5 py-0.5 text-sky-200">{t}</li>
+    <button type="button" onClick={() => go("arch")} className="plant-card group grid w-full overflow-hidden rounded-2xl border border-[#d9dde2] bg-white text-left focus-visible:outline-none md:grid-cols-[1.1fr_1fr]" style={{ ["--accent" as string]: "#0284c7" }}>
+      <Shot src={`${BASE}/thumbs/architecture.jpg`} alt="3D view of the data architecture" className="aspect-[16/9] md:aspect-auto md:min-h-[300px]" />
+      <div className="flex flex-col p-6 lg:p-8">
+        <p className="text-sm font-semibold text-[#0369a1]">For the CIO and IT team</p>
+        <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[#14181d]">How the data flows, and where it runs</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-[#4a525c]">SAP and Ignition stay as they are. Read-only connectors feed one plant model, served by Ontop over Postgres. The agent investigates over it, every claim is checked against a record, and a person approves. A second tab shows the same design on Azure, AWS or Google Cloud, with a narrated tour.</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5 text-xs font-medium text-[#334155]">
+          {["SAP OData / CDS", "Ignition MQTT", "Ontop", "LangGraph", "Evidence check", "Azure · AWS · GCP"].map((t) => (
+            <li key={t} className="rounded-md bg-[#eef1f4] px-2 py-1">{t}</li>
           ))}
         </ul>
-        <span className="mt-auto pt-3 text-sm font-semibold text-slate-100 group-hover:underline">Open the live architecture</span>
+        <span className="mt-auto pt-5 text-sm font-semibold text-[#14181d] underline-offset-4 group-hover:underline">Open the architecture</span>
       </div>
     </button>
   );
@@ -69,21 +131,42 @@ function ArchCard() {
 
 export default function Home() {
   return (
-    <main className="min-h-dvh w-full overflow-y-auto bg-[#070c12] text-slate-100">
-      <div className="mx-auto max-w-7xl px-4 pb-16 pt-8 lg:px-8 lg:pt-12">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-amber-300">AI quality investigation · plant twins</p>
-          <Account />
-        </div>
-        <header className="max-w-3xl">
-          <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight text-slate-50 lg:text-[44px]">A fault on the night shift, a complaint a week later. Watch the AI trace it back.</h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-400">Each plant below is a 3D twin running on simulated SAP and Ignition data. Open one to see the line, the fault nobody noticed, the customer rejection and the investigation that finds the cause and the affected lots.</p>
-        </header>
-        <section aria-label="Plants and architecture" className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          <ArchCard />
-          {PLANT_LIST.map((p) => <PlantCard key={p.id} p={p} />)}
+    <main className="home min-h-dvh w-full overflow-y-auto bg-[#eef0f2] text-[#14181d]">
+      <div className="mx-auto max-w-[1200px] px-5 lg:px-8">
+        <nav className="flex items-center justify-between gap-3 py-5" aria-label="Main">
+          <span className="flex items-center gap-2.5 text-[15px] font-semibold"><Mark />Plant twins</span>
+          <div className="flex items-center gap-1 text-sm font-medium text-[#4a525c]">
+            <a href="#plants" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Plants</a>
+            <button type="button" onClick={() => go("arch")} className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Architecture</button>
+            <Account className="ml-2 !border-[#d9dde2] !bg-white [&_span]:!text-[#4a525c]" />
+          </div>
+        </nav>
+
+        <Hero />
+        <How />
+
+        <section id="plants" aria-labelledby="plants-h" className="py-12">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="plants-h" className="text-[28px] font-semibold tracking-tight">Five plants, one fault each</h2>
+            <p className="max-w-md text-[15px] text-[#4a525c]">Each twin shows a normal shift, the fault nobody notices, the customer rejection and the investigation.</p>
+          </div>
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PLANT_LIST.map((p) => <PlantCard key={p.id} p={p} />)}
+            <div className="flex flex-col justify-center rounded-2xl border border-dashed border-[#c9ced5] p-6 text-[15px] leading-relaxed text-[#4a525c]">
+              <p className="font-semibold text-[#14181d]">Your plant next</p>
+              <p className="mt-1.5">Share a process flow and a month of anonymised records, and the twin is built around your own line.</p>
+            </div>
+          </div>
         </section>
-        <p className="mt-10 text-xs text-slate-500">All plant data on this site is simulated. No customer system is connected.</p>
+
+        <section aria-label="Architecture" className="pb-16">
+          <ArchBand />
+        </section>
+
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-[#d9dde2] py-6 pb-24 text-xs text-[#6b737d]">
+          <span>All plant data on this site is simulated.</span>
+          <span>Read-only by design: nothing is written to SAP or the PLCs.</span>
+        </footer>
       </div>
       <Maya className="fixed bottom-4 right-4" />
     </main>

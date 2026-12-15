@@ -51,22 +51,40 @@ def _sources(p: str, sid: str) -> list[dict]:
     if tags:
         out.append({"type": "ignition", "label": "Ignition tags", "system": "Ignition gateway · Tag Historian",
                     "endpoint": "https://ignition.plant.local:8043 (Gateway Network)",
+                    "auth": ["Ignition API key with a read-only security level, sent as X-Ignition-API-Token", "TLS on the Gateway Network; tag writes blocked by role"],
                     "items": [{"id": t["tag_path"], "label": t["tag_path"], "detail": f"{t['description']} ({t['unit']})" + (f" · limit {t['lo'] if t['lo'] is not None else ''}–{t['hi'] if t['hi'] is not None else ''}" if (t["lo"] is not None or t["hi"] is not None) else "")} for t in tags]})
         out.append({"type": "opcua", "label": "Kepware / OPC UA", "system": "KEPServerEX OPC UA server",
                     "endpoint": "opc.tcp://kepware.plant.local:49320",
+                    "auth": ["SecurityPolicy Basic256Sha256, Sign & Encrypt", "X.509 client certificate trusted in KEPServerEX + read-only user"],
                     "items": [{"id": t["tag_path"], "label": f"ns=2;s={line.replace(' ', '')}.{device}.{t['tag_path'].rsplit('/', 1)[-1]}", "detail": t["description"]} for t in tags]})
         out.append({"type": "mqtt", "label": "MQTT Sparkplug B", "system": "Ignition MQTT Transmission → broker",
                     "endpoint": "mqtts://broker.plant.local:8883",
+                    "auth": ["TLS 1.2+ with a client certificate", "Subscribe-only ACL on spBv1.0/#"],
                     "items": [{"id": t["tag_path"], "label": f"spBv1.0/{line.replace(' ', '')}/DDATA/Edge1/{device} · {t['tag_path'].rsplit('/', 1)[-1]}", "detail": t["description"]} for t in tags]})
     out.append({"type": "sap", "label": "SAP S/4HANA (OData / CDS)", "system": "SAP S/4HANA · read-only user QI_READER",
                 "endpoint": "https://s4.company.local/sap/opu/odata/sap/ (API_PRODUCTION_ORDER_2_SRV, API_QUALITYNOTIFICATION)",
+                "auth": ["OAuth 2.0 client credentials (communication arrangement) or SAML bearer via SAP BTP", "Communication user QI_READER with display-only roles"],
                 "items": [{"id": "sap_afru", "label": "AFRU · order confirmations", "detail": f"Work center {wc}: yield and scrap per operation"},
                           {"id": "sap_afpo", "label": "AFPO · production orders", "detail": f"Orders and batches ({UNIT[p]}s)"},
                           {"id": "sap_mseg", "label": "MSEG · goods movements", "detail": "101 goods receipt, 601 delivery"},
                           {"id": "sap_qmel", "label": "QMEL · quality notifications", "detail": "Customer complaints (Q1)"},
                           {"id": "sap_likp", "label": "LIKP / LIPS · deliveries", "detail": "Which customer got which batch"}]})
+    inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
+    sn_base = (inst if inst.startswith("http") else f"https://{inst}.service-now.com") if inst else "https://<instance>.service-now.com"
+    out.append({"type": "servicenow", "label": "ServiceNow (OAuth 2.0)", "system": "ServiceNow ITSM + CMDB · OAuth client credentials" + (" · live instance" if inst and os.environ.get("SN_CLIENT_ID") else " · demo mode"),
+                "endpoint": f"{sn_base}/api/now/table/",
+                "auth": [f"1. POST {sn_base}/oauth_token.do  grant_type=client_credentials, client_id, client_secret",
+                         "2. Bearer access token back (default life 30 min), refreshed automatically",
+                         "3. GET /api/now/table/cmdb_ci_equipment?name=" + st["name"] + "  (this station as a CI)",
+                         "4. GET /api/now/table/incident, /problem  filtered by CI; POST /problem when an engineer approves",
+                         "Needs: OAuth app (Machine Identity Console or Application Registry), an inbound auth profile and an API access policy for the Table API. Secret kept in Key Vault"],
+                "items": [{"id": "cmdb_ci", "label": "cmdb_ci_equipment · this station", "detail": f"{st['name']} as a configuration item, work center {wc}"},
+                          {"id": "incident", "label": "incident · stops and alarms", "detail": "Downtime at this station raised as incidents"},
+                          {"id": "problem", "label": "problem · root-cause records", "detail": "Problems raised from investigations (CAPA)"},
+                          {"id": "change_request", "label": "change_request · fixes", "detail": "Changes that close a problem, e.g. a burner repair"}]})
     out.append({"type": "postgres", "label": "MES / LIMS database", "system": "PostgreSQL · read-only role",
                 "endpoint": "postgresql://mes.plant.local:5432/mes",
+                "auth": ["Read-only role, TLS required (sslmode=verify-full)", "Password or Entra ID token kept in Key Vault"],
                 "items": [{"id": "mes_passes", "label": "mes_passes", "detail": f"Each {UNIT[p]} passing this station"},
                           {"id": "lab_results", "label": "lab_results", "detail": "Lab tests per batch"},
                           {"id": "oee_shift", "label": "oee_shift", "detail": "OEE per station and shift"},
@@ -87,6 +105,32 @@ def _preview(p: str, sid: str, typ: str, items: list[str]) -> dict:
         order = {"sap_afru": "budat", "sap_afpo": "gstrp", "sap_mseg": "budat", "sap_qmel": "erdat", "sap_likp": "wadat"}[table]
         cols, rows = read(f"SELECT * FROM {s}.{table}{where} ORDER BY {order} DESC", {"s": sid}, limit=8)
         src = table
+    elif typ == "servicenow":
+        st = _station(p, sid)
+        pick = next((i for i in ("incident", "problem", "change_request", "cmdb_ci") if i in items), "cmdb_ci")
+        if pick == "incident":
+            dt = read(f"SELECT start_ts, minutes, reason FROM {s}.downtime WHERE station = :s ORDER BY start_ts DESC", {"s": sid}, limit=8)[1]
+            cols = ["number", "opened_at", "short_description", "cmdb_ci", "u_downtime_min", "state"]
+            rows = [{"number": f"INC{30200 + i:07d}", "opened_at": d["start_ts"], "short_description": f"{d['reason']} at {st['name']}", "cmdb_ci": st["name"],
+                     "u_downtime_min": d["minutes"], "state": "Resolved"} for i, d in enumerate(dt)]
+            src = "downtime → incident"
+        elif pick in ("problem", "change_request"):
+            try:
+                recs = read("SELECT number, created_at, short_description, lot, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at DESC", {"p": p}, limit=8)[1]
+            except Exception:
+                recs = []
+            cols = ["number", "opened_at", "short_description", "u_lot", "state"]
+            rows = [{"number": r["number"] if pick == "problem" else r["number"].replace("PRB", "CHG"), "opened_at": r["created_at"], "short_description": r["short_description"],
+                     "u_lot": r["lot"], "state": "Root cause analysis" if pick == "problem" else "Scheduled"} for r in recs] or \
+                   [{"number": "(none yet)", "opened_at": "", "short_description": "Raise one from the investigation's containment step", "u_lot": "", "state": ""}]
+            src = "qi_app.sn_records"
+        else:
+            cols = ["name", "sys_class_name", "u_work_center", "location", "operational_status", "u_ignition_tags"]
+            n = read(f"SELECT COUNT(*) AS n FROM {s}.ign_tags WHERE station = :s", {"s": sid})[1][0]["n"]
+            rows = [{"name": st["name"], "sys_class_name": "cmdb_ci_equipment", "u_work_center": st["work_center"], "location": LINES[p],
+                     "operational_status": "Operational", "u_ignition_tags": n}]
+            src = "stations → cmdb_ci"
+        return {"source_table": f"ServiceNow {pick} ({src})", "cols": cols, "rows": rows}
     else:
         table = next((i for i in items if i in ("mes_passes", "lab_results", "oee_shift", "downtime")), "mes_passes")
         has_station = table in ("mes_passes", "oee_shift", "downtime")

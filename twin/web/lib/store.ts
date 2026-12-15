@@ -5,7 +5,7 @@ import { api, type ChatReply, type Investigation, type Issue } from "./live";
 export type Fx = "high" | "medium" | "low";
 export type View = "home" | "plant" | "arch";
 
-export interface ArchCtx { section: "flow" | "cloud"; cloud: string; picked: string | null; step: number }
+export interface ArchCtx { section: "flow" | "cloud" | "infra"; cloud: string; picked: string | null; step: number }
 interface TwinState {
   archCtx: ArchCtx;
   setArchCtx: (c: ArchCtx) => void;

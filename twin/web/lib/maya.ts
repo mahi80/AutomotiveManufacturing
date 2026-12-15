@@ -9,7 +9,7 @@ import type { ArchCtx, View } from "./store";
 
 export type Action =
   | { kind: "plant"; plant: PlantId }
-  | { kind: "arch"; section?: "flow" | "cloud" }
+  | { kind: "arch"; section?: "flow" | "cloud" | "infra" }
   | { kind: "home" }
   | { kind: "mode"; mode: Mode }
   | { kind: "moment"; moment: Moment }
@@ -42,6 +42,14 @@ export function advise(c: Ctx): Tip {
 
 function adviseArch(a: ArchCtx): Tip {
   const cloud = a.cloud as CloudId;
+  if (a.section === "infra") {
+    const cl = CLOUDS.find((x) => x.id === cloud)!;
+    return {
+      key: `infra-${cloud}`, title: `What it takes to run on ${cl.label}`,
+      text: `Each row is one need: compute, models, vector search, memory, the plant database, metadata, network and security, with the ${cl.label} service highlighted. A one-plant pilot needs about 14 vCPU and 44 GiB of RAM in the cloud plus one small VM at the plant. Use Download CSV to hand it to your cloud team.`,
+      chips: [{ label: "See the cloud diagram", action: { kind: "arch", section: "cloud" } }, { label: "Is our data safe?", action: { kind: "ask", q: "Is our data safe?" } }],
+    };
+  }
   if (a.section === "cloud") {
     const cl = CLOUDS.find((x) => x.id === cloud)!;
     const f = a.picked ? findItem(a.picked) : null;
@@ -54,7 +62,7 @@ function adviseArch(a: ArchCtx): Tip {
     return {
       key: `cloud-${cloud}`, title: `Deploying on ${cl.label}`,
       text: `Everything runs inside your own ${cl.label} account, so your security team reviews it like any other workload. Switch between Azure, AWS and Google Cloud to compare the services. Your IT team usually picks the cloud you already have a contract with.`,
-      chips: [{ label: "Play the cloud tour", action: { kind: "play" } }, { label: "How long does setup take?", action: { kind: "ask", q: "How long does setup take?" } }, { label: "Back to the data flow", action: { kind: "arch", section: "flow" } }],
+      chips: [{ label: "Play the cloud tour", action: { kind: "play" } }, { label: "Infra requirements", action: { kind: "arch", section: "infra" } }, { label: "Back to the data flow", action: { kind: "arch", section: "flow" } }],
     };
   }
   const n = a.picked ? NODES.find((x) => x.id === a.picked) : null;
@@ -191,6 +199,7 @@ export function localAnswer(q: string, c: Ctx): string | null {
   if (/safe|secure|security|privacy|train/.test(t)) return "Yes. Connectors are read-only, nothing is written to SAP or the PLCs, everything runs in your own cloud account on a private network, and the language model does not train on your records. Every answer cites the record it came from.";
   if (/setup|long|weeks|timeline|start/.test(t)) return "The target is about four weeks per plant once read-only access is granted: week one with spreadsheets and the discovery scan, then SAP and Ignition connectors, then the plant model and a first investigation on your own history. It's a target, not a guarantee.";
   if (/change sap|sap change|modify sap|need.*sap/.test(t)) return "No. Your SAP team creates a read-only user for released OData services or CDS views. No custom code, no new tables, no writes. A discovery scan finds which tables and custom fields you actually use.";
-  if (/which cloud|azure|aws|gcp|google cloud/.test(t)) return "Any of the three. The design is the same: a site connector, private link, containers, Postgres, a model in your account, and a key vault. Open Cloud deployment in the architecture to compare service by service.";
+  if (/\b(infra|infrastructure|sizing|vcpu|ram|cosmos|container apps|vector|ai search|bedrock|cohere|openmetadata|metadata)\b/.test(t)) return "Open Architecture → Infra requirements. It lists every service per cloud with sizing: for example Container Apps, Azure AI Search with Cohere embeddings and rerank, Cosmos DB for agent memory, PostgreSQL for the plant model and OpenMetadata for the catalog. A one-plant pilot is about 14 vCPU and 44 GiB of RAM in the cloud, plus one edge VM.";
+  if (/which cloud|azure|aws|gcp|google cloud/.test(t)) return "Any of the three. The design is the same: a site connector, private link, containers, Postgres, a model in your account, and a key vault. Open Cloud deployment in the architecture to compare service by service, and Infra requirements for the sizing table.";
   return null;
 }

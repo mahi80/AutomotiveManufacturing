@@ -35,7 +35,7 @@ export const api = {
 };
 
 // ---- the plant database: sources per station, connections, OEE, questions, ServiceNow ----
-export interface Source { type: string; label: string; system: string; endpoint: string; items: { id: string; label: string; detail: string }[] }
+export interface Source { type: string; label: string; system: string; endpoint: string; auth?: string[]; items: { id: string; label: string; detail: string }[] }
 export interface Conn { station: string; source_type: string; endpoint: string; items: string; created_by: string; created_at: string }
 export interface Oee { shifts: { shift_start: string; availability: number; performance: number; quality: number; oee: number; downtime_min: number }[]; downtime: { reason: string; minutes: number }[]; source: string }
 export interface Preview { source_table: string; cols: string[]; rows: Record<string, unknown>[] }

@@ -9,6 +9,7 @@ import { tint, KIND_COLOR, LAYERS, LINKS, NODES, STORY, type ArchLink, type Arch
 import { go } from "@/lib/nav";
 import { CLOUDS, type CloudId } from "@/lib/cloud";
 import CloudDiagram from "./CloudDiagram";
+import InfraTable from "./InfraTable";
 import { findItem, pick as cpick, zoneStory } from "@/lib/cloudzones";
 import { CloudIcon } from "./CloudIcons";
 import Account from "./Account";
@@ -230,7 +231,7 @@ function Floor() {
 }
 
 /** Fit the whole section into the free part of the screen, whatever its size. */
-function Rig({ section, panel }: { section: "flow" | "cloud"; panel: boolean }) {
+function Rig({ section, panel }: { section: "flow" | "cloud" | "infra"; panel: boolean }) {
   const ref = useRef<ComponentRef<typeof CameraControls>>(null);
   const size = useThree((s) => s.size);
   useEffect(() => {
@@ -257,7 +258,7 @@ const KIND_LABEL: Record<Kind, string> = { sap: "SAP records", plc: "Machine val
 const btnSeg = "rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500";
 
 export default function Arch() {
-  const [section, setSection] = useState<"flow" | "cloud">("flow");
+  const [section, setSection] = useState<"flow" | "cloud" | "infra">("flow");
   const [cloud, setCloud] = useState<CloudId>("azure");
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -307,7 +308,7 @@ export default function Arch() {
   useEffect(() => { useTwin.getState().setArchCtx({ section, cloud, picked, step }); }, [section, cloud, picked, step]);
   useEffect(() => {
     const play = () => start();
-    const sec = (e: Event) => { const id = (e as CustomEvent).detail as "flow" | "cloud"; reset(); setSection(id); };
+    const sec = (e: Event) => { const id = (e as CustomEvent).detail as "flow" | "cloud" | "infra"; reset(); setSection(id); };
     window.addEventListener("maya-play", play);
     window.addEventListener("maya-section", sec);
     return () => { window.removeEventListener("maya-play", play); window.removeEventListener("maya-section", sec); };
@@ -344,7 +345,11 @@ export default function Arch() {
 
   return (
     <main className="arch-light relative h-dvh w-full overflow-hidden bg-[#e8ecf1] text-slate-800">
-      {section === "cloud" ? (
+      {section === "infra" ? (
+        <div className="absolute bottom-2 left-2 right-2 top-[64px]">
+          <InfraTable cloud={cloud} />
+        </div>
+      ) : section === "cloud" ? (
         <div className={`absolute bottom-2 right-2 top-[64px] ${panel ? "left-2 lg:left-[420px]" : "left-2"}`}>
           <CloudDiagram cloud={cloud} zones={nodes} flows={st ? new Set(st.links.map(([a]) => a)) : null} picked={picked} onPick={pick} />
         </div>
@@ -371,12 +376,12 @@ export default function Arch() {
           <button type="button" onClick={() => go("home")} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200"><span aria-hidden>←</span> All plants</button>
           <h1 className="px-1 text-base font-semibold text-slate-900">Architecture</h1>
           <div className="flex rounded-lg bg-slate-100 p-0.5" role="tablist" aria-label="Architecture views">
-            {([["flow", "How data flows"], ["cloud", "Cloud deployment"]] as const).map(([id, label]) => (
+            {([["flow", "How data flows"], ["cloud", "Cloud deployment"], ["infra", "Infra requirements"]] as const).map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={section === id} onClick={() => { reset(); setSection(id); }}
                 className={`${btnSeg} ${section === id ? "bg-white text-slate-900 shadow" : "text-slate-500 hover:text-slate-800"}`}>{label}</button>
             ))}
           </div>
-          {section === "cloud" && (
+          {section !== "flow" && (
             <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Cloud">
               {CLOUDS.map((c) => (
                 <button key={c.id} type="button" aria-pressed={cloud === c.id} onClick={() => { hush(); setCloud(c.id); }}
@@ -387,14 +392,16 @@ export default function Arch() {
         </div>
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <Account className="!border-slate-300 !bg-white [&_span]:!text-slate-600" />
+          {section !== "infra" && <>
           <button type="button" onClick={start} className="rounded-full bg-sky-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500">{step >= 0 ? "Replay the tour" : "Play the tour"}</button>
           {canSpeak && <button type="button" onClick={toggleVoice} aria-pressed={voice} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${voice ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-slate-300 bg-white text-slate-500"}`}>{voice ? "Voice on" : "Voice off"}</button>}
           <button type="button" onClick={() => setLabels((v) => !v)} aria-pressed={labels} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${labels ? "border-sky-600 bg-sky-50 text-sky-700" : "border-slate-300 bg-white text-slate-600"}`}>Label the flows</button>
           <button type="button" onClick={() => setPanel((v) => !v)} aria-expanded={panel} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600">{panel ? "Hide guide" : "Show guide"}</button>
+          </>}
         </div>
       </header>
 
-      {panel ? (
+      {section === "infra" ? null : panel ? (
         <aside className="twin-scroll absolute inset-x-0 bottom-0 z-30 max-h-[42dvh] overflow-y-auto border-t border-slate-300 bg-white/97 px-4 py-3 shadow-lg lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-auto lg:max-h-[70dvh] lg:w-[400px] lg:rounded-xl lg:border">
           <button type="button" onClick={() => setPanel(false)} aria-label="Hide guide" className="float-right -mr-1 -mt-1 rounded px-2 text-lg leading-none text-slate-400 hover:text-slate-700">×</button>
           {found ? (

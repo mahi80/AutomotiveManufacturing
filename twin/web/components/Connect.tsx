@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { plantApi, type Source, type Conn, type Oee } from "@/lib/live";
 import type { PlantId } from "@/lib/plants";
 
-const TYPE_ICON: Record<string, string> = { ignition: "⚙", opcua: "⛓", mqtt: "📡", sap: "▦", postgres: "🗄" };
+const TYPE_ICON: Record<string, string> = { ignition: "⚙", opcua: "⛓", mqtt: "📡", sap: "▦", postgres: "🗄", servicenow: "🛠" };
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
@@ -37,7 +37,7 @@ export function StationData({ plant, station, name }: { plant: PlantId; station:
       ) : conns === null ? (
         <p className="mt-1.5 text-[13px] text-slate-500">Checking…</p>
       ) : conns.length === 0 ? (
-        <p className="mt-1.5 text-[13px] text-slate-400">Not connected yet. Connect this station to Ignition tags, Kepware, MQTT, SAP or the MES database.</p>
+        <p className="mt-1.5 text-[13px] text-slate-400">Not connected yet. Connect this station to Ignition tags, Kepware, MQTT, SAP, ServiceNow or the MES database.</p>
       ) : (
         <ul className="mt-2 space-y-1">
           {conns.map((c) => (
@@ -73,7 +73,7 @@ export function StationData({ plant, station, name }: { plant: PlantId; station:
   );
 }
 
-const LABEL: Record<string, string> = { ignition: "Ignition tags", opcua: "Kepware / OPC UA", mqtt: "MQTT Sparkplug B", sap: "SAP S/4HANA", postgres: "MES / LIMS database" };
+const LABEL: Record<string, string> = { ignition: "Ignition tags", opcua: "Kepware / OPC UA", mqtt: "MQTT Sparkplug B", sap: "SAP S/4HANA", postgres: "MES / LIMS database", servicenow: "ServiceNow" };
 
 function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: string; name: string; onClose: (c?: Conn[]) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
@@ -123,9 +123,15 @@ function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: st
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-slate-800 bg-slate-900 p-3 text-[13px]">
                 <dt className="text-slate-400">Source</dt><dd>{src.label}</dd>
                 <dt className="text-slate-400">Endpoint</dt><dd className="break-all font-mono text-[12px]">{src.endpoint}</dd>
-                <dt className="text-slate-400">Access</dt><dd>Read-only. Credentials stay in the key vault; nothing is written back.</dd>
+                <dt className="text-slate-400">Access</dt><dd>{src.type === "servicenow" ? "Reads CIs, incidents and problems. Writes only a problem record, and only after an engineer approves." : "Read-only. Credentials stay in the key vault; nothing is written back."}</dd>
               </dl>
-              <h3 className="mt-4 text-[13px] font-semibold">{src.type === "sap" || src.type === "postgres" ? "Tables" : "Tags"} for this station</h3>
+              {src.auth && src.auth.length > 0 && (
+                <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/60 p-3">
+                  <h3 className="text-[13px] font-semibold">{src.type === "servicenow" ? "How the OAuth connection works" : "Authentication"}</h3>
+                  <ul className="mt-1.5 space-y-1">{src.auth.map((a) => <li key={a} className="break-words font-mono text-[11.5px] leading-snug text-slate-300">{a}</li>)}</ul>
+                </div>
+              )}
+              <h3 className="mt-4 text-[13px] font-semibold">{src.type === "sap" || src.type === "postgres" ? "Tables" : src.type === "servicenow" ? "Records" : "Tags"} for this station</h3>
               <ul className="mt-2 space-y-1.5">
                 {src.items.map((it) => (
                   <li key={it.id}>

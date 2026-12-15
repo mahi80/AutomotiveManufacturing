@@ -150,6 +150,8 @@ def ensure() -> dict:
                     c.execute(text("CREATE SCHEMA IF NOT EXISTS qi_app"))
                 ts = "TIMESTAMP" if pg() else "TEXT"
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.connections (plant TEXT, station TEXT, source_type TEXT, endpoint TEXT, items TEXT, created_by TEXT, created_at {ts})"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.uploads (id TEXT, plant TEXT, kind TEXT, filename TEXT, mime TEXT, size INTEGER, sha256 TEXT, station TEXT, lot TEXT, uploaded_by TEXT, uploaded_at {ts}, status TEXT, summary TEXT, content TEXT)"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.audit_log (plant TEXT, standard TEXT, generated_by TEXT, generated_at {ts}, manifest_sha256 TEXT)"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.sn_records (number TEXT, kind TEXT, plant TEXT, short_description TEXT, description TEXT, lot TEXT, station TEXT, created_by TEXT, created_at {ts}, mode TEXT)"))
             _state.update(ready=True, error=None, seeded=round(time.time() - t0, 1))
         except Exception as e:  # keep the site up; the panel shows the error

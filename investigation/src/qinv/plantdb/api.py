@@ -2,6 +2,7 @@
 and raising a ServiceNow record from an approved finding."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -82,6 +83,13 @@ def _sources(p: str, sid: str) -> list[dict]:
                           {"id": "incident", "label": "incident · stops and alarms", "detail": "Downtime at this station raised as incidents"},
                           {"id": "problem", "label": "problem · root-cause records", "detail": "Problems raised from investigations (CAPA)"},
                           {"id": "change_request", "label": "change_request · fixes", "detail": "Changes that close a problem, e.g. a burner repair"}]})
+    cam = re.sub(r"[^a-z0-9]", "", sid.lower())
+    out.append({"type": "camera", "label": "Camera / vision system", "system": "IP camera (RTSP/ONVIF) or smart camera (Cognex, Keyence) via the edge connector",
+                "endpoint": f"rtsp://cam-{cam}.plant.local:554/stream1",
+                "auth": ["Camera user with view-only rights; stream stays on the plant network", "The edge connector keeps frames only on an event and blurs faces before upload"],
+                "items": [{"id": "on_reject", "label": "Frame on every reject", "detail": "Saved with station, time and the batch on the station"},
+                          {"id": "on_alarm", "label": "Frames on a machine alarm", "detail": "5 s before and after the Ignition alarm"},
+                          {"id": "sample", "label": "One frame every 50 parts", "detail": "A baseline for the defect model"}]})
     out.append({"type": "postgres", "label": "MES / LIMS database", "system": "PostgreSQL · read-only role",
                 "endpoint": "postgresql://mes.plant.local:5432/mes",
                 "auth": ["Read-only role, TLS required (sslmode=verify-full)", "Password or Entra ID token kept in Key Vault"],
@@ -105,6 +113,14 @@ def _preview(p: str, sid: str, typ: str, items: list[str]) -> dict:
         order = {"sap_afru": "budat", "sap_afpo": "gstrp", "sap_mseg": "budat", "sap_qmel": "erdat", "sap_likp": "wadat"}[table]
         cols, rows = read(f"SELECT * FROM {s}.{table}{where} ORDER BY {order} DESC", {"s": sid}, limit=8)
         src = table
+    elif typ == "camera":
+        passes = read(f"SELECT lot, ts FROM {s}.mes_passes WHERE station = :s ORDER BY ts DESC", {"s": sid}, limit=8)[1]
+        bad = {r["lot"] for r in read(f"SELECT DISTINCT h.lot FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path WHERE t.station = :s AND ((t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi))", {"s": sid})[1]}
+        trig = items[0] if items else "on_reject"
+        cols = ["frame_id", "ts", "lot", "trigger", "model_verdict", "confidence", "stored"]
+        rows = [{"frame_id": "F-" + sid[:3].upper() + "-" + hashlib.md5((str(r["lot"]) + str(r["ts"])).encode()).hexdigest()[:5].upper(), "ts": r["ts"], "lot": r["lot"], "trigger": trig,
+                 "model_verdict": "Defect suspected" if r["lot"] in bad else "OK", "confidence": 0.81 if r["lot"] in bad else 0.97, "stored": "Blob, faces blurred"} for r in passes]
+        return {"source_table": "Edge connector frame events (simulated)", "cols": cols, "rows": rows}
     elif typ == "servicenow":
         st = _station(p, sid)
         pick = next((i for i in ("incident", "problem", "change_request", "cmdb_ci") if i in items), "cmdb_ci")

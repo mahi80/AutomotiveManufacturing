@@ -23,6 +23,7 @@ from ..demo.transform import demo_staging
 from . import auth as site_auth
 from .. import plantdb
 from ..plantdb.api import router as plant_router
+from ..plantdb.evidence import router as evidence_router
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
               ("AFRU", "Order confirmations: station times"), ("MSEG", "Goods movements"), ("QALS", "Inspection lots"),
@@ -126,6 +127,7 @@ graph, log, runs = build_graph(), ApprovalLog(), itertools.count(1)
 traces: dict[str, list[str]] = {}
 app = FastAPI(title="Quality investigation prototype")
 app.include_router(plant_router)
+app.include_router(evidence_router)
 
 
 @app.on_event("startup")

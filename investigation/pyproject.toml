@@ -12,7 +12,7 @@ dependencies = ["langgraph>=0.2", "pydantic>=2", "sqlglot>=25", "rdflib>=7", "py
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-web = ["uvicorn>=0.30", "jinja2>=3.1", "authlib>=1.3", "itsdangerous>=2.1", "httpx>=0.27", "python-multipart>=0.0.9", "sqlalchemy>=2.0", "psycopg[binary]>=3.1"]
+web = ["uvicorn>=0.30", "jinja2>=3.1", "authlib>=1.3", "itsdangerous>=2.1", "httpx>=0.27", "python-multipart>=0.0.9", "sqlalchemy>=2.0", "psycopg[binary]>=3.1", "pypdf>=4", "openpyxl>=3.1"]
 train = ["trl>=0.12", "peft", "transformers", "datasets"]
 
 [tool.setuptools.packages.find]

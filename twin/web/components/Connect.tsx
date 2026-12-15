@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { plantApi, type Source, type Conn, type Oee } from "@/lib/live";
 import type { PlantId } from "@/lib/plants";
 
-const TYPE_ICON: Record<string, string> = { ignition: "⚙", opcua: "⛓", mqtt: "📡", sap: "▦", postgres: "🗄", servicenow: "🛠" };
+const TYPE_ICON: Record<string, string> = { ignition: "⚙", opcua: "⛓", mqtt: "📡", sap: "▦", postgres: "🗄", servicenow: "🛠", camera: "📷" };
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
@@ -37,7 +37,7 @@ export function StationData({ plant, station, name }: { plant: PlantId; station:
       ) : conns === null ? (
         <p className="mt-1.5 text-[13px] text-slate-500">Checking…</p>
       ) : conns.length === 0 ? (
-        <p className="mt-1.5 text-[13px] text-slate-400">Not connected yet. Connect this station to Ignition tags, Kepware, MQTT, SAP, ServiceNow or the MES database.</p>
+        <p className="mt-1.5 text-[13px] text-slate-400">Not connected yet. Connect this station to Ignition tags, Kepware, MQTT, SAP, ServiceNow, a camera or the MES database.</p>
       ) : (
         <ul className="mt-2 space-y-1">
           {conns.map((c) => (
@@ -73,7 +73,7 @@ export function StationData({ plant, station, name }: { plant: PlantId; station:
   );
 }
 
-const LABEL: Record<string, string> = { ignition: "Ignition tags", opcua: "Kepware / OPC UA", mqtt: "MQTT Sparkplug B", sap: "SAP S/4HANA", postgres: "MES / LIMS database", servicenow: "ServiceNow" };
+const LABEL: Record<string, string> = { ignition: "Ignition tags", opcua: "Kepware / OPC UA", mqtt: "MQTT Sparkplug B", sap: "SAP S/4HANA", postgres: "MES / LIMS database", servicenow: "ServiceNow", camera: "Camera" };
 
 function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: string; name: string; onClose: (c?: Conn[]) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
@@ -131,7 +131,7 @@ function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: st
                   <ul className="mt-1.5 space-y-1">{src.auth.map((a) => <li key={a} className="break-words font-mono text-[11.5px] leading-snug text-slate-300">{a}</li>)}</ul>
                 </div>
               )}
-              <h3 className="mt-4 text-[13px] font-semibold">{src.type === "sap" || src.type === "postgres" ? "Tables" : src.type === "servicenow" ? "Records" : "Tags"} for this station</h3>
+              <h3 className="mt-4 text-[13px] font-semibold">{src.type === "sap" || src.type === "postgres" ? "Tables" : src.type === "servicenow" ? "Records" : src.type === "camera" ? "When to keep a frame" : "Tags"} for this station</h3>
               <ul className="mt-2 space-y-1.5">
                 {src.items.map((it) => (
                   <li key={it.id}>

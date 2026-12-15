@@ -50,7 +50,7 @@ function Hero() {
         <div className="overflow-hidden rounded-2xl border border-[#c9ced5] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(20,24,29,0.45)]">
           <div className="flex items-center gap-1.5 px-2 pb-2 pt-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" />
-            <span className="ml-3 text-xs font-medium text-[#6b737d]">What it does for your plant · 1 min 40 s</span>
+            <span className="ml-3 text-xs font-medium text-[#6b737d]">What it does for your plant · 2 min</span>
           </div>
           <video controls playsInline preload="metadata" poster={`${BASE}/thumbs/demo-poster.jpg`} className="aspect-[16/9] w-full rounded-xl bg-[#14181d]">
             <source src={`${BASE}/media/demo.mp4`} type="video/mp4" />

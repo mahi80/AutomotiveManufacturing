@@ -304,7 +304,7 @@ input:focus{outline:3px solid #a78bfa;border-color:#a78bfa}button.btn{cursor:poi
 <div class="foot">{{FOOT}}</div>
 </main></div>
 <section class="vid" aria-label="Video: what the tool does">
- <h2>See what it does <i>1 min 40 s · voice-over</i></h2>
+ <h2>See what it does <i>2 min · voice-over</i></h2>
  <div class="frame"><video controls playsinline preload="metadata" poster="/twin/thumbs/demo-poster.jpg"><source src="/twin/media/demo.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
  <p>A night-shift fault in a simulated steel plant, traced to its cause, the coils at risk and a ServiceNow problem, with SAP and Ignition data.</p>
 </section></div>

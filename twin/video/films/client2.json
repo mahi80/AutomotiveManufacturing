@@ -1,0 +1,487 @@
+{
+ "scenes": [
+  {
+   "name": "01-title",
+   "kind": "card",
+   "scene": "c-title",
+   "dur": 5.0,
+   "preview": [
+    4.2
+   ],
+   "say": [
+    [
+     0.5,
+     4.7,
+     "Find the cause before the customer does."
+    ]
+   ]
+  },
+  {
+   "name": "02-problem",
+   "kind": "card",
+   "scene": "c-problem",
+   "dur": 11.0,
+   "preview": [
+    10.2
+   ],
+   "say": [
+    [
+     0.6,
+     3.6,
+     "Today, a fault on the night shift goes unnoticed."
+    ],
+    [
+     3.8,
+     6.8,
+     "A week later, the customer rejects the parts."
+    ],
+    [
+     7.0,
+     10.8,
+     "Then engineers spend days joining spreadsheets."
+    ]
+   ]
+  },
+  {
+   "name": "03-car",
+   "kind": "twin",
+   "url": "?plant=car&fx=high",
+   "dur": 9.0,
+   "preview": [
+    4.5,
+    8.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.4,
+     "A 3D twin of your line: every station, from stamping to the yard."
+    ],
+    [
+     4.6,
+     8.7,
+     "Built on the SAP and Ignition data you already have."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.4,
+     "A 3D twin of your line: every station, from stamping to the yard."
+    ],
+    [
+     4.6,
+     8.7,
+     "Built on the SAP and Ignition data you already have."
+    ]
+   ]
+  },
+  {
+   "name": "04-fault",
+   "kind": "twin",
+   "url": "?plant=car&fx=high&moment=1",
+   "dur": 9.0,
+   "preview": [
+    4.5,
+    8.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.4,
+     "At 22:40, a weld robot's tip dresser jams."
+    ],
+    [
+     4.6,
+     8.7,
+     "The twin flags six batches the same night."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.4,
+     "At 22:40, a weld robot's tip dresser jams."
+    ],
+    [
+     4.6,
+     8.7,
+     "The twin flags six batches the same night."
+    ]
+   ]
+  },
+  {
+   "name": "05-tractor",
+   "kind": "twin",
+   "url": "?plant=tractor&fx=high",
+   "dur": 6.0,
+   "preview": [
+    3.0,
+    5.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     5.7,
+     "The same engine runs a tractor line,"
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.7,
+     "The same engine runs a tractor line,"
+    ]
+   ]
+  },
+  {
+   "name": "06-backhoe",
+   "kind": "twin",
+   "url": "?plant=backhoe&fx=high",
+   "dur": 6.0,
+   "preview": [
+    3.0,
+    5.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     5.7,
+     "and a backhoe loader plant."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.7,
+     "and a backhoe loader plant."
+    ]
+   ]
+  },
+  {
+   "name": "07-connect",
+   "kind": "twin",
+   "url": "?plant=car&fx=high",
+   "dur": 12.0,
+   "preview": [
+    6.0,
+    11.0
+   ],
+   "actions": [
+    [
+     0,
+     "panel"
+    ],
+    [
+     0.2,
+     "select",
+     "respot"
+    ],
+    [
+     2.4,
+     "click",
+     "Connect data source"
+    ],
+    [
+     4.6,
+     "click",
+     "ServiceNow (OAuth"
+    ],
+    [
+     7.4,
+     "click",
+     "Test and connect"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.4,
+     "Each station connects to its own sources."
+    ],
+    [
+     4.6,
+     8.0,
+     "Ignition, SAP, the MES, a camera, or ServiceNow."
+    ],
+    [
+     8.2,
+     11.7,
+     "Tested in seconds, with real rows back."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.4,
+     "Each station connects to its own sources."
+    ],
+    [
+     4.6,
+     8.0,
+     "Ignition, SAP, the MES, a camera, or ServiceNow."
+    ],
+    [
+     8.2,
+     11.7,
+     "Tested in seconds, with real rows back."
+    ]
+   ]
+  },
+  {
+   "name": "08-live",
+   "kind": "twin",
+   "url": "?plant=car&fx=high&mode=agent&moment=2",
+   "dur": 14.0,
+   "preview": [
+    7.0,
+    13.0
+   ],
+   "actions": [
+    [
+     0,
+     "panel"
+    ],
+    [
+     0.8,
+     "click",
+     "Run live on this plant"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.6,
+     "When a complaint arrives, the AI agent queries your records live."
+    ],
+    [
+     4.8,
+     9.4,
+     "It rules causes out, finds the robot, and confirms it from the alarm log."
+    ],
+    [
+     9.6,
+     13.7,
+     "Every affected batch, and where it went."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.6,
+     "When a complaint arrives, the AI agent queries your records live."
+    ],
+    [
+     4.8,
+     9.4,
+     "It rules causes out, finds the robot, and confirms it from the alarm log."
+    ],
+    [
+     9.6,
+     13.7,
+     "Every affected batch, and where it went."
+    ]
+   ],
+   "speed": [
+    [
+     1.0,
+     12.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "09-capa",
+   "kind": "twin",
+   "url": "?plant=car&fx=high&mode=capa&moment=2",
+   "dur": 8.0,
+   "preview": [
+    4.0,
+    7.0
+   ],
+   "actions": [
+    [
+     0,
+     "panel"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     7.7,
+     "An engineer approves, and a ServiceNow problem is raised."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     7.7,
+     "An engineer approves, and a ServiceNow problem is raised."
+    ]
+   ]
+  },
+  {
+   "name": "10-audit",
+   "kind": "twin",
+   "url": "?plant=car&fx=high&moment=2",
+   "dur": 13.0,
+   "preview": [
+    6.5,
+    12.0
+   ],
+   "actions": [
+    [
+     0.6,
+     "click",
+     "Uploads & audit"
+    ],
+    [
+     2.2,
+     "click",
+     "Try a sample file"
+    ],
+    [
+     6.4,
+     "click",
+     "Audit evidence"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     6.2,
+     "Upload warranty claims, CAPA scans and handwritten notes. The AI reads them."
+    ],
+    [
+     6.4,
+     12.7,
+     "Then ISO 9001 and IATF 16949 evidence, clause by clause, in one pack."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     6.2,
+     "Upload warranty claims, CAPA scans and handwritten notes. The AI reads them."
+    ],
+    [
+     6.4,
+     12.7,
+     "Then audit evidence for I.A.T.F. and I.S.O., in one pack."
+    ]
+   ]
+  },
+  {
+   "name": "11-infra",
+   "kind": "twin",
+   "url": "?view=architecture",
+   "dur": 8.0,
+   "preview": [
+    4.0,
+    7.0
+   ],
+   "actions": [
+    [
+     0.4,
+     "click",
+     "Infra requirements"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     7.7,
+     "It runs in your own Azure, AWS or Google Cloud, sized for your plant."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     7.7,
+     "It runs in your own Azure, AWS or Google Cloud, sized for your plant."
+    ]
+   ]
+  },
+  {
+   "name": "12-benefits",
+   "kind": "card",
+   "scene": "c-benefits",
+   "dur": 12.0,
+   "preview": [
+    11.2
+   ],
+   "say": [
+    [
+     0.6,
+     2.5,
+     "Faults caught the same night."
+    ],
+    [
+     2.6,
+     4.7,
+     "Root cause in hours, not days."
+    ],
+    [
+     4.8,
+     6.9,
+     "Hold only the right lots."
+    ],
+    [
+     7.0,
+     9.2,
+     "Answers your auditors can check."
+    ],
+    [
+     9.4,
+     11.8,
+     "Plus O.E.E., on your own systems."
+    ]
+   ]
+  },
+  {
+   "name": "13-closing",
+   "kind": "card",
+   "scene": "c-closing",
+   "dur": 7.0,
+   "preview": [
+    6.2
+   ],
+   "say": [
+    [
+     0.4,
+     3.2,
+     "Start with one plant."
+    ],
+    [
+     3.3,
+     6.8,
+     "Your first investigation in about four weeks."
+    ]
+   ]
+  }
+ ]
+}

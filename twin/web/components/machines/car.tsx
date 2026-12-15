@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { useRef, type ReactElement } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTwin } from "@/lib/store";
+import { useKind, useTwin } from "@/lib/store";
 import { C, Cabinet, Cyl, Part, Rod, glow } from "./kit";
 import { CameraGantry } from "./fasteners";
 
@@ -136,7 +136,7 @@ function Framing() {
 /** Additional welding: robot R-14 and its tip dresser, which jams on the night of the fault. */
 function Respot() {
   const moment = useTwin((s) => s.moment);
-  const plant = useTwin((s) => s.plant);
+  const plant = useKind();
   const fault = plant === "car" && moment === 1;
   const lamp = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {

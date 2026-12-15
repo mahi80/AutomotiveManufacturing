@@ -172,8 +172,8 @@ function TopBar() {
           >
             <span aria-hidden>←</span> All plants
           </button>
-          <EvidenceButton plant={plant.id} stations={plant.data.stations.map((s) => ({ id: s.id, name: s.name }))} />
-          <EngineeringButton plant={plant.id} />
+          <EvidenceButton plant={plant.key} stations={plant.data.stations.map((s) => ({ id: s.id, name: s.name }))} />
+          <EngineeringButton plant={plant.key} kind={plant.id} />
           <span className="flex flex-1 items-center px-1 text-[13px] font-semibold text-slate-100 lg:hidden">{plant.label}</span>
           <Account className="ml-auto lg:ml-2" />
         </div>
@@ -361,7 +361,7 @@ function CapaPanel() {
       </ol>
       <H3>Containment</H3>
       <DataTable t={capa.containment} />
-      <RaiseServiceNow plant={plant.id} station={capa.station} lot={plant.data.claims[0]?.lot ?? ""} title={`${capa.id}: ${capa.title}`}
+      <RaiseServiceNow plant={plant.key} station={capa.station} lot={plant.data.claims[0]?.lot ?? ""} title={`${capa.id}: ${capa.title}`}
         description={[capa.complaint, ...capa.steps.map((st) => `${st.name} (${st.status}): ${st.text}`)].join("\n")} />
     </>
   );
@@ -438,17 +438,17 @@ function LiveRunButton() {
   const plant = usePlant();
   const setLive = useTwin((s) => s.setLiveAgent);
   const play = useTwin((s) => s.playAgent);
-  const live = useTwin((s) => s.liveAgent[plant.id]);
+  const live = useTwin((s) => s.liveAgent[plant.key]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const run = async () => {
     setBusy(true); setErr(null);
     try {
-      const r = await fetch(`/api/plant/${plant.id}/investigate`, { method: "POST", credentials: "same-origin" });
+      const r = await fetch(`/api/plant/${plant.key}/investigate`, { method: "POST", credentials: "same-origin" });
       if (!r.ok) throw new Error(String(r.status));
       const j = (await r.json()) as LiveRun;
       const who = j.mode === "claude" ? "Claude chose which records to pull" : "The rule-based investigator queried the records (add a model key and Claude runs it)";
-      setLive(plant.id, {
+      setLive(plant.key, {
         intro: `${who}, live, against this plant's database.`,
         note: (j.fallback ? j.fallback + " " : "") + `Live run, ${j.mode === "claude" ? "Claude" : "rule-based"}. Scored against the fault the simulator planted.`,
         steps: j.steps, score: scoreLive(plant, j),
@@ -462,7 +462,7 @@ function LiveRunButton() {
       <button type="button" onClick={run} disabled={busy} className="rounded-md border border-emerald-500/70 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50">
         {busy ? "Querying the records…" : "Run live on this plant's data"}
       </button>
-      {live && <button type="button" onClick={() => setLive(plant.id, null)} className="text-xs text-slate-400 underline">Back to the scored example</button>}
+      {live && <button type="button" onClick={() => setLive(plant.key, null)} className="text-xs text-slate-400 underline">Back to the scored example</button>}
       {err && <p className="basis-full text-xs text-red-300">{err}</p>}
     </div>
   );
@@ -665,7 +665,7 @@ function StationPanel({ id }: { id: string }) {
 
       {alert ? <Callout tone={alert.tone}>{alert.text}</Callout> : null}
 
-      <StationData plant={plant.id} station={id} name={s.name} />
+      <StationData plant={plant.key} station={id} name={s.name} />
 
       {mode === "yield" && (
         <>

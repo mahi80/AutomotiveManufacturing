@@ -27,7 +27,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel
 
-from . import PLANTS, pg, read, write
+from . import known, pg, read, scope, write
 from .eng_data import ALLOWANCES, PACKS
 
 router = APIRouter()
@@ -73,7 +73,7 @@ DENSITY = {"grey iron": 7.2, "ductile iron": 7.1, "cast steel": 7.85, "steel": 7
 
 
 def _check(p: str) -> None:
-    if p not in PLANTS:
+    if not known(p):
         raise HTTPException(404, "unknown plant")
 
 
@@ -210,7 +210,7 @@ def parse(kind: str, data: bytes, name: str) -> dict:
 # ------------------------------------------------------------------ merging into the plant's engineering data
 
 def imports(p: str) -> list[dict]:
-    return _rows("SELECT id, kind, filename, sha256, rows, data, summary, uploaded_by, uploaded_at FROM qi_app.eng_import WHERE plant = :p ORDER BY uploaded_at", {"p": p})
+    return _rows("SELECT id, kind, filename, sha256, rows, data, summary, uploaded_by, uploaded_at FROM qi_app.eng_import WHERE plant = :p ORDER BY uploaded_at", {"p": scope(p)})
 
 
 def _split(key: str, default_rev: str = "A") -> tuple[str, str]:
@@ -317,7 +317,7 @@ async def do_import(p: str, request: Request, kind: str = Form(...), file: Uploa
     now = datetime.utcnow().replace(microsecond=0)
     summary = {"message": res.get("message", ""), "issues": res["issues"]}
     write("INSERT INTO qi_app.eng_import VALUES (:i, :p, :k, :f, :h, :n, :d, :s, :u, :t)",
-          {"i": iid, "p": p, "k": kind, "f": name, "h": hashlib.sha256(data).hexdigest(), "n": len(res["rows"]), "d": json.dumps(res["rows"]),
+          {"i": iid, "p": scope(p), "k": kind, "f": name, "h": hashlib.sha256(data).hexdigest(), "n": len(res["rows"]), "d": json.dumps(res["rows"]),
            "s": json.dumps(summary), "u": _user(request), "t": now if pg() else now.isoformat()})
     _drop(p)
     return {"ok": True, "id": iid, **summary}
@@ -338,14 +338,14 @@ def list_imports(p: str):
 def delete_import(p: str, iid: str):
     _check(p)
     ensure()
-    write("DELETE FROM qi_app.eng_import WHERE plant = :p AND id = :i", {"p": p, "i": iid})
+    write("DELETE FROM qi_app.eng_import WHERE plant = :p AND id = :i", {"p": scope(p), "i": iid})
     _drop(p)
     return {"ok": True}
 
 
 def allowances(p: str) -> dict:
     out = copy.deepcopy(ALLOWANCES)
-    for r in _rows("SELECT rule, text, stock_mm FROM qi_app.eng_allowance WHERE plant = :p", {"p": p}):
+    for r in _rows("SELECT rule, text, stock_mm FROM qi_app.eng_allowance WHERE plant = :p", {"p": scope(p)}):
         out[r["rule"]] = {"text": r["text"], "stock_mm": r["stock_mm"], "plant": True}
     return out
 
@@ -368,8 +368,8 @@ def set_allowance(p: str, body: Allowance):
     if not re.match(r"^[a-z0-9_]{2,40}$", body.rule) or (body.stock_mm is not None and not 0 <= body.stock_mm <= 50):
         raise HTTPException(400, "rule: lowercase letters, digits and _; stock 0–50 mm")
     ensure()
-    write("DELETE FROM qi_app.eng_allowance WHERE plant = :p AND rule = :r", {"p": p, "r": body.rule})
-    write("INSERT INTO qi_app.eng_allowance VALUES (:p, :r, :t, :s)", {"p": p, "r": body.rule, "t": body.text[:200], "s": body.stock_mm})
+    write("DELETE FROM qi_app.eng_allowance WHERE plant = :p AND rule = :r", {"p": scope(p), "r": body.rule})
+    write("INSERT INTO qi_app.eng_allowance VALUES (:p, :r, :t, :s)", {"p": scope(p), "r": body.rule, "t": body.text[:200], "s": body.stock_mm})
     return {"allowances": allowances(p)}
 
 
@@ -439,7 +439,7 @@ def density_for(material: str) -> float:
 
 
 def proposal(p: str, upload_id: str, P: dict) -> dict:
-    rows = _rows("SELECT id, filename, summary FROM qi_app.uploads WHERE plant = :p AND id = :i AND kind = 'drawing'", {"p": p, "i": upload_id})
+    rows = _rows("SELECT id, filename, summary FROM qi_app.uploads WHERE plant = :p AND id = :i AND kind = 'drawing'", {"p": scope(p), "i": upload_id})
     if not rows:
         raise HTTPException(404, "drawing upload not found")
     f = (json.loads(rows[0]["summary"] or "{}").get("fields")) or {}

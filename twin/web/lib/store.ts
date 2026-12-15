@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { create } from "zustand";
-import { PLANTS, type LiveTags, type Mode, type Moment, type PlantId, type Snapshot } from "./plants";
+import { PLANTS, type LiveTags, type Mode, type Moment, type Snapshot } from "./plants";
 import { api, type ChatReply, type Investigation, type Issue } from "./live";
 
 export type Fx = "high" | "medium" | "low";
@@ -8,16 +8,16 @@ export type View = "home" | "plant" | "arch";
 
 export interface ArchCtx { section: "flow" | "cloud" | "infra"; cloud: string; picked: string | null; step: number }
 interface TwinState {
-  liveAgent: Partial<Record<PlantId, Snapshot["agent"]>>; // a live run replaces the scripted example for that plant
-  setLiveAgent: (p: PlantId, a: Snapshot["agent"] | null) => void;
+  liveAgent: Partial<Record<string, Snapshot["agent"]>>; // a live run replaces the scripted example for that plant
+  setLiveAgent: (p: string, a: Snapshot["agent"] | null) => void;
   archCtx: ArchCtx;
   setArchCtx: (c: ArchCtx) => void;
   panelOpen: boolean;
   setPanelOpen: (open: boolean) => void;
   view: View;
   setView: (view: View) => void;
-  openPlant: (plant: PlantId) => void;
-  plant: PlantId;
+  openPlant: (plant: string) => void;
+  plant: string; // a plant key: a demo plant's id or a workspace plant's id
   mode: Mode;
   moment: Moment;
   selected: string | null;
@@ -26,7 +26,7 @@ interface TwinState {
   agentPlaying: boolean;
   fx: Fx;
   drift: boolean; // slow camera orbit, for screen recordings
-  setPlant: (plant: PlantId) => void;
+  setPlant: (plant: string) => void;
   setMode: (mode: Mode) => void;
   setMoment: (moment: Moment) => void;
   select: (id: string | null) => void;
@@ -146,6 +146,9 @@ export const useTwin = create<TwinState>((set, get) => ({
       ...(reply?.investigation ? { investigation: reply.investigation, mode: "feed" as Mode } : {}) }));
   },
 }));
+
+/** The kind of the open plant (car, tractor, ...), for code that draws by kind. */
+export const useKind = () => useTwin((s) => PLANTS[s.plant]?.id ?? "steel");
 
 export const usePlant = () => {
   const id = useTwin((s) => s.plant);

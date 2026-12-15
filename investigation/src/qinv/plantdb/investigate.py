@@ -14,7 +14,7 @@ from collections import Counter
 import httpx
 from fastapi import APIRouter, HTTPException
 
-from . import PLANTS, read, schema
+from . import known, read, schema, template
 from .engineering import eco_summary_for_agent, search_docs
 
 router = APIRouter()
@@ -24,7 +24,7 @@ plural = lambda u: u + ("es" if u.endswith("h") else "s")
 
 class Ctx:
     def __init__(self, p: str):
-        if p not in PLANTS:
+        if not known(p):
             raise HTTPException(404, "unknown plant")
         self.p, self.s, self.pulls = p, schema(p), 0
         st = read(f"SELECT station, name, seq, rule FROM {self.s}.stations ORDER BY seq")[1]
@@ -85,7 +85,7 @@ class Ctx:
 
 
 def rules_run(c: Ctx) -> dict:
-    unit = UNIT.get(c.p, "batch")
+    unit = UNIT.get(template(c.p), "batch")
     first, last = c.order[0], c.order[-1]
     comp = c.complaint()
     if not comp:

@@ -13,7 +13,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from . import PLANTS, pg, read, schema, status, write
+from . import PLANTS, known, pg, read, schema, scope, status, template, write
 
 router = APIRouter()
 LINES = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets": "Solid dose suite 2", "steel": "CRAP line 1", "car": "Assembly line A", "tractor": "Tractor line 1", "backhoe": "BHL line 1"}
@@ -22,7 +22,7 @@ PLURAL = {"coil": "coils", "batch": "batches", "lot": "lots"}
 
 
 def _plant(p: str) -> str:
-    if p not in PLANTS:
+    if not known(p):
         raise HTTPException(404, "unknown plant")
     return schema(p)
 
@@ -46,7 +46,7 @@ def _sources(p: str, sid: str) -> list[dict]:
     s, st = _plant(p), _station(p, sid)
     tags = read(f"SELECT tag_path, unit, description, lo, hi FROM {s}.ign_tags WHERE station = :s", {"s": sid})[1]
     wc = st["work_center"]
-    line = LINES[p]
+    line = LINES[template(p)]
     device = re.sub(r"[^A-Za-z0-9]", "", st["name"])
     out = []
     if tags:
@@ -66,7 +66,7 @@ def _sources(p: str, sid: str) -> list[dict]:
                 "endpoint": "https://s4.company.local/sap/opu/odata/sap/ (API_PRODUCTION_ORDER_2_SRV, API_QUALITYNOTIFICATION)",
                 "auth": ["OAuth 2.0 client credentials (communication arrangement) or SAML bearer via SAP BTP", "Communication user QI_READER with display-only roles"],
                 "items": [{"id": "sap_afru", "label": "AFRU · order confirmations", "detail": f"Work center {wc}: yield and scrap per operation"},
-                          {"id": "sap_afpo", "label": "AFPO · production orders", "detail": f"Orders and batches ({UNIT[p]}s)"},
+                          {"id": "sap_afpo", "label": "AFPO · production orders", "detail": f"Orders and batches ({UNIT[template(p)]}s)"},
                           {"id": "sap_mseg", "label": "MSEG · goods movements", "detail": "101 goods receipt, 601 delivery"},
                           {"id": "sap_qmel", "label": "QMEL · quality notifications", "detail": "Customer complaints (Q1)"},
                           {"id": "sap_likp", "label": "LIKP / LIPS · deliveries", "detail": "Which customer got which batch"}]})
@@ -93,7 +93,7 @@ def _sources(p: str, sid: str) -> list[dict]:
     out.append({"type": "postgres", "label": "MES / LIMS database", "system": "PostgreSQL · read-only role",
                 "endpoint": "postgresql://mes.plant.local:5432/mes",
                 "auth": ["Read-only role, TLS required (sslmode=verify-full)", "Password or Entra ID token kept in Key Vault"],
-                "items": [{"id": "mes_passes", "label": "mes_passes", "detail": f"Each {UNIT[p]} passing this station"},
+                "items": [{"id": "mes_passes", "label": "mes_passes", "detail": f"Each {UNIT[template(p)]} passing this station"},
                           {"id": "lab_results", "label": "lab_results", "detail": "Lab tests per batch"},
                           {"id": "oee_shift", "label": "oee_shift", "detail": "OEE per station and shift"},
                           {"id": "downtime", "label": "downtime", "detail": "Stops and their reasons"}]})
@@ -132,7 +132,7 @@ def _preview(p: str, sid: str, typ: str, items: list[str]) -> dict:
             src = "downtime → incident"
         elif pick in ("problem", "change_request"):
             try:
-                recs = read("SELECT number, created_at, short_description, lot, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at DESC", {"p": p}, limit=8)[1]
+                recs = read("SELECT number, created_at, short_description, lot, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at DESC", {"p": scope(p)}, limit=8)[1]
             except Exception:
                 recs = []
             cols = ["number", "opened_at", "short_description", "u_lot", "state"]
@@ -143,7 +143,7 @@ def _preview(p: str, sid: str, typ: str, items: list[str]) -> dict:
         else:
             cols = ["name", "sys_class_name", "u_work_center", "location", "operational_status", "u_ignition_tags"]
             n = read(f"SELECT COUNT(*) AS n FROM {s}.ign_tags WHERE station = :s", {"s": sid})[1][0]["n"]
-            rows = [{"name": st["name"], "sys_class_name": "cmdb_ci_equipment", "u_work_center": st["work_center"], "location": LINES[p],
+            rows = [{"name": st["name"], "sys_class_name": "cmdb_ci_equipment", "u_work_center": st["work_center"], "location": LINES[template(p)],
                      "operational_status": "Operational", "u_ignition_tags": n}]
             src = "stations → cmdb_ci"
         return {"source_table": f"ServiceNow {pick} ({src})", "cols": cols, "rows": rows}
@@ -180,14 +180,14 @@ def station_connect(p: str, sid: str, body: Connect, request: Request):
     preview = _preview(p, sid, body.type, body.items)
     ms = round((time.perf_counter() - t0) * 1000)
     write("INSERT INTO qi_app.connections VALUES (:p, :s, :t, :e, :i, :u, :c)",
-          {"p": p, "s": sid, "t": body.type, "e": src["endpoint"], "i": json.dumps(body.items), "u": _user(request), "c": datetime.utcnow() if pg() else datetime.utcnow().isoformat()})
+          {"p": scope(p), "s": sid, "t": body.type, "e": src["endpoint"], "i": json.dumps(body.items), "u": _user(request), "c": datetime.utcnow() if pg() else datetime.utcnow().isoformat()})
     return {"ok": True, "latency_ms": ms, "source": src["label"], "endpoint": src["endpoint"], "preview": preview, "connections": _connections(p, sid)}
 
 
 def _connections(p: str, sid: str | None = None) -> list[dict]:
     q = "SELECT station, source_type, endpoint, items, created_by, created_at FROM qi_app.connections WHERE plant = :p" + (" AND station = :s" if sid else "") + " ORDER BY created_at DESC"
     try:
-        rows = read(q, {"p": p, "s": sid})[1]
+        rows = read(q, {"p": scope(p), "s": sid})[1]
     except Exception:
         return []
     seen, out = set(), []
@@ -228,7 +228,7 @@ def plant_ask(p: str, body: Ask):
     s = _plant(p)
     q = body.q.strip()
     ql = q.lower()
-    unit = UNIT[p]
+    unit = UNIT[template(p)]
     m = re.search(r"\b([A-Z]{1,3}-\d{3,5})\b", q.upper())
     if m:
         lot = m.group(1)
@@ -320,7 +320,7 @@ def sn_status():
 
 @router.post("/api/servicenow/raise")
 async def sn_raise(body: Raise, request: Request):
-    if body.plant not in PLANTS or body.kind not in ("problem", "incident"):
+    if not known(body.plant) or body.kind not in ("problem", "incident"):
         raise HTTPException(400, "bad request")
     inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
     user = _user(request)
@@ -344,6 +344,6 @@ async def sn_raise(body: Raise, request: Request):
             n = 0
         number, link, mode = f"{prefix}{40100 + int(n) + 1:07d}", None, "mock"
     write("INSERT INTO qi_app.sn_records VALUES (:n, :k, :p, :sd, :d, :l, :s, :u, :c, :m)",
-          {"n": number, "k": body.kind, "p": body.plant, "sd": body.short_description, "d": body.description, "l": body.lot, "s": body.station,
+          {"n": number, "k": body.kind, "p": scope(body.plant), "sd": body.short_description, "d": body.description, "l": body.lot, "s": body.station,
            "u": user, "c": now if pg() else now.isoformat(), "m": mode})
     return {"number": number, "kind": body.kind, "mode": mode, "link": link, "created_by": user}

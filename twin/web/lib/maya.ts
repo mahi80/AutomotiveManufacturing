@@ -20,7 +20,7 @@ export interface Chip { label: string; action: Action }
 export interface Tip { key: string; title: string; text: string; chips: Chip[] }
 
 export interface Ctx {
-  view: View; plant: PlantId; mode: Mode; moment: Moment; selected: string | null; agentStep: number; arch: ArchCtx;
+  view: View; plant: string; mode: Mode; moment: Moment; selected: string | null; agentStep: number; arch: ArchCtx;
 }
 
 const BENEFIT = "Ask me what this is worth";

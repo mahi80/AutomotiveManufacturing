@@ -79,9 +79,14 @@ LINE = {"fasteners": "Fastener line 1", "moulding": "Press hall IM-4", "tablets"
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%S") if isinstance(t, datetime) else None
 
 
-def tables(plant: str) -> dict[str, list[dict]]:
-    m = MODULES[plant]
-    w = m.simulate()
+def tables(plant: str, m=None, fields: dict | None = None, limits: dict | None = None, material: str | None = None, line_name: str | None = None,
+           world: dict | None = None) -> dict[str, list[dict]]:
+    """plant names the kind of plant (one of MODULES); m, fields, limits, material and line_name override it, for a plant a
+    client built from a template with its own stations (see qinv.plantdb.builder)."""
+    m = m or MODULES[plant]
+    FIELDS_, LIMITS_ = fields or FIELDS[plant], limits if limits is not None else LIMITS[plant]
+    material, line_name = material or MATERIAL[plant], line_name or LINE[plant]
+    w = world or m.simulate()
     rng = random.Random(7)
     stations = [s for s in m.STATIONS]
     sids = [s["id"] for s in stations]
@@ -95,10 +100,10 @@ def tables(plant: str) -> dict[str, list[dict]]:
     for i, s in enumerate(stations):
         out["stations"].append({"station": s["id"], "name": s["name"], "seq": i + 1, "system": s.get("system", ""),
                                 "rule": s.get("rule", ""), "work_center": f"WC-{plant[:3].upper()}-{i + 1:02d}"})
-    for field, (sid, tag, unit, desc, kind) in FIELDS[plant].items():
+    for field, (sid, tag, unit, desc, kind) in FIELDS_.items():
         if kind == "tag":
-            lo, hi = LIMITS[plant].get(field, (None, None))
-            out["ign_tags"].append({"tag_path": f"[default]{LINE[plant]}/{name[sid]}/{tag}", "station": sid, "unit": unit, "description": desc, "lo": lo, "hi": hi})
+            lo, hi = LIMITS_.get(field, (None, None))
+            out["ign_tags"].append({"tag_path": f"[default]{line_name}/{name[sid]}/{tag}", "station": sid, "unit": unit, "description": desc, "lo": lo, "hi": hi})
 
     lots = [l for l in w["lots"] if l["t"].get(sids[0]) is None or l["t"][sids[0]] <= now]
     for n, l in enumerate(lots):
@@ -109,8 +114,8 @@ def tables(plant: str) -> dict[str, list[dict]]:
             continue
         aufnr = f"{100000 + n:07d}"
         rej = l.get("rejects", {})
-        qty = 200 if plant == "steel" else MODULES[plant].BATCH if plant in ("car", "tractor", "backhoe") else 5000 if plant == "fasteners" else 885 if plant == "moulding" else 300000
-        out["sap_afpo"].append({"aufnr": aufnr, "matnr": MATERIAL[plant], "charg": lot, "kunnr": l.get("order") or l.get("shipped_to"),
+        qty = 200 if plant == "steel" else m.BATCH if plant in ("car", "tractor", "backhoe") else 5000 if plant == "fasteners" else 885 if plant == "moulding" else 300000
+        out["sap_afpo"].append({"aufnr": aufnr, "matnr": material, "charg": lot, "kunnr": l.get("order") or l.get("shipped_to"),
                                 "psmng": qty, "gstrp": iso(first), "werks": "1000"})
         for k, sid in enumerate(sids):
             ts = t.get(sid)
@@ -120,22 +125,22 @@ def tables(plant: str) -> dict[str, list[dict]]:
             out["sap_afru"].append({"aufnr": aufnr, "vornr": f"{(k + 1) * 10:04d}", "arbpl": f"WC-{plant[:3].upper()}-{k + 1:02d}", "station": sid,
                                     "budat": iso(ts), "lmnga": max(0, qty - bad), "xmnga": bad})
             out["mes_passes"].append({"lot": lot, "station": sid, "ts": iso(ts)})
-        for field, (sid, tag, unit, desc, kind) in FIELDS[plant].items():
+        for field, (sid, tag, unit, desc, kind) in FIELDS_.items():
             v = l.get(field)
             ts = t.get(sid)
             if v is None or ts is None or ts > now or isinstance(v, bool):
                 continue
             if kind == "tag":
-                out["ign_history"].append({"ts": iso(ts), "tag_path": f"[default]{LINE[plant]}/{name[sid]}/{tag}", "lot": lot, "value": float(v), "quality": 192})
+                out["ign_history"].append({"ts": iso(ts), "tag_path": f"[default]{line_name}/{name[sid]}/{tag}", "lot": lot, "value": float(v), "quality": 192})
             else:
                 out["lab_results"].append({"lot": lot, "test": desc, "value": float(v), "unit": unit, "ts": iso(ts)})
-        out["sap_mseg"].append({"mblnr": f"49{n:08d}", "bwart": "101", "charg": lot, "matnr": MATERIAL[plant], "menge": qty, "budat": iso(t.get(sids[-2]) or first), "kunnr": None})
+        out["sap_mseg"].append({"mblnr": f"49{n:08d}", "bwart": "101", "charg": lot, "matnr": material, "menge": qty, "budat": iso(t.get(sids[-2]) or first), "kunnr": None})
         ship = l.get("shipped_to")
         disp = t.get(sids[-1]) or t.get("dispatch") or l.get("dispatch")
         if ship and disp and disp <= now:
             vbeln = f"80{n:06d}"
             out["sap_likp"].append({"vbeln": vbeln, "kunnr": ship, "charg": lot, "wadat": iso(disp), "menge": qty})
-            out["sap_mseg"].append({"mblnr": f"49{n + 50000:08d}", "bwart": "601", "charg": lot, "matnr": MATERIAL[plant], "menge": qty, "budat": iso(disp), "kunnr": ship})
+            out["sap_mseg"].append({"mblnr": f"49{n + 50000:08d}", "bwart": "601", "charg": lot, "matnr": material, "menge": qty, "budat": iso(disp), "kunnr": ship})
 
     for n, c in enumerate(w["complaints"]):
         out["sap_qmel"].append({"qmnum": f"{300001 + n:09d}", "qmart": "Q1", "charg": c["lot"], "kunnr": c["customer"], "erdat": iso(c["received"]), "qmtxt": c["issue"], "status": "OSNO"})

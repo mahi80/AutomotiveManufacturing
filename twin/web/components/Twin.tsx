@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import Home from "./Home";
-import { fromUrl, onPop } from "@/lib/nav";
+import { fromUrl, onPop, show } from "@/lib/nav";
 import Hud from "./Hud";
 import Labels from "./Labels";
 import Scene from "./Scene";
-import { MODES, PLANTS, type Mode, type Moment, type PlantId } from "@/lib/plants";
+import { MODES, PLANTS, type Mode, type Moment } from "@/lib/plants";
 import { useTwin } from "@/lib/store";
 
 const Arch = dynamic(() => import("./Arch"), { ssr: false });
@@ -22,7 +22,8 @@ function applyQuery() {
   if (q.get("drift") === "1") s.setDrift(true);
   const to = fromUrl();
   if (to === "home" || to === "arch") { s.setView(to); return; }
-  s.openPlant(to as PlantId);
+  if (!(to in PLANTS)) { show(to); return; }
+  s.openPlant(to);
   const data = PLANTS[useTwin.getState().plant];
   const mode = q.get("mode");
   if (mode && MODES.some((m) => m.id === mode)) s.setMode(mode as Mode);

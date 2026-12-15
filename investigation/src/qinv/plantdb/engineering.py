@@ -27,7 +27,7 @@ import httpx
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from . import PLANTS, pg, read, schema, write
+from . import known, pg, read, schema, scope, template, tenant, write
 from .eng_data import PACKS
 
 router = APIRouter()
@@ -41,12 +41,13 @@ def pack(p: str) -> dict:
     """The plant's engineering data: the demo pack merged with the files the plant imported."""
     import time
     from .eng_import import overlay
-    if p not in PLANTS:
+    if not known(p):
         raise HTTPException(404, "unknown plant")
-    hit = _CACHE.get(p)
+    key = scope(p)
+    hit = _CACHE.get(key)
     if hit and time.time() - hit[0] < 2:
         return hit[1]
-    P = overlay(p, PACKS.get(p))
+    P = overlay(p, PACKS.get(template(p)))
     if not P["parts"] and not P["docs"]:
         raise HTTPException(404, "No engineering data for this plant yet: import a BOM, ECO list, control plan or specification.")
     st = _stations(p)
@@ -58,12 +59,12 @@ def pack(p: str) -> dict:
         e["station"] = e["station"] if e["station"] in st else names.get(str(e["station"]).lower(), e["station"])
         if not e.get("variants"):
             e["variants"] = {v: [r for r, lines in vd["revs"].items() if any(c[1] in lines for c in e["changes"])] for v, vd in P["variants"].items()}
-    _CACHE[p] = (time.time(), P)
+    _CACHE[key] = (time.time(), P)
     return P
 
 
 def _drop_cache(p: str) -> None:
-    _CACHE.pop(p, None)
+    _CACHE.pop(scope(p), None)
 
 
 def _q(sql: str, params: dict | None = None, limit: int = 2000) -> list[dict]:
@@ -116,7 +117,7 @@ def approvals(p: str, item: str, defaults: dict | None = None) -> dict:
     out = {r: (defaults or {}).get(r, "Pending") for r in ROLES}
     try:
         _ensure()
-        for r in read("SELECT role, decision, by_user, at FROM qi_app.eng_approvals WHERE plant = :p AND item = :i ORDER BY at", {"p": p, "i": item}, 200)[1]:
+        for r in read("SELECT role, decision, by_user, at FROM qi_app.eng_approvals WHERE plant = :p AND item = :i ORDER BY at", {"p": scope(p), "i": item}, 200)[1]:
             out[r["role"]] = f"{r['decision']} by {r['by_user']}"
     except Exception:
         pass
@@ -138,7 +139,7 @@ def approve(p: str, body: Approve, request: Request):
     _ensure()
     now = datetime.utcnow().replace(microsecond=0)
     write("INSERT INTO qi_app.eng_approvals VALUES (:p, :i, :r, :d, :n, :u, :t)",
-          {"p": p, "i": body.item[:80], "r": body.role, "d": body.decision, "n": body.note[:400], "u": _user(request), "t": now if pg() else now.isoformat()})
+          {"p": scope(p), "i": body.item[:80], "r": body.role, "d": body.decision, "n": body.note[:400], "u": _user(request), "t": now if pg() else now.isoformat()})
     return {"ok": True, "approvals": approvals(p, body.item)}
 
 
@@ -388,7 +389,7 @@ def check_drawing(p: str, d: dict) -> dict:
 def drawings(p: str):
     P = pack(p)
     out = [{**d, "check": check_drawing(p, d), "source": "PLM"} for d in P["drawings"]]
-    for u in _q("SELECT id, filename, uploaded_at, status, summary FROM qi_app.uploads WHERE plant = :p AND kind = 'drawing' ORDER BY uploaded_at DESC", {"p": p}, 20):
+    for u in _q("SELECT id, filename, uploaded_at, status, summary FROM qi_app.uploads WHERE plant = :p AND kind = 'drawing' ORDER BY uploaded_at DESC", {"p": scope(p)}, 20):
         try:
             s = json.loads(u["summary"] or "{}")
         except Exception:

@@ -93,7 +93,7 @@ function line(id: PlantId, label: string, json: unknown, cfg: LineCfg): Plant {
   const fault = data.capa.station, f = spots[fault], y = spots[data.stations[n - 1].id];
   const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
   return {
-    id, label, data, station, track: { ...track, shops }, spots,
+    id, key: id, label, data, station, track: { ...track, shops }, spots,
     beltFrom: cfg.beltFrom, hideAfter: null, rejectAt: null,
     nightView: { target: [f.x, 0.8, f.z], az: -28, el: 38, need: 17 },
     nightLights: [[f.x, 7, f.z + 2]],
@@ -106,7 +106,7 @@ function line(id: PlantId, label: string, json: unknown, cfg: LineCfg): Plant {
   };
 }
 
-function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" | "label" | "data" | "station" | "track">): Plant {
+function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" | "key" | "label" | "data" | "station" | "track">): Plant {
   const data = json as Snapshot;
   const rest: typeof raw = {
     ...raw,
@@ -124,12 +124,12 @@ function build(id: PlantId, label: string, json: unknown, raw: Omit<Plant, "id" 
   };
   const station = Object.fromEntries(data.stations.map((s) => [s.id, s])) as Record<string, StationData>;
   for (const s of data.stations) if (!rest.spots[s.id]) throw new Error(`${id}: no floor position for station "${s.id}"`);
-  return { id, label, data, station, ...rest, track: LOOP };
+  return { id, key: id, label, data, station, ...rest, track: LOOP };
 }
 
 const hold = (n: number): V3 => [-8.4 + 0.9 * n, 0.25, 8.3];
 
-export const PLANTS: Record<PlantId, Plant> = {
+export const PLANTS: Record<string, Plant> = {
   fasteners: build("fasteners", "Fasteners", fastenersJson, {
     spots: {
       wire: { x: -10.5, z: -5, tagY: 3.6, beacon: [-2.0, 3.35, 0.7] },
@@ -265,6 +265,14 @@ export const PLANTS: Record<PlantId, Plant> = {
   }),
 };
 export const PLANT_LIST: Plant[] = [PLANTS.steel, PLANTS.car, PLANTS.tractor, PLANTS.backhoe, PLANTS.moulding, PLANTS.fasteners, PLANTS.tablets];
+
+/** A plant a workspace built from the car, tractor or backhoe line: the template's look, the client's stations and name. */
+export function addPlant(key: string, name: string, template: "car" | "tractor" | "backhoe", snapshot: Snapshot): Plant {
+  const t = PLANTS[template];
+  const p = line(template, name, { ...snapshot, name }, { beltFrom: t.beltFrom, unit: t.unit, traceLabel: t.traceLabel, trigger: t.trigger, fmeaNote: t.fmeaNote, carrier: t.carrier, blurb: t.blurb });
+  PLANTS[key] = { ...p, key };
+  return PLANTS[key];
+}
 
 /** Views this plant offers: the live feed only where the investigation service has its data. */
 export const modesFor = (p: Plant) => MODES.filter((m) => m.id !== "feed" || p.feed);

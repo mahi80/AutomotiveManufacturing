@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { useRef, type ReactElement } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTwin } from "@/lib/store";
+import { useKind, useTwin } from "@/lib/store";
 import { PLANTS } from "@/lib/plants";
 import { C, Cabinet, Cyl, Part, Rod, glow } from "./kit";
 import { Body, Robot } from "./car";
@@ -31,7 +31,7 @@ function Lamp({ id, p }: { id: string; p: [number, number, number] }) {
 
 /** What the station is working on: a car body, a tractor or a backhoe loader. */
 function Product({ p, painted = false, color }: { p: [number, number, number]; painted?: boolean; color?: string }) {
-  const plant = useTwin((s) => s.plant);
+  const plant = useKind();
   if (plant === "tractor") return <Tractor p={p} color={color ?? (painted ? "#c0392b" : "#6b7480")} />;
   if (plant === "backhoe") return <Backhoe p={p} color={color ?? (painted ? "#e0a31c" : "#6b7480")} />;
   return <Body p={p} color={color ?? (painted ? "#b3262e" : "#b9c2cb")} painted={painted} />;
@@ -295,7 +295,7 @@ function Dyno({ id }: { id: string }) {
 }
 
 const Yard = () => {
-  const plant = useTwin((s) => s.plant);
+  const plant = useKind();
   const colors = plant === "car" ? ["#b3262e", "#d9dee3", "#1d2a3a", "#b3262e", "#d9dee3", "#6c7782"] : Array(6).fill(undefined);
   return (
     <>

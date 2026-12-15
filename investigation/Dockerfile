@@ -11,7 +11,8 @@ FROM python:3.12-slim
 WORKDIR /app
 COPY investigation/ /app/investigation/
 RUN pip install --no-cache-dir "/app/investigation[web]"
+COPY twin/sim/ /app/twin/sim/
 COPY --from=twin /twin/out /app/twin_static
-ENV TWIN_STATIC_DIR=/app/twin_static PORT=10000
+ENV TWIN_STATIC_DIR=/app/twin_static TWIN_SIM_DIR=/app/twin/sim PORT=10000
 EXPOSE 10000
 CMD uvicorn qinv.web.app:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips "*"

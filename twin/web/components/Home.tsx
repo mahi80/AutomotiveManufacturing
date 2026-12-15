@@ -7,6 +7,7 @@ import { PLANTS, PLANT_LIST, type Plant } from "@/lib/plants";
 import { go } from "@/lib/nav";
 import Account from "./Account";
 import Maya from "./Maya";
+import { YourPlants } from "./PlantBuilder";
 
 const BASE = process.env.NEXT_PUBLIC_BASE ?? "";
 
@@ -154,12 +155,14 @@ export default function Home() {
           </div>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PLANT_LIST.map((p) => <PlantCard key={p.id} p={p} />)}
-            <div className="flex flex-col justify-center rounded-2xl border border-dashed border-[#c9ced5] p-6 text-[15px] leading-relaxed text-[#4a525c]">
-              <p className="font-semibold text-[#14181d]">Your plant next</p>
-              <p className="mt-1.5">Share a process flow and a month of anonymised records, and the twin is built around your own line.</p>
-            </div>
+            <a href="#your-plants" className="flex flex-col justify-center rounded-2xl border border-dashed border-[#c9ced5] p-6 text-[15px] leading-relaxed text-[#4a525c] hover:border-[#14181d]">
+              <p className="font-semibold text-[#14181d]">Your plant</p>
+              <p className="mt-1.5">Lay out your own line below, with as many or as few machines as it has. The twin, records and investigation follow it.</p>
+            </a>
           </div>
         </section>
+
+        <YourPlants />
 
         <Roi />
 

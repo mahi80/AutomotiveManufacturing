@@ -205,8 +205,9 @@ def install(app: FastAPI, page, on_login=None) -> None:
 
     @app.get("/api/me")
     def me(request: Request):
+        from ..plantdb import tenant_for
         user = request.session.get("user") or {}
-        return {"email": user.get("email"), "name": user.get("name")}
+        return {"email": user.get("email"), "name": user.get("name"), "workspace": tenant_for(user.get("email")) if user else None}
 
     @app.get("/logout")
     def logout(request: Request):

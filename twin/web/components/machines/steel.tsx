@@ -5,7 +5,7 @@
 import * as THREE from "three";
 import { useMemo, useRef, type ReactElement } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useTwin } from "@/lib/store";
+import { useKind, useTwin } from "@/lib/store";
 import { C, Cabinet, Cyl, Part, Rod, glow } from "./kit";
 import { CameraGantry } from "./fasteners";
 
@@ -228,7 +228,7 @@ function ColdMill() {
 /** Cold annealing furnace: five zones; zone 3's burner trips on the night of the fault. */
 function AnnealLine() {
   const moment = useTwin((s) => s.moment);
-  const plant = useTwin((s) => s.plant);
+  const plant = useKind();
   const fault = plant === "steel" && moment === 1;
   const mats = useMemo(() => [0, 1, 2, 3, 4].map(() => hotMat(2)), []);
   const beacons = useRef<THREE.Mesh[]>([]);

@@ -16,6 +16,7 @@ import os
 import re
 import threading
 import time
+from contextvars import ContextVar
 from datetime import datetime
 from pathlib import Path
 
@@ -34,8 +35,96 @@ _state = {"ready": False, "error": None, "backend": None, "seeded": None}
 _lock = threading.Lock()
 
 
+# ---------------------------------------------------------------- workspaces
+# Every client organisation works in its own workspace. Rows the app keeps (uploads, imports, approvals, connections,
+# ServiceNow records, custom plants) carry the workspace in their plant key ("<workspace>|<plant>"), and every query
+# filters on that key, so one workspace never reads another's rows. The seven demo plants' records are synthetic and
+# shared read-only; a workspace's own plants get their own schema.
+_tenant: ContextVar[str] = ContextVar("tenant", default="demo")
+PUBLIC_MAIL = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com", "proton.me", "protonmail.com", "rediffmail.com"}
+
+
+def tenant_for(email: str | None) -> str:
+    """Workspace for a signed-in address: TENANT_MAP (domain=workspace,...) first, else the company domain; a personal
+    address on a public mail service gets a workspace of its own."""
+    if not email or "@" not in email:
+        return "demo"
+    local, domain = email.lower().rsplit("@", 1)
+    for pair in os.environ.get("TENANT_MAP", "").split(","):
+        if "=" in pair:
+            d, t = pair.split("=", 1)
+            if d.strip().lower() == domain:
+                return re.sub(r"[^a-z0-9-]", "", t.strip().lower())[:40] or "demo"
+    if domain in PUBLIC_MAIL:
+        return "u-" + re.sub(r"[^a-z0-9]", "", local)[:30]
+    return re.sub(r"[^a-z0-9-]", "", domain.split(".")[0])[:40] or "demo"
+
+
+def tenant() -> str:
+    return _tenant.get()
+
+
+def set_tenant(t: str):
+    return _tenant.set(t)
+
+
+def scope(plant: str) -> str:
+    """The key the app's own rows are stored under: workspace and plant."""
+    return f"{tenant()}|{plant}"
+
+
+class TenantScope:
+    """ASGI middleware: the workspace of the signed-in user, for the length of one request."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, sc, receive, send):
+        if sc["type"] != "http":
+            return await self.app(sc, receive, send)
+        user = (sc.get("session") or {}).get("user") or {}
+        token = _tenant.set(tenant_for(user.get("email")) if user else ("demo" if os.environ.get("AUTH_MODE") == "off" else "anon"))
+        try:
+            await self.app(sc, receive, send)
+        finally:
+            _tenant.reset(token)
+
+
+CUSTOM = re.compile(r"^c[0-9a-f]{10}$")
+_registry: dict = {"at": 0.0, "rows": {}}
+
+
+def custom_plants(force: bool = False) -> dict:
+    """All custom plants, id -> row (tenant, name, template, ...), cached for a few seconds."""
+    if force or time.time() - _registry["at"] > 5:
+        try:
+            rows = read("SELECT id, tenant, name, template, location, config, created_by, created_at FROM qi_app.plants", None, 5000)[1]
+            _registry["rows"] = {r["id"]: r for r in rows}
+        except Exception:
+            _registry["rows"] = {}
+        _registry["at"] = time.time()
+    return _registry["rows"]
+
+
+def known(plant: str) -> bool:
+    """A demo plant, or a custom plant of the current workspace."""
+    if plant in PLANTS:
+        return True
+    r = custom_plants().get(plant) if CUSTOM.match(plant or "") else None
+    if r is None and CUSTOM.match(plant or ""):
+        r = custom_plants(True).get(plant)
+    return bool(r and r["tenant"] == tenant())
+
+
+def template(plant: str) -> str:
+    """The demo plant a custom plant was built from (the plant itself for a demo plant)."""
+    if plant in PLANTS:
+        return plant
+    r = custom_plants().get(plant)
+    return r["template"] if r else plant
+
+
 def schema(plant: str) -> str:
-    assert plant in PLANTS
+    assert plant in PLANTS or CUSTOM.match(plant), "unknown plant"
     return f"qi_{plant}"
 
 
@@ -58,7 +147,8 @@ def engine() -> Engine:
 
         @event.listens_for(_engine, "connect")
         def _attach(dbapi, _):  # one attached file per schema, so qi_steel.sap_afru works in both databases
-            for s in [*(f"qi_{p}" for p in PLANTS), "qi_app"]:
+            customs = sorted(f.stem for f in folder.glob("qi_c*.db") if CUSTOM.match(f.stem[3:]))
+            for s in [*(f"qi_{p}" for p in PLANTS), "qi_app", *customs]:
                 dbapi.execute(f"ATTACH DATABASE '{folder / (s + '.db')}' AS {s}")
         _state["backend"] = "sqlite (demo fallback)"
     return _engine
@@ -152,12 +242,32 @@ def ensure() -> dict:
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.connections (plant TEXT, station TEXT, source_type TEXT, endpoint TEXT, items TEXT, created_by TEXT, created_at {ts})"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.uploads (id TEXT, plant TEXT, kind TEXT, filename TEXT, mime TEXT, size INTEGER, sha256 TEXT, station TEXT, lot TEXT, uploaded_by TEXT, uploaded_at {ts}, status TEXT, summary TEXT, content TEXT)"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.audit_log (plant TEXT, standard TEXT, generated_by TEXT, generated_at {ts}, manifest_sha256 TEXT)"))
+                c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.plants (id TEXT, tenant TEXT, name TEXT, template TEXT, location TEXT, config TEXT, snapshot TEXT, created_by TEXT, created_at {ts})"))
                 c.execute(text(f"CREATE TABLE IF NOT EXISTS qi_app.sn_records (number TEXT, kind TEXT, plant TEXT, short_description TEXT, description TEXT, lot TEXT, station TEXT, created_by TEXT, created_at {ts}, mode TEXT)"))
+            migrate_scopes()
             _state.update(ready=True, error=None, seeded=round(time.time() - t0, 1))
         except Exception as e:  # keep the site up; the panel shows the error
             log.exception("plant database not ready")
             _state.update(ready=False, error=f"{type(e).__name__}: {str(e)[:200]}")
         return _state
+
+
+SCOPED = {"uploads": "uploaded_by", "eng_import": "uploaded_by", "eng_approvals": "by_user", "eng_allowance": None,
+          "connections": "created_by", "sn_records": "created_by", "audit_log": "generated_by"}
+
+
+def migrate_scopes() -> None:
+    """Rows written before workspaces existed move into the workspace of the person who wrote them."""
+    for table, who in SCOPED.items():
+        try:
+            rows = read(f"SELECT DISTINCT plant{', ' + who if who else ''} FROM qi_app.{table}", None, 5000)[1]
+        except Exception:
+            continue
+        for r in rows:
+            if r["plant"] and "|" not in r["plant"]:
+                t = tenant_for(r.get(who)) if who else "demo"
+                cond = f" AND {who} = :u" if who else ""
+                write(f"UPDATE qi_app.{table} SET plant = :n WHERE plant = :p{cond}", {"n": f"{t}|{r['plant']}", "p": r["plant"], "u": r.get(who)})
 
 
 def start_background() -> None:

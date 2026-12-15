@@ -6,13 +6,12 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { plantApi, type Source, type Conn, type Oee } from "@/lib/live";
-import type { PlantId } from "@/lib/plants";
 
 const TYPE_ICON: Record<string, string> = { ignition: "⚙", opcua: "⛓", mqtt: "📡", sap: "▦", postgres: "🗄", servicenow: "🛠", camera: "📷" };
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
-export function StationData({ plant, station, name }: { plant: PlantId; station: string; name: string }) {
+export function StationData({ plant, station, name }: { plant: string; station: string; name: string }) {
   const [conns, setConns] = useState<Conn[] | null>(null);
   const [oee, setOee] = useState<Oee | null>(null);
   const [open, setOpen] = useState(false);
@@ -75,7 +74,7 @@ export function StationData({ plant, station, name }: { plant: PlantId; station:
 
 const LABEL: Record<string, string> = { ignition: "Ignition tags", opcua: "Kepware / OPC UA", mqtt: "MQTT Sparkplug B", sap: "SAP S/4HANA", postgres: "MES / LIMS database", servicenow: "ServiceNow", camera: "Camera" };
 
-function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: string; name: string; onClose: (c?: Conn[]) => void }) {
+function Wizard({ plant, station, name, onClose }: { plant: string; station: string; name: string; onClose: (c?: Conn[]) => void }) {
   const [sources, setSources] = useState<Source[]>([]);
   const [type, setType] = useState<string | null>(null);
   const [items, setItems] = useState<string[]>([]);
@@ -169,7 +168,7 @@ function Wizard({ plant, station, name, onClose }: { plant: PlantId; station: st
   );
 }
 
-export function RaiseServiceNow({ plant, title, description, lot, station }: { plant: PlantId; title: string; description: string; lot: string; station: string }) {
+export function RaiseServiceNow({ plant, title, description, lot, station }: { plant: string; title: string; description: string; lot: string; station: string }) {
   const [rec, setRec] = useState<{ number: string; mode: string; link: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(false);

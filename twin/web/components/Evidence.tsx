@@ -4,7 +4,6 @@
 // checked against the plant's records, an 8D drafted from them, and a downloadable evidence pack.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { PlantId } from "@/lib/plants";
 
 type Upload = { id: string; kind: string; filename: string; size: number; sha256: string; station: string; lot: string; uploaded_by: string; uploaded_at: string; status: string; summary: Record<string, unknown> & { message?: string } };
 type Clause = { clause: string; ask: string; status: "found" | "partial" | "missing"; evidence: string; src: string };
@@ -29,7 +28,7 @@ const CL: Record<Clause["status"], [string, string]> = {
 };
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
 
-export function EvidenceButton({ plant, stations }: { plant: PlantId; stations: { id: string; name: string }[] }) {
+export function EvidenceButton({ plant, stations }: { plant: string; stations: { id: string; name: string }[] }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -41,7 +40,7 @@ export function EvidenceButton({ plant, stations }: { plant: PlantId; stations: 
   );
 }
 
-function Panel({ plant, stations, onClose }: { plant: PlantId; stations: { id: string; name: string }[]; onClose: () => void }) {
+function Panel({ plant, stations, onClose }: { plant: string; stations: { id: string; name: string }[]; onClose: () => void }) {
   const [tab, setTab] = useState<"upload" | "audit">("upload");
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
   return (
@@ -67,7 +66,7 @@ function Panel({ plant, stations, onClose }: { plant: PlantId; stations: { id: s
   );
 }
 
-function UploadTab({ plant, stations }: { plant: PlantId; stations: { id: string; name: string }[] }) {
+function UploadTab({ plant, stations }: { plant: string; stations: { id: string; name: string }[] }) {
   const [kind, setKind] = useState<string>("warranty");
   const [station, setStation] = useState("");
   const [lot, setLot] = useState("");
@@ -167,7 +166,7 @@ function UploadTab({ plant, stations }: { plant: PlantId; stations: { id: string
   );
 }
 
-function AuditTab({ plant }: { plant: PlantId }) {
+function AuditTab({ plant }: { plant: string }) {
   const [std, setStd] = useState<"iatf" | "iso9001">("iatf");
   const [a, setA] = useState<Audit | null>(null);
   const [err, setErr] = useState<string | null>(null);

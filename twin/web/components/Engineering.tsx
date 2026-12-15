@@ -4,7 +4,6 @@
 // assembly instructions drafted from the BOM and validated, and a design-review release gate. Simulated PLM data.
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import type { PlantId } from "@/lib/plants";
 
 type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
@@ -35,9 +34,9 @@ async function get(url: string, init?: RequestInit) {
   return j;
 }
 
-export function EngineeringButton({ plant }: { plant: PlantId }) {
+export function EngineeringButton({ plant, kind }: { plant: string; kind: string }) {
   const [open, setOpen] = useState(false);
-  if (!ENG_PLANTS.includes(plant)) return null;
+  if (!ENG_PLANTS.includes(kind)) return null;
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="rounded px-2.5 py-1.5 text-[13px] font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white lg:px-2 lg:py-1 lg:text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
@@ -48,7 +47,7 @@ export function EngineeringButton({ plant }: { plant: PlantId }) {
   );
 }
 
-function Panel({ plant, onClose }: { plant: PlantId; onClose: () => void }) {
+function Panel({ plant, onClose }: { plant: string; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("eco");
   const [sum, setSum] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -77,7 +76,7 @@ function Panel({ plant, onClose }: { plant: PlantId; onClose: () => void }) {
           <Err e={err} />
           {sum && (
             tab === "eco" ? <EcoTab plant={plant} sum={sum} /> : tab === "bom" ? <BomTab plant={plant} sum={sum} /> : tab === "waste" ? <WasteTab plant={plant} /> :
-            tab === "dwg" ? <DwgTab plant={plant} /> : tab === "ask" ? <AskTab plant={plant} ai={sum.ai} /> : tab === "wi" ? <WiTab plant={plant} sum={sum} /> : tab === "files" ? <ImportTab plant={plant} onChange={loadSum} /> : <ReviewTab plant={plant} sum={sum} />
+            tab === "dwg" ? <DwgTab plant={plant} /> : tab === "ask" ? <AskTab plant={plant} kind={sum.kind ?? plant} ai={sum.ai} /> : tab === "wi" ? <WiTab plant={plant} sum={sum} /> : tab === "files" ? <ImportTab plant={plant} onChange={loadSum} /> : <ReviewTab plant={plant} sum={sum} />
           )}
         </div>
       </div>
@@ -108,7 +107,7 @@ function Approvals({ plant, item, initial }: { plant: string; item: string; init
   );
 }
 
-function EcoTab({ plant, sum }: { plant: PlantId; sum: J }) {
+function EcoTab({ plant, sum }: { plant: string; sum: J }) {
   const [id, setId] = useState<string>(sum.ecos[0]?.id);
   const [d, setD] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -183,7 +182,7 @@ function variantOpts(sum: J) {
   return sum.variants.flatMap((v: J) => v.revs.map((r: string) => ({ id: `${v.id}:${r}`, label: `${v.id} rev ${r}${r === v.release ? " (released)" : ""} · ${v.name}` })));
 }
 
-function BomTab({ plant, sum }: { plant: PlantId; sum: J }) {
+function BomTab({ plant, sum }: { plant: string; sum: J }) {
   const opts = variantOpts(sum);
   const [a, setA] = useState(opts[0]?.id);
   const [b, setB] = useState(opts[opts.length - 1]?.id);
@@ -217,7 +216,7 @@ function BomTab({ plant, sum }: { plant: PlantId; sum: J }) {
   );
 }
 
-function WasteTab({ plant }: { plant: PlantId }) {
+function WasteTab({ plant }: { plant: string }) {
   const [d, setD] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const load = useCallback(() => { get(`/api/plant/${plant}/eng/wastage`).then(setD).catch((e) => setErr(e.message)); }, [plant]);
@@ -289,7 +288,7 @@ function WasteCard({ i }: { i: J }) {
 
 const num = (v: string) => (v.trim() === "" || isNaN(Number(v)) ? null : Number(v));
 
-function CustomCheck({ plant, allowances }: { plant: PlantId; allowances: J }) {
+function CustomCheck({ plant, allowances }: { plant: string; allowances: J }) {
   const [ups, setUps] = useState<J[]>([]);
   const [f, setF] = useState<J>({ pn: "", drawing: "", material: "", form: "Casting", density: "7.85", net_kg: "", bom_gross_kg: "", price_kg: "", volume: "", actual_mean: "", features: [], missing: [], weights: 0 });
   const [res, setRes] = useState<J | null>(null);
@@ -367,7 +366,7 @@ function CustomCheck({ plant, allowances }: { plant: PlantId; allowances: J }) {
   );
 }
 
-function AllowanceEditor({ plant, allowances, onSaved }: { plant: PlantId; allowances: J; onSaved: () => void }) {
+function AllowanceEditor({ plant, allowances, onSaved }: { plant: string; allowances: J; onSaved: () => void }) {
   const [edit, setEdit] = useState<Record<string, string>>({});
   const save = async (rule: string, a: J) => {
     const v = edit[rule];
@@ -402,7 +401,7 @@ const IMPORTS = [
   { kind: "spec", label: "Specifications and SOPs", hint: "Text PDF, Word or text. Answers in Ask engineering cite them", accept: ".pdf,.docx,.txt,.md" },
 ] as const;
 
-function ImportTab({ plant, onChange }: { plant: PlantId; onChange: () => void }) {
+function ImportTab({ plant, onChange }: { plant: string; onChange: () => void }) {
   const [list, setList] = useState<J[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [note, setNote] = useState<J | null>(null);
@@ -462,7 +461,7 @@ function ImportTab({ plant, onChange }: { plant: PlantId; onChange: () => void }
   );
 }
 
-function DwgTab({ plant }: { plant: PlantId }) {
+function DwgTab({ plant }: { plant: string }) {
   const [d, setD] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -532,7 +531,7 @@ function Drawing({ plant, w }: { plant: string; w: J }) {
   );
 }
 
-function AskTab({ plant, ai }: { plant: PlantId; ai: boolean }) {
+function AskTab({ plant, kind, ai }: { plant: string; kind: string; ai: boolean }) {
   const [q, setQ] = useState("");
   const [a, setA] = useState<J | null>(null);
   const [busy, setBusy] = useState(false);
@@ -548,7 +547,7 @@ function AskTab({ plant, ai }: { plant: PlantId; ai: boolean }) {
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ask about a part, a torque, a tolerance, a procedure…" aria-label="Question" className="min-w-0 flex-1 rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-[14px]" />
         <button type="submit" disabled={busy || !q.trim()} className={`${btn} bg-sky-500 text-slate-950`}>{busy ? "Searching…" : "Ask"}</button>
       </form>
-      <div className="mt-2 flex flex-wrap gap-1.5">{(ASK[plant] ?? []).map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-slate-700 px-2.5 py-1 text-[12px] text-slate-300 hover:border-sky-400">{s}</button>)}</div>
+      <div className="mt-2 flex flex-wrap gap-1.5">{(ASK[kind] ?? []).map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-slate-700 px-2.5 py-1 text-[12px] text-slate-300 hover:border-sky-400">{s}</button>)}</div>
       <p className="mt-2 text-[12px] text-slate-500">Searches specifications, drawings, SOPs, PFMEA, PPAP records and the control plan. {ai ? "Claude writes the answer from the sources it cites." : "Shows the best matching passage; with a model key, Claude writes the answer from cited sources."}</p>
       <Err e={err} />
       {a && (
@@ -568,7 +567,7 @@ function AskTab({ plant, ai }: { plant: PlantId; ai: boolean }) {
   );
 }
 
-function WiTab({ plant, sum }: { plant: PlantId; sum: J }) {
+function WiTab({ plant, sum }: { plant: string; sum: J }) {
   const opts = variantOpts(sum);
   const stations = sum.stations.filter((s: J) => s.has_parts);
   const first = sum.ecos[0]?.station ?? stations[0]?.id;
@@ -616,7 +615,7 @@ function WiTab({ plant, sum }: { plant: PlantId; sum: J }) {
   );
 }
 
-function ReviewTab({ plant, sum }: { plant: PlantId; sum: J }) {
+function ReviewTab({ plant, sum }: { plant: string; sum: J }) {
   const opts = variantOpts(sum);
   const [v, setV] = useState(opts[opts.length - 1]?.id);
   const [d, setD] = useState<J | null>(null);

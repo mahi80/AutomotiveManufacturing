@@ -30,7 +30,7 @@ import httpx
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, Response
 
-from . import PLANTS, pg, read, schema, write
+from . import known, pg, read, schema, scope, template, write
 
 router = APIRouter()
 MAX_BYTES = 8 * 1024 * 1024
@@ -42,7 +42,7 @@ plural = lambda u: u + ("es" if u.endswith("h") else "s")
 
 
 def _p(p: str) -> str:
-    if p not in PLANTS:
+    if not known(p):
         raise HTTPException(404, "unknown plant")
     return schema(p)
 
@@ -101,7 +101,7 @@ def read_warranty(p: str, data: bytes, name: str) -> dict:
     c_date = _col(head, "date", "reported", "claim")
     c_cost = _col(head, "cost", "amount", "value")
     known = _known_lots(p)
-    pat = re.compile(LOT_RE.get(p, r"\b[A-Z]-\d{4}\b"))
+    pat = re.compile(LOT_RE.get(template(p), r"\b[A-Z]-\d{4}\b"))
     lots, modes, ntf, cost = Counter(), Counter(), 0, 0.0
     for r in rows:
         found = pat.findall(" ".join(str(v) for v in r.values())) if not c_lot else (pat.findall(str(r.get(c_lot, ""))) or [str(r.get(c_lot, "")).strip()])
@@ -178,7 +178,7 @@ def _no_vision(kind: str) -> dict:
 
 
 def _lots_in(p: str, values) -> tuple[list[str], int]:
-    pat = re.compile(LOT_RE.get(p, r"\b[A-Z]-\d{4}\b"))
+    pat = re.compile(LOT_RE.get(template(p), r"\b[A-Z]-\d{4}\b"))
     found = sorted({m for v in values for m in pat.findall(str(v))})
     known = _known_lots(p)
     return found, len([l for l in found if l in known])
@@ -250,7 +250,7 @@ async def read_any(p: str, kind: str, data: bytes, name: str, mime: str) -> dict
 
 
 def read_text_report(p: str, text: str) -> dict:
-    lots = sorted(set(re.findall(LOT_RE.get(p, r"\b[A-Z]-\d{4}\b"), text)))
+    lots = sorted(set(re.findall(LOT_RE.get(template(p), r"\b[A-Z]-\d{4}\b"), text)))
     known = _known_lots(p)
 
     def after(label: str) -> str:
@@ -285,14 +285,14 @@ async def upload(p: str, request: Request, kind: str = Form(...), file: UploadFi
     sha = hashlib.sha256(data).hexdigest()
     uid = f"UP-{datetime.utcnow():%y%m%d%H%M%S}-{sha[:6]}"
     write("INSERT INTO qi_app.uploads VALUES (:i, :p, :k, :f, :m, :s, :h, :st, :l, :u, :t, :status, :sum, :c)",
-          {"i": uid, "p": p, "k": kind, "f": name, "m": mime, "s": len(data), "h": sha, "st": station[:40], "l": lot[:20], "u": _user(request), "t": _now(),
+          {"i": uid, "p": scope(p), "k": kind, "f": name, "m": mime, "s": len(data), "h": sha, "st": station[:40], "l": lot[:20], "u": _user(request), "t": _now(),
            "status": res["status"], "sum": json.dumps(res["summary"], ensure_ascii=False), "c": base64.b64encode(data).decode()})
     return {"id": uid, "sha256": sha, "kind": kind, "filename": name, "size": len(data), **res}
 
 
 def _uploads(p: str) -> list[dict]:
     try:
-        rows = read("SELECT id, kind, filename, mime, size, sha256, station, lot, uploaded_by, uploaded_at, status, summary FROM qi_app.uploads WHERE plant = :p ORDER BY uploaded_at DESC", {"p": p}, limit=200)[1]
+        rows = read("SELECT id, kind, filename, mime, size, sha256, station, lot, uploaded_by, uploaded_at, status, summary FROM qi_app.uploads WHERE plant = :p ORDER BY uploaded_at DESC", {"p": scope(p)}, limit=200)[1]
     except Exception:
         return []
     for r in rows:
@@ -308,7 +308,7 @@ def list_uploads(p: str):
 
 @router.get("/api/plant/{p}/uploads/{uid}/file")
 def upload_file(p: str, uid: str):
-    rows = read("SELECT filename, mime, content FROM qi_app.uploads WHERE plant = :p AND id = :i", {"p": p, "i": uid})[1]
+    rows = read("SELECT filename, mime, content FROM qi_app.uploads WHERE plant = :p AND id = :i", {"p": scope(p), "i": uid})[1]
     if not rows:
         raise HTTPException(404, "not found")
     r = rows[0]
@@ -357,7 +357,7 @@ def _rows(sql: str, params: dict | None = None, limit: int = 500) -> list[dict]:
 
 def _facts(p: str) -> dict:
     s = _p(p)
-    unit = UNIT.get(p, "batch")
+    unit = UNIT.get(template(p), "batch")
     tags = _rows(f"SELECT tag_path, station, unit, description, lo, hi FROM {s}.ign_tags", limit=200)
     breaches = _rows(f"""SELECT h.lot, h.ts, h.tag_path, h.value, t.lo, t.hi, t.unit FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path
                         WHERE (t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi) ORDER BY h.ts""", limit=500)
@@ -375,7 +375,7 @@ def _facts(p: str) -> dict:
     tag_for_lot = _rows(f"SELECT h.tag_path, h.value, t.unit, t.lo, t.hi FROM {s}.ign_history h JOIN {s}.ign_tags t ON t.tag_path = h.tag_path WHERE h.lot = :l", {"l": clot}) if clot else []
     labs = _rows(f"SELECT test, value, unit, ts FROM {s}.lab_results WHERE lot = :l", {"l": clot}) if clot else []
     try:
-        problems = _rows("SELECT number, kind, short_description, lot, created_by, created_at, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at", {"p": p})
+        problems = _rows("SELECT number, kind, short_description, lot, created_by, created_at, mode FROM qi_app.sn_records WHERE plant = :p ORDER BY created_at", {"p": scope(p)})
     except Exception:
         problems = []
     oee = _rows(f"SELECT ROUND(CAST(AVG(oee) AS NUMERIC), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[0] if pg() else _rows(f"SELECT ROUND(AVG(oee), 3) AS oee, COUNT(*) AS shifts FROM {s}.oee_shift")[0]
@@ -517,7 +517,7 @@ def audit_pack(p: str, request: Request, std: str = "iatf"):
         "audit.json": json.dumps(a, ensure_ascii=False, indent=1, default=str).encode(),
     }
     for u in f["uploads"][:40]:
-        raw = read("SELECT content FROM qi_app.uploads WHERE id = :i", {"i": u["id"]})[1]
+        raw = read("SELECT content FROM qi_app.uploads WHERE id = :i AND plant = :p", {"i": u["id"], "p": scope(p)})[1]
         if raw:
             files[f"uploads/{u['id']}_{re.sub(r'[^A-Za-z0-9._-]', '_', u['filename'])}"] = base64.b64decode(raw[0]["content"])
     files = {k: v for k, v in files.items() if v}
@@ -534,7 +534,7 @@ def audit_pack(p: str, request: Request, std: str = "iatf"):
             z.writestr(k, v)
     try:
         ensure_tables()
-        write("INSERT INTO qi_app.audit_log VALUES (:p, :s, :u, :t, :h)", {"p": p, "s": std, "u": _user(request), "t": _now(), "h": hashlib.sha256(mbytes).hexdigest()})
+        write("INSERT INTO qi_app.audit_log VALUES (:p, :s, :u, :t, :h)", {"p": scope(p), "s": std, "u": _user(request), "t": _now(), "h": hashlib.sha256(mbytes).hexdigest()})
     except Exception:
         pass
     name = f"{p}-{std}-evidence-{datetime.utcnow():%Y%m%d-%H%M}.zip"

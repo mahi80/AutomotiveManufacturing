@@ -81,7 +81,8 @@ export interface Track {
 }
 
 export interface Plant {
-  id: PlantId;
+  id: PlantId; // the kind of plant: decides machines, carriers and colours
+  key: string; // the plant itself: the id for a demo plant, or the id of a plant a workspace built
   track: Track;
   label: string;
   data: Snapshot;

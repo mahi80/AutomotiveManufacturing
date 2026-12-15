@@ -24,6 +24,15 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 | **Uploads and audit evidence** | Warranty claims, CAPA and 8D reports, handwritten notes, camera frames and drawings, read by a vision model; IATF 16949 and ISO 9001 clause checks, an 8D drafted from records, and a zipped evidence pack with SHA-256 manifest |
 | **ROI and pilot** | ROI calculator per plant type, a 4-week pilot plan, and an infrastructure table per cloud (Azure, AWS) |
 
+## JEPA representation learning (planned)
+
+A separate Rust + Candle research project is being planned to improve engineering drawing similarity, ECO impact candidate discovery, design-review evidence retrieval, and later inspection-image / plant-twin fault-case retrieval. JEPA will rank candidate representations; it will **not** replace OCR, CAD geometry, GD&T / tolerance checks, BOM effectivity, the evidence ledger, or engineer sign-off.
+
+- Architecture, boundaries and delivery gates: [docs/jepa-integration.md](docs/jepa-integration.md)
+- Standalone Rust model repository: [mahi80/Manufacturing_Jepa](https://github.com/mahi80/Manufacturing_Jepa)
+
+Status: planning only. No JEPA model or production integration is implemented yet.
+
 ## Where the code is
 
 | Folder | What it holds |

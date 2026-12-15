@@ -3,9 +3,9 @@
 
 export type CloudId = "azure" | "aws" | "gcp";
 export const CLOUDS: { id: CloudId; label: string; color: string; account: string; link: string }[] = [
-  { id: "azure", label: "Azure", color: "#2f8cff", account: "Your Azure subscription · private virtual network", link: "Site-to-site VPN or ExpressRoute" },
-  { id: "aws", label: "AWS", color: "#ff9900", account: "Your AWS account · private VPC", link: "Site-to-Site VPN or Direct Connect" },
-  { id: "gcp", label: "Google Cloud", color: "#4285f4", account: "Your Google Cloud project · private VPC", link: "Cloud VPN or Interconnect" },
+  { id: "azure", label: "Azure", color: "#0078d4", account: "Your Azure subscription · private virtual network", link: "Site-to-site VPN or ExpressRoute" },
+  { id: "aws", label: "AWS", color: "#e07b00", account: "Your AWS account · private VPC", link: "Site-to-Site VPN or Direct Connect" },
+  { id: "gcp", label: "Google Cloud", color: "#1a73e8", account: "Your Google Cloud project · private VPC", link: "Cloud VPN or Interconnect" },
 ];
 
 export interface Service { name: string; icon: string; note: string }
@@ -149,4 +149,27 @@ export const CLINKS: CloudLink[] = [
   { from: "reg", to: "apps", kind: "ops", label: "Signed images" },
   { from: "ci", to: "reg", kind: "ops", label: "Build and push" },
 ];
-export const CLINK_COLOR = { sap: "#38bdf8", plc: "#f59e0b", app: "#a78bfa", ai: "#f472b6", ops: "#94a3b8" };
+export const CLINK_COLOR = { sap: "#0284c7", plc: "#d97706", app: "#7c3aed", ai: "#db2777", ops: "#64748b" };
+
+export interface CloudStep { title: string; text: string; nodes: string[]; links: [string, string][] }
+/** The guided tour of the deployment, worded for the chosen cloud. */
+export function cloudStory(c: CloudId): CloudStep[] {
+  const n = (id: string) => CNODES.find((x) => x.id === id)!.services[c].name;
+  const cl = CLOUDS.find((x) => x.id === c)!;
+  return [
+    { title: "At the plant", text: `SAP and Ignition stay where they are. A small connector inside the plant network reads SAP through a read-only user and subscribes to Ignition's MQTT feed. No inbound ports are opened at the plant. Here that connector is ${n("gw")}.`,
+      nodes: ["sap", "ign", "gw"], links: [["sap", "gw"], ["ign", "gw"]] },
+    { title: "A private link into your cloud", text: `The connector sends data out over ${cl.link}, into ${cl.account.split(" · ")[0].toLowerCase()}. Nothing travels on the public internet.`,
+      nodes: ["gw", "net"], links: [["gw", "net"]] },
+    { title: "Ingest", text: `${n("pipe")} pulls changed SAP quality records and files on a schedule. ${n("mqtt")} receives machine values and alarms as they happen.`,
+      nodes: ["net", "pipe", "mqtt"], links: [["net", "pipe"], ["net", "mqtt"]] },
+    { title: "One plant data store", text: `Both land in ${n("db")}, joined by lot and time. Raw exports go to ${n("files")}. Ontop serves the plant ontology over the database as a virtual graph.`,
+      nodes: ["pipe", "mqtt", "db", "files", "onto"], links: [["pipe", "db"], ["mqtt", "db"], ["pipe", "files"], ["db", "onto"]] },
+    { title: "The application", text: `People reach the app only through ${n("edge")}, after signing in with ${n("idp")}. The investigation API, the LangGraph agent, Ontop and the 3D twin run on ${n("apps")}.`,
+      nodes: ["idp", "edge", "apps", "onto"], links: [["idp", "edge"], ["edge", "apps"], ["apps", "onto"]] },
+    { title: "The model and the secrets", text: `The agent calls ${n("llm")} inside your account; your records are not used to train it. Passwords and keys stay in ${n("kv")}, and ${n("pl")} keep the database, storage and model off the public internet.`,
+      nodes: ["apps", "llm", "kv", "pl"], links: [["apps", "llm"], ["kv", "apps"]] },
+    { title: "Running it", text: `${n("ci")} builds each release into ${n("reg")}. ${n("mon")} traces every investigation, so you can see what the agent did, how long it took and what it cost.`,
+      nodes: ["ci", "reg", "apps", "mon"], links: [["ci", "reg"], ["reg", "apps"], ["apps", "mon"]] },
+  ];
+}

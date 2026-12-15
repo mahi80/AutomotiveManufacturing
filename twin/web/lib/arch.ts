@@ -1,9 +1,15 @@
+import * as THREE from "three";
+
+/** Light theme colour for a mark: strong marks keep their colour, faint ones fade into the grey floor. */
+const BG = new THREE.Color("#e8ecf1");
+export const tint = (hex: string, k: number) => (k >= 1 ? new THREE.Color(hex) : new THREE.Color(hex).lerp(BG, Math.min(0.85, 1 - k)));
+
 // The architecture view: what sits where, what flows between, and the story a CIO is walked through.
 // Positions are on the floor (x across, z towards the viewer); layers run left to right.
 
 export type Kind = "sap" | "plc" | "lab" | "model" | "ai" | "people";
 export const KIND_COLOR: Record<Kind, string> = {
-  sap: "#38bdf8", plc: "#f59e0b", lab: "#34d399", model: "#a78bfa", ai: "#f472b6", people: "#e2e8f0",
+  sap: "#0284c7", plc: "#d97706", lab: "#059669", model: "#7c3aed", ai: "#db2777", people: "#475569",
 };
 
 export type Shape = "db" | "tower" | "screen" | "sheets" | "gate" | "cylinder" | "graph" | "brain" | "shield" | "plant" | "check" | "bubble";

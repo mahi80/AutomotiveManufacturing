@@ -7,8 +7,9 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import { CLINKS, CLINK_COLOR, CLOUDS, CNODES, CZ, ZONES, type CloudId, type CloudLink, type CloudNode } from "@/lib/cloud";
 import { CloudIcon } from "./CloudIcons";
+import { tint } from "@/lib/arch";
 
-const glow = (hex: string, k: number) => new THREE.Color(hex).multiplyScalar(k);
+const glow = tint;
 const NODE = Object.fromEntries(CNODES.map((n) => [n.id, n])) as Record<string, CloudNode>;
 
 function Outline({ x, z, w, d, color, k = 1.6, fill = 0.05 }: { x: number; z: number; w: number; d: number; color: string; k?: number; fill?: number }) {
@@ -32,13 +33,13 @@ function Tile({ n, cloud, color, on, faded, pick }: { n: CloudNode; cloud: Cloud
       onPointerOver={() => { document.body.style.cursor = "pointer"; }} onPointerOut={() => { document.body.style.cursor = "auto"; }}>
       <mesh position={[0, 0.12, 0]}>
         <cylinderGeometry args={[1.05, 1.15, 0.24, 6]} />
-        <meshStandardMaterial color="#111a25" metalness={0.7} roughness={0.35} />
+        <meshStandardMaterial color="#cdd5de" metalness={0.7} roughness={0.35} />
       </mesh>
       <mesh ref={ring} position={[0, 0.26, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.9, 1.0, 6]} />
-        <meshBasicMaterial color={glow(color, on ? 3 : faded ? 0.5 : 1.6)} toneMapped={false} />
+        <meshBasicMaterial color={glow(color, on ? 1 : faded ? 0.3 : 0.8)} toneMapped={false} />
       </mesh>
-      <Html position={[0, 1.15, 0]} center zIndexRange={[20, 0]}>
+      <Html key={`${cloud}-${on}-${faded}`} position={[0, 1.15, 0]} center zIndexRange={[20, 0]}>
         <button type="button" onClick={() => pick(n.id)} className={`cloud-card ${on ? "is-on" : ""} ${faded ? "is-faded" : ""}`} style={{ ["--c" as string]: color }}>
           <span className="cloud-card-icon"><CloudIcon k={s.icon} size={28} /></span>
           <span className="cloud-card-text"><b>{s.name}</b><i>{s.note}</i></span>
@@ -55,7 +56,7 @@ function curve(l: CloudLink) {
   return new THREE.QuadraticBezierCurve3(A, mid, B);
 }
 
-function Flow({ l, on, faded }: { l: CloudLink; on: boolean; faded: boolean }) {
+function Flow({ l, on, faded, label }: { l: CloudLink; on: boolean; faded: boolean; label: boolean }) {
   const c = useMemo(() => curve(l), [l]);
   const tube = useMemo(() => new THREE.TubeGeometry(c, 48, 0.04, 8, false), [c]);
   useEffect(() => () => tube.dispose(), [tube]);
@@ -77,12 +78,12 @@ function Flow({ l, on, faded }: { l: CloudLink; on: boolean; faded: boolean }) {
   const mid = useMemo(() => c.getPointAt(0.5), [c]);
   return (
     <group>
-      <mesh geometry={tube}><meshBasicMaterial color={glow(color, on ? 1.8 : faded ? 0.15 : 0.55)} toneMapped={false} /></mesh>
+      <mesh geometry={tube}><meshBasicMaterial color={glow(color, on ? 1 : faded ? 0.15 : 0.55)} toneMapped={false} /></mesh>
       <instancedMesh ref={ref} args={[undefined, undefined, n]} frustumCulled={false}>
         <sphereGeometry args={[0.13, 12, 12]} />
-        <meshBasicMaterial color={glow(color, on ? 4 : 2.4)} toneMapped={false} />
+        <meshBasicMaterial color={glow(color, 1)} toneMapped={false} />
       </instancedMesh>
-      {on && (
+      {(on || (label && !faded)) && (
         <Html position={[mid.x, mid.y + 0.4, mid.z]} center zIndexRange={[30, 10]} style={{ pointerEvents: "none" }}>
           <div className="arch-flow" style={{ color, borderColor: color }}>{l.label}</div>
         </Html>
@@ -91,41 +92,42 @@ function Flow({ l, on, faded }: { l: CloudLink; on: boolean; faded: boolean }) {
   );
 }
 
-export default function CloudScene({ cloud, picked, pick }: { cloud: CloudId; picked: string | null; pick: (id: string) => void }) {
+export default function CloudScene({ cloud, nodes, links, pick, showLabels }: {
+  cloud: CloudId; nodes: Set<string> | null; links: Set<string> | null; pick: (id: string) => void; showLabels: boolean;
+}) {
   const cl = CLOUDS.find((c) => c.id === cloud)!;
-  const links = picked ? new Set(CLINKS.filter((l) => l.from === picked || l.to === picked).map((l) => `${l.from}>${l.to}`)) : null;
-  const near = picked ? new Set([picked, ...CLINKS.filter((l) => l.from === picked || l.to === picked).flatMap((l) => [l.from, l.to])]) : null;
+  const near = nodes;
   const site = ZONES[0], first = ZONES[1], last = ZONES[ZONES.length - 1];
   const cx0 = first.x - first.w / 2 - 0.5, cx1 = last.x + last.w / 2 + 0.5;
   return (
     <group>
       {/* plant site */}
-      <Outline x={site.x} z={CZ} w={site.w} d={19.5} color="#f59e0b" />
+      <Outline x={site.x} z={CZ} w={site.w} d={19.5} color="#d97706" k={1} fill={0.08} />
       <Html position={[site.x, 0.1, CZ + 10.6]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-        <div className="arch-layer"><b>Plant site</b><span>On premises</span></div>
+        <div className="arch-layer is-dark"><b>Plant site</b><span>On premises</span></div>
       </Html>
       {/* the customer's cloud account, and its zones */}
-      <Outline x={(cx0 + cx1) / 2} z={CZ} w={cx1 - cx0} d={21.5} color={cl.color} k={2.2} fill={0.035} />
-      <Html position={[(cx0 + cx1) / 2, 0.1, CZ - 11.6]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
+      <Outline x={(cx0 + cx1) / 2} z={CZ} w={cx1 - cx0} d={21.5} color={cl.color} k={1} fill={0.06} />
+      <Html key={cloud} position={[(cx0 + cx1) / 2, 0.1, CZ - 11.6]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
         <div className="cloud-account" style={{ borderColor: cl.color }}><b style={{ color: cl.color }}>{cl.label}</b><span>{cl.account}</span></div>
       </Html>
       {ZONES.slice(1).map((z) => (
         <group key={z.id}>
-          <Outline x={z.x} z={CZ} w={z.w} d={19.5} color="#94a3b8" k={0.7} fill={0.02} />
+          <Outline x={z.x} z={CZ} w={z.w} d={19.5} color="#94a3b8" k={1} fill={0.05} />
           <Html position={[z.x, 0.1, CZ + 10.6]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-            <div className="arch-layer"><b>{z.title}</b></div>
+            <div className="arch-layer is-dark"><b>{z.title}</b></div>
           </Html>
         </group>
       ))}
-      <Html position={[(site.x + first.x) / 2, 0.1, CZ + 9.2]} center zIndexRange={[25, 0]} style={{ pointerEvents: "none" }}>
-        <div className="arch-flow" style={{ color: "#e2e8f0", borderColor: "#64748b" }}>{cl.link}</div>
+      <Html key={`l-${cloud}`} position={[(site.x + first.x) / 2, 0.1, CZ + 9.2]} center zIndexRange={[25, 0]} style={{ pointerEvents: "none" }}>
+        <div className="arch-flow" style={{ color: "#334155", borderColor: "#94a3b8" }}>{cl.link}</div>
       </Html>
       {CLINKS.map((l) => {
         const k = `${l.from}>${l.to}`;
-        return <Flow key={k} l={l} on={links?.has(k) ?? false} faded={links !== null && !links.has(k)} />;
+        return <Flow key={k} l={l} on={links?.has(k) ?? false} faded={links !== null && !links.has(k)} label={showLabels} />;
       })}
       {CNODES.map((n) => (
-        <Tile key={n.id} n={n} cloud={cloud} color={n.zone === "site" ? "#f59e0b" : cl.color} on={picked === n.id} faded={near !== null && !near.has(n.id)} pick={pick} />
+        <Tile key={n.id} n={n} cloud={cloud} color={n.zone === "site" ? "#d97706" : cl.color} on={near?.has(n.id) ?? false} faded={near !== null && !near.has(n.id)} pick={pick} />
       ))}
     </group>
   );

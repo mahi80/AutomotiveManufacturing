@@ -3,21 +3,19 @@
 // The architecture in 3D: plant systems on the left, people on the right, data moving between them.
 import * as THREE from "three";
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { CameraControls, Environment, Html, Lightformer, RoundedBox } from "@react-three/drei";
-import { Bloom, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
-import { ToneMappingMode } from "postprocessing";
-import { KIND_COLOR, LAYERS, LINKS, NODES, STORY, type ArchLink, type ArchNode, type Kind } from "@/lib/arch";
+import { tint, KIND_COLOR, LAYERS, LINKS, NODES, STORY, type ArchLink, type ArchNode, type Kind } from "@/lib/arch";
 import { go } from "@/lib/nav";
-import { CLOUDS, CNODES, CZ, type CloudId } from "@/lib/cloud";
+import { CLINKS, CLOUDS, CNODES, CZ, cloudStory, type CloudId } from "@/lib/cloud";
 import CloudScene from "./CloudScene";
 import { CloudIcon } from "./CloudIcons";
 import Account from "./Account";
 
 const NODE = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<string, ArchNode>;
-const glow = (hex: string, k: number) => new THREE.Color(hex).multiplyScalar(k);
+const glow = tint;
 const key = (a: string, b: string) => `${a}>${b}`;
-const ZONE_COLOR = ["#38bdf8", "#22d3ee", "#a78bfa", "#f472b6", "#e2e8f0"];
+const ZONE_COLOR = ["#0284c7", "#0891b2", "#7c3aed", "#db2777", "#475569"];
 
 interface Focus { nodes: Set<string> | null; links: Set<string> | null }
 
@@ -35,8 +33,8 @@ function Glyph({ n, on }: { n: ArchNode; on: boolean }) {
     }
   });
   const c = KIND_COLOR[n.kind];
-  const mat = <meshStandardMaterial color={c} emissive={c} emissiveIntensity={on ? 1.3 : 0.45} metalness={0.4} roughness={0.25} toneMapped={false} />;
-  const dim = <meshStandardMaterial color="#1b2532" metalness={0.6} roughness={0.3} />;
+  const mat = <meshStandardMaterial color={c} emissive={c} emissiveIntensity={on ? 0.35 : 0.08} metalness={0.3} roughness={0.35} />;
+  const dim = <meshStandardMaterial color="#94a3b8" metalness={0.6} roughness={0.3} />;
   switch (n.shape) {
     case "db":
       return <group position={[0, 1.4, 0]}>{[0, 0.42, 0.84].map((y) => (
@@ -126,14 +124,14 @@ function Node({ n, focus, pick, picked }: { n: ArchNode; focus: Focus; pick: (id
       onPointerOver={() => { document.body.style.cursor = "pointer"; }} onPointerOut={() => { document.body.style.cursor = "auto"; }}>
       <mesh position={[0, 0.15, 0]} receiveShadow>
         <cylinderGeometry args={[1.35, 1.5, 0.3, 48]} />
-        <meshStandardMaterial color="#121a24" metalness={0.7} roughness={0.35} />
+        <meshStandardMaterial color="#cdd5de" metalness={0.7} roughness={0.35} />
       </mesh>
       <mesh position={[0, 0.31, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.18, 1.32, 64]} />
         <meshBasicMaterial color={glow(c, on ? 3.2 : faded ? 0.5 : 1.4)} toneMapped={false} />
       </mesh>
       <group scale={faded ? 0.92 : 1}><Glyph n={n} on={on} /></group>
-      <Html position={[0, 3.1, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
+      <Html key={`${on}-${faded}`} position={[0, 3.1, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
         <div className={`arch-label ${faded ? "opacity-40" : ""}`} style={{ borderColor: on ? c : undefined }}>
           <b>{n.title}</b>
           {!faded && <span>{n.sub}</span>}
@@ -201,26 +199,25 @@ function Link({ l, focus, showLabel }: { l: ArchLink; focus: Focus; showLabel: b
 function Floor() {
   return (
     <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[90, 60]} />
-        <meshStandardMaterial color="#0b121a" metalness={0.4} roughness={0.55} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 8]}>
+        <planeGeometry args={[140, 110]} />
+        <meshStandardMaterial color="#dfe4ea" metalness={0} roughness={0.95} />
       </mesh>
-      <gridHelper args={[90, 45, "#1b2a3a", "#132030"]} position={[0, 0.01, 0]} />
+      <gridHelper args={[140, 70, "#c8d0da", "#d4dae2"]} position={[0, 0.0, 8]} />
       {LAYERS.map((L, i) => {
         const c = ZONE_COLOR[i], w = 6.6, d = 19.6;
         return (
           <group key={i} position={[L.x, 0.02, 0.6]}>
             <mesh rotation={[-Math.PI / 2, 0, 0]}>
               <planeGeometry args={[w, d]} />
-              <meshBasicMaterial color={c} transparent opacity={0.05} />
+              <meshBasicMaterial color={c} transparent opacity={0.08} />
             </mesh>
-            {/* the zone's outline, like a box on an architecture slide */}
             {([[0, -d / 2, w, 0.06], [0, d / 2, w, 0.06], [-w / 2, 0, 0.06, d], [w / 2, 0, 0.06, d]] as [number, number, number, number][]).map(([x, z, sx, sz], k) => (
-              <mesh key={k} position={[x, 0.01, z]}><boxGeometry args={[sx, 0.02, sz]} /><meshBasicMaterial color={glow(c, 1.6)} toneMapped={false} /></mesh>
+              <mesh key={k} position={[x, 0.01, z]}><boxGeometry args={[sx, 0.02, sz]} /><meshBasicMaterial color={c} /></mesh>
             ))}
-            <mesh position={[0, 0.015, d / 2 - 0.7]}><boxGeometry args={[w, 0.02, 1.4]} /><meshBasicMaterial color={c} transparent opacity={0.22} /></mesh>
+            <mesh position={[0, 0.015, d / 2 - 0.7]}><boxGeometry args={[w, 0.02, 1.4]} /><meshBasicMaterial color={c} transparent opacity={0.85} /></mesh>
             <Html position={[0, 0.1, d / 2 - 0.7]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-              <div className="arch-layer"><b>{L.title}</b><span>{L.note}</span></div>
+              <div className="arch-layer"><b>{L.title}</b></div>
             </Html>
           </group>
         );
@@ -229,52 +226,62 @@ function Floor() {
   );
 }
 
-function Rig({ target, cloud }: { target: ArchNode | null; cloud: boolean }) {
+/** Fit the whole section into the free part of the screen, whatever its size. */
+function Rig({ section, panel }: { section: "flow" | "cloud"; panel: boolean }) {
   const ref = useRef<ComponentRef<typeof CameraControls>>(null);
+  const size = useThree((s) => s.size);
   useEffect(() => {
     const cc = ref.current;
     if (!cc) return;
-    const wide = window.innerWidth >= 1000;
-    const tall = window.innerWidth / window.innerHeight < 1;
-    if (cloud) {
-      if (tall) cc.setLookAt(1, 52, CZ + 40, 1, 0, CZ, true);
-      else cc.setLookAt(wide ? -5 : 1, 34, CZ + 32, wide ? -5 : 1, 0, CZ - 0.5, true);
-    } else if (target) cc.setLookAt(target.x * 0.6 - 4.5, 24, target.z * 0.5 + 28, target.x * 0.6 - (wide ? 4.5 : 0), 0, target.z * 0.5 + 0.5, true);
-    else if (tall) cc.setLookAt(0, 52, 44, 0, 0, 1, true);
-    else if (wide) cc.setLookAt(-4.5, 30, 36, -4.5, 0, 0.5, true);
-    else cc.setLookAt(0, 32, 38, 0, 0, 0.5, true);
-  }, [target, cloud]);
-  return <CameraControls ref={ref} makeDefault minDistance={8} maxDistance={80} maxPolarAngle={1.4} smoothTime={0.7} />;
+    const aspect = size.width / Math.max(1, size.height);
+    const side = panel && size.width >= 900 ? Math.min(0.45, 440 / size.width) : 0;
+    const bottom = panel && size.width < 900 ? 0.42 : 0;
+    const tanV = Math.tan((40 * Math.PI) / 360);
+    const W = section === "flow" ? 42 : 46, D = section === "flow" ? 24 : 26;
+    const el = (52 * Math.PI) / 180;
+    const distW = (W / 2) / (tanV * aspect * (1 - side)) + D * 0.35;
+    const distD = (D * Math.sin(el) * 0.62) / (tanV * (1 - bottom));
+    const dist = Math.min(110, Math.max(distW, distD) * 1.04);
+    const tx = -side * dist * tanV * aspect, tz = (section === "flow" ? 0.6 : 0) + bottom * dist * tanV * 0.9;
+    cc.setLookAt(tx, dist * Math.sin(el), tz + dist * Math.cos(el), tx, 0, tz, true);
+  }, [section, panel, size.width, size.height]);
+  return <CameraControls ref={ref} makeDefault minDistance={8} maxDistance={140} maxPolarAngle={1.35} smoothTime={0.8} />;
 }
 
 /* ---------- the page ---------- */
 
 const KIND_LABEL: Record<Kind, string> = { sap: "SAP records", plc: "Machine values (Ignition)", lab: "Lab and file data", model: "Plant model", ai: "AI and checks", people: "People" };
+const btnSeg = "rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500";
 
 export default function Arch() {
+  const [section, setSection] = useState<"flow" | "cloud">("flow");
+  const [cloud, setCloud] = useState<CloudId>("azure");
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [labels, setLabels] = useState(false);
-  const [section, setSection] = useState<"flow" | "cloud">("flow");
-  const [cloud, setCloud] = useState<CloudId>("azure");
-  const [cpick, setCpick] = useState<string | null>(null);
-  const cnode = cpick ? CNODES.find((n) => n.id === cpick)! : null;
-
+  const [panel, setPanel] = useState(() => typeof window === "undefined" || window.innerWidth >= 1500);
   const [voice, setVoice] = useState(true);
   const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
   const said = useRef<string>("");
 
-  // Read the current step (or the clicked block) aloud, and move on when the voice finishes.
+  const story = useMemo(() => (section === "flow" ? STORY : cloudStory(cloud)), [section, cloud]);
+  const st = step >= 0 ? story[step] : null;
+  const node = section === "flow" && picked ? NODE[picked] : null;
+  const cnode = section === "cloud" && picked ? CNODES.find((n) => n.id === picked)! : null;
+
+  const hush = () => { if (canSpeak) window.speechSynthesis.cancel(); said.current = ""; };
+  const reset = () => { hush(); setPicked(null); setPlaying(false); setStep(-1); };
+
+  // Read the current step, or the clicked block, aloud; during a tour, move on when the voice finishes.
   useEffect(() => {
-    const st0 = step >= 0 ? STORY[step] : null;
-    const n0 = picked ? NODE[picked] : null;
-    const c0 = cpick ? CNODES.find((n) => n.id === cpick)! : null;
-    const text = c0 ? `${c0.role}: ${c0.services[cloud].name}. ${c0.why}` : n0 ? `${n0.title}. ${n0.what} ${n0.safe}` : st0 ? `Step ${step + 1}. ${st0.title}. ${st0.text}` : "";
+    const text = cnode ? `${cnode.role}: ${cnode.services[cloud].name}. ${cnode.why}`
+      : node ? `${node.title}. ${node.what} ${node.safe}`
+      : st ? `Step ${step + 1}. ${st.title}. ${st.text}` : "";
     let timer: ReturnType<typeof setTimeout> | undefined;
     const next = () => {
-      if (!playing || n0) return;
-      timer = setTimeout(() => setStep((s) => { if (s >= STORY.length - 1) { setPlaying(false); return s; } return s + 1; }), 900);
+      if (!playing || picked) return;
+      timer = setTimeout(() => setStep((s) => { if (s >= story.length - 1) { setPlaying(false); return s; } return s + 1; }), 900);
     };
     if (voice && canSpeak && text) {
       if (said.current !== text) {
@@ -283,150 +290,171 @@ export default function Arch() {
         const u = new SpeechSynthesisUtterance(text);
         const vs = window.speechSynthesis.getVoices();
         u.voice = vs.find((v) => v.lang === "en-IN") ?? vs.find((v) => v.lang === "en-GB") ?? vs.find((v) => v.lang.startsWith("en")) ?? null;
-        u.rate = 1;
         u.onend = next;
         window.speechSynthesis.speak(u);
       }
-    } else if (playing && !n0) {
+    } else if (playing && !picked) {
       timer = setTimeout(next, Math.max(5000, text.length * 55));
     }
     return () => { if (timer) clearTimeout(timer); };
-  }, [step, picked, playing, voice, canSpeak, cpick, cloud]);
+  }, [step, picked, playing, voice, canSpeak, cloud, story, st, node, cnode]);
   useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel(); }, [canSpeak]);
-  const toggleVoice = () => { if (voice && canSpeak) window.speechSynthesis.cancel(); said.current = ""; setVoice((v) => !v); };
 
-  const st = step >= 0 ? STORY[step] : null;
-  const focus: Focus = picked
-    ? { nodes: new Set([picked]), links: new Set(LINKS.filter((l) => l.from === picked || l.to === picked).map((l) => key(l.from, l.to))) }
-    : st ? { nodes: new Set(st.nodes), links: new Set(st.links.map(([a, b]) => key(a, b))) } : { nodes: null, links: null };
-  const node = picked ? NODE[picked] : null;
-  const camTarget = node;
+  const toggleVoice = () => { hush(); setVoice((v) => !v); };
+  const start = () => { hush(); setPicked(null); setStep(0); setPlaying(true); };
+  const move = (d: number) => { setPicked(null); setPlaying(false); setStep((s) => Math.max(0, Math.min(story.length - 1, s + d))); };
+  const pick = (id: string) => { setPlaying(false); setPicked(id); };
 
-  const start = () => { said.current = ""; setSection("flow"); setCpick(null); setPicked(null); setStep(0); setPlaying(true); };
-  const move = (d: number) => { setPicked(null); setPlaying(false); setStep((s) => Math.max(0, Math.min(STORY.length - 1, s + d))); };
+  // What is lit: a clicked block with its links, or the current step of the tour.
+  let nodes: Set<string> | null = null, links: Set<string> | null = null;
+  if (picked) {
+    const ls = (section === "flow" ? LINKS : CLINKS).filter((l) => l.from === picked || l.to === picked);
+    links = new Set(ls.map((l) => key(l.from, l.to)));
+    nodes = new Set([picked, ...ls.flatMap((l) => [l.from, l.to])]);
+  } else if (st) {
+    nodes = new Set(st.nodes);
+    links = new Set(st.links.map(([a, b]) => key(a, b)));
+  }
+  const focus: Focus = { nodes: picked && section === "flow" ? new Set([picked]) : nodes, links };
+  const cl = CLOUDS.find((c) => c.id === cloud)!;
+
+  const Controls = ({ compact }: { compact?: boolean }) => (
+    <div className={`flex items-center gap-2 ${compact ? "" : "mt-3"}`}>
+      <button type="button" onClick={() => move(-1)} disabled={step <= 0} className="rounded border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 disabled:opacity-40">Previous</button>
+      <button type="button" onClick={() => (step < 0 ? start() : setPlaying((p) => !p))} className="rounded border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700">{playing ? "Pause" : "Play"}</button>
+      <button type="button" onClick={() => (step < 0 ? setStep(0) : move(1))} disabled={step === story.length - 1} className="rounded bg-sky-600 px-3 py-1 text-sm font-semibold text-white disabled:opacity-40">Next</button>
+      {step >= 0 && <button type="button" onClick={reset} className="ml-auto text-sm text-slate-500 underline">Overview</button>}
+    </div>
+  );
 
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-[#070c12] text-slate-100">
+    <main className="arch-light relative h-dvh w-full overflow-hidden bg-[#e8ecf1] text-slate-800">
       <div className="absolute inset-0">
-        <Canvas dpr={[1, 1.75]} camera={{ position: [-7, 22, 30], fov: 40, near: 0.5, far: 300 }} onPointerMissed={() => { setPicked(null); setCpick(null); }}>
-          <color attach="background" args={["#070c12"]} />
-          <fog attach="fog" args={["#070c12", 55, 120]} />
-          <ambientLight intensity={0.35} />
-          <directionalLight position={[10, 20, 12]} intensity={1.2} />
-          <Environment resolution={128} frames={1}>
-            <Lightformer form="rect" intensity={2.4} position={[0, 14, 0]} target={[0, 0, 0]} scale={[40, 10, 1]} />
-            <Lightformer form="rect" intensity={1.2} color="#bfd9ff" position={[-20, 6, 14]} target={[0, 1, 0]} scale={[16, 7, 1]} />
+        <Canvas dpr={[1, 1.75]} camera={{ position: [0, 40, 34], fov: 40, near: 0.5, far: 400 }} onPointerMissed={() => setPicked(null)}>
+          <color attach="background" args={["#e8ecf1"]} />
+          <fog attach="fog" args={["#e8ecf1", 90, 200]} />
+          <ambientLight intensity={0.9} />
+          <directionalLight position={[10, 24, 14]} intensity={1.3} />
+          <Environment resolution={64} frames={1}>
+            <Lightformer form="rect" intensity={2} position={[0, 14, 0]} target={[0, 0, 0]} scale={[40, 10, 1]} />
           </Environment>
-          <Floor />
-          {LINKS.map((l) => <Link key={key(l.from, l.to)} l={l} focus={focus} showLabel={labels} />)}
-          {NODES.map((n) => <Node key={n.id} n={n} focus={focus} pick={(id) => { setPlaying(false); setPicked(id); }} picked={picked === n.id} />)}
-          <CloudScene cloud={cloud} picked={cpick} pick={(id) => { setPlaying(false); setSection("cloud"); setCpick(id); }} />
-          <Rig target={camTarget} cloud={section === "cloud"} />
-          <EffectComposer multisampling={4}>
-            <Bloom mipmapBlur luminanceThreshold={1} intensity={0.85} radius={0.7} />
-            <Vignette eskil={false} offset={0.2} darkness={0.6} />
-            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          </EffectComposer>
+          {section === "flow" ? (
+            <>
+              <Floor />
+              {LINKS.map((l) => <Link key={key(l.from, l.to)} l={l} focus={focus} showLabel={labels} />)}
+              {NODES.map((n) => <Node key={n.id} n={n} focus={focus} pick={pick} picked={picked === n.id} />)}
+            </>
+          ) : (
+            <>
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}><planeGeometry args={[150, 110]} /><meshStandardMaterial color="#dfe4ea" roughness={0.95} /></mesh>
+              <gridHelper args={[150, 75, "#c8d0da", "#d4dae2"]} />
+              <group position={[0, 0, -CZ]}>
+                <CloudScene cloud={cloud} nodes={nodes} links={links} pick={pick} showLabels={labels} />
+              </group>
+            </>
+          )}
+          <Rig section={section} panel={panel} />
         </Canvas>
       </div>
 
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start justify-between gap-3 p-3 lg:p-4">
-        <div className="pointer-events-auto rounded-lg border border-slate-700 border-l-[3px] border-l-sky-400 bg-slate-950/90 px-3 py-2 backdrop-blur">
-          <button type="button" onClick={() => go("home")} className="rounded bg-slate-800 px-2 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-700 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"><span aria-hidden>←</span> All plants</button>
-          <h1 className="mt-1.5 text-lg font-semibold leading-tight text-slate-50 lg:text-xl">How plant data reaches the AI</h1>
-          <p className="text-xs text-slate-400">Read-only by design: nothing is written to SAP or the PLCs</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg bg-slate-900 p-0.5" role="group" aria-label="Section">
-              {([["flow", "Data flow"], ["cloud", "Cloud deployment"]] as const).map(([id, label]) => (
-                <button key={id} type="button" aria-pressed={section === id} onClick={() => { setSection(id); setCpick(null); setPicked(null); setPlaying(false); setStep(-1); if (canSpeak) window.speechSynthesis.cancel(); }}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${section === id ? "bg-slate-100 text-slate-950" : "text-slate-300 hover:text-white"}`}>{label}</button>
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex flex-wrap items-start justify-between gap-2 p-3">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-xl border border-slate-300 bg-white/95 px-2.5 py-2 shadow-sm">
+          <button type="button" onClick={() => go("home")} className="rounded-md bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200"><span aria-hidden>←</span> All plants</button>
+          <h1 className="px-1 text-base font-semibold text-slate-900">Architecture</h1>
+          <div className="flex rounded-lg bg-slate-100 p-0.5" role="tablist" aria-label="Architecture views">
+            {([["flow", "How data flows"], ["cloud", "Cloud deployment"]] as const).map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={section === id} onClick={() => { reset(); setSection(id); }}
+                className={`${btnSeg} ${section === id ? "bg-white text-slate-900 shadow" : "text-slate-500 hover:text-slate-800"}`}>{label}</button>
+            ))}
+          </div>
+          {section === "cloud" && (
+            <div className="flex rounded-lg bg-slate-100 p-0.5" role="group" aria-label="Cloud">
+              {CLOUDS.map((c) => (
+                <button key={c.id} type="button" aria-pressed={cloud === c.id} onClick={() => { hush(); setCloud(c.id); }}
+                  className={`${btnSeg} ${cloud === c.id ? "text-white" : "text-slate-500 hover:text-slate-800"}`} style={cloud === c.id ? { background: c.color } : undefined}>{c.label}</button>
               ))}
             </div>
-            {section === "cloud" && (
-              <div className="flex rounded-lg bg-slate-900 p-0.5" role="group" aria-label="Cloud">
-                {CLOUDS.map((c) => (
-                  <button key={c.id} type="button" aria-pressed={cloud === c.id} onClick={() => setCloud(c.id)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${cloud === c.id ? "text-slate-950" : "text-slate-300 hover:text-white"}`} style={cloud === c.id ? { background: c.color } : undefined}>{c.label}</button>
-                ))}
-              </div>
-            )}
-          </div>
+          )}
         </div>
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
-          <Account />
-          <button type="button" onClick={start} className="rounded-full bg-sky-400 px-4 py-1.5 text-sm font-semibold text-slate-950 hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{step >= 0 ? "Replay the story" : "Play the story"}</button>
-          {canSpeak && <button type="button" onClick={toggleVoice} aria-pressed={voice} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${voice ? "border-emerald-400 text-emerald-200" : "border-slate-600 text-slate-300 hover:text-white"}`}>{voice ? "Voice on" : "Voice off"}</button>}
-          <button type="button" onClick={() => setLabels((v) => !v)} aria-pressed={labels} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${labels ? "border-sky-400 text-sky-200" : "border-slate-600 text-slate-300 hover:text-white"}`}>Show what flows</button>
+          <Account className="!border-slate-300 !bg-white [&_span]:!text-slate-600" />
+          <button type="button" onClick={start} className="rounded-full bg-sky-600 px-4 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-sky-500">{step >= 0 ? "Replay the tour" : "Play the tour"}</button>
+          {canSpeak && <button type="button" onClick={toggleVoice} aria-pressed={voice} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${voice ? "border-emerald-600 bg-emerald-50 text-emerald-700" : "border-slate-300 bg-white text-slate-500"}`}>{voice ? "Voice on" : "Voice off"}</button>}
+          <button type="button" onClick={() => setLabels((v) => !v)} aria-pressed={labels} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${labels ? "border-sky-600 bg-sky-50 text-sky-700" : "border-slate-300 bg-white text-slate-600"}`}>Label the flows</button>
+          <button type="button" onClick={() => setPanel((v) => !v)} aria-expanded={panel} className="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-600">{panel ? "Hide guide" : "Show guide"}</button>
         </div>
       </header>
 
-      <aside className="absolute inset-x-0 bottom-0 z-30 max-h-[46dvh] overflow-y-auto border-t border-slate-700 bg-slate-950/95 px-4 py-3 twin-scroll lg:inset-x-auto lg:bottom-4 lg:left-4 lg:top-auto lg:w-[400px] lg:max-h-[62dvh] lg:rounded-xl lg:border lg:bg-slate-950/88 lg:backdrop-blur">
-        {section === "cloud" ? (cnode ? (
-          <div>
-            <p className="text-xs font-semibold" style={{ color: CLOUDS.find((c) => c.id === cloud)!.color }}>{cnode.role}</p>
-            <div className="mt-1 flex items-center gap-2.5"><CloudIcon k={cnode.services[cloud].icon} size={36} /><h2 className="text-lg font-semibold leading-tight text-slate-50">{cnode.services[cloud].name}</h2></div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{cnode.why}</p>
-            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">In each cloud</h3>
-            <ul className="mt-1.5 space-y-1.5 text-sm">
-              {CLOUDS.map((c) => (
-                <li key={c.id} className="flex items-center gap-2"><CloudIcon k={cnode.services[c.id].icon} size={20} /><span className="w-24 text-xs font-semibold" style={{ color: c.color }}>{c.label}</span><span className="text-slate-300">{cnode.services[c.id].name}</span></li>
-              ))}
-            </ul>
-            <button type="button" onClick={() => setCpick(null)} className="mt-3 text-sm text-sky-300 underline">Back to the deployment</button>
-          </div>
-        ) : (
-          <div>
-            <h2 className="text-lg font-semibold text-slate-50">Runs in your own {CLOUDS.find((c) => c.id === cloud)!.label} account</h2>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-300">
-              <li>A small connector in the plant reads SAP and Ignition and sends out over a private link. No inbound ports at the plant.</li>
-              <li>The solution runs as containers on a private network. Database, storage, model and secrets have no public address.</li>
-              <li>Your staff sign in with their existing accounts. Secrets are read by the containers&apos; own identity.</li>
-              <li>The language model runs in your account, in a region you choose. Your records are not used to train it.</li>
-              <li>The same design runs on Azure, AWS or Google Cloud; switch above to compare.</li>
-            </ul>
-            <p className="mt-3 text-sm text-slate-400">Click any service for what it does and its equivalent in the other clouds.</p>
-          </div>
-        )) : node ? (
-          <div>
-            <p className="text-xs font-semibold" style={{ color: KIND_COLOR[node.kind] }}>{LAYERS[node.layer].title}</p>
-            <h2 className="mt-0.5 text-lg font-semibold text-slate-50">{node.title}</h2>
-            <p className="mt-1 text-sm text-slate-300">{node.what}</p>
-            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">What data</h3>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-300">{node.data.map((d) => <li key={d}>{d}</li>)}</ul>
-            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">How we connect</h3>
-            <p className="mt-1 text-sm text-slate-300">{node.how}</p>
-            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">Safety</h3>
-            <p className="mt-1 rounded border border-emerald-700/50 bg-emerald-500/10 px-2.5 py-1.5 text-sm text-emerald-100">{node.safe}</p>
-            <button type="button" onClick={() => setPicked(null)} className="mt-3 text-sm text-sky-300 underline">Back to the overview</button>
-          </div>
-        ) : st ? (
-          <div>
-            <p className="text-xs font-semibold text-sky-300">Step {step + 1} of {STORY.length}</p>
-            <h2 className="mt-0.5 text-lg font-semibold text-slate-50">{st.title}</h2>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">{st.text}</p>
-            <div className="mt-3 flex items-center gap-2">
-              <button type="button" onClick={() => move(-1)} disabled={step === 0} className="rounded border border-slate-600 px-3 py-1 text-sm text-slate-200 disabled:opacity-40">Previous</button>
-              <button type="button" onClick={() => setPlaying((p) => !p)} className="rounded border border-slate-600 px-3 py-1 text-sm text-slate-200">{playing ? "Pause" : "Play"}</button>
-              <button type="button" onClick={() => move(1)} disabled={step === STORY.length - 1} className="rounded bg-sky-400 px-3 py-1 text-sm font-semibold text-slate-950 disabled:opacity-40">Next</button>
-              <button type="button" onClick={() => { setStep(-1); setPlaying(false); if (canSpeak) window.speechSynthesis.cancel(); }} className="ml-auto text-sm text-slate-400 underline">Overview</button>
+      {panel ? (
+        <aside className="twin-scroll absolute inset-x-0 bottom-0 z-30 max-h-[42dvh] overflow-y-auto border-t border-slate-300 bg-white/97 px-4 py-3 shadow-lg lg:inset-x-auto lg:bottom-3 lg:left-3 lg:top-auto lg:max-h-[70dvh] lg:w-[400px] lg:rounded-xl lg:border">
+          <button type="button" onClick={() => setPanel(false)} aria-label="Hide guide" className="float-right -mr-1 -mt-1 rounded px-2 text-lg leading-none text-slate-400 hover:text-slate-700">×</button>
+          {cnode ? (
+            <div>
+              <p className="text-xs font-semibold" style={{ color: cl.color }}>{cnode.role}</p>
+              <div className="mt-1 flex items-center gap-2.5"><CloudIcon k={cnode.services[cloud].icon} size={34} /><h2 className="text-lg font-semibold leading-tight text-slate-900">{cnode.services[cloud].name}</h2></div>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{cnode.why}</p>
+              <h3 className="mt-3 text-[13px] font-semibold text-slate-800">In each cloud</h3>
+              <ul className="mt-1.5 space-y-1.5 text-sm">
+                {CLOUDS.map((c) => (
+                  <li key={c.id} className="flex items-center gap-2"><CloudIcon k={cnode.services[c.id].icon} size={20} /><span className="w-24 text-xs font-semibold" style={{ color: c.color }}>{c.label}</span><span className="text-slate-700">{cnode.services[c.id].name}</span></li>
+                ))}
+              </ul>
+              <button type="button" onClick={() => setPicked(null)} className="mt-3 text-sm text-sky-700 underline">Back</button>
             </div>
-            <div className="mt-3 flex gap-1" aria-hidden>{STORY.map((_, i) => <span key={i} className={`h-1 flex-1 rounded ${i <= step ? "bg-sky-400" : "bg-slate-700"}`} />)}</div>
-          </div>
-        ) : (
-          <div>
-            <h2 className="text-lg font-semibold text-slate-50">From the shop floor to a signed 8D</h2>
-            <p className="mt-1 text-sm leading-relaxed text-slate-300">Your systems stay as they are. Read-only connectors bring SAP records and Ignition machine values into one plant model. The AI agent investigates over that model, every claim is checked against a record, and a person approves the result.</p>
-            <p className="mt-2 text-sm text-slate-400">Press <b className="text-slate-200">Play the story</b> to follow one complaint end to end, or click any block for what it holds and how it connects.</p>
-            <h3 className="mt-3 text-[13px] font-semibold text-slate-200">Colours show the kind of data</h3>
-            <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[13px] text-slate-300">
-              {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
-                <li key={k} className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOR[k] }} />{KIND_LABEL[k]}</li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs text-slate-500">Setup target: about four weeks per plant once read-only access is granted. A target, not a guarantee.</p>
-          </div>
-        )}
-      </aside>
+          ) : node ? (
+            <div>
+              <p className="text-xs font-semibold" style={{ color: KIND_COLOR[node.kind] }}>{LAYERS[node.layer].title}</p>
+              <h2 className="mt-0.5 text-lg font-semibold text-slate-900">{node.title}</h2>
+              <p className="mt-1 text-sm text-slate-600">{node.what}</p>
+              <h3 className="mt-3 text-[13px] font-semibold text-slate-800">What data</h3>
+              <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-slate-600">{node.data.map((d) => <li key={d}>{d}</li>)}</ul>
+              <h3 className="mt-3 text-[13px] font-semibold text-slate-800">How we connect</h3>
+              <p className="mt-1 text-sm text-slate-600">{node.how}</p>
+              <h3 className="mt-3 text-[13px] font-semibold text-slate-800">Safety</h3>
+              <p className="mt-1 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-sm text-emerald-800">{node.safe}</p>
+              <button type="button" onClick={() => setPicked(null)} className="mt-3 text-sm text-sky-700 underline">Back</button>
+            </div>
+          ) : st ? (
+            <div>
+              <p className="text-xs font-semibold text-sky-700">Step {step + 1} of {story.length}</p>
+              <h2 className="mt-0.5 text-lg font-semibold text-slate-900">{st.title}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">{st.text}</p>
+              <Controls />
+              <div className="mt-3 flex gap-1" aria-hidden>{story.map((_, i) => <span key={i} className={`h-1 flex-1 rounded ${i <= step ? "bg-sky-600" : "bg-slate-200"}`} />)}</div>
+            </div>
+          ) : section === "cloud" ? (
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">Runs in your own {cl.label} account</h2>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-600">
+                <li>A small connector in the plant reads SAP and Ignition and sends out over a private link. No inbound ports at the plant.</li>
+                <li>The solution runs as containers on a private network. Database, storage, model and secrets have no public address.</li>
+                <li>Staff sign in with their existing accounts. The language model runs in your account; your records are not used to train it.</li>
+              </ul>
+              <p className="mt-2 text-sm text-slate-500">Press <b className="text-slate-700">Play the tour</b> for a narrated walk-through, or click any service.</p>
+              <Controls />
+            </div>
+          ) : (
+            <div>
+              <h2 className="text-lg font-semibold text-slate-900">From the shop floor to a signed 8D</h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-600">Your systems stay as they are. Read-only connectors bring SAP records and Ignition machine values into one plant model. The AI investigates over that model, every claim is checked against a record, and a person approves.</p>
+              <p className="mt-2 text-sm text-slate-500">Press <b className="text-slate-700">Play the tour</b> to follow one complaint end to end with narration, or click any block.</p>
+              <h3 className="mt-3 text-[13px] font-semibold text-slate-800">The moving dots are data; colour shows the kind</h3>
+              <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[13px] text-slate-600">
+                {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
+                  <li key={k} className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOR[k] }} />{KIND_LABEL[k]}</li>
+                ))}
+              </ul>
+              <Controls />
+            </div>
+          )}
+        </aside>
+      ) : st && !picked ? (
+        <div className="absolute inset-x-3 bottom-3 z-30 mx-auto max-w-3xl rounded-xl border border-slate-300 bg-white/97 px-4 py-2.5 shadow-lg">
+          <p className="text-xs font-semibold text-sky-700">Step {step + 1} of {story.length} · {st.title}</p>
+          <p className="mt-0.5 text-sm leading-snug text-slate-700">{st.text}</p>
+          <Controls />
+        </div>
+      ) : null}
     </main>
   );
 }

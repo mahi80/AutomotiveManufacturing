@@ -190,6 +190,12 @@ def install(app: FastAPI, page, on_login=None) -> None:
             return HTMLResponse(login_html(microsoft, step_email=email).replace(
                 "<!--msg-->", '<p class="err">That code is wrong or has expired. Check the latest email, or start again.</p>'), status_code=401)
 
+    @app.get("/auth/policy")
+    def policy():
+        # Which email domains may sign in (no individual addresses are shown).
+        return {"domains": sorted(_list("ALLOWED_DOMAINS")), "approved_addresses": len(_list("ALLOWED_EMAILS")),
+                "google": True, "microsoft": microsoft, "email_code": bool(os.environ.get("RESEND_API_KEY"))}
+
     @app.get("/api/me")
     def me(request: Request):
         user = request.session.get("user") or {}

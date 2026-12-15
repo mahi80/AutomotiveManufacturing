@@ -2,6 +2,7 @@
 
 // The landing page: what the product does, one plant shown in the hero, every plant as a block, and the architecture.
 import { useState } from "react";
+import Roi from "./Roi";
 import { PLANTS, PLANT_LIST, type Plant } from "@/lib/plants";
 import { go } from "@/lib/nav";
 import Account from "./Account";
@@ -137,6 +138,7 @@ export default function Home() {
           <div className="flex items-center gap-1 text-sm font-medium text-[#4a525c]">
             <a href="#video" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Video</a>
             <a href="#plants" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Plants</a>
+            <a href="#roi" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">ROI</a>
             <button type="button" onClick={() => go("arch")} className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Architecture</button>
             <Account className="ml-2 !border-[#d9dde2] !bg-white [&_span]:!text-[#4a525c]" />
           </div>
@@ -158,6 +160,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Roi />
 
         <section aria-label="Architecture" className="pb-16">
           <ArchBand />

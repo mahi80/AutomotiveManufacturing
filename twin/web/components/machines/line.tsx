@@ -394,19 +394,10 @@ const KINDS: Record<string, (p: { id: string }) => ReactElement> = {
   torque: Torque, hydraulic: Hydraulic, hose: Hose, cab: Cab, fill: Fill, press: Blank, framing: WeldCell, respot: WeldCell,
 };
 
-const cache = new Map<string, () => ReactElement>();
-/** The machine for a station of a line-engine plant, by its kind. Cached, so React keeps the same component. */
-export function lineMachine(kind: string | undefined, id: string): () => ReactElement {
-  const key = `${kind}/${id}`;
-  let M = cache.get(key);
-  if (!M) {
-    const K = KINDS[kind ?? ""] ?? Manual;
-    const Made = () => <K id={id} />;
-    Made.displayName = `Line_${key}`;
-    M = Made;
-    cache.set(key, M);
-  }
-  return M;
+/** The machine for a station of a line-engine plant, by its kind. */
+export function LineMachine({ kind, id }: { kind?: string; id: string }) {
+  const K = KINDS[kind ?? ""] ?? Manual;
+  return <K id={id} />;
 }
 
 export { YELLOW };

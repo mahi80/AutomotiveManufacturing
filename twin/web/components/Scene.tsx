@@ -17,7 +17,7 @@ import { MOULDING_MACHINES, MouldingPipes } from "./machines/moulding";
 import { TABLET_MACHINES } from "./machines/tablets";
 import { STEEL_MACHINES } from "./machines/steel";
 import { CAR_MACHINES } from "./machines/car";
-import { lineMachine } from "./machines/line";
+import { LineMachine } from "./machines/line";
 
 const MACHINES: Partial<Record<string, Record<string, () => ReactElement>>> = { fasteners: FASTENER_MACHINES, moulding: MOULDING_MACHINES, tablets: TABLET_MACHINES, steel: STEEL_MACHINES, car: CAR_MACHINES };
 
@@ -120,7 +120,8 @@ function StationGroup({ plant, id }: { plant: Plant; id: string }) {
   const spot = plant.spots[id];
   const select = useTwin((st) => st.select);
   const slot = MODELS[`${plant.id}/${id}`];
-  const Machine = (plant.track.kind === "loop" || plant.id === "car" ? MACHINES[plant.id]?.[id] : undefined) ?? lineMachine(plant.station[id].kind, id);
+  const Machine = plant.track.kind === "loop" || plant.id === "car" ? MACHINES[plant.id]?.[id] : undefined;
+  const machine = Machine ? <Machine /> : <LineMachine kind={plant.station[id].kind} id={id} />;
   const onClick = (e: ThreeEvent<MouseEvent>) => {
     if (e.delta > 6) return;
     e.stopPropagation();
@@ -134,9 +135,9 @@ function StationGroup({ plant, id }: { plant: Plant; id: string }) {
         onPointerOut={() => { document.body.style.cursor = "auto"; }}
       >
         {slot ? (
-          <Suspense fallback={<Machine />}><Glb {...slot} /></Suspense>
+          <Suspense fallback={machine}><Glb {...slot} /></Suspense>
         ) : (
-          <Machine />
+          machine
         )}
       </group>
       <Beacon plant={plant} id={id} p={spot.beacon} />

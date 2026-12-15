@@ -14,6 +14,7 @@ import Account from "./Account";
 const NODE = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<string, ArchNode>;
 const glow = (hex: string, k: number) => new THREE.Color(hex).multiplyScalar(k);
 const key = (a: string, b: string) => `${a}>${b}`;
+const ZONE_COLOR = ["#38bdf8", "#22d3ee", "#a78bfa", "#f472b6", "#e2e8f0"];
 
 interface Focus { nodes: Set<string> | null; links: Set<string> | null }
 
@@ -129,10 +130,10 @@ function Node({ n, focus, pick, picked }: { n: ArchNode; focus: Focus; pick: (id
         <meshBasicMaterial color={glow(c, on ? 3.2 : faded ? 0.5 : 1.4)} toneMapped={false} />
       </mesh>
       <group scale={faded ? 0.92 : 1}><Glyph n={n} on={on} /></group>
-      <Html position={[0, 3.25, 0]} center distanceFactor={22} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
+      <Html position={[0, 3.1, 0]} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
         <div className={`arch-label ${faded ? "opacity-40" : ""}`} style={{ borderColor: on ? c : undefined }}>
           <b>{n.title}</b>
-          <span>{n.sub}</span>
+          {!faded && <span>{n.sub}</span>}
         </div>
       </Html>
     </group>
@@ -186,7 +187,7 @@ function Link({ l, focus, showLabel }: { l: ArchLink; focus: Focus; showLabel: b
         <meshBasicMaterial color={glow(c, on ? 4.2 : 2.6)} toneMapped={false} />
       </instancedMesh>
       {(on || showLabel) && (
-        <Html position={[mid.x, mid.y + 0.55, mid.z]} center distanceFactor={22} zIndexRange={[30, 10]} style={{ pointerEvents: "none" }}>
+        <Html position={[mid.x, mid.y + 0.45, mid.z]} center zIndexRange={[30, 10]} style={{ pointerEvents: "none" }}>
           <div className="arch-flow" style={{ color: c, borderColor: c }}>{l.label}</div>
         </Html>
       )}
@@ -202,17 +203,25 @@ function Floor() {
         <meshStandardMaterial color="#0b121a" metalness={0.4} roughness={0.55} />
       </mesh>
       <gridHelper args={[90, 45, "#1b2a3a", "#132030"]} position={[0, 0.01, 0]} />
-      {LAYERS.map((L, i) => (
-        <group key={i} position={[L.x, 0.02, 0.6]}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[6.2, 19]} />
-            <meshBasicMaterial color={i % 2 ? "#101c29" : "#0e1823"} transparent opacity={0.9} />
-          </mesh>
-          <Html position={[0, 0.1, 10.6]} center distanceFactor={24} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
-            <div className="arch-layer"><b>{L.title}</b><span>{L.note}</span></div>
-          </Html>
-        </group>
-      ))}
+      {LAYERS.map((L, i) => {
+        const c = ZONE_COLOR[i], w = 6.6, d = 19.6;
+        return (
+          <group key={i} position={[L.x, 0.02, 0.6]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]}>
+              <planeGeometry args={[w, d]} />
+              <meshBasicMaterial color={c} transparent opacity={0.05} />
+            </mesh>
+            {/* the zone's outline, like a box on an architecture slide */}
+            {([[0, -d / 2, w, 0.06], [0, d / 2, w, 0.06], [-w / 2, 0, 0.06, d], [w / 2, 0, 0.06, d]] as [number, number, number, number][]).map(([x, z, sx, sz], k) => (
+              <mesh key={k} position={[x, 0.01, z]}><boxGeometry args={[sx, 0.02, sz]} /><meshBasicMaterial color={glow(c, 1.6)} toneMapped={false} /></mesh>
+            ))}
+            <mesh position={[0, 0.015, d / 2 - 0.7]}><boxGeometry args={[w, 0.02, 1.4]} /><meshBasicMaterial color={c} transparent opacity={0.22} /></mesh>
+            <Html position={[0, 0.1, d / 2 - 0.7]} center zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
+              <div className="arch-layer"><b>{L.title}</b><span>{L.note}</span></div>
+            </Html>
+          </group>
+        );
+      })}
     </>
   );
 }
@@ -224,7 +233,7 @@ function Rig({ target }: { target: ArchNode | null }) {
     if (!cc) return;
     const wide = window.innerWidth >= 1000;
     const tall = window.innerWidth / window.innerHeight < 1;
-    if (target) cc.setLookAt(target.x - 4, 10, target.z + 15, target.x + (wide ? -3 : 0), 1.2, target.z, true);
+    if (target) cc.setLookAt(target.x * 0.6 - 4.5, 24, target.z * 0.5 + 28, target.x * 0.6 - (wide ? 4.5 : 0), 0, target.z * 0.5 + 0.5, true);
     else if (tall) cc.setLookAt(0, 52, 44, 0, 0, 1, true);
     else if (wide) cc.setLookAt(-4.5, 30, 36, -4.5, 0, 0.5, true);
     else cc.setLookAt(0, 32, 38, 0, 0, 0.5, true);
@@ -242,20 +251,47 @@ export default function Arch() {
   const [picked, setPicked] = useState<string | null>(null);
   const [labels, setLabels] = useState(false);
 
+  const [voice, setVoice] = useState(true);
+  const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
+  const said = useRef<string>("");
+
+  // Read the current step (or the clicked block) aloud, and move on when the voice finishes.
   useEffect(() => {
-    if (!playing) return;
-    const t = setInterval(() => setStep((s) => { if (s >= STORY.length - 1) { setPlaying(false); return s; } return s + 1; }), 5200);
-    return () => clearInterval(t);
-  }, [playing]);
+    const st0 = step >= 0 ? STORY[step] : null;
+    const n0 = picked ? NODE[picked] : null;
+    const text = n0 ? `${n0.title}. ${n0.what} ${n0.safe}` : st0 ? `Step ${step + 1}. ${st0.title}. ${st0.text}` : "";
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const next = () => {
+      if (!playing || n0) return;
+      timer = setTimeout(() => setStep((s) => { if (s >= STORY.length - 1) { setPlaying(false); return s; } return s + 1; }), 900);
+    };
+    if (voice && canSpeak && text) {
+      if (said.current !== text) {
+        said.current = text;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const vs = window.speechSynthesis.getVoices();
+        u.voice = vs.find((v) => v.lang === "en-IN") ?? vs.find((v) => v.lang === "en-GB") ?? vs.find((v) => v.lang.startsWith("en")) ?? null;
+        u.rate = 1;
+        u.onend = next;
+        window.speechSynthesis.speak(u);
+      }
+    } else if (playing && !n0) {
+      timer = setTimeout(next, Math.max(5000, text.length * 55));
+    }
+    return () => { if (timer) clearTimeout(timer); };
+  }, [step, picked, playing, voice, canSpeak]);
+  useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel(); }, [canSpeak]);
+  const toggleVoice = () => { if (voice && canSpeak) window.speechSynthesis.cancel(); said.current = ""; setVoice((v) => !v); };
 
   const st = step >= 0 ? STORY[step] : null;
   const focus: Focus = picked
     ? { nodes: new Set([picked]), links: new Set(LINKS.filter((l) => l.from === picked || l.to === picked).map((l) => key(l.from, l.to))) }
     : st ? { nodes: new Set(st.nodes), links: new Set(st.links.map(([a, b]) => key(a, b))) } : { nodes: null, links: null };
   const node = picked ? NODE[picked] : null;
-  const camTarget = node ?? (st ? NODE[st.nodes[st.nodes.length - 1]] : null);
+  const camTarget = node;
 
-  const start = () => { setPicked(null); setStep(0); setPlaying(true); };
+  const start = () => { said.current = ""; setPicked(null); setStep(0); setPlaying(true); };
   const move = (d: number) => { setPicked(null); setPlaying(false); setStep((s) => Math.max(0, Math.min(STORY.length - 1, s + d))); };
 
   return (
@@ -291,6 +327,7 @@ export default function Arch() {
         <div className="pointer-events-auto flex flex-wrap items-center gap-2">
           <Account />
           <button type="button" onClick={start} className="rounded-full bg-sky-400 px-4 py-1.5 text-sm font-semibold text-slate-950 hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">{step >= 0 ? "Replay the story" : "Play the story"}</button>
+          {canSpeak && <button type="button" onClick={toggleVoice} aria-pressed={voice} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${voice ? "border-emerald-400 text-emerald-200" : "border-slate-600 text-slate-300 hover:text-white"}`}>{voice ? "Voice on" : "Voice off"}</button>}
           <button type="button" onClick={() => setLabels((v) => !v)} aria-pressed={labels} className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${labels ? "border-sky-400 text-sky-200" : "border-slate-600 text-slate-300 hover:text-white"}`}>Show what flows</button>
         </div>
       </header>
@@ -318,7 +355,7 @@ export default function Arch() {
               <button type="button" onClick={() => move(-1)} disabled={step === 0} className="rounded border border-slate-600 px-3 py-1 text-sm text-slate-200 disabled:opacity-40">Previous</button>
               <button type="button" onClick={() => setPlaying((p) => !p)} className="rounded border border-slate-600 px-3 py-1 text-sm text-slate-200">{playing ? "Pause" : "Play"}</button>
               <button type="button" onClick={() => move(1)} disabled={step === STORY.length - 1} className="rounded bg-sky-400 px-3 py-1 text-sm font-semibold text-slate-950 disabled:opacity-40">Next</button>
-              <button type="button" onClick={() => { setStep(-1); setPlaying(false); }} className="ml-auto text-sm text-slate-400 underline">Overview</button>
+              <button type="button" onClick={() => { setStep(-1); setPlaying(false); if (canSpeak) window.speechSynthesis.cancel(); }} className="ml-auto text-sm text-slate-400 underline">Overview</button>
             </div>
             <div className="mt-3 flex gap-1" aria-hidden>{STORY.map((_, i) => <span key={i} className={`h-1 flex-1 rounded ${i <= step ? "bg-sky-400" : "bg-slate-700"}`} />)}</div>
           </div>

@@ -15,6 +15,7 @@ import httpx
 from fastapi import APIRouter, HTTPException
 
 from . import PLANTS, read, schema
+from .engineering import eco_summary_for_agent, search_docs
 
 router = APIRouter()
 UNIT = {"steel": "coil", "moulding": "lot", "fasteners": "lot"}
@@ -66,6 +67,17 @@ class Ctx:
                           WHERE ((t.lo IS NOT NULL AND h.value < t.lo) OR (t.hi IS NOT NULL AND h.value > t.hi)) ORDER BY h.ts""", limit=500)
         return [r for r in rows if not tag or r["tag_path"].endswith("/" + tag) or r["tag_path"] == tag]
 
+    def eco_changes(self):
+        self.pulls += 1
+        return eco_summary_for_agent(self.p)
+
+    def spec(self, query: str):
+        self.pulls += 1
+        try:
+            return [{k: h[k] for k in ("id", "kind", "title", "best")} for h in search_docs(self.p, query, 3)]
+        except Exception:
+            return []
+
     def deliveries(self, lots: list[str]):
         if not lots:
             return []
@@ -93,6 +105,12 @@ def rules_run(c: Ctx) -> dict:
         lim = f"{v['lo'] if v['lo'] is not None else '–'} to {v['hi'] if v['hi'] is not None else '–'}"
         steps.append({"station": v["station"], "system": "Ignition tag history", "verdict": "clear", "chip": "Ruled out",
                       "text": f"{v['tag']} {v['value']:g} {v['unit']} on {lot}, inside {lim}."})
+    for e in c.eco_changes():
+        if e["verdict"] == "ruled_out":
+            steps.append({"station": e["station"], "system": "PLM engineering change", "verdict": "clear", "chip": "Ruled out",
+                          "text": f"{e['eco']} ({e['title'][0].lower() + e['title'][1:]}) took effect the day before. " + e["test"].split(". ")[1] + "."})
+        elif e["verdict"] == "suspect":
+            steps.append({"station": e["station"], "system": "PLM engineering change", "verdict": "clue", "chip": "Clue", "text": f"{e['eco']}: {e['test']}"})
     labs = c.lab(lot)
     if labs["tests_in_plant"] and not labs["this_lot"]:
         check = passes[-2]["station"] if len(passes) >= 2 else last
@@ -140,6 +158,8 @@ TOOLS = [
     {"name": "lab", "description": "Lab or sample-check results for a batch, and which tests the plant records at all.", "input_schema": {"type": "object", "properties": {"lot": {"type": "string"}}, "required": ["lot"]}},
     {"name": "alarms", "description": "The Ignition alarm journal: source, event, active and clear times.", "input_schema": {"type": "object", "properties": {}}},
     {"name": "out_of_limit", "description": "All recorded readings outside their control-plan limits, optionally for one tag name (the last part of the tag path).", "input_schema": {"type": "object", "properties": {"tag": {"type": "string"}}}},
+    {"name": "eco_changes", "description": "Engineering changes (ECOs) from PLM that went into production, each with a change-point test against this plant's batches (failures before and after it took effect).", "input_schema": {"type": "object", "properties": {}}},
+    {"name": "spec", "description": "Search specifications, drawings, SOPs, PFMEA and the control plan; returns cited snippets.", "input_schema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
     {"name": "deliveries", "description": "SAP deliveries for a list of batches: which customer got which batch and when.", "input_schema": {"type": "object", "properties": {"lots": {"type": "array", "items": {"type": "string"}}}, "required": ["lots"]}},
 ]
 
@@ -148,7 +168,8 @@ async def claude_run(c: Ctx) -> dict:
     key = os.environ["ANTHROPIC_API_KEY"]
     st = "; ".join(f"{sid} = {c.stations[sid]['name']} (rule: {c.stations[sid]['rule']})" for sid in c.order)
     system = ("You are a quality engineer investigating a customer complaint in a manufacturing plant, using only the tools. Start from the complaint. "
-              "Find the root cause, prove it with records, and scope every affected batch and where it went. Use few tool calls. Station ids: " + st + ". "
+              "Find the root cause, prove it with records, and scope every affected batch and where it went. A recent engineering change is a common competing cause: "
+              "check eco_changes and rule it in or out with its change-point test. Use few tool calls. Station ids: " + st + ". "
               "When done, reply with JSON only: {\"steps\":[{\"station\":\"<station id>\",\"system\":\"<record source>\",\"verdict\":\"clue|clear|found|confirm|held\","
               "\"chip\":\"Clue|Ruled out|Found|Confirmed|Contained\",\"text\":\"<one sentence citing the record>\"}],\"root\":{\"station\":\"\",\"tag\":\"\"},"
               "\"affected\":[],\"actions\":[\"\"]}. 5 to 8 steps, in the order you found them; the last step is containment at the last station.")

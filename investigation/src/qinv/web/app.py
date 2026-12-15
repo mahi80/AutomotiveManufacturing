@@ -25,6 +25,7 @@ from .. import plantdb
 from ..plantdb.api import router as plant_router
 from ..plantdb.evidence import router as evidence_router
 from ..plantdb.investigate import router as investigate_router
+from ..plantdb.engineering import router as engineering_router
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
               ("AFRU", "Order confirmations: station times"), ("MSEG", "Goods movements"), ("QALS", "Inspection lots"),
@@ -130,6 +131,7 @@ app = FastAPI(title="Quality investigation prototype")
 app.include_router(plant_router)
 app.include_router(evidence_router)
 app.include_router(investigate_router)
+app.include_router(engineering_router)
 
 
 @app.on_event("startup")

@@ -12,6 +12,7 @@ import Account from "./Account";
 import Maya from "./Maya";
 import { RaiseServiceNow, StationData } from "./Connect";
 import { EvidenceButton } from "./Evidence";
+import { EngineeringButton } from "./Engineering";
 
 /* ---------- small pieces ---------- */
 
@@ -172,6 +173,7 @@ function TopBar() {
             <span aria-hidden>←</span> All plants
           </button>
           <EvidenceButton plant={plant.id} stations={plant.data.stations.map((s) => ({ id: s.id, name: s.name }))} />
+          <EngineeringButton plant={plant.id} />
           <span className="flex flex-1 items-center px-1 text-[13px] font-semibold text-slate-100 lg:hidden">{plant.label}</span>
           <Account className="ml-auto lg:ml-2" />
         </div>

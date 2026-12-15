@@ -34,7 +34,7 @@ from . import PLANTS, pg, read, schema, write
 
 router = APIRouter()
 MAX_BYTES = 8 * 1024 * 1024
-KINDS = {"warranty": "Warranty claims", "report": "Failure analysis report", "note": "Handwritten note", "frame": "Camera frame"}
+KINDS = {"warranty": "Warranty claims", "report": "Failure analysis report", "note": "Handwritten note", "frame": "Camera frame", "drawing": "Engineering drawing"}
 LOT_RE = {"steel": r"\bC-\d{4}\b", "car": r"\bB-\d{4}\b", "tractor": r"\bT-\d{4}\b", "backhoe": r"\bL-\d{4}\b",
           "fasteners": r"\bL-\d{4}\b", "moulding": r"\bM-\d{4}\b", "tablets": r"\bB-\d{4}\b"}
 UNIT = {"steel": "coil", "moulding": "lot", "fasteners": "lot"}
@@ -144,6 +144,11 @@ PROMPTS = {
     "frame": ("This is a frame from a production-line camera. Describe only what is visible. Reply with JSON only: "
               '{"part":"","defect_visible":false,"defect_type":"","location_on_part":"","severity":"","confidence":0.0,"notes":""}. '
               "If no defect is visible, set defect_visible false. Do not guess beyond the picture."),
+    "drawing": ("This is an engineering drawing (PDF, scan or photo). Read the title block and every dimension with a tolerance. Reply with JSON only: "
+                '{"drawing_no":"","part_no":"","rev":"","title":"","material":"","scale":"","drawn_by":"","checked_by":"","approved_by":"","date":"",'
+                '"dims":[{"feature":"","nominal":null,"lo":null,"hi":null,"unit":"","sc":"","gdt":""}],"mass_kg":null,"notes":[],"confidence":0.0,"unreadable":[]}. '
+                "Give lo and hi as the limits (nominal plus and minus the tolerance); leave them null when no tolerance is shown. sc is CC or SC when the "
+                "dimension carries a critical or significant characteristic symbol; gdt is the feature control frame as written (for example '⏥ 0.04 | A'), or a fit such as H7, or a surface finish such as Ra 3.2; mass_kg is the finished mass if the drawing states it. Leave a title-block field empty when the box is blank."),
 }
 
 
@@ -167,7 +172,7 @@ async def ask_vision(kind: str, data: bytes, mime: str) -> dict:
 
 
 def _no_vision(kind: str) -> dict:
-    what = {"report": "the document", "note": "the handwriting", "warranty": "the claim forms", "frame": "the frame"}[kind]
+    what = {"report": "the document", "note": "the handwriting", "warranty": "the claim forms", "frame": "the frame", "drawing": "the drawing"}[kind]
     return {"status": "needs_review", "summary": {"message": f"Stored as received. Reading {what} from an image needs the vision model, which is not connected here; "
                                                              "a person reviews it, or it is read once a model key or OCR service is added.", "via": "none"}}
 
@@ -197,6 +202,9 @@ def _from_vision(p: str, kind: str, f: dict) -> dict:
         return {"status": status, "summary": {"via": "vision", "rows": len(claims), "lots_matched": matched, "ntf": ntf, "claims": claims[:50],
                 "failure_modes": [[m, n] for m, n in Counter(str(c.get("failure_mode", ""))[:60] for c in claims if c.get("failure_mode")).most_common(6)],
                 "message": f"{len(claims)} claims read from the image, confidence {conf:.0%}; {matched} batches matched; {ntf} no trouble found.{review}"}}
+    if kind == "drawing":
+        return {"status": status, "summary": {"via": "vision", "fields": f,
+                "message": f"Drawing {f.get('drawing_no') or ''} rev {f.get('rev') or '?'} read, {len(f.get('dims') or [])} dimensions, confidence {conf:.0%}.{review}"}}
     if kind == "frame":
         seen = "Defect visible: " + (f.get("defect_type") or "unspecified") + (f" at {f['location_on_part']}" if f.get("location_on_part") else "") if f.get("defect_visible") else "No defect visible"
         return {"status": "needs_review" if f.get("defect_visible") else status, "summary": {"via": "vision", "fields": f,

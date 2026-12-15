@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-OPEN_PATHS = ("/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/")
+OPEN_PATHS = ("/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/", "/twin/media/", "/twin/thumbs/demo-poster.jpg")
 
 # Microsoft sign-in (for Microsoft 365 companies such as aelumconsulting.com): only these Entra tenants.
 # A tenant can only own a domain it has verified, so the tenant check is what makes the domain trustworthy.
@@ -223,7 +223,7 @@ MS_BUTTON = """<a class="btn ms" href="/login/microsoft"><svg viewBox="0 0 21 21
 LOGIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in · Plant twins</title><style>
 *{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font:15px/1.5 "IBM Plex Sans",Inter,ui-sans-serif,system-ui,sans-serif;color:#e9e7ff;background:#07050f;overflow:hidden}
+body{font:15px/1.5 "IBM Plex Sans",Inter,ui-sans-serif,system-ui,sans-serif;color:#e9e7ff;background:#07050f;overflow-x:hidden}
 /* aurora */
 .aur{position:fixed;inset:-20%;filter:blur(80px);opacity:.55;pointer-events:none}
 .aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:float 18s ease-in-out infinite alternate}
@@ -249,7 +249,14 @@ body{font:15px/1.5 "IBM Plex Sans",Inter,ui-sans-serif,system-ui,sans-serif;colo
  background:rgba(15,10,30,.7);border:1px solid var(--c);padding:2px 9px;border-radius:999px}
 @keyframes spin{to{transform:rotateX(-18deg) rotateY(360deg)}}@keyframes bob{to{translate:0 -18px}}
 /* layout */
-.wrap{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:24px}
+.wrap{position:relative;z-index:2;min-height:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:34px;padding:28px 24px}
+.vid{width:min(640px,92vw);transform:perspective(1400px) rotateY(-7deg);transform-origin:left center}
+.vid .frame{position:relative;border-radius:22px;padding:8px;background:rgba(18,12,38,.62);backdrop-filter:blur(14px);box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08) inset}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:15px;background:#000}
+.vid h2{margin:0 0 10px;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
+.vid h2 i{font-style:normal;font-size:11px;font-weight:700;color:#0b0618;background:#fcd34d;padding:3px 8px;border-radius:999px}
+.vid p{margin:10px 2px 0;font-size:12.5px;color:#b9b3d9}
+@media (max-width:1180px){.vid{transform:none}}
 .card3d{perspective:1200px}
 .card{position:relative;width:min(470px,92vw);padding:34px 32px 26px;border-radius:26px;background:rgba(18,12,38,.62);backdrop-filter:blur(18px) saturate(1.3);
  box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06) inset;transform-style:preserve-3d;transition:transform .2s ease-out}
@@ -281,16 +288,16 @@ input{width:100%;margin-top:10px;padding:13px 16px;border-radius:999px;border:1p
 input:focus{outline:3px solid #a78bfa;border-color:#a78bfa}button.btn{cursor:pointer;font-family:inherit}.sent{color:#ddd6fe;font-size:14px;margin:0 0 4px}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#b9b3d9;margin-top:16px}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
-@media (max-width:700px){.pc{display:none}}
+@media (max-width:1250px){.pc{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.card{transition:none}}
 </style></head><body>
 <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="floor" aria-hidden="true"></div>
 <div class="cubes" aria-hidden="true">
- <div class="pc" style="--s:74px;--c:#f59e0b;--d:16s;left:9%;top:16%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Stainless steel</span></div>
- <div class="pc" style="--s:58px;--c:#f472b6;--d:13s;left:15%;top:62%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Car assembly</span></div>
- <div class="pc" style="--s:66px;--c:#38bdf8;--d:18s;right:12%;top:14%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Fasteners</span></div>
- <div class="pc" style="--s:52px;--c:#a78bfa;--d:14s;right:9%;top:58%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Injection moulding</span></div>
- <div class="pc" style="--s:44px;--c:#4ade80;--d:12s;right:30%;bottom:9%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Tablets</span></div>
+ <div class="pc" style="--s:74px;--c:#f59e0b;--d:16s;left:3%;top:5%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Stainless steel</span></div>
+ <div class="pc" style="--s:58px;--c:#f472b6;--d:13s;left:4%;bottom:8%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Car assembly</span></div>
+ <div class="pc" style="--s:66px;--c:#38bdf8;--d:18s;right:4%;top:5%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Fasteners</span></div>
+ <div class="pc" style="--s:52px;--c:#a78bfa;--d:14s;right:3%;bottom:10%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Injection moulding</span></div>
+ <div class="pc" style="--s:44px;--c:#4ade80;--d:12s;left:46%;bottom:2%"><div class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></div><span>Tablets</span></div>
 </div>
 <div class="wrap"><div class="card3d"><main class="card" id="card">
 <div class="top"><svg class="maya" viewBox="0 0 120 120" width="76" height="76" aria-hidden="true"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><clipPath id="mcl"><circle cx="60" cy="60" r="58"/></clipPath></defs><circle cx="60" cy="60" r="58" fill="url(#mbg)"/><g clip-path="url(#mcl)"><path d="M30 62C26 30 46 16 62 17C82 18 96 33 92 64C91 80 88 92 84 100L36 100C32 90 30 76 30 62Z" fill="#2b1b17"/><path d="M22 120C24 98 40 90 60 90C80 90 96 98 98 120Z" fill="#6d28d9"/><path d="M53 78L53 90Q60 95 67 90L67 78Z" fill="#e2a97f"/><ellipse cx="60" cy="58" rx="23" ry="26" fill="#f2c29b"/><path d="M37 52C38 36 50 29 62 30C73 31 82 38 83 50C76 42 66 39 56 41C48 43 42 47 37 52Z" fill="#2b1b17"/><circle cx="37" cy="66" r="2.2" fill="#fbbf24"/><circle cx="83" cy="66" r="2.2" fill="#fbbf24"/><ellipse cx="50" cy="56" rx="4.2" ry="4.6" fill="#fff"/><circle cx="50.6" cy="56.6" r="2.7" fill="#3b2418"/><ellipse cx="70" cy="56" rx="4.2" ry="4.6" fill="#fff"/><circle cx="70.6" cy="56.6" r="2.7" fill="#3b2418"/><g class="lids"><rect x="45" y="50.6" width="10" height="11" rx="4" fill="#f2c29b"/><rect x="65" y="50.6" width="10" height="11" rx="4" fill="#f2c29b"/></g><circle cx="60" cy="47.5" r="1.3" fill="#be123c"/><path d="M60 58Q58 64 61 65" fill="none" stroke="#c98b66" stroke-width="1.4" stroke-linecap="round"/><circle cx="45" cy="66" r="4" fill="#f472b6" opacity=".3"/><circle cx="75" cy="66" r="4" fill="#f472b6" opacity=".3"/><path d="M51 69Q60 77 69 69" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/><g class="hand"><path d="M92 120L88 96" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/><g transform="translate(87 84)" fill="#f2c29b"><rect x="-6" y="-4" width="12" height="13" rx="5"/><rect x="-6" y="-13" width="3" height="11" rx="1.5"/><rect x="-2.4" y="-15" width="3" height="13" rx="1.5"/><rect x="1.2" y="-14" width="3" height="12" rx="1.5"/><rect x="4.6" y="-11" width="2.8" height="9" rx="1.4"/></g></g></g></svg><div class="bubble">hey 👋 I'm Maya. Sign in and I'll walk you through the plants.</div></div>
@@ -303,7 +310,12 @@ input:focus{outline:3px solid #a78bfa;border-color:#a78bfa}button.btn{cursor:poi
 {{MS}}
 <div class="live"><span class="dot"></span>Simulated plants · nothing here is a real company's data</div>
 <div class="foot">{{FOOT}}</div>
-</main></div></div>
+</main></div>
+<section class="vid" aria-label="Video: what the tool does">
+ <h2>See what it does <i>1 min 40 s · voice-over</i></h2>
+ <div class="frame"><video controls playsinline preload="metadata" poster="/twin/thumbs/demo-poster.jpg"><source src="/twin/media/demo.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
+ <p>A night-shift fault in a simulated steel plant, traced to its cause, the coils at risk and a ServiceNow problem, with SAP and Ignition data.</p>
+</section></div>
 <script>(function(){var c=document.getElementById("card");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*12)+"deg)"});
 addEventListener("pointerleave",function(){c.style.transform=""})})();</script>

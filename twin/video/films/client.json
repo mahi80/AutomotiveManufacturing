@@ -1,0 +1,391 @@
+{
+ "scenes": [
+  {
+   "name": "01-title",
+   "kind": "card",
+   "scene": "c-title",
+   "dur": 5.0,
+   "preview": [
+    4.2
+   ],
+   "say": [
+    [
+     0.5,
+     4.7,
+     "Find the cause before the customer does."
+    ]
+   ]
+  },
+  {
+   "name": "02-problem",
+   "kind": "card",
+   "scene": "c-problem",
+   "dur": 11.0,
+   "preview": [
+    10.2
+   ],
+   "say": [
+    [
+     0.6,
+     3.6,
+     "Today, a fault on the night shift goes unnoticed."
+    ],
+    [
+     3.8,
+     6.8,
+     "A week later, the customer rejects the parts."
+    ],
+    [
+     7.0,
+     10.8,
+     "Then engineers spend days joining spreadsheets."
+    ]
+   ]
+  },
+  {
+   "name": "03-plant",
+   "kind": "twin",
+   "url": "?plant=steel&fx=high",
+   "dur": 9.0,
+   "preview": [
+    4.5,
+    8.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.4,
+     "A 3D twin of your line, built on the data you already have."
+    ],
+    [
+     4.6,
+     8.7,
+     "SAP, Ignition and the MES, joined lot by lot."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.4,
+     "A 3D twin of your line, built on the data you already have."
+    ],
+    [
+     4.6,
+     8.7,
+     "SAP, Ignition and the MES, joined lot by lot."
+    ]
+   ]
+  },
+  {
+   "name": "04-fault",
+   "kind": "twin",
+   "url": "?plant=steel&fx=high&moment=1",
+   "dur": 10.0,
+   "preview": [
+    5.0,
+    9.0
+   ],
+   "actions": [
+    [
+     0,
+     "drift"
+    ],
+    [
+     4.6,
+     "select",
+     "cal"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.4,
+     "At 23:10 a burner trips. The line keeps running."
+    ],
+    [
+     4.6,
+     9.7,
+     "Thirteen coils are under-annealed. The twin flags it the same night."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.4,
+     "At 23:10 a burner trips. The line keeps running."
+    ],
+    [
+     4.6,
+     9.7,
+     "Thirteen coils are under-annealed. The twin flags it the same night."
+    ]
+   ]
+  },
+  {
+   "name": "05-connect",
+   "kind": "twin",
+   "url": "?plant=steel&fx=high",
+   "dur": 13.0,
+   "preview": [
+    6.5,
+    12.0
+   ],
+   "actions": [
+    [
+     0,
+     "panel"
+    ],
+    [
+     0.2,
+     "select",
+     "cal"
+    ],
+    [
+     2.6,
+     "click",
+     "Connect data source"
+    ],
+    [
+     5.0,
+     "click",
+     "ServiceNow (OAuth"
+    ],
+    [
+     7.6,
+     "click",
+     "Test and connect"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.8,
+     "Each station connects to its own sources."
+    ],
+    [
+     5.0,
+     8.6,
+     "Ignition, Kepware, SAP, the MES, or ServiceNow over OAuth."
+    ],
+    [
+     8.8,
+     12.7,
+     "Tested in seconds, with real rows back."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.8,
+     "Each station connects to its own sources."
+    ],
+    [
+     5.0,
+     8.6,
+     "Ignition, SAP, the MES, or ServiceNow."
+    ],
+    [
+     8.8,
+     12.7,
+     "Tested in seconds, with real rows back."
+    ]
+   ]
+  },
+  {
+   "name": "06-agent",
+   "kind": "twin",
+   "url": "?plant=steel&fx=high&mode=agent",
+   "dur": 13.0,
+   "preview": [
+    6.5,
+    12.0
+   ],
+   "actions": [
+    [
+     1.0,
+     "playAgent"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     4.6,
+     "When a complaint arrives, the AI agent takes over."
+    ],
+    [
+     4.8,
+     12.7,
+     "It rules causes out against your records, and finds the cause in minutes, not days."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     4.6,
+     "When a complaint arrives, the AI agent takes over."
+    ],
+    [
+     4.8,
+     12.7,
+     "It rules causes out against your records, and finds the cause in minutes, not days."
+    ]
+   ],
+   "speed": [
+    [
+     1.0,
+     11.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "07-capa",
+   "kind": "twin",
+   "url": "?plant=steel&fx=high&mode=capa&moment=2",
+   "dur": 10.0,
+   "preview": [
+    5.0,
+    9.0
+   ],
+   "actions": [
+    [
+     0,
+     "panel"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     5.0,
+     "It scopes every coil at risk: still in the yard, or shipped."
+    ],
+    [
+     5.2,
+     9.7,
+     "An engineer approves, and a ServiceNow problem is raised."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.0,
+     "It scopes every coil at risk: still in the yard, or shipped."
+    ],
+    [
+     5.2,
+     9.7,
+     "An engineer approves, and a ServiceNow problem is raised."
+    ]
+   ]
+  },
+  {
+   "name": "08-cloud",
+   "kind": "twin",
+   "url": "?view=architecture",
+   "dur": 10.0,
+   "preview": [
+    5.0,
+    9.0
+   ],
+   "actions": [
+    [
+     0.4,
+     "click",
+     "Cloud deployment"
+    ],
+    [
+     5.2,
+     "click",
+     "Infra requirements"
+    ]
+   ],
+   "captions": [
+    [
+     0.3,
+     5.0,
+     "It runs in your own cloud: Azure, AWS or Google Cloud."
+    ],
+    [
+     5.2,
+     9.7,
+     "With a sized bill of services, ready for your cloud team."
+    ]
+   ],
+   "say": [
+    [
+     0.3,
+     5.0,
+     "It runs in your own cloud: Azure, AWS or Google Cloud."
+    ],
+    [
+     5.2,
+     9.7,
+     "With a sized bill of services, ready for your cloud team."
+    ]
+   ]
+  },
+  {
+   "name": "09-benefits",
+   "kind": "card",
+   "scene": "c-benefits",
+   "dur": 12.0,
+   "preview": [
+    11.2
+   ],
+   "say": [
+    [
+     0.6,
+     2.5,
+     "Faults caught the same night."
+    ],
+    [
+     2.6,
+     4.7,
+     "Root cause in hours, not days."
+    ],
+    [
+     4.8,
+     6.9,
+     "Hold only the right lots."
+    ],
+    [
+     7.0,
+     9.2,
+     "Answers your auditors can check."
+    ],
+    [
+     9.4,
+     11.8,
+     "Plus O.E.E., on your own systems."
+    ]
+   ]
+  },
+  {
+   "name": "10-closing",
+   "kind": "card",
+   "scene": "c-closing",
+   "dur": 7.0,
+   "preview": [
+    6.2
+   ],
+   "say": [
+    [
+     0.4,
+     3.2,
+     "Start with one plant."
+    ],
+    [
+     3.3,
+     6.8,
+     "Your first investigation in about four weeks."
+    ]
+   ]
+  }
+ ]
+}

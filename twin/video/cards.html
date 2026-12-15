@@ -35,6 +35,7 @@
   .list { margin-top: 26px; display: grid; gap: 12px; font-size: 30px; font-weight: 600; }
   .list i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: #ef4444; margin-right: 14px; }
   .mark { font-size: 96px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .logo { height: 150px; display: block; margin-left: -6px; }
   .mark::after { content: ""; display: block; width: 92px; height: 7px; background: #fbbf24; border-radius: 4px; margin-top: 18px; }
   .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
   .chip { border: 1.5px solid #fbbf24; color: #fde68a; border-radius: 999px; padding: 10px 22px; font-size: 26px; font-weight: 600; }
@@ -318,6 +319,51 @@
   </div>
 </section>
 
+<section data-scene="v-p-title">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <img class="logo" data-at="0.2" src="vajra-logo.png" alt="Vajra">
+    <h2 data-at="0.6" style="margin-top:26px">A digital twin for quality investigations</h2>
+    <div class="who" data-at="1.0">For pharmaceutical manufacturing</div>
+  </div>
+</section>
+
+<section data-scene="v-p-closing">
+  <div class="bg" style="background-image:url(bg-t.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <img class="logo" data-at="0.2" src="vajra-logo.png" alt="Vajra">
+    <h2 data-at="0.7" style="margin-top:26px">Looking for our first five pharma partners</h2>
+    <div class="chips" data-at="1.5">
+      <div class="chip">Start with no data</div><div class="chip">One hour of QA review</div><div class="chip">Your team makes every decision</div>
+    </div>
+    <div class="url" data-at="2.4">app.vajra.ink</div>
+    <div class="fine" data-at="2.4">Plants shown are simulated. Terms are proposals for discussion.</div>
+  </div>
+</section>
+
+<section data-scene="v-a-title">
+  <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <img class="logo" data-at="0.2" src="vajra-logo.png" alt="Vajra">
+    <h2 data-at="0.6" style="margin-top:26px">A digital twin for quality investigations</h2>
+    <div class="who" data-at="1.0">For automotive component plants</div>
+  </div>
+</section>
+
+<section data-scene="v-a-closing">
+  <div class="bg" style="background-image:url(bg-m.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <img class="logo" data-at="0.2" src="vajra-logo.png" alt="Vajra">
+    <h2 data-at="0.7" style="margin-top:26px">Founding partners: the first 10 to sign</h2>
+    <div class="chips" data-at="1.5">
+      <div class="chip">Free Quality X-ray</div><div class="chip">90-day pilot on one workflow</div><div class="chip">Your team makes every decision</div>
+    </div>
+    <div class="url" data-at="2.4">app.vajra.ink</div>
+    <div class="fine" data-at="2.4">Plants shown are simulated. Terms are proposals for discussion.</div>
+  </div>
+</section>
+
+
 <section data-scene="i-title">
   <div class="bg" style="background-image:url(bg-f.jpg)"></div><div class="veil"></div>
   <div style="position:relative">
@@ -373,6 +419,53 @@
     <div class="chips" data-at="1.4">
       <div class="chip">Read-only</div><div class="chip">Ignition + SAP</div><div class="chip">Evidence for every answer</div>
     </div>
+  </div>
+</section>
+
+<section data-scene="c-title">
+  <div class="bg" style="background-image:url(bg-steel.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">Plant twins · AI quality investigation</div>
+    <h1 data-at="0.5">Find the cause <span class="amber">before the customer does</span></h1>
+    <div class="who" data-at="1.3">For plant heads, quality teams and IT</div>
+  </div>
+</section>
+
+<section data-scene="c-problem">
+  <div class="bg" style="background-image:url(bg-car.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">How it goes today</div>
+    <div class="rows">
+      <div class="row" data-at="0.6"><div class="num">1</div><div><b>A fault on the night shift goes unnoticed</b><span>The release tests still pass, so the lots ship</span></div></div>
+      <div class="row" data-at="3.8"><div class="num">2</div><div><b>A week later, the customer rejects them</b><span>Cracked parts, a claim, a containment deadline</span></div></div>
+      <div class="row" data-at="7.0"><div class="num">3</div><div><b>Engineers spend days joining SAP, Ignition and spreadsheets</b><span>To find the cause and every lot that shares it</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section data-scene="c-benefits">
+  <div class="bg" style="background-image:url(bg-steel.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <div class="eyebrow" data-at="0.2">What the plant gets</div>
+    <div class="tiles">
+      <div class="tile" data-at="0.6"><b>Faults caught the same night</b><span>Rule breaks on live tags raise an issue before anything ships.</span></div>
+      <div class="tile" data-at="2.6"><b>Root cause in hours, not days</b><span>The agent tests each cause against your own records.</span></div>
+      <div class="tile" data-at="4.8"><b>Hold only the right lots</b><span>Every lot that shares the cause: in the yard or shipped.</span></div>
+      <div class="tile" data-at="7.0"><b>Audit-ready answers</b><span>Every claim cites a record. An engineer signs off.</span></div>
+    </div>
+    <p class="foot" data-at="9.4">Plus OEE and downtime per station, on the Ignition, SAP and ServiceNow you already run.</p>
+  </div>
+</section>
+
+<section data-scene="c-closing">
+  <div class="bg" style="background-image:url(bg-car.jpg)"></div><div class="veil"></div>
+  <div style="position:relative">
+    <h1 data-at="0.3">Start with one plant</h1>
+    <p class="lead" data-at="1.0">Read-only access to SAP and Ignition, and a first investigation on your own history in about four weeks.</p>
+    <div class="chips" data-at="2.2">
+      <div class="chip">Read-only</div><div class="chip">Your cloud</div><div class="chip">Evidence for every answer</div><div class="chip">Engineer approves</div>
+    </div>
+    <p class="fine" data-at="3.2">Plants and data shown are simulated. Four weeks is a target, not a guarantee.</p>
   </div>
 </section>
 

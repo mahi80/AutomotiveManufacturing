@@ -66,7 +66,10 @@ const OVERVIEW = [
 
 // A film kept as JSON says what happens in the twin with words, so that narrate.py can read the same file for its lines:
 // ["drift"], ["select", station], ["mode", view], ["moment", 0 to 2], ["claim", id], ["playAgent"], each after the second it happens at.
-const act = (name, arg) => (name === 'drift' ? drift : (page) => page.evaluate(([n, a]) => {
+const act = (name, arg) => (name === 'drift' ? drift
+  : name === 'click' ? (page) => page.locator('button', { hasText: arg }).first().click({ timeout: 8000 }).catch((e) => console.error('  click failed:', arg, String(e.message).slice(0, 80)))
+  : name === 'panel' ? state(() => window.__twin.getState().setPanelOpen(true))
+  : (page) => page.evaluate(([n, a]) => {
   const twin = window.__twin.getState();
   ({ select: twin.select, mode: twin.setMode, moment: twin.setMoment, claim: twin.setClaim, playAgent: twin.playAgent })[n](a);
 }, [name, arg]));

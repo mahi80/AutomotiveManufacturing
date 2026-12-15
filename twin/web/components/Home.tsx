@@ -29,8 +29,6 @@ function Mark() {
 }
 
 function Hero() {
-  const steel = PLANTS.steel;
-  const fault = steel.data.live[1].text.split(". ")[0];
   return (
     <section className="grid items-center gap-10 pb-16 pt-6 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:pt-12">
       <div>
@@ -41,26 +39,27 @@ function Hero() {
           A 3D twin of your line, fed read-only from SAP and Ignition. When something drifts on the night shift, an AI agent traces it to the station, the cause and every lot at risk, and cites a record for each claim. An engineer approves the 8D.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => go("steel")} className="rounded-lg bg-[#14181d] px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#2a313a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5a524]">Watch the steel plant</button>
+          <button type="button" onClick={() => go("steel")} className="rounded-lg bg-[#14181d] px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#2a313a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5a524]">Open the steel plant</button>
           <button type="button" onClick={() => go("arch")} className="rounded-lg border border-[#c9ced5] bg-white px-5 py-3 text-[15px] font-semibold text-[#14181d] transition hover:border-[#14181d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5a524]">See how data flows</button>
         </div>
         <p className="mt-6 text-[13px] text-[#6b737d]">Simulated plants and data. No customer system is connected.</p>
       </div>
 
-      <button type="button" onClick={() => go("steel")} className="group relative block text-left focus-visible:outline-none" aria-label="Open the stainless steel twin">
-        <div className="overflow-hidden rounded-2xl border border-[#c9ced5] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(20,24,29,0.45)] transition group-hover:-translate-y-1 motion-reduce:transition-none">
+      <figure id="video" className="relative">
+        <div className="overflow-hidden rounded-2xl border border-[#c9ced5] bg-white p-2 shadow-[0_30px_60px_-30px_rgba(20,24,29,0.45)]">
           <div className="flex items-center gap-1.5 px-2 pb-2 pt-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" /><span className="h-2.5 w-2.5 rounded-full bg-[#e5e7eb]" />
-            <span className="ml-3 text-xs font-medium text-[#6b737d]">{steel.data.name}</span>
+            <span className="ml-3 text-xs font-medium text-[#6b737d]">What it does for your plant · 1 min 40 s</span>
           </div>
-          <Shot src={`${BASE}/thumbs/steel.jpg`} alt="3D twin of the stainless steel plant" className="aspect-[16/9] rounded-xl" />
+          <video controls playsInline preload="metadata" poster={`${BASE}/thumbs/demo-poster.jpg`} className="aspect-[16/9] w-full rounded-xl bg-[#14181d]">
+            <source src={`${BASE}/media/demo.mp4`} type="video/mp4" />
+          </video>
         </div>
-        {/* the issue the twin raised, pinned to the picture */}
-        <div className="absolute -bottom-6 left-4 right-4 rounded-xl border border-[#fecaca] bg-white px-4 py-3 shadow-lg sm:left-auto sm:right-6 sm:w-[310px]">
-          <p className="flex items-center gap-2 text-xs font-semibold text-[#b91c1c]"><span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444] motion-reduce:animate-none" />Issue detected · Cold annealing line</p>
-          <p className="mt-1 text-[13px] leading-snug text-[#2b3138]">{fault}.</p>
-        </div>
-      </button>
+        <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[13px] text-[#4a525c]">
+          <span>A night-shift fault traced to its cause, with voice-over. Simulated plant.</span>
+          <button type="button" onClick={() => go("steel")} className="font-semibold text-[#14181d] underline decoration-[#f5a524] decoration-2 underline-offset-4">Try the live twin</button>
+        </figcaption>
+      </figure>
     </section>
   );
 }
@@ -136,6 +135,7 @@ export default function Home() {
         <nav className="flex items-center justify-between gap-3 py-5" aria-label="Main">
           <span className="flex items-center gap-2.5 text-[15px] font-semibold"><Mark />Plant twins</span>
           <div className="flex items-center gap-1 text-sm font-medium text-[#4a525c]">
+            <a href="#video" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Video</a>
             <a href="#plants" className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Plants</a>
             <button type="button" onClick={() => go("arch")} className="hidden rounded-md px-3 py-1.5 hover:bg-white sm:block">Architecture</button>
             <Account className="ml-2 !border-[#d9dde2] !bg-white [&_span]:!text-[#4a525c]" />

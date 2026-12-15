@@ -8,8 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 export FILM="${FILM:-overview}"
-if [ "$FILM" = overview ]; then sound=.; work=out; result=../../docs/media/assay-overview.mp4
-else sound=out/$FILM; work=out/$FILM; result=../../docs/media/assay-for-$FILM.mp4; fi
+if [ "$FILM" = overview ]; then sound=.; work=out; result=${RESULT:-../../docs/media/assay-overview.mp4}
+else sound=out/$FILM; work=out/$FILM; result=${RESULT:-../../docs/media/assay-for-$FILM.mp4}; fi
 pictures=$work/$FILM.mp4
 
 if [ -z "${SKIP_SPEECH:-}" ]; then python3 narrate.py "${VOICE:-af_heart}"; fi

@@ -10,7 +10,7 @@ type J = Record<string, any>; // eslint-disable-line @typescript-eslint/no-expli
 const btn = "rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 disabled:opacity-50";
 const sel = "mt-1 block rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-[13px] text-slate-100";
 const ENG_PLANTS = ["car", "tractor", "backhoe"];
-const TABS = [["eco", "Changes (ECO)"], ["bom", "BOM compare"], ["waste", "Material wastage"], ["dwg", "Drawings"], ["ask", "Ask engineering"], ["wi", "Assembly instructions"], ["review", "Design review"]] as const;
+const TABS = [["eco", "Changes (ECO)"], ["bom", "BOM compare"], ["waste", "Material wastage"], ["dwg", "Drawings"], ["ask", "Ask engineering"], ["wi", "Assembly instructions"], ["review", "Design review"], ["files", "Your files"]] as const;
 type Tab = (typeof TABS)[number][0];
 const ASK: Record<string, string[]> = {
   tractor: ["What torque applies to the joint bolts at rev D?", "What must happen after a nutrunner restart?", "Was the new bolt coating PPAP approved?"],
@@ -53,7 +53,8 @@ function Panel({ plant, onClose }: { plant: PlantId; onClose: () => void }) {
   const [sum, setSum] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { const k = (e: KeyboardEvent) => e.key === "Escape" && onClose(); addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]);
-  useEffect(() => { get(`/api/plant/${plant}/eng/summary`).then(setSum).catch((e) => setErr(e.message)); }, [plant]);
+  const loadSum = useCallback(() => { get(`/api/plant/${plant}/eng/summary`).then(setSum).catch((e) => setErr(e.message)); }, [plant]);
+  useEffect(() => { loadSum(); }, [loadSum]);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Engineering">
       <div className="flex max-h-[92dvh] w-[min(1080px,100%)] flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl">
@@ -61,7 +62,7 @@ function Panel({ plant, onClose }: { plant: PlantId; onClose: () => void }) {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="text-lg font-semibold">Engineering</h2>
-              <p className="text-[12px] text-slate-400">PLM data for the {sum?.product?.toLowerCase() ?? "plant"}: parts, BOMs, changes, drawings and specifications. Simulated.</p>
+              <p className="text-[12px] text-slate-400">PLM data for the {sum?.product?.toLowerCase() ?? "plant"}: parts, BOMs, changes, drawings and specifications. {sum?.imported?.length ? `Demo data plus your files (${sum.imported.length} kinds).` : "Simulated; add your own on Your files."}</p>
             </div>
             <button type="button" onClick={onClose} aria-label="Close" className="rounded-md border border-slate-700 px-2.5 py-1 text-slate-300 hover:text-white">×</button>
           </div>
@@ -76,7 +77,7 @@ function Panel({ plant, onClose }: { plant: PlantId; onClose: () => void }) {
           <Err e={err} />
           {sum && (
             tab === "eco" ? <EcoTab plant={plant} sum={sum} /> : tab === "bom" ? <BomTab plant={plant} sum={sum} /> : tab === "waste" ? <WasteTab plant={plant} /> :
-            tab === "dwg" ? <DwgTab plant={plant} /> : tab === "ask" ? <AskTab plant={plant} ai={sum.ai} /> : tab === "wi" ? <WiTab plant={plant} sum={sum} /> : <ReviewTab plant={plant} sum={sum} />
+            tab === "dwg" ? <DwgTab plant={plant} /> : tab === "ask" ? <AskTab plant={plant} ai={sum.ai} /> : tab === "wi" ? <WiTab plant={plant} sum={sum} /> : tab === "files" ? <ImportTab plant={plant} onChange={loadSum} /> : <ReviewTab plant={plant} sum={sum} />
           )}
         </div>
       </div>
@@ -219,7 +220,8 @@ function BomTab({ plant, sum }: { plant: PlantId; sum: J }) {
 function WasteTab({ plant }: { plant: PlantId }) {
   const [d, setD] = useState<J | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  useEffect(() => { get(`/api/plant/${plant}/eng/wastage`).then(setD).catch((e) => setErr(e.message)); }, [plant]);
+  const load = useCallback(() => { get(`/api/plant/${plant}/eng/wastage`).then(setD).catch((e) => setErr(e.message)); }, [plant]);
+  useEffect(() => { load(); }, [load]);
   return (
     <div>
       <p className="text-[13px] text-slate-300">Is the wastage in the BOM real? For each bought casting, forging or sheet, the drawing&apos;s tolerances and GD&amp;T say how much material must come off.
@@ -228,45 +230,233 @@ function WasteTab({ plant }: { plant: PlantId }) {
       {d && (
         <>
           <p className="mt-2 text-[13.5px] font-semibold text-slate-100">Money at stake: {inr(d.total_impact_inr)} a year across {d.items.length} parts.</p>
-          <div className="mt-3 space-y-3">
-            {d.items.map((i: J) => {
-              const max = Math.max(i.bom_gross_kg, i.justified_gross_kg, i.actual.mean) * 1.04;
-              const bars: [string, number, string, string][] = [["BOM says", i.bom_gross_kg, `${i.bom_waste_pct}% wastage`, "bg-slate-400"], ["Drawing justifies", i.justified_gross_kg, `${i.justified_waste_pct}%`, "bg-sky-400"], ["Actual, " + i.actual.batches + " batches", i.actual.mean, `${i.actual_waste_pct}%`, "bg-emerald-400"]];
-              return (
-                <article key={i.pn} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-[14px] font-semibold">{i.pn} · {i.label.charAt(0).toUpperCase() + i.label.slice(1)}</h3><Chip s={i.verdict} />
-                    <span className="text-[12px] text-slate-500">{i.form} · {i.material} · drawing {i.drawing} · finished {i.net_kg} kg</span>
-                  </div>
-                  <div className="mt-2 space-y-1.5">
-                    {bars.map(([k, v, note, c]) => (
-                      <div key={k} className="grid grid-cols-[120px_1fr_170px] items-center gap-2 text-[12.5px]">
-                        <span className="text-slate-400">{k}</span>
-                        <div className="h-3 rounded bg-slate-800"><div className={`h-3 rounded ${c}`} style={{ width: `${(100 * v) / max}%` }} /></div>
-                        <span className="tabular-nums text-slate-200">{v} kg <span className="text-slate-500">· {note}</span></span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-[13px] text-slate-100">{i.text}</p>
-                  {i.impact_text && <p className="mt-0.5 text-[12.5px] text-amber-200">{i.verdict === "justified" ? "Small gap: " : "Impact: "}{inr(i.impact_inr)} a year at {i.volume.toLocaleString("en-IN")} units and ₹{i.price_kg}/kg. {i.billed}.</p>}
-                  <details className="mt-2">
-                    <summary className="cursor-pointer text-[12.5px] font-semibold text-sky-300">Evidence: what the drawing calls for</summary>
-                    <div className="twin-scroll mt-1 overflow-x-auto rounded-lg border border-slate-800">
-                      <table className="w-full min-w-[620px] text-left text-[12px]">
-                        <thead className="bg-slate-900 text-slate-400"><tr><th className="px-2.5 py-1.5 font-medium">Feature</th><th className="px-2.5 py-1.5 font-medium">GD&amp;T / tolerance</th><th className="px-2.5 py-1.5 font-medium">Allowance it needs</th><th className="px-2.5 py-1.5 text-right font-medium">kg</th></tr></thead>
-                        <tbody>{i.lines.map((l: J) => (
-                          <tr key={l.feature} className="border-t border-slate-800 align-top"><td className="px-2.5 py-1.5 text-slate-200">{l.feature}</td><td className="px-2.5 py-1.5 text-slate-200">{l.gdt}</td><td className="px-2.5 py-1.5 text-slate-400">{l.rule}</td><td className="px-2.5 py-1.5 text-right tabular-nums text-slate-200">{l.kg}</td></tr>
-                        ))}</tbody>
-                      </table>
-                    </div>
-                    <p className="mt-1 text-[12px] text-slate-400">Actual: {i.actual.source}; mean {i.actual.mean} kg, range {i.actual.min}–{i.actual.max} kg over {i.actual.batches} batches. Last batches: {i.actual.rows.map((r: J) => `${r.lot} ${r.kg}`).join(", ")}.</p>
-                  </details>
-                </article>
-              );
-            })}
-          </div>
+          <div className="mt-3 space-y-3">{d.items.map((i: J) => <WasteCard key={i.pn} i={i} />)}</div>
+          <CustomCheck plant={plant} allowances={d.allowances} />
+          <AllowanceEditor plant={plant} allowances={d.allowances} onSaved={load} />
           <p className="mt-3 text-[12px] text-slate-500">{d.note}</p>
         </>
+      )}
+    </div>
+  );
+}
+
+function WasteCard({ i }: { i: J }) {
+  const vals = [i.bom_gross_kg, i.justified_gross_kg, i.actual?.mean].filter((x) => typeof x === "number");
+  const max = Math.max(...vals, 1) * 1.04;
+  const bars: [string, number | null, string, string][] = [
+    ["BOM says", i.bom_gross_kg, i.bom_waste_pct != null ? `${i.bom_waste_pct}% wastage` : "", "bg-slate-400"],
+    ["Drawing justifies", i.justified_gross_kg, i.justified_waste_pct != null ? `${i.justified_waste_pct}%` : "", "bg-sky-400"],
+    [i.actual ? `Actual, ${i.actual.batches || "typed"}${i.actual.batches ? " batches" : ""}` : "Actual", i.actual?.mean ?? null, i.actual_waste_pct != null ? `${i.actual_waste_pct}%` : "", "bg-emerald-400"],
+  ];
+  return (
+    <article className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-[14px] font-semibold">{i.pn} · {String(i.label).charAt(0).toUpperCase() + String(i.label).slice(1)}</h3><Chip s={i.verdict}>{LABEL[i.verdict] ?? "Incomplete"}</Chip>
+        <span className="text-[12px] text-slate-500">{[i.form, i.material, i.drawing && `drawing ${i.drawing}`, i.net_kg && `finished ${i.net_kg} kg`, i.source !== "demo" && `from ${i.source}`].filter(Boolean).join(" · ")}</span>
+      </div>
+      <div className="mt-2 space-y-1.5">
+        {bars.map(([k, v, note, c]) => (
+          <div key={k} className="grid grid-cols-[120px_1fr_170px] items-center gap-2 text-[12.5px]">
+            <span className="text-slate-400">{k}</span>
+            <div className="h-3 rounded bg-slate-800">{v != null && <div className={`h-3 rounded ${c}`} style={{ width: `${(100 * v) / max}%` }} />}</div>
+            <span className="tabular-nums text-slate-200">{v != null ? <>{v} kg <span className="text-slate-500">· {note}</span></> : <span className="text-slate-500">not given</span>}</span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[13px] text-slate-100">{i.text}</p>
+      {i.impact_inr > 0 && <p className="mt-0.5 text-[12.5px] text-amber-200">Impact: {inr(i.impact_inr)} a year at {Number(i.volume).toLocaleString("en-IN")} units and ₹{i.price_kg}/kg.{i.billed && ` ${i.billed}.`}</p>}
+      {i.missing?.length > 0 && i.verdict !== "incomplete" && <p className="mt-0.5 text-[12px] text-slate-400">Not counted: {i.missing.join("; ")}.</p>}
+      {(i.lines.length > 0 || i.actual) && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-[12.5px] font-semibold text-sky-300">Evidence: what the drawing calls for</summary>
+          {i.lines.length > 0 && (
+            <div className="twin-scroll mt-1 overflow-x-auto rounded-lg border border-slate-800">
+              <table className="w-full min-w-[620px] text-left text-[12px]">
+                <thead className="bg-slate-900 text-slate-400"><tr><th className="px-2.5 py-1.5 font-medium">Feature</th><th className="px-2.5 py-1.5 font-medium">GD&amp;T / tolerance</th><th className="px-2.5 py-1.5 font-medium">Allowance it needs</th><th className="px-2.5 py-1.5 text-right font-medium">kg</th></tr></thead>
+                <tbody>{i.lines.map((l: J) => (
+                  <tr key={l.feature} className="border-t border-slate-800 align-top"><td className="px-2.5 py-1.5 text-slate-200">{l.feature}</td><td className="px-2.5 py-1.5 text-slate-200">{l.gdt}</td>
+                    <td className="px-2.5 py-1.5 text-slate-400">{l.rule}{l.plant_rule && <span className="ml-1 text-sky-300">(plant standard)</span>}</td><td className="px-2.5 py-1.5 text-right tabular-nums text-slate-200">{l.kg}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          {i.actual && <p className="mt-1 text-[12px] text-slate-400">Actual: {i.actual.source}; mean {i.actual.mean} kg{i.actual.batches ? `, range ${i.actual.min}–${i.actual.max} kg over ${i.actual.batches} batches` : ""}.{i.actual.rows?.length > 0 && ` Last: ${i.actual.rows.map((r: J) => `${r.lot} ${r.kg}`).join(", ")}.`}</p>}
+        </details>
+      )}
+    </article>
+  );
+}
+
+const num = (v: string) => (v.trim() === "" || isNaN(Number(v)) ? null : Number(v));
+
+function CustomCheck({ plant, allowances }: { plant: PlantId; allowances: J }) {
+  const [ups, setUps] = useState<J[]>([]);
+  const [f, setF] = useState<J>({ pn: "", drawing: "", material: "", form: "Casting", density: "7.85", net_kg: "", bom_gross_kg: "", price_kg: "", volume: "", actual_mean: "", features: [], missing: [], weights: 0 });
+  const [res, setRes] = useState<J | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => { get(`/api/plant/${plant}/eng/drawings`).then((j) => setUps(j.drawings.filter((x: J) => x.source === "upload" && x.dims?.length))).catch(() => undefined); }, [plant]);
+  const s = (k: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setF({ ...f, [k]: e.target.value });
+  const pick = async (id: string) => {
+    setRes(null); setMsg(null);
+    if (!id) return;
+    try {
+      const p = await get(`/api/plant/${plant}/eng/wastage/proposal/${id}`);
+      setF({ ...p, density: String(p.density ?? 7.85), net_kg: p.net_kg ?? "", bom_gross_kg: p.bom_gross_kg ?? "", price_kg: "", volume: "", actual_mean: "", features: p.features.map((x: J) => ({ ...x, qty: "" })) });
+    } catch (e) { setMsg((e as Error).message); }
+  };
+  const stl = async (file: File) => {
+    const fd = new FormData(); fd.append("file", file); fd.append("density", String(f.density || 7.85));
+    const r = await fetch(`/api/plant/${plant}/eng/cad`, { method: "POST", body: fd, credentials: "same-origin" });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) { setMsg(j?.detail ?? "Could not read the file."); return; }
+    setF({ ...f, net_kg: String(j.mass_kg) }); setMsg(`From the STL: ${j.volume_cm3} cm³, ${j.mass_kg} kg at ${j.density} g/cm³; box ${j.box_mm.join(" × ")} mm. ${j.note}`);
+  };
+  const setFeat = (k: number, key: string, v: string) => setF({ ...f, features: f.features.map((x: J, i: number) => (i === k ? { ...x, [key]: v } : x)) });
+  const check = async () => {
+    setMsg(null);
+    const body = { pn: f.pn || "PART", drawing: f.drawing, material: f.material, form: f.form, density: num(String(f.density)) ?? 7.85, net_kg: num(String(f.net_kg)), bom_gross_kg: num(String(f.bom_gross_kg)),
+      price_kg: num(String(f.price_kg)), volume: num(String(f.volume)), actual_mean: num(String(f.actual_mean)),
+      features: f.features.filter((x: J) => x.feature).map((x: J) => ({ feature: x.feature, gdt: x.gdt ?? "", rule: x.rule, qty: num(String(x.qty ?? "")) })) };
+    try { setRes(await get(`/api/plant/${plant}/eng/wastage/check`, { method: "POST", body: JSON.stringify(body) })); } catch (e) { setMsg((e as Error).message); }
+  };
+  const inp = "mt-1 block w-28 rounded border border-slate-700 bg-slate-950 px-2 py-1 text-[13px] text-slate-100";
+  return (
+    <section className="mt-5 rounded-xl border border-sky-800/60 bg-sky-500/5 p-3">
+      <h3 className="text-[14px] font-semibold">Check a part from your own drawing</h3>
+      <p className="mt-1 text-[12.5px] text-slate-400">Upload the drawing on the Drawings tab first: the GD&amp;T features that need machining stock are proposed here. Add each face&apos;s area (cm²) or a hole&apos;s volume (cm³) from your CAD measure tool,
+        and the finished mass from the drawing, CAD or an STL export. Import your BOM and goods-receipt weights on the Your files tab to fill the rest.</p>
+      <div className="mt-2 flex flex-wrap items-end gap-3">
+        <label className="text-[12px] text-slate-400">Uploaded drawing<select onChange={(e) => pick(e.target.value)} className={sel} defaultValue="">
+          <option value="">{ups.length ? "Choose…" : "None uploaded yet"}</option>{ups.map((u) => <option key={u.upload_id} value={u.upload_id}>{u.no} rev {u.rev} · {u.title}</option>)}
+        </select></label>
+        <button type="button" onClick={() => { setRes(null); setF({ ...f, features: [...f.features, { feature: "", gdt: "", rule: "ra_cast_face", qty: "" }] }); }} className={`${btn} border border-slate-700 text-slate-200`}>Add a feature by hand</button>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-3">
+        <label className="text-[12px] text-slate-400">Part no<input value={f.pn} onChange={s("pn")} className={inp} /></label>
+        <label className="text-[12px] text-slate-400">Material<input value={f.material} onChange={s("material")} className={`${inp} w-40`} /></label>
+        <label className="text-[12px] text-slate-400">Form<select value={f.form} onChange={s("form")} className={sel}><option>Casting</option><option>Forging</option><option>Bar</option></select></label>
+        <label className="text-[12px] text-slate-400">Density g/cm³<input value={f.density} onChange={s("density")} inputMode="decimal" className={inp} /></label>
+        <label className="text-[12px] text-slate-400">Finished mass kg<input value={f.net_kg} onChange={s("net_kg")} inputMode="decimal" className={inp} /></label>
+        <label className={`${btn} cursor-pointer self-end border border-slate-700 text-[12.5px] text-slate-200`}>Mass from STL
+          <input type="file" accept=".stl,.step,.stp" className="hidden" onChange={(e) => { const x = e.target.files?.[0]; if (x) stl(x); e.target.value = ""; }} /></label>
+        <label className="text-[12px] text-slate-400">BOM gross kg<input value={f.bom_gross_kg} onChange={s("bom_gross_kg")} inputMode="decimal" className={inp} /></label>
+        <label className="text-[12px] text-slate-400">Actual kg {f.weights ? `(${f.weights} weights imported)` : "(optional)"}<input value={f.actual_mean} onChange={s("actual_mean")} placeholder={f.weights ? "from your file" : ""} inputMode="decimal" className={inp} /></label>
+        <label className="text-[12px] text-slate-400">Price ₹/kg<input value={f.price_kg} onChange={s("price_kg")} inputMode="decimal" className={inp} /></label>
+        <label className="text-[12px] text-slate-400">Units a year<input value={f.volume} onChange={s("volume")} inputMode="numeric" className={inp} /></label>
+      </div>
+      {f.features.length > 0 && (
+        <div className="twin-scroll mt-3 overflow-x-auto rounded-lg border border-slate-800">
+          <table className="w-full min-w-[640px] text-left text-[12px]">
+            <thead className="bg-slate-900 text-slate-400"><tr><th className="px-2.5 py-1.5 font-medium">Feature</th><th className="px-2.5 py-1.5 font-medium">GD&amp;T</th><th className="px-2.5 py-1.5 font-medium">Allowance rule</th><th className="px-2.5 py-1.5 font-medium">Area cm² / volume cm³</th></tr></thead>
+            <tbody>{f.features.map((x: J, k: number) => (
+              <tr key={k} className="border-t border-slate-800">
+                <td className="px-2.5 py-1"><input aria-label="Feature" value={x.feature} onChange={(e) => setFeat(k, "feature", e.target.value)} className="w-48 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5" /></td>
+                <td className="px-2.5 py-1"><input aria-label="GD&T" value={x.gdt} onChange={(e) => setFeat(k, "gdt", e.target.value)} className="w-28 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5" /></td>
+                <td className="px-2.5 py-1"><select aria-label="Allowance rule" value={x.rule} onChange={(e) => setFeat(k, "rule", e.target.value)} className="rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5">
+                  {Object.entries(allowances).map(([r, a]: [string, J]) => <option key={r} value={r}>{a.text.split(":")[0]}{a.stock_mm != null ? ` (${a.stock_mm} mm)` : ""}</option>)}</select></td>
+                <td className="px-2.5 py-1"><input aria-label="Area or volume" value={x.qty} onChange={(e) => setFeat(k, "qty", e.target.value)} inputMode="decimal" placeholder={allowances[x.rule]?.stock_mm == null ? "cm³" : "cm²"} className="w-24 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5" /></td>
+              </tr>))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <button type="button" onClick={check} className={`${btn} mt-3 bg-sky-500 text-slate-950`}>Check the wastage</button>
+      {msg && <p className="mt-2 text-[12.5px] text-slate-300">{msg}</p>}
+      {res && <div className="mt-3"><WasteCard i={res} /></div>}
+    </section>
+  );
+}
+
+function AllowanceEditor({ plant, allowances, onSaved }: { plant: PlantId; allowances: J; onSaved: () => void }) {
+  const [edit, setEdit] = useState<Record<string, string>>({});
+  const save = async (rule: string, a: J) => {
+    const v = edit[rule];
+    if (v === undefined) return;
+    await get(`/api/plant/${plant}/eng/allowances`, { method: "POST", body: JSON.stringify({ rule, text: a.text, stock_mm: num(v) }) }).catch(() => undefined);
+    onSaved();
+  };
+  return (
+    <details className="mt-4">
+      <summary className="cursor-pointer text-[13px] font-semibold text-slate-200">Machining allowance standard ({Object.values(allowances).some((a: J) => a.plant) ? "this plant's values" : "typical values: set your own"})</summary>
+      <div className="twin-scroll mt-2 overflow-x-auto rounded-lg border border-slate-800">
+        <table className="w-full min-w-[560px] text-left text-[12px]">
+          <tbody>{Object.entries(allowances).map(([r, a]: [string, J]) => (
+            <tr key={r} className="border-t border-slate-800 first:border-0">
+              <td className="px-2.5 py-1.5 text-slate-200">{a.text}{a.plant && <span className="ml-1 text-sky-300">(plant)</span>}</td>
+              <td className="px-2.5 py-1.5">{a.stock_mm == null ? <span className="text-slate-500">whole volume</span> : (
+                <span className="flex items-center gap-1.5"><input aria-label={`Stock for ${a.text}`} defaultValue={a.stock_mm} onChange={(e) => setEdit({ ...edit, [r]: e.target.value })} inputMode="decimal" className="w-16 rounded border border-slate-700 bg-slate-950 px-1.5 py-0.5" /> mm
+                  <button type="button" onClick={() => save(r, a)} className="rounded border border-slate-600 px-2 py-0.5 text-[11.5px] text-slate-200 hover:border-sky-400">Save</button></span>)}</td>
+            </tr>))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+const IMPORTS = [
+  { kind: "bom", label: "BOM", hint: "All revisions of each variant. Columns: variant, bom rev, part no, part rev, qty; optional description, station, supplier, unit cost, sc, drawing, spec, gross kg, net kg", accept: ".csv,.xlsx,.tsv,.txt" },
+  { kind: "eco", label: "ECO / ECN list", hint: "Columns: eco, old part, new part (as PART/REV); optional title, status, effective date, station, reason, risk, documents updated", accept: ".csv,.xlsx,.tsv,.txt" },
+  { kind: "control", label: "Control plan", hint: "Columns: part no, characteristic; optional station, lower, upper, unit, method, frequency, class, tag", accept: ".csv,.xlsx,.tsv,.txt" },
+  { kind: "weights", label: "Goods-receipt weights", hint: "Columns: part no, kg; optional batch, date, source. One row per weighed casting, forging or coil", accept: ".csv,.xlsx,.tsv,.txt" },
+  { kind: "spec", label: "Specifications and SOPs", hint: "Text PDF, Word or text. Answers in Ask engineering cite them", accept: ".pdf,.docx,.txt,.md" },
+] as const;
+
+function ImportTab({ plant, onChange }: { plant: PlantId; onChange: () => void }) {
+  const [list, setList] = useState<J[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [note, setNote] = useState<J | null>(null);
+  const load = useCallback(() => { get(`/api/plant/${plant}/eng/imports`).then((j) => setList(j.imports)).catch(() => undefined); }, [plant]);
+  useEffect(() => { load(); }, [load]);
+  const send = async (kind: string, file: File) => {
+    setBusy(kind); setNote(null);
+    const fd = new FormData(); fd.append("kind", kind); fd.append("file", file);
+    try {
+      const r = await fetch(`/api/plant/${plant}/eng/import`, { method: "POST", body: fd, credentials: "same-origin" });
+      const j = await r.json().catch(() => null);
+      setNote(r.ok ? { kind, ...j } : { kind, ok: false, issues: [j?.detail ?? `Failed (${r.status})`] });
+    } catch { setNote({ kind, ok: false, issues: ["Upload failed."] }); }
+    setBusy(null); load(); onChange();
+  };
+  const sample = async (kind: string) => {
+    const r = await fetch(`/api/plant/${plant}/eng/template/${kind}`, { credentials: "same-origin" });
+    await send(kind, new File([await r.blob()], `${kind}-sample.${kind === "spec" ? "txt" : "csv"}`));
+  };
+  const del = async (id: string) => { await get(`/api/plant/${plant}/eng/imports/${id}`, { method: "DELETE" }).catch(() => undefined); load(); onChange(); };
+  return (
+    <div>
+      <p className="text-[13px] text-slate-300">Bring the plant&apos;s own engineering data: exports from SAP (CS11, MSEG), Teamcenter or Windchill, or the quality folder. Each file is checked column by column and kept with its fingerprint.
+        Every tab then works on these files together with the demo data; your rows win where a part, variant or ECO has the same id. Drawings go on the Drawings tab.</p>
+      <div className="mt-3 grid gap-2 md:grid-cols-2">
+        {IMPORTS.map((k) => (
+          <div key={k.kind} className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+            <p className="text-[14px] font-semibold">{k.label}</p>
+            <p className="mt-1 text-[12px] leading-snug text-slate-400">{k.hint}</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <label className={`${btn} cursor-pointer bg-sky-500 text-[12.5px] text-slate-950`}>{busy === k.kind ? "Reading…" : "Upload"}
+                <input type="file" accept={k.accept} className="hidden" disabled={!!busy} onChange={(e) => { const x = e.target.files?.[0]; if (x) send(k.kind, x); e.target.value = ""; }} /></label>
+              <a href={`/api/plant/${plant}/eng/template/${k.kind}`} className={`${btn} border border-slate-700 text-[12.5px] text-slate-200`}>Template</a>
+              <button type="button" disabled={!!busy} onClick={() => sample(k.kind)} className={`${btn} border border-slate-700 text-[12.5px] text-slate-200`}>Load the sample</button>
+            </div>
+            {note?.kind === k.kind && (
+              <div className={`mt-2 rounded border px-2.5 py-1.5 text-[12px] ${note.ok ? "border-emerald-700/60 bg-emerald-500/10 text-emerald-100" : "border-red-700/60 bg-red-500/10 text-red-100"}`}>
+                {note.ok ? note.message : "Not imported."}{note.issues?.length > 0 && <ul className="mt-1 list-disc pl-4">{note.issues.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul>}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <h3 className="mt-4 text-[13px] font-semibold text-slate-300">Imported for this plant</h3>
+      {list.length === 0 ? <p className="mt-1 text-[12.5px] text-slate-500">Nothing yet. Load a sample to see how a file is read.</p> : (
+        <ul className="mt-2 space-y-1.5">{list.map((x) => (
+          <li key={x.id} className="rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 text-[12.5px]">
+            <div className="flex flex-wrap items-center gap-2"><Chip s="implemented">{x.label}</Chip><span className="font-semibold text-slate-100">{x.filename}</span>
+              <span className="text-slate-500">{x.rows} {x.rows === 1 ? "row" : "rows"} · {x.uploaded_by} · {x.uploaded_at}</span>
+              <button type="button" onClick={() => del(x.id)} className="ml-auto rounded border border-slate-700 px-2 py-0.5 text-[11.5px] text-slate-300 hover:border-red-400">Remove</button></div>
+            {x.issues?.length > 0 && <p className="mt-1 text-amber-200">{x.issues.length} warnings: {x.issues.slice(0, 2).join(" ")}</p>}
+            <p className="mt-0.5 break-all font-mono text-[10.5px] text-slate-500">SHA-256 {x.sha256}</p>
+          </li>))}
+        </ul>
       )}
     </div>
   );

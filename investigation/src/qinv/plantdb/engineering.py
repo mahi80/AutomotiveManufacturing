@@ -34,12 +34,36 @@ router = APIRouter()
 ROLES = ["Design", "Quality", "Manufacturing"]
 
 
+_CACHE: dict = {}
+
+
 def pack(p: str) -> dict:
+    """The plant's engineering data: the demo pack merged with the files the plant imported."""
+    import time
+    from .eng_import import overlay
     if p not in PLANTS:
         raise HTTPException(404, "unknown plant")
-    if p not in PACKS:
-        raise HTTPException(404, "Engineering data is set up for the car, tractor and backhoe plants.")
-    return PACKS[p]
+    hit = _CACHE.get(p)
+    if hit and time.time() - hit[0] < 2:
+        return hit[1]
+    P = overlay(p, PACKS.get(p))
+    if not P["parts"] and not P["docs"]:
+        raise HTTPException(404, "No engineering data for this plant yet: import a BOM, ECO list, control plan or specification.")
+    st = _stations(p)
+    names = {v["name"].lower(): k for k, v in st.items()}
+    for x in P["parts"].values():
+        s_ = (x.get("station") or "").strip()
+        x["station"] = s_ if s_ in st else names.get(s_.lower(), s_)
+    for e in P["ecos"]:
+        e["station"] = e["station"] if e["station"] in st else names.get(str(e["station"]).lower(), e["station"])
+        if not e.get("variants"):
+            e["variants"] = {v: [r for r, lines in vd["revs"].items() if any(c[1] in lines for c in e["changes"])] for v, vd in P["variants"].items()}
+    _CACHE[p] = (time.time(), P)
+    return P
+
+
+def _drop_cache(p: str) -> None:
+    _CACHE.pop(p, None)
 
 
 def _q(sql: str, params: dict | None = None, limit: int = 2000) -> list[dict]:
@@ -172,10 +196,12 @@ def change_point(p: str, eco: dict) -> dict:
 
 def eco_summary_for_agent(p: str) -> list[dict]:
     """Implemented changes and their change-point test, for the investigation agent."""
-    if p not in PACKS:
+    try:
+        P = pack(p)
+    except HTTPException:
         return []
     out = []
-    for e in PACKS[p]["ecos"]:
+    for e in P["ecos"]:
         if e["status"] == "implemented":
             cp = change_point(p, e)
             out.append({"eco": e["id"], "title": e["title"], "station": e["station"], "effective": e["effective"], "risk": e["risk"],
@@ -198,7 +224,7 @@ def summary(p: str):
             "ecos": [{"id": e["id"], "title": e["title"], "status": e["status"], "station": e["station"], "station_name": st.get(e["station"], {}).get("name", e["station"])} for e in P["ecos"]],
             "drawings": [{"no": d["no"], "title": d["title"], "rev": d["rev"]} for d in P["drawings"]],
             "stations": [{"id": k, "name": v["name"], "has_parts": any(x["station"] == k for x in P["parts"].values()), "wi": P["wi"].get(k, {}).get("id")} for k, v in st.items()],
-            "ai": bool(os.environ.get("ANTHROPIC_API_KEY"))}
+            "ai": bool(os.environ.get("ANTHROPIC_API_KEY")), "imported": sorted(set(P.get("imported", [])))}
 
 
 @router.get("/api/plant/{p}/eng/eco/{eco_id}")
@@ -291,13 +317,34 @@ def bom_diff(p: str, a: str, b: str):
             risks.append({"level": "medium", "text": f"{c['pn']}: new supplier {c['to']['supplier']} (was {c['from']['supplier']})."})
     ca, cb = sum(x["cost"] * x["qty"] for x in A.values()), sum(x["cost"] * x["qty"] for x in B.values())
     return {"a": a, "b": b, "added": added, "removed": removed, "changed": changed, "cost_a": ca, "cost_b": cb, "cost_delta": cb - ca, "risks": risks,
-            "summary": f"{len(added)} added, {len(removed)} removed, {len(changed)} changed; cost per unit {'+' if cb >= ca else '−'}₹{abs(cb - ca):,}."}
+            "summary": f"{len(added)} added, {len(removed)} removed, {len(changed)} changed; cost per unit {'+' if cb >= ca else '−'}₹{abs(cb - ca):,.0f}."}
 
 
 # ------------------------------------------------------------------ drawings
 
+def _words(t: str) -> set:
+    return {w for w in re.findall(r"[a-z]{3,}", (t or "").lower()) if w not in STOP}
+
+
+def _control_for(P: dict, pn: str, feature: str) -> dict | None:
+    """A control-plan row the plant imported for this part and characteristic."""
+    fw = _words(feature)
+    best, score = None, 0.0
+    for c in P.get("controls", []):
+        if pn and c.get("pn") != pn:
+            continue
+        cw = _words(c.get("feature", ""))
+        sc = len(fw & cw) / max(1, len(fw | cw))
+        if sc > score:
+            best, score = c, sc
+    return best if score >= 0.4 else None
+
+
 def check_drawing(p: str, d: dict) -> dict:
-    P = PACKS.get(p, {})
+    try:
+        P = pack(p)
+    except HTTPException:
+        P = {}
     tags = {t["tag"]: t for t in _tags(p)}
     f = []
     for k, label in (("drawn", "Drawn by"), ("checked", "Checked by"), ("approved", "Approved by"), ("date", "Date")):
@@ -319,6 +366,12 @@ def check_drawing(p: str, d: dict) -> dict:
         if lo is None and hi is None:
             f.append({"level": "high" if x.get("sc") else "medium", "area": "Tolerance", "text": f"{name}: no tolerance."})
         t = tags.get(x.get("tag") or "")
+        if not t and P:
+            c = _control_for(P, pn or "", name)
+            if c and c.get("tag") in tags:
+                t = tags[c["tag"]]
+            elif c:
+                t = {"lo": c.get("lo"), "hi": c.get("hi"), "unit": c.get("unit") or x.get("unit", "")}
         if t:
             if (t["lo"], t["hi"]) != (lo, hi):
                 looser = (t["lo"] is not None and lo is not None and t["lo"] < lo) or (t["hi"] is not None and hi is not None and t["hi"] > hi)
@@ -390,6 +443,10 @@ def _corpus(p: str) -> list[dict]:
     for t in _tags(p):
         items.append({"id": f"CP-{t['tag']}", "kind": "Control plan", "title": f"{t['description']} at {st.get(t['station'], {}).get('name', t['station'])}",
                       "text": f"{t['description']}: {_rng(t['lo'], t['hi'], t['unit'])}, recorded by Ignition tag {t['tag']} on every batch.", "station": t["station"]})
+    for i, c in enumerate(P.get("controls", [])):
+        items.append({"id": f"CP-{c.get('pn', '')}-{i + 1}", "kind": "Control plan", "title": f"{c['feature']} ({c.get('pn', '')})",
+                      "text": f"{c.get('pn', '')} {c['feature']}: {_rng(c.get('lo'), c.get('hi'), c.get('unit', ''))}; {c.get('method', '')} {c.get('freq', '')}. From {c.get('source', 'the control plan')}.",
+                      "station": c.get("station", "")})
     for k, s in st.items():
         if s.get("rule"):
             items.append({"id": f"CP-{k}", "kind": "Control plan", "title": s["name"], "text": f"{s['name']}: {s['rule']}.", "station": k})
@@ -622,8 +679,17 @@ def design_review(p: str, variant: str, rev: str):
 
 # ------------------------------------------------------------------ BOM wastage against the drawing and the actuals
 
-def _actual(p: str, m: dict) -> dict:
-    """Actual gross weight per unit, from goods receipts or issues per batch (simulated, seeded by batch number)."""
+def _actual(p: str, P: dict, m: dict) -> dict | None:
+    """Actual gross weight per unit: the plant's imported goods-receipt weights, else simulated receipts for the demo parts."""
+    ws = P.get("weights", {}).get(m["pn"])
+    if ws:
+        ks = [w["kg"] for w in ws]
+        return {"mean": round(sum(ks) / len(ks), 2), "min": min(ks), "max": max(ks), "batches": len(ks), "source": f"Your file: {ws[0]['source']}",
+                "rows": [{"lot": w["batch"] or w["date"], "kg": w["kg"]} for w in ws[-12:]], "imported": True}
+    if m.get("actual_mean"):
+        return {"mean": m["actual_mean"], "min": m["actual_mean"], "max": m["actual_mean"], "batches": 0, "source": "Typed in", "rows": []}
+    if not m.get("actual"):
+        return None
     import random
     lots = _q(f"SELECT lot FROM {schema(p)}.mes_passes WHERE station = :s ORDER BY ts", {"s": m["actual"]["station"]}, 5000)
     rows = []
@@ -631,55 +697,121 @@ def _actual(p: str, m: dict) -> dict:
         rnd = random.Random(f"{p}{m['pn']}{r['lot']}")
         rows.append({"lot": r["lot"], "kg": round(rnd.gauss(m["actual"]["mean"], m["actual"]["sd"]), 2)})
     ks = [r["kg"] for r in rows] or [m["actual"]["mean"]]
-    return {"mean": round(sum(ks) / len(ks), 2), "min": min(ks), "max": max(ks), "batches": len(rows), "source": m["actual"]["source"], "rows": rows[-12:]}
+    return {"mean": round(sum(ks) / len(ks), 2), "min": min(ks), "max": max(ks), "batches": len(rows), "source": m["actual"]["source"] + " (simulated)", "rows": rows[-12:]}
 
 
-def wastage_item(p: str, m: dict) -> dict:
-    from .eng_data import ALLOWANCES
-    P = pack(p)
-    part = next(x for x in P["parts"].values() if x["pn"] == m["pn"])
-    lines = []
-    if m["form"] == "Sheet":
+def wastage_item(p: str, m: dict, P: dict | None = None, allow: dict | None = None) -> dict:
+    from .eng_import import allowances
+    P = P or pack(p)
+    allow = allow or allowances(p)
+    part = next((x for x in P["parts"].values() if x["pn"] == m["pn"]), {"name": m.get("label") or m["pn"]})
+    lines, missing = [], []
+    net = m.get("net_kg")
+    justified = None
+    if m.get("form") == "Sheet" and m.get("blank_m2") and m.get("flat_m2") and m.get("thickness_mm"):
         net = round(m["flat_m2"] * m["thickness_mm"] * m["density"], 2)
         blank = round(m["blank_m2"] * m["thickness_mm"] * m["density"], 2)
-        lines.append({"feature": "Blank minus flat pattern (trim, nesting, profile allowance)", "gdt": m["features"][0][1],
+        lines.append({"feature": "Blank minus flat pattern (trim, nesting, profile allowance)", "gdt": (m.get("features") or [["", ""]])[0][1],
                       "rule": f"Blank {m['blank_m2']} m² − flat pattern {m['flat_m2']} m² × {m['thickness_mm']} mm", "kg": round(blank - net, 2)})
         justified = blank
+    elif net:
+        for feat, gdt, rule, qty in m.get("features") or []:
+            a = allow.get(rule)
+            if not a or qty in (None, ""):
+                missing.append(f"{feat}: {'no allowance rule' if not a else 'area or volume not given'}")
+                continue
+            vol = float(qty) if a["stock_mm"] is None else float(qty) * a["stock_mm"] / 10
+            lines.append({"feature": feat, "gdt": gdt, "rule": a["text"] + (f": {a['stock_mm']:g} mm on {float(qty):g} cm²" if a["stock_mm"] is not None else f": {float(qty):g} cm³"),
+                          "kg": round(vol * m["density"] / 1000, 2), "plant_rule": bool(a.get("plant"))})
+        if lines:
+            justified = round(net + sum(l["kg"] for l in lines), 2)
     else:
-        net = m["net_kg"]
-        for feat, gdt, rule, qty in m["features"]:
-            a = ALLOWANCES[rule]
-            vol = qty if a["stock_mm"] is None else qty * a["stock_mm"] / 10
-            lines.append({"feature": feat, "gdt": gdt, "rule": a["text"] + (f": {a['stock_mm']} mm on {qty:g} cm²" if a["stock_mm"] else f": {qty:g} cm³"),
-                          "kg": round(vol * m["density"] / 1000, 2)})
-        justified = round(net + sum(l["kg"] for l in lines), 2)
-    act = _actual(p, m)
-    bom = m["bom_gross_kg"]
-    tol = 0.02 * justified
-    vs_act = round(bom - act["mean"], 2)
-    act_vs_dwg = round(act["mean"] - justified, 2)
-    if abs(vs_act) <= tol:
-        verdict, text = "justified", f"The BOM's {bom} kg matches the {act['mean']} kg actually used, and the drawing explains it."
-    elif vs_act > 0:
-        verdict, text = "overstated", (f"The BOM claims {bom} kg; the drawing justifies {justified} kg and the plant actually uses {act['mean']} kg. "
-                                       f"The BOM overstates wastage by {vs_act} kg per unit.")
+        missing.append("finished mass")
+    act = _actual(p, P, m)
+    bom = m.get("bom_gross_kg")
+    if bom is None:
+        missing.append("BOM gross weight")
+    if act is None:
+        missing.append("actual weights")
+    ref = act["mean"] if act else justified
+    tol = 0.02 * (ref or bom or 1)
+    if bom is None or ref is None:
+        verdict, text, gap = "incomplete", "Not enough to judge yet: " + ", ".join(missing) + ".", 0
     else:
-        verdict, text = "understated", (f"The BOM claims {bom} kg, but the plant actually uses {act['mean']} kg: wastage is understated by {-vs_act} kg per unit, "
-                                        f"so standard cost and material orders run short.")
-    if act_vs_dwg > tol:
-        text += f" Actual use is {act_vs_dwg} kg above what the drawing needs: check the supplier's casting or forging weight, or scrap on the line."
-    impact = round(abs(vs_act) * m["price_kg"] * P.get("volume", 0))
-    return {"pn": m["pn"], "name": part["name"], "label": m.get("label") or part["name"], "form": m["form"], "material": m["material"], "drawing": m["drawing"],
-            "net_kg": net, "bom_gross_kg": bom, "bom_waste_pct": round(100 * (bom - net) / bom, 1), "justified_gross_kg": justified,
-            "justified_waste_pct": round(100 * (justified - net) / justified, 1), "actual": act, "actual_waste_pct": round(100 * (act["mean"] - net) / act["mean"], 1),
-            "lines": lines, "verdict": verdict, "text": text, "billed": m["billed"], "price_kg": m["price_kg"], "volume": P.get("volume", 0),
-            "impact_inr": impact, "impact_text": f"₹{impact:,} a year at {P.get('volume', 0):,} units and ₹{m['price_kg']}/kg" if impact else ""}
+        gap = round(bom - ref, 2)
+        against = f"the {act['mean']} kg actually used" if act else f"the {justified} kg the drawing justifies"
+        if abs(gap) <= tol:
+            verdict, text = "justified", f"The BOM's {bom} kg matches {against}."
+        elif gap > 0:
+            verdict, text = "overstated", f"The BOM claims {bom} kg against {against}: wastage is overstated by {gap} kg per unit."
+        else:
+            verdict, text = "understated", f"The BOM claims {bom} kg against {against}: wastage is understated by {-gap} kg per unit, so standard cost and material orders run short."
+        if justified and act:
+            text += f" The drawing justifies {justified} kg."
+            if act["mean"] - justified > 0.02 * justified:
+                text += f" Actual use is {round(act['mean'] - justified, 2)} kg above what the drawing needs: check the supplier's casting or forging weight, or scrap on the line."
+        if not act:
+            text += " No actual weights yet, so this compares against the drawing only."
+    vol_units = m.get("volume") if m.get("volume") is not None else P.get("volume", 0)
+    price = m.get("price_kg") or 0
+    impact = round(abs(gap) * price * (vol_units or 0)) if verdict in ("overstated", "understated") else 0
+    pct = lambda g: round(100 * (g - net) / g, 1) if g and net else None
+    return {"pn": m["pn"], "name": part.get("name", m["pn"]), "label": m.get("label") or part.get("name", m["pn"]), "form": m.get("form", ""), "material": m.get("material", ""),
+            "drawing": m.get("drawing", ""), "net_kg": net, "bom_gross_kg": bom, "bom_waste_pct": pct(bom), "justified_gross_kg": justified, "justified_waste_pct": pct(justified),
+            "actual": act, "actual_waste_pct": pct(act["mean"]) if act else None, "lines": lines, "missing": missing, "verdict": verdict, "text": text,
+            "billed": m.get("billed", ""), "price_kg": price, "volume": vol_units or 0, "impact_inr": impact, "source": m.get("source", "demo")}
 
 
 @router.get("/api/plant/{p}/eng/wastage")
 def wastage(p: str):
+    from .eng_import import allowances
     P = pack(p)
-    items = [wastage_item(p, m) for m in P.get("material", [])]
-    from .eng_data import ALLOWANCES
-    return {"items": items, "allowances": ALLOWANCES, "total_impact_inr": sum(i["impact_inr"] for i in items),
-            "note": "Allowances are typical values; set them to the plant's own machining allowance standard. Weights and goods movements are simulated."}
+    allow = allowances(p)
+    items = [wastage_item(p, m, P, allow) for m in P.get("material", [])]
+    done = {i["pn"] for i in items}
+    for x in P["parts"].values():   # imported BOM lines with gross and net weights: BOM against the actual receipts
+        if x.get("source") and x.get("gross_kg") and x.get("net_kg") and x["pn"] not in done:
+            done.add(x["pn"])
+            items.append(wastage_item(p, {"pn": x["pn"], "net_kg": x["net_kg"], "bom_gross_kg": x["gross_kg"], "density": 7.85, "form": "", "drawing": x.get("drawing", ""),
+                                          "features": [], "source": x["source"], "price_kg": 0}, P, allow))
+    return {"items": items, "allowances": allow, "total_impact_inr": sum(i["impact_inr"] for i in items),
+            "note": "Allowances are typical values until the plant sets its own below. Demo weights and goods movements are simulated; imported files are used as given."}
+
+
+class Feature(BaseModel):
+    feature: str
+    gdt: str = ""
+    rule: str
+    qty: float | None = None
+
+
+class CustomWastage(BaseModel):
+    pn: str
+    drawing: str = ""
+    material: str = ""
+    form: str = "Casting"
+    density: float = 7.85
+    net_kg: float | None = None
+    bom_gross_kg: float | None = None
+    price_kg: float | None = None
+    volume: int | None = None
+    actual_mean: float | None = None
+    features: list[Feature] = []
+    thickness_mm: float | None = None
+    blank_m2: float | None = None
+    flat_m2: float | None = None
+
+
+@router.post("/api/plant/{p}/eng/wastage/check")
+def wastage_check(p: str, body: CustomWastage):
+    P = pack(p)
+    m = body.model_dump()
+    m["features"] = [(f.feature, f.gdt, f.rule, f.qty) for f in body.features]
+    m["source"] = "your drawing"
+    return wastage_item(p, m, P)
+
+
+@router.get("/api/plant/{p}/eng/wastage/proposal/{upload_id}")
+def wastage_proposal(p: str, upload_id: str):
+    from .eng_import import proposal
+    return proposal(p, upload_id, pack(p))

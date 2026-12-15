@@ -21,3 +21,23 @@ def test_engineering_tools():
     assert any(s["kind"] == "capa" for s in a["steps"]) and "300" in " ".join(s["text"] for s in a["steps"])
     assert c.get("/api/plant/tractor/eng/review?variant=TR55-4WD&rev=C").json()["verdict"] == "Not ready"
     assert c.get("/api/plant/steel/eng/summary").status_code == 404
+
+
+def test_import_plant_files():
+    assert ensure()["ready"]
+    c = TestClient(app)
+    for k in ["bom", "eco", "control", "weights", "spec"]:
+        t = c.get(f"/api/plant/backhoe/eng/template/{k}").content
+        r = c.post("/api/plant/backhoe/eng/import", data={"kind": k}, files={"file": (f"{k}.{'txt' if k == 'spec' else 'csv'}", t)}).json()
+        assert r["ok"], r
+    s = c.get("/api/plant/backhoe/eng/summary").json()
+    assert "TR50-2WD" in [v["id"] for v in s["variants"]] and len(s["imported"]) == 5
+    assert c.get("/api/plant/backhoe/eng/eco/ECO-TR-130").json()["change_point"]["tested"]
+    assert any(i["pn"] == "AX-7700" and i["verdict"] == "justified" for i in c.get("/api/plant/backhoe/eng/wastage").json()["items"])
+    w = c.post("/api/plant/backhoe/eng/wastage/check", json={"pn": "AX-7700", "density": 7.2, "net_kg": 45.5, "bom_gross_kg": 60, "price_kg": 120, "volume": 1000,
+                                                              "features": [{"feature": "Flange", "gdt": "⏥ 0.05", "rule": "flat_cast_face", "qty": 1100}]}).json()
+    assert w["verdict"] == "overstated" and w["impact_inr"] > 0
+    assert not c.post("/api/plant/backhoe/eng/import", data={"kind": "bom"}, files={"file": ("x.csv", b"a,b\n1,2\n")}).json()["ok"]
+    for imp in c.get("/api/plant/backhoe/eng/imports").json()["imports"]:
+        c.delete(f"/api/plant/backhoe/eng/imports/{imp['id']}")
+    assert not c.get("/api/plant/backhoe/eng/summary").json()["imported"]

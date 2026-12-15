@@ -325,7 +325,18 @@ async def sn_raise(body: Raise, request: Request):
     inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
     user = _user(request)
     now = datetime.utcnow()
-    if inst and os.environ.get("SN_CLIENT_ID") and os.environ.get("SN_CLIENT_SECRET"):
+    from ..connectors.api import servicenow_for
+    from ..connectors.core import ConnectorError
+    from ..connectors.types import TYPES
+    conn = servicenow_for(body.plant)
+    if conn:
+        try:
+            rec = await TYPES["servicenow"].create(conn["cfg"], conn["sec"], body.kind, {"short_description": body.short_description[:160], "description": body.description,
+                                                                                         "category": "Quality", "impact": "2", "urgency": "2"})
+        except ConnectorError as e:
+            raise HTTPException(502, str(e))
+        number, link, mode = rec["number"], rec["link"], "live"
+    elif inst and os.environ.get("SN_CLIENT_ID") and os.environ.get("SN_CLIENT_SECRET"):
         base = inst if inst.startswith("http") else f"https://{inst}.service-now.com"
         async with httpx.AsyncClient() as client:
             token = await _sn_token(client, base)

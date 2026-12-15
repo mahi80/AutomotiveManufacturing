@@ -5,7 +5,7 @@
 **/.pytest_cache
 docs/media
 twin/video
-twin/sim
+twin/sim/requirements.txt
 environments
 research
 intake

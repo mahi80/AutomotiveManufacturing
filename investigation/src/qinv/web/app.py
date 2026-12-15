@@ -28,6 +28,7 @@ from ..plantdb.investigate import router as investigate_router
 from ..plantdb.engineering import router as engineering_router
 from ..plantdb.eng_import import router as eng_import_router
 from ..plantdb.builder import router as builder_router
+from ..connectors.api import router as connectors_router
 from ..plantdb import TenantScope
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
@@ -137,6 +138,7 @@ app.include_router(investigate_router)
 app.include_router(engineering_router)
 app.include_router(eng_import_router)
 app.include_router(builder_router)
+app.include_router(connectors_router)
 
 
 @app.on_event("startup")

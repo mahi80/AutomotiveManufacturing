@@ -246,7 +246,9 @@ def remove(pid: str):
             for (name,) in c.execute(text(f"SELECT name FROM {s}.sqlite_master WHERE type='table'")).all():
                 c.execute(text(f"DROP TABLE IF EXISTS {s}.{name}"))
     write("DELETE FROM qi_app.plants WHERE id = :i AND tenant = :t", {"i": pid, "t": tenant()})
-    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log"):
+    from ..connectors.core import store
+    store.delete_scope(f"{tenant()}|{pid}")
+    for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log", "connector"):
         try:
             write(f"DELETE FROM qi_app.{table} WHERE plant = :p", {"p": f"{tenant()}|{pid}"})
         except Exception:
@@ -263,8 +265,11 @@ def workspace(request: Request):
 
 @router.post("/api/workspace/reset")
 def reset():
-    """Clear this workspace's uploads, imports, sign-offs, connections, ServiceNow records and audit log. Plants stay."""
+    """Clear this workspace's uploads, imports, sign-offs, connection previews, ServiceNow records, audit log and pulled raw rows.
+    Plants and saved connections (with their credentials) stay."""
     n = 0
+    from ..connectors.core import store
+    store.delete_scope(f"{tenant()}|")
     for table in ("uploads", "eng_import", "eng_approvals", "eng_allowance", "connections", "sn_records", "audit_log"):
         try:
             k = read(f"SELECT COUNT(*) AS n FROM qi_app.{table} WHERE plant LIKE :p", {"p": f"{tenant()}|%"})[1][0]["n"]

@@ -32,11 +32,17 @@ def _list(name: str) -> set[str]:
     return {x.strip().lower() for x in os.environ.get(name, "").split(",") if x.strip()}
 
 
+def _domains() -> set[str]:
+    # Any personal Gmail account may sign in unless ALLOW_GMAIL=0 is set on the host.
+    extra = {"gmail.com", "googlemail.com"} if os.environ.get("ALLOW_GMAIL", "1") != "0" else set()
+    return _list("ALLOWED_DOMAINS") | extra
+
+
 def allowed(email: str, verified: bool) -> bool:
     email = (email or "").lower()
     if not verified or "@" not in email:
         return False
-    return email in _list("ALLOWED_EMAILS") or email.rsplit("@", 1)[1] in _list("ALLOWED_DOMAINS")
+    return email in _list("ALLOWED_EMAILS") or email.rsplit("@", 1)[1] in _domains()
 
 
 def auth_enabled() -> bool:
@@ -193,7 +199,7 @@ def install(app: FastAPI, page, on_login=None) -> None:
     @app.get("/auth/policy")
     def policy():
         # Which email domains may sign in (no individual addresses are shown).
-        return {"domains": sorted(_list("ALLOWED_DOMAINS")), "approved_addresses": len(_list("ALLOWED_EMAILS")),
+        return {"domains": sorted(_domains()), "approved_addresses": len(_list("ALLOWED_EMAILS")),
                 "google": True, "microsoft": microsoft, "email_code": bool(os.environ.get("RESEND_API_KEY"))}
 
     @app.get("/api/me")

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END, START, StateGraph
 
 from .nodes import investigate as N
@@ -28,4 +29,6 @@ def build_graph(checkpointer=None):
     g.add_edge("scope", "draft")
     g.add_edge("draft", "approve")
     g.add_edge("approve", END)
-    return g.compile(checkpointer=checkpointer or MemorySaver())
+    # the evidence ledger is our own pydantic model: allow it explicitly in saved graph state
+    serde = JsonPlusSerializer(allowed_msgpack_modules=[("qinv.ledger.models", "Ledger"), ("qinv.ledger.models", "Evidence")])
+    return g.compile(checkpointer=checkpointer or MemorySaver(serde=serde))

@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment
 from langgraph.types import Command
@@ -62,7 +62,7 @@ ol.trace{margin:0;padding-left:20px}ol.trace li{margin:4px 0}.muted{color:var(--
 .cite{font-size:11.5px;color:var(--steel);margin-left:6px}
 </style></head><body>
 <header><b>Quality investigation</b><span>Prototype · simulated fastener plant · SAP-shaped records + Ignition tag history</span>
-<span style="margin-left:auto"><a style="color:#fff" href="/">Investigations</a> · <a style="color:#fff" href="/twin/">3D twin</a>{% if user %} · {{ user }} · <a style="color:#b8c4ce" href="/logout">Sign out</a>{% endif %}</span></header>
+<span style="margin-left:auto"><a style="color:#fff" href="/classic">Investigations</a> · <a style="color:#fff" href="/twin/">3D twin</a>{% if user %} · {{ user }} · <a style="color:#b8c4ce" href="/logout">Sign out</a>{% endif %}</span></header>
 <main>{{ body|safe }}</main></body></html>""")
 
 HOME = env.from_string("""
@@ -77,7 +77,7 @@ HOME = env.from_string("""
 """)
 
 CASE = env.from_string("""
-<p><a href="/">← All complaints</a></p>
+<p><a href="/classic">← All complaints</a></p>
 <h1>Notification {{ s.case.complaint_id }}: {{ s.case.symptom }}</h1>
 <p class="muted">Lot {{ s.case.batch_id }} · customer {{ s.case.customer_id }} · source <code>{{ s.case.source_record }}</code></p>
 {% if f.confirmed %}<div class="note"><b>Cause found:</b> {{ f.confirmed.claim }}. <b>{{ f.scope|length }}</b> lots share it:
@@ -124,6 +124,7 @@ graph, log, runs = build_graph(), ApprovalLog(), itertools.count(1)
 traces: dict[str, list[str]] = {}
 app = FastAPI(title="Quality investigation prototype")
 site_auth.install(app, PAGE, on_login=lambda email: log.append({"event": "sign_in", "user": email}))
+app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
 TWIN_DIR = Path(os.environ.get("TWIN_STATIC_DIR", Path(__file__).resolve().parents[3] / "twin_static"))
 if TWIN_DIR.is_dir():
     app.mount("/twin", StaticFiles(directory=TWIN_DIR, html=True), name="twin")
@@ -154,15 +155,20 @@ def render_case(complaint_id: str, run: str, user: str | None = None) -> str:
     return PAGE.render(title=f"Notification {complaint_id}", body=body, user=user)
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/")
+def root():
+    return RedirectResponse("/twin/?mode=feed" if TWIN_DIR.is_dir() else "/classic")
+
+
+@app.get("/classic", response_class=HTMLResponse)
 def home(request: Request):
     complaints = db.run("select * from complaints order by complaint_id")
     raw = [(t, what, db.con.execute(f"select count(*) from {t}").fetchone()[0]) for t, what in RAW_TABLES]
     return PAGE.render(title="Quality investigation", body=HOME.render(complaints=complaints, raw=raw), user=_user(request))
 
 
-@app.post("/case/{complaint_id}")
-def investigate(complaint_id: str):
+def run_investigation(complaint_id: str) -> dict:
+    """Runs the graph up to the approval step and returns everything a screen or the chatbot needs."""
     run = f"{complaint_id}-{next(runs)}"
     trace, queue = [], []
     for update in graph.stream({"case": {"complaint_id": complaint_id}}, _cfg(run), stream_mode="updates"):
@@ -180,13 +186,77 @@ def investigate(complaint_id: str):
                 line = f"Tested: {tested['claim'][0].lower() + tested['claim'][1:]} → {tested['status']}"
             trace.append(line)
     traces[run] = trace
-    return RedirectResponse(f"/case/{complaint_id}?run={run}", status_code=303)
+    return result_of(run)
+
+
+def result_of(run: str) -> dict:
+    s = graph.get_state(_cfg(run)).values
+    evidence = []
+    for e in s["ledger"].items.values():
+        try:
+            actual = fetch_field(db, e.record_type, e.record_id, e.field)
+            ok, why = str(actual) == str(e.value), f"record says {actual}"
+        except KeyError:
+            ok, why = False, "record not found"
+        evidence.append({**e.model_dump(), "ok": ok, "why": why})
+    return jsonable({"run": run, "case": s["case"], "hypotheses": s["hypotheses"], "trace": traces.get(run, []),
+                     "evidence": evidence, "findings": s.get("findings", {}), "draft": s.get("draft", {}),
+                     "approval": s.get("approval")})
+
+
+def jsonable(x):
+    import json
+    return json.loads(json.dumps(x, default=str))
+
+
+@app.post("/case/{complaint_id}")
+def investigate(complaint_id: str):
+    r = run_investigation(complaint_id)
+    return RedirectResponse(f"/case/{complaint_id}?run={r['run']}", status_code=303)
+
+
+# ---- JSON API used by the 3D twin's investigation view and chat ----
+
+@app.get("/api/alerts")
+def api_alerts():
+    from .alerts import detect
+    return jsonable({"through": db.run("select max(ts) as t from process_signals")[0]["t"], "issues": detect(db)})
+
+
+@app.get("/api/complaints")
+def api_complaints():
+    return jsonable(db.run("select complaint_id, batch_id, customer_id, symptom from complaints order by complaint_id"))
+
+
+@app.post("/api/investigate/{complaint_id}")
+def api_investigate(complaint_id: str):
+    return run_investigation(complaint_id)
+
+
+@app.post("/api/decide/{run}")
+def api_decide(request: Request, run: str, body: dict):
+    if run not in traces or body.get("decision") not in ("approved", "rejected"):
+        return JSONResponse({"error": "unknown run or decision"}, status_code=400)
+    user = _user(request) or "local"
+    h = log.append({"event": body["decision"], "run": run, "user": user})
+    graph.invoke(Command(resume={"by": user, "decision": body["decision"], "log": h}), _cfg(run))
+    traces[run].append(f"{body['decision'].capitalize()} by {user}; logged")
+    return result_of(run)
+
+
+@app.post("/api/chat")
+def api_chat(request: Request, body: dict):
+    from ..chat.engine import answer
+    msg = str(body.get("message", ""))[:500]
+    out = answer(db, msg, run_investigation)
+    log.append({"event": "chat", "user": _user(request), "tool": out["tool"]})
+    return jsonable(out)
 
 
 @app.get("/case/{complaint_id}", response_class=HTMLResponse)
 def show(request: Request, complaint_id: str, run: str):
     if run not in traces:
-        return RedirectResponse("/")
+        return RedirectResponse("/classic")
     return render_case(complaint_id, run, _user(request))
 
 

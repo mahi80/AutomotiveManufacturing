@@ -1,0 +1,4 @@
+investigation/twin_static/
+__pycache__/
+*.pyc
+.pytest_cache/

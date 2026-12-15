@@ -21,3 +21,24 @@ Local run without sign-in (never on Render; the app refuses `AUTH_MODE=off` ther
 cd investigation && pip install -e ".[web,dev]"
 AUTH_MODE=off uvicorn qinv.web.app:app --port 8000
 ```
+
+## Microsoft sign-in (for Microsoft 365 companies such as Aelum Consulting)
+
+aelumconsulting.com runs on Microsoft 365, so its people cannot use "Sign in with Google". abraenergy.com runs on
+Google Workspace and works with the Google button.
+
+1. Azure portal → Microsoft Entra ID → App registrations → New registration.
+   - Supported account types: *Accounts in any organizational directory (multitenant)*.
+   - Redirect URI (Web): `https://quality-investigation.onrender.com/auth/microsoft`.
+2. Certificates & secrets → New client secret. API permissions: Microsoft Graph `User.Read` (delegated, the default).
+3. In Render → Environment, add `MS_CLIENT_ID` (Application ID) and `MS_CLIENT_SECRET`. The button then appears.
+4. Only tenants listed in `ALLOWED_MS_TENANTS` get in (Aelum's tenant id is already there), and the email must still
+   match `ALLOWED_DOMAINS` or `ALLOWED_EMAILS`. If Aelum's IT blocks user consent to outside apps, their admin approves
+   the app once for the organisation.
+
+## What the hosted site does
+
+`/` opens the 3D twin in the **Live feed** view: issues detected from Ignition tag history and SAP records light up the
+stations, clicking one opens an "Issue detected" pop-up, and "Investigate root cause" runs the investigation. The
+**Ask the plant** assistant answers from the records (no AI key needed). Set `ANTHROPIC_API_KEY` in Render to let Claude
+choose the tool for free-form questions; answers still come only from the records. The plain pages remain at `/classic`.

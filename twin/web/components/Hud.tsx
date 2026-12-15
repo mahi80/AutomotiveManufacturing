@@ -6,6 +6,7 @@ import {
   type Moment, type Note, type Table, type Trend, type VisionSample,
 } from "@/lib/plants";
 import { useClaim, usePlant, useTwin, type Fx } from "@/lib/store";
+import { ChatDock, FeedPanel, IssuePopup } from "./Live";
 
 /* ---------- small pieces ---------- */
 
@@ -187,11 +188,12 @@ function StationList() {
   const agentStep = useTwin((s) => s.agentStep);
   const select = useTwin((s) => s.select);
   const claim = useClaim();
+  const live = useTwin((st) => st.liveTags);
   return (
     <ul className="mt-3 divide-y divide-slate-800 border-y border-slate-800">
       {plant.data.stations.map((s) => {
-        const level = levelFor(plant, s.id, mode, moment, claim, agentStep);
-        const line = tagLine(plant, s.id, mode, moment, claim, agentStep);
+        const level = levelFor(plant, s.id, mode, moment, claim, agentStep, live);
+        const line = tagLine(plant, s.id, mode, moment, claim, agentStep, live);
         return (
           <li key={s.id}>
             <button type="button" onClick={() => select(s.id)} className="flex w-full items-center gap-2.5 py-2 text-left text-sm hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">
@@ -674,6 +676,16 @@ export default function Hud() {
   const selected = useTwin((s) => s.selected);
   const playing = useTwin((s) => s.agentPlaying);
   const stepAgent = useTwin((s) => s.stepAgent);
+  const loadFeed = useTwin((s) => s.loadFeed);
+  const issues = useTwin((s) => s.issues);
+  const openIssue = useTwin((s) => s.openIssue);
+  useEffect(() => { loadFeed(); }, [loadFeed]);
+  // clicking a station that has a detected issue opens the "Issue detected" pop-up
+  useEffect(() => {
+    if (mode !== "feed" || !selected) return;
+    const hit = issues.find((i) => i.station === selected);
+    if (hit) openIssue(hit.id);
+  }, [mode, selected, issues, openIssue]);
   useEffect(() => {
     if (!playing) return;
     const t = setInterval(stepAgent, 2600);
@@ -686,8 +698,9 @@ export default function Hud() {
       <ModePills className="twin-scroll absolute inset-x-0 bottom-[44dvh] z-30 flex gap-2 overflow-x-auto bg-gradient-to-t from-slate-950/90 to-transparent px-3 pb-2 pt-6 lg:hidden" />
       <aside className="absolute inset-x-0 bottom-0 z-30 flex h-[44dvh] flex-col border-t border-slate-700 bg-slate-950 lg:inset-x-auto lg:bottom-4 lg:left-4 lg:top-[7.5rem] lg:h-auto lg:w-[400px] lg:rounded-xl lg:border lg:bg-slate-950/88 lg:backdrop-blur">
         <div className="twin-scroll min-h-0 flex-1 overflow-y-auto px-4 py-3">
-          {selected ? <StationPanel id={selected} /> : (
+          {selected && mode !== "feed" ? <StationPanel id={selected} /> : (
             <>
+              {mode === "feed" && <FeedPanel />}
               {mode === "live" && <LivePanel />}
               {mode === "yield" && <YieldPanel />}
               {mode === "fmea" && <FmeaPanel />}
@@ -702,6 +715,8 @@ export default function Hud() {
           <FxSwitch />
         </footer>
       </aside>
+      {mode === "feed" && <IssuePopup />}
+      <ChatDock />
     </>
   );
 }

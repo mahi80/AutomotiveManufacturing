@@ -6,6 +6,7 @@ import type { Claim, Level, Mode, Moment, Plant, PlantId, Snapshot, Spot, Statio
 export * from "./types";
 
 export const MODES: { id: Mode; label: string }[] = [
+  { id: "feed", label: "Live feed" },
   { id: "live", label: "Live" },
   { id: "yield", label: "Yield and scrap" },
   { id: "fmea", label: "FMEA risk" },
@@ -128,9 +129,13 @@ export const PLANT_LIST: Plant[] = [PLANTS.fasteners, PLANTS.moulding, PLANTS.ta
 export const rpn = (s: StationData, m: Moment) => s.fmea.s * s.fmea.o[m] * s.fmea.d;
 
 // What each station's beacon, floor ring and tag show in the current view.
-export function levelFor(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number): Level {
+/** Live-feed tags, from the investigation service's issue detection: station id -> level and text. */
+export type LiveTags = Record<string, { level: Level; text: string }>;
+
+export function levelFor(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number, live?: LiveTags): Level {
   const s = p.station[id];
   if (!s) return "none";
+  if (mode === "feed") return live?.[id]?.level ?? "ok";
   if (mode === "live") return s.live[moment]?.level ?? "ok";
   if (mode === "yield") {
     const fpy = s.fpy[moment];
@@ -160,9 +165,10 @@ export function levelFor(p: Plant, id: string, mode: Mode, moment: Moment, claim
   return level;
 }
 
-export function tagLine(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number): string {
+export function tagLine(p: Plant, id: string, mode: Mode, moment: Moment, claim: Claim | null, agentStep: number, live?: LiveTags): string {
   const s = p.station[id];
   if (!s) return "";
+  if (mode === "feed") return live?.[id]?.text ?? "";
   if (mode === "live") return s.live[moment]?.text ?? "";
   if (mode === "yield") {
     const fpy = s.fpy[moment], scrap = s.scrap[moment];

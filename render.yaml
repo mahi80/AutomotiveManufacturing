@@ -14,6 +14,10 @@ services:
         value: aelumconsulting.com
       - key: ALLOWED_EMAILS         # plus these approved addresses, comma-separated; add your own here
         value: hussein@abraenergy.com,kmsb80@gmail.com
+      - key: ALLOWED_MS_TENANTS     # Microsoft 365 tenants allowed to use "Sign in with Microsoft" (Aelum Consulting)
+        value: f9149b8c-1d95-4ecf-b57b-ae01fbdaabdc
+      # MS_CLIENT_ID and MS_CLIENT_SECRET are added by the owner in the Render dashboard (see investigation/DEPLOY.md);
+      # the Microsoft button appears only once both are set.
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET

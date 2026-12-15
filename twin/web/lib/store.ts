@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { PLANTS, type Mode, type Moment, type PlantId } from "./plants";
+import { PLANTS, type LiveTags, type Mode, type Moment, type PlantId } from "./plants";
+import { api, type ChatReply, type Investigation, type Issue } from "./live";
 
 export type Fx = "high" | "medium" | "low";
 
@@ -22,6 +23,23 @@ interface TwinState {
   stepAgent: () => void;
   setFx: (fx: Fx) => void;
   setDrift: (drift: boolean) => void;
+  // live feed from the investigation service
+  feed: "idle" | "loading" | "ok" | "offline";
+  feedThrough: string | null;
+  issues: Issue[];
+  liveTags: LiveTags;
+  popup: string | null;                 // issue id shown in the "Issue detected" pop-up
+  investigation: Investigation | null;
+  investigating: boolean;
+  chatOpen: boolean;
+  chat: { who: "you" | "bot"; text: string }[];
+  chatBusy: boolean;
+  loadFeed: () => Promise<void>;
+  openIssue: (id: string | null) => void;
+  investigate: (complaintId: string) => Promise<void>;
+  decide: (decision: "approved" | "rejected") => Promise<void>;
+  setChatOpen: (open: boolean) => void;
+  ask: (text: string) => Promise<void>;
 }
 
 export const useTwin = create<TwinState>((set, get) => ({
@@ -57,6 +75,55 @@ export const useTwin = create<TwinState>((set, get) => ({
   },
   setFx: (fx) => set({ fx }),
   setDrift: (drift) => set({ drift }),
+  feed: "idle",
+  feedThrough: null,
+  issues: [],
+  liveTags: {},
+  popup: null,
+  investigation: null,
+  investigating: false,
+  chatOpen: false,
+  chat: [],
+  chatBusy: false,
+  loadFeed: async () => {
+    if (get().feed === "loading") return;
+    set({ feed: "loading" });
+    try {
+      const { through, issues } = await api.alerts();
+      const liveTags: LiveTags = {};
+      for (const i of issues) liveTags[i.station] = { level: "bad", text: "Issue detected" };
+      set({ feed: "ok", feedThrough: through, issues, liveTags });
+    } catch {
+      set({ feed: "offline", issues: [], liveTags: {} });
+    }
+  },
+  openIssue: (popup) => set({ popup }),
+  investigate: async (complaintId) => {
+    set({ investigating: true, popup: null, selected: null, mode: "feed" });
+    try {
+      const investigation = await api.investigate(complaintId);
+      const st = investigation.findings.confirmed?.station ?? null;
+      set((s) => ({ investigation, investigating: false,
+        liveTags: st ? { ...s.liveTags, [st]: { level: "bad", text: "Cause found here" } } : s.liveTags }));
+    } catch {
+      set({ investigating: false });
+    }
+  },
+  decide: async (decision) => {
+    const inv = get().investigation;
+    if (!inv) return;
+    try { set({ investigation: await api.decide(inv.run, decision) }); } catch { /* keep the draft on screen */ }
+  },
+  setChatOpen: (chatOpen) => set({ chatOpen }),
+  ask: async (text) => {
+    const q = text.trim();
+    if (!q || get().chatBusy) return;
+    set((s) => ({ chat: [...s.chat, { who: "you", text: q }], chatBusy: true, chatOpen: true }));
+    let reply: ChatReply | null = null;
+    try { reply = await api.chat(q); } catch { /* shown below */ }
+    set((s) => ({ chatBusy: false, chat: [...s.chat, { who: "bot", text: reply?.answer ?? "The investigation service is not reachable from this page." }],
+      ...(reply?.investigation ? { investigation: reply.investigation, mode: "feed" as Mode } : {}) }));
+  },
 }));
 
 export const usePlant = () => PLANTS[useTwin((s) => s.plant)];

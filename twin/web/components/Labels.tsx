@@ -12,8 +12,9 @@ function StationTag({ plant, id }: { plant: Plant; id: string }) {
   const selected = useTwin((st) => st.selected === id);
   const select = useTwin((st) => st.select);
   const claim = useClaim();
-  const level = levelFor(plant, id, mode, moment, claim, agentStep);
-  const line = tagLine(plant, id, mode, moment, claim, agentStep);
+  const live = useTwin((st) => st.liveTags);
+  const level = levelFor(plant, id, mode, moment, claim, agentStep, live);
+  const line = tagLine(plant, id, mode, moment, claim, agentStep, live);
   return (
     <button
       ref={bindLabel(`${plant.id}/${id}`, [spot.x + (spot.tagX ?? 0), spot.tagY, spot.z + (spot.tagZ ?? 0)])}

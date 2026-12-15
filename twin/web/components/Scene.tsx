@@ -24,7 +24,8 @@ function useLevel(plant: Plant, id: string): Level {
   const moment = useTwin((s) => s.moment);
   const agentStep = useTwin((s) => s.agentStep);
   const claim = useClaim();
-  return levelFor(plant, id, mode, moment, claim, agentStep);
+  const live = useTwin((s) => s.liveTags);
+  return levelFor(plant, id, mode, moment, claim, agentStep, live);
 }
 
 function Beacon({ plant, id, p }: { plant: Plant; id: string; p: V3 }) {

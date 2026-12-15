@@ -2,7 +2,7 @@
 // this shape (python -m sim.export), and the same content is served by its API.
 
 export type PlantId = "fasteners" | "moulding" | "tablets";
-export type Mode = "live" | "yield" | "fmea" | "capa" | "warranty" | "agent";
+export type Mode = "feed" | "live" | "yield" | "fmea" | "capa" | "warranty" | "agent";
 export type Moment = 0 | 1 | 2;
 export type Level = "ok" | "warn" | "bad" | "info" | "none";
 export type Tone = "warn" | "bad" | "info";

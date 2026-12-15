@@ -11,11 +11,11 @@ import os
 
 from authlib.integrations.starlette_client import OAuth
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-OPEN_PATHS = ("/login", "/auth", "/logout", "/healthz")
+OPEN_PATHS = ("/login", "/auth", "/logout", "/healthz", "/favicon.ico")
 
 
 def _list(name: str) -> set[str]:
@@ -40,7 +40,10 @@ class RequireLogin(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         if request.url.path.startswith(OPEN_PATHS) or request.session.get("user"):
             return await call_next(request)
-        request.session["next"] = str(request.url.path)
+        # remember where to return after sign-in, but only for real page visits: the browser's own
+        # favicon or asset requests must not overwrite it
+        if request.method == "GET" and "text/html" in request.headers.get("accept", ""):
+            request.session["next"] = str(request.url.path)
         return RedirectResponse("/login")
 
 
@@ -65,6 +68,10 @@ def install(app: FastAPI, page, on_login=None) -> None:
     @app.get("/healthz")
     def health():
         return {"ok": True}
+
+    @app.get("/favicon.ico")
+    def favicon():
+        return Response(status_code=204)
 
     @app.get("/login", response_class=HTMLResponse)
     def login_page():

@@ -31,7 +31,31 @@ A separate Rust + Candle research project is being planned to improve engineerin
 - Architecture, boundaries and delivery gates: [docs/jepa-integration.md](docs/jepa-integration.md)
 - Standalone Rust model repository: [mahi80/Manufacturing_Jepa](https://github.com/mahi80/Manufacturing_Jepa)
 
-Status: planning only. No JEPA model or production integration is implemented yet.
+**Status: planning only.** No JEPA model service endpoint, host adapter or production model call is implemented. The current research repository contains Python/PyTorch prototypes and a Rust/Candle migration scaffold; it does not yet provide a trained production JEPA model.
+
+### Proposed integration boundary
+
+- **This repository (host application):** owns plant connectors and credentials, intake/staging, semantic mapping, tenant/workspace identity, document ACLs, source-of-truth records, deterministic validation, evidence ledger, audit, approvals and user experience.
+- **Manufacturing_Jepa (model service):** will own model training/inference, embeddings and candidate ranking. It receives only minimum, permission-checked normalized inputs and returns candidate references with provenance. It must not hold plant credentials, grant access or write to source systems.
+- **Trust boundary:** this application must re-fetch each returned source record, re-check tenant/document permissions and run deterministic checks before adding it to the evidence ledger or presenting it as verified evidence.
+
+### Integration delivery gates
+
+| Workstream | Required outcome | Current status |
+|---|---|---|
+| Versioned service contract | Request/response schemas, task types, tenant/source references, revisions, payload limits, errors and timeout policy | **Not implemented** |
+| Rust/Candle inference | Trained encoder/predictor, model loading/versioning and reproducible inference | **Research scaffold only** |
+| Host data adapters | Normalize drawings, parts, BOMs, ECOs, quality records, inspection images and later time-series | **Not implemented** |
+| Authorization | Tenant isolation and host-side ACL re-check for every returned candidate | **Existing host controls; JEPA end-to-end authorization tests pending** |
+| Provenance | Source IDs, revision, page/region or time range, model version and ranking rationale | **Not implemented end to end** |
+| Evaluation | Golden dataset, Recall@K/Precision@K/MRR, baseline comparison, false-positive analysis and latency budget | **Not implemented for JEPA integration** |
+| Operations | Container deployment, health checks, model registry, tracing/monitoring, resource limits and rollback | **Not implemented** |
+| Governance | Customer-IP protection, retention/deletion, audit and no cross-tenant training by default | **Requirements to be enforced and verified** |
+| First vertical slice | Similar drawing/part retrieval or ECO candidate discovery through evidence-led engineer review | **Not implemented** |
+
+**First integration milestone:** deliver one complete similar-drawing/part retrieval flow: host authorization and normalization → versioned JEPA request → ranked references with provenance → host re-fetch and ACL verification → deterministic checks → evidence ledger → engineer review. Acceptance must include tenant-isolation tests, golden-set retrieval metrics, latency/resource measurements, audit coverage and rollback documentation.
+
+No JEPA endpoint, host adapter, production model call or write-back is claimed today. This is a target integration plan, not a deployed capability.
 
 ## Where the code is
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VERITAS: find why it failed, prove it</title>
-<meta name="description" content="VERITAS investigates quality failures in car plants: from a dealer complaint back to the station, batch and reading that caused it.">
+<title>VERITAS: manufacturing intelligence</title>
+<meta name="description" content="VERITAS is manufacturing intelligence: it finds why something failed in any plant, from a complaint back to the station, batch and reading that caused it.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
@@ -49,6 +49,12 @@ nav .links a:hover{opacity:1}
 .hero .wrap>*,.card{pointer-events:auto}
 .hero h1{font-weight:500;font-size:clamp(48px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;margin-top:22px}
 .hero p{color:var(--ntext2);font-size:19px;margin-top:22px;max-width:34ch}
+.plant-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;font-size:13px}
+.plant-pick span{font-family:var(--mono);font-size:12px;color:var(--ntext2);margin-right:6px}
+.plant-pick span b{color:var(--signal);font-weight:400}
+.plant-pick button{background:rgba(255,255,255,.04);border:1px solid #3a4147;color:#cfd6dc;font:500 13px var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer;transition:all .2s}
+.plant-pick button:hover{border-color:#6d767e}
+.plant-pick button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#14171a}
 .hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
 .card{max-width:380px;border-left:2px solid var(--signal);padding:6px 0 6px 22px}
 .card .n{font-family:var(--mono);font-size:13px;color:var(--signal)}
@@ -174,6 +180,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .typing{display:inline-flex;gap:4px}.typing i{width:5px;height:5px;background:var(--ntext2);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}
+
+/* ---- Nucleus, v2: glass panel, 3D entrance, carousel cards ---- */
+:root{--violet:#8b7cff;--mint:#4fd1b5;--coral:#ff7a6b}
+#chat{border-radius:26px;border:0;background:linear-gradient(160deg,rgba(40,45,52,.86),rgba(14,16,19,.92));backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.08);transform-origin:90% 100%;
+  transform:perspective(900px) rotateX(10deg) translateY(30px) scale(.94);transition:opacity .35s,transform .5s cubic-bezier(.2,.9,.2,1.15);overflow:hidden}
+#chat.open{transform:perspective(900px) rotateX(0) translateY(0) scale(1)}
+#chat:before{content:"";position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(139,124,255,.28),transparent 65%);pointer-events:none}
+#chat:after{content:"";position:absolute;inset:auto auto -30% -20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(240,165,48,.18),transparent 65%);pointer-events:none}
+#chat>*{position:relative;z-index:1}
+#chat header{border-bottom:1px solid rgba(255,255,255,.06);padding-left:100px;min-height:92px}
+#chat header b{font-size:19px;font-weight:600;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#cfc8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#chat header span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 8px var(--mint)}
+#bot.docked{width:78px;height:78px;right:calc(min(420px,100vw - 32px) + 24px - 92px);bottom:calc(min(640px,100vh - 48px) + 24px - 86px)}
+#bot:before{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(from 0deg,var(--signal),var(--violet),var(--mint),var(--signal));filter:blur(14px);opacity:.45;animation:spinr 6s linear infinite;z-index:-1}
+#bot.docked:before{opacity:.75}
+@keyframes spinr{to{transform:rotate(360deg)}}
+#log{gap:12px;padding:16px 16px 8px;scroll-behavior:smooth}
+.m{font-size:14.5px;line-height:1.5;animation:pop .35s cubic-bezier(.2,.9,.2,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.m.b{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);padding:11px 14px;border-radius:18px 18px 18px 6px}
+.m.u{background:linear-gradient(135deg,var(--signal),var(--coral));color:#17120a;font-weight:500;border-radius:18px 18px 6px 18px;padding:9px 14px}
+.cards{align-self:stretch;max-width:none;margin:2px -16px 0;animation:pop .45s cubic-bezier(.2,.9,.2,1.2)}
+.cards .rail2{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 10px;scrollbar-width:none;perspective:700px}
+.cards .rail2::-webkit-scrollbar{display:none}
+.cc{flex:0 0 72%;scroll-snap-align:start;border:0;text-align:left;cursor:pointer;color:var(--ntext);border-radius:20px;padding:16px 16px 14px;min-height:138px;display:flex;flex-direction:column;
+  background:radial-gradient(120% 90% at 100% 0%,var(--g) 0%,transparent 55%),linear-gradient(160deg,#262b31,#171a1e);box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.07);
+  transform:rotateY(0) translateZ(0);transition:transform .35s cubic-bezier(.2,.9,.2,1.2),box-shadow .35s;font:inherit}
+.cc:hover,.cc:focus-visible{transform:rotateY(-8deg) rotateX(4deg) translateZ(14px);box-shadow:0 18px 36px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14)}
+.cc i{font-style:normal;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.62)}
+.cc b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:auto 0 4px}
+.cc span{font-size:13px;color:rgba(255,255,255,.7)}
+.cc svg{position:absolute}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots b{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);transition:width .3s,background .3s}
+.dots b.on{width:16px;background:var(--signal)}
+#chips{display:none}
+#chat form{margin:8px 12px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:5px;align-items:center}
+#chat input{padding:10px 14px}
+#mic{width:40px;height:40px;border-radius:50%;justify-content:center;padding:0}
+#mic.on{background:linear-gradient(135deg,var(--signal),var(--coral));color:#17120a}
+#chat form button[type=submit]{width:40px;height:40px;border-radius:50%;padding:0;font-size:0;background:linear-gradient(135deg,var(--signal),var(--coral));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(240,165,48,.35)}
+#chat form button[type=submit]:after{content:"";width:16px;height:16px;background:#17120a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l15-7-5 15-2.5-6.5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l15-7-5 15-2.5-6.5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){#chat,.cc,.m{transition:none;animation:none}#bot:before{animation:none}}
 </style>
 </head>
 <body>
@@ -185,30 +235,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </nav>
 
 <div id="stage">
-  <canvas id="gl" aria-label="3D car plant: body shop, paint, assembly, wheel torque, test and yard"></canvas>
+  <canvas id="gl" aria-label="3D production line being investigated; switch between car, pharma, fastener, steel and moulding plants"></canvas>
   <div id="shade" aria-hidden="true"></div>
   <div id="labels"></div>
   <div class="over" id="top">
     <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
     <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
-      <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Quality investigation for car plants</div>
+      <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
       <h1>Find why it failed.<br>Prove it.</h1>
-      <p>From a dealer complaint to the exact station, batch and reading.</p>
+      <p>From a complaint to the exact station, batch and reading. In any plant.</p>
+      <div class="plant-pick" role="group" aria-label="Choose a plant"><span>Showing <b id="plantName">Car assembly</b></span>
+        <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button></div>
       <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
     </div></div>
     <div id="how"></div>
-    <div class="step" data-tip="How does VERITAS read a dealer complaint?"><div class="wrap"><div class="card"><div class="n">/0.1 Complaint</div><h3>Loose wheel nuts on 14 cars.</h3><div class="rec">QM-200481 · <b>dealer claim + photos</b></div></div></div></div>
+    <div class="step" data-tip="How does VERITAS read a complaint?"><div class="wrap"><div class="card"><div class="n">/0.1 Complaint</div><h3>Loose wheel nuts on 14 cars.</h3><div class="rec">QM-200481 · <b>dealer claim + photos</b></div></div></div></div>
     <div class="step" data-tip="Which systems does it trace through?"><div class="wrap"><div class="card"><div class="n">/0.2 Trace</div><h3>Back to batch R-1002.</h3><div class="rec">8 stations · <b>shift B</b></div></div></div></div>
     <div class="step" data-tip="How does it test each station?"><div class="wrap"><div class="card"><div class="n">/0.3 Test</div><h3>Torque drifted to 262 N·m.</h3><div class="rec">limit 250 · <b>station 5, wheel torque</b></div></div></div></div>
     <div class="step" data-tip="How accurate is it?"><div class="wrap"><div class="card"><div class="n">/0.4 Prove</div><h3>Every affected car, found.</h3><div class="rec">also at risk · <b>R-1003, R-1004</b></div></div></div></div>
-    <div class="step" data-tip="Who signs off the 8D?"><div class="wrap"><div class="card"><div class="n">/0.5 Close</div><h3>8D drafted. Engineer signs.</h3><div class="rec">CASE-2026-014 · <b>fix verified on new readings</b></div></div></div></div>
+    <div class="step" data-tip="Who signs off the 8D or CAPA?"><div class="wrap"><div class="card"><div class="n">/0.5 Close</div><h3>8D drafted. Engineer signs.</h3><div class="rec">CASE-2026-014 · <b>fix verified on new readings</b></div></div></div></div>
   </div>
 </div>
 
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
   <div class="head"><div class="idx"><i></i>/1.0</div><h2>One engine. Four applications.</h2></div>
   <div class="apps">
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Plant quality and root cause</p><div class="st live"><i></i>Working demo</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Auto, pharma, fasteners, steel, moulding</p><div class="st live"><i></i>Working demo</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
@@ -392,7 +444,26 @@ import * as THREE from "three";
 const AMBER = 0xf0a530, LINE = 0x8e979f;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- the car plant ---------- */
+/* ---------- plants: one line, five kinds of factory ---------- */
+const PLANTS = {
+  car: {name:"Car assembly", product:"car", fault:4, chart:"TORQUE N·m · LIMIT 250", dir:1,
+    st:["PRESS","BODY WELD","PAINT","TRIM","WHEEL TORQUE","ALIGNMENT","WATER TEST","YARD"],
+    steps:[["Loose wheel nuts on 14 cars.","QM-200481 · <b>dealer claim + photos</b>"],["Back to batch R-1002.","8 stations · <b>shift B</b>"],["Torque drifted to 262 N·m.","limit 250 · <b>wheel torque station</b>"],["Every affected car, found.","also at risk · <b>R-1003, R-1004</b>"],["8D drafted. Engineer signs.","CASE-2026-014 · <b>fix verified on new readings</b>"]]},
+  pharma: {name:"Pharma tablets", product:"bin", fault:1, chart:"MOISTURE % · LIMIT 3.0", dir:1,
+    st:["DISPENSING","GRANULATION","DRYING","BLENDING","COMPRESSION","COATING","INSPECTION","WAREHOUSE"],
+    steps:[["3 lots failing dissolution.","QC-7781 · <b>lab results + batch records</b>"],["Back to granulation batch G-0412.","8 steps · <b>suite 2, night shift</b>"],["Granule moisture hit 4.1%.","limit 3.0% · <b>granulation</b>"],["Every affected lot, found.","also at risk · <b>lots 0413, 0414</b>"],["CAPA drafted. QA signs.","deviation DV-118 · <b>verified on the next lots</b>"]]},
+  fasteners: {name:"Fasteners", product:"bolt", fault:3, chart:"OVEN °C · MIN 840", dir:-1,
+    st:["WIRE DRAW","COLD HEADING","THREAD ROLL","HEAT TREAT","QUENCH","PLATING","HARDNESS TEST","DISPATCH"],
+    steps:[["Bolts snapping at the customer's line.","NC-3307 · <b>customer return + photos</b>"],["Back to heat-treat lot H-221.","8 stations · <b>furnace 2</b>"],["Oven fell to 812 °C.","minimum 840 · <b>heat treat</b>"],["Every soft lot, found.","also at risk · <b>H-222, H-223</b>"],["8D drafted. Engineer signs.","CASE-2026-031 · <b>hardness verified on new lots</b>"]]},
+  steel: {name:"Steel coils", product:"coil", fault:4, chart:"GAUGE OFFSET mm · LIMIT 0.03", dir:1,
+    st:["REHEAT","ROUGHING","FINISHING","COOLING","THICKNESS GAUGE","COILER","INSPECTION","COIL YARD"],
+    steps:[["Coils rejected for thickness.","QN-5530 · <b>customer test certificates</b>"],["Back to coils C-5530 to C-5544.","8 stations · <b>finishing line</b>"],["Gauge drifted 0.06 mm.","limit 0.03 · <b>thickness gauge calibration</b>"],["Every off-gauge coil, found.","also at risk · <b>15 coils, 2 heats</b>"],["8D drafted. Engineer signs.","CASE-2026-022 · <b>gauge re-calibrated, verified</b>"]]},
+  moulding: {name:"Plastic moulding", product:"housing", fault:2, chart:"CLAMP FORCE t · MIN 210", dir:-1,
+    st:["DRYER","INJECTION 1","INJECTION 2","COOLING","DEMOULD","TRIM","VISION CHECK","PACKING"],
+    steps:[["Flash on 2,000 housings.","QM-118 · <b>customer complaint + photos</b>"],["Back to mould M-14, run 3.","8 stations · <b>press 2</b>"],["Clamp force fell to 180 t.","minimum 210 · <b>injection 2</b>"],["Every affected run, found.","also at risk · <b>runs 4 and 5</b>"],["8D drafted. Engineer signs.","CASE-2026-040 · <b>tool fixed, verified</b>"]]},
+};
+let P = PLANTS.car;
+
 const canvas = document.getElementById("gl");
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -407,30 +478,11 @@ const edges = (geo, color=LINE, opacity=1) => new THREE.LineSegments(new THREE.E
 const dark = new THREE.MeshStandardMaterial({color:0x23282d, roughness:.85, metalness:.1});
 const steel = new THREE.MeshStandardMaterial({color:0x5b646c, roughness:.5, metalness:.5});
 const place = (o, x, y, z) => (o.position.set(x, y, z), scene.add(o), o);
-
 place(edges(new THREE.BoxGeometry(58, 10, 18), 0x4a535a, .5), 3, 5, -1);
 for (let x = -26; x <= 32; x += 6) place(edges(new THREE.BoxGeometry(.3, 10, .3), 0x3a4147, .6), x, 5, -10);
 
-// a car silhouette, extruded: bare metal, then painted, then wheels fitted
-const prof = new THREE.Shape();
-[[-2,.35],[2,.35],[2.05,.8],[1.35,.95],[.7,1.45],[-.85,1.45],[-1.55,1],[-2.05,.9]].forEach(([x,y],i)=> i ? prof.lineTo(x,y) : prof.moveTo(x,y));
-const carGeo = new THREE.ExtrudeGeometry(prof, {depth:1.7, bevelEnabled:true, bevelSize:.06, bevelThickness:.06, bevelSegments:1});
-carGeo.translate(0, 0, -.85); carGeo.scale(.62, .62, .62);
-const carEdges = new THREE.EdgesGeometry(carGeo, 30);
-const wheelGeo = new THREE.CylinderGeometry(.24, .24, .16, 18); wheelGeo.rotateX(Math.PI/2);
-function makeCar(){
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(carGeo, new THREE.MeshStandardMaterial({color:0xaab2b9, roughness:.45, metalness:.55}));
-  const line = new THREE.LineSegments(carEdges, new THREE.LineBasicMaterial({color:0x14171a, transparent:true, opacity:.35}));
-  g.add(body, line);
-  const wheels = new THREE.Group();
-  [[-.75,.58],[.75,.58],[-.75,-.58],[.75,-.58]].forEach(([x,z]) => { const w = new THREE.Mesh(wheelGeo, new THREE.MeshStandardMaterial({color:0x0e1114, roughness:.9})); w.position.set(x, .22, z); wheels.add(w); });
-  g.add(wheels); g.userData = {body, wheels};
-  return g;
-}
-
-const ST = [["ST-01 PRESS",-22],["ST-02 BODY WELD",-15],["ST-03 PAINT",-7.5],["ST-04 TRIM",-.5],["ST-05 WHEEL TORQUE",6],["ST-06 ALIGNMENT",12],["ST-07 WATER TEST",18.5],["ST-08 YARD",27]];
-const sx = ST.map(s => s[1]);
+const sx = [-22, -15, -7.5, -.5, 6, 12, 18.5, 27];
+// generic machines: a press block, a welding/handling cell, an enclosed booth, portals over the line
 place(new THREE.Mesh(new THREE.BoxGeometry(4, 3.6, 3.4), dark), sx[0], 1.8, -4.2); place(edges(new THREE.BoxGeometry(4, 3.6, 3.4)), sx[0], 1.8, -4.2);
 const ram = place(new THREE.Mesh(new THREE.BoxGeometry(2.4, .5, 2), steel), sx[0], 4, -4.2);
 function portal(x, w=3.4, h=3.6){ const g = new THREE.Group(); [-w/2, w/2].forEach(dx => { const p = edges(new THREE.BoxGeometry(.25, h, 2.4)); p.position.set(dx, h/2, 0); g.add(p); }); const top = edges(new THREE.BoxGeometry(w+.25, .3, 2.4)); top.position.y = h; g.add(top); g.position.x = x; scene.add(g); return g; }
@@ -449,36 +501,54 @@ const robots = [robot(sx[1]-.6, -2.1), robot(sx[1]+.6, 2.1), robot(sx[4], 2.2)];
 robots[0].r.rotation.y = Math.PI/2; robots[1].r.rotation.y = -Math.PI/2; robots[2].r.rotation.y = -Math.PI/2;
 place(new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.4, 3.4), new THREE.MeshStandardMaterial({color:0x2a3035, transparent:true, opacity:.55})), sx[2], 1.7, 0);
 place(edges(new THREE.BoxGeometry(5.5, 3.4, 3.4)), sx[2], 1.7, 0);
-const torquePortal = portal(sx[4], 3.4, 3.2);
-portal(sx[3], 3.6, 3); portal(sx[5], 3.2, 2.6); portal(sx[6], 3.6, 3.2);
+portal(sx[3], 3.6, 3); portal(sx[4], 3.4, 3.2); portal(sx[5], 3.2, 2.6); portal(sx[6], 3.6, 3.2);
 place(edges(new THREE.BoxGeometry(3.8, 2.6, 3.6), 0x5b8fb0, .35), sx[6], 1.4, 0);
 const spindle = place(new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1.2,12), steel), sx[4], 2.4, .6);
-
 const belt = place(new THREE.Mesh(new THREE.BoxGeometry(50, .16, 2.2), new THREE.MeshStandardMaterial({color:0x1c2024})), 0, .5, 0);
 belt.add(edges(new THREE.BoxGeometry(50,.16,2.2), 0x4a535a));
 for (let x = -24.5; x <= 24.5; x += 2.5) place(edges(new THREE.BoxGeometry(.08, .5, 2), 0x3a4147), x, .25, 0);
+const faultBox = place(edges(new THREE.BoxGeometry(4.2, 3.8, 3.4), AMBER), 0, 1.9, 0); faultBox.material.transparent = true;
 
-const cars = [];
-for (let i = 0; i < 16; i++){ const c = makeCar(); c.position.set(-25 + i * 3.2, .58, 0); c.userData.batch = i % 6; scene.add(c); cars.push(c); }
-function styleCar(c, x){
-  const {body, wheels} = c.userData;
-  const painted = x >= sx[2]-2.5;
-  body.material.color.setHex(painted ? 0x66717b : 0xc3cad0);
-  body.material.metalness = painted ? .3 : .65;
-  wheels.visible = x > sx[3];
+/* ---------- products ---------- */
+const prof = new THREE.Shape();
+[[-2,.35],[2,.35],[2.05,.8],[1.35,.95],[.7,1.45],[-.85,1.45],[-1.55,1],[-2.05,.9]].forEach(([x,y],i)=> i ? prof.lineTo(x,y) : prof.moveTo(x,y));
+const carGeo = new THREE.ExtrudeGeometry(prof, {depth:1.7, bevelEnabled:true, bevelSize:.06, bevelThickness:.06, bevelSegments:1});
+carGeo.translate(0, 0, -.85); carGeo.scale(.62, .62, .62);
+const wheelGeo = new THREE.CylinderGeometry(.24, .24, .16, 18); wheelGeo.rotateX(Math.PI/2);
+const binGeo = new THREE.CylinderGeometry(.55, .5, 1.05, 24); binGeo.translate(0, .52, 0);
+const lidGeo = new THREE.CylinderGeometry(.58, .58, .08, 24); lidGeo.translate(0, 1.08, 0);
+const cartonGeo = new THREE.BoxGeometry(.9, .7, .9); cartonGeo.translate(0, .35, 0);
+const headGeo = new THREE.CylinderGeometry(.34, .34, .26, 6); headGeo.rotateZ(Math.PI/2); headGeo.translate(-.7, .34, 0);
+const shaftGeo = new THREE.CylinderGeometry(.14, .14, 1.4, 12); shaftGeo.rotateZ(Math.PI/2); shaftGeo.translate(.1, .34, 0);
+const coilGeo = new THREE.TorusGeometry(.55, .3, 14, 36); coilGeo.translate(0, .85, 0);
+const housingGeo = new THREE.BoxGeometry(1.1, .5, .8); housingGeo.translate(0, .25, 0);
+const bossGeo = new THREE.BoxGeometry(.5, .25, .5); bossGeo.translate(.15, .62, 0);
+const RAW = {car:0xc3cad0, bin:0xe3e7ea, bolt:0xc9ced3, coil:0x8b5a3c, housing:0xbcc3c9};
+const DONE = {car:0x66717b, bin:0x9fb4c7, bolt:0x7c8791, coil:0x9aa3ab, housing:0x5f6d7a};
+function makeProduct(kind){
+  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({color:RAW[kind], roughness:.45, metalness:kind === "bin" || kind === "housing" ? .1 : .55});
+  const add = geo => { const m = new THREE.Mesh(geo, mat); g.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({color:0x14171a, transparent:true, opacity:.3})); g.add(e); };
+  let extra = null;
+  if (kind === "car"){ add(carGeo); extra = new THREE.Group(); [[-.75,.58],[.75,.58],[-.75,-.58],[.75,-.58]].forEach(([x,z]) => { const w = new THREE.Mesh(wheelGeo, new THREE.MeshStandardMaterial({color:0x0e1114})); w.position.set(x, .22, z); extra.add(w); }); g.add(extra); }
+  if (kind === "bin"){ add(binGeo); add(lidGeo); }
+  if (kind === "bolt"){ add(headGeo); add(shaftGeo); }
+  if (kind === "coil"){ add(coilGeo); }
+  if (kind === "housing"){ add(housingGeo); add(bossGeo); }
+  g.userData = {mat, extra, kind};
+  return g;
 }
-const yard = [];
-for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++){
-  const c = makeCar(); c.rotation.y = Math.PI/2; c.position.set(sx[7] - 2.5 + k * 1.9, 0, 5.5 + r * 3.6); styleCar(c, 99); scene.add(c); yard.push(c);
+function styleItem(it, x){
+  const {mat, extra, kind} = it.userData;
+  mat.color.setHex(x >= sx[2] - 2.5 ? DONE[kind] : RAW[kind]);
+  if (extra) extra.visible = x > sx[3];
 }
-const complaintCar = yard[5];
-
-const pin = place(new THREE.Mesh(new THREE.OctahedronGeometry(.4), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0})), complaintCar.position.x, 3, complaintCar.position.z);
-const tracePts = [complaintCar.position.clone().setY(.04), new THREE.Vector3(complaintCar.position.x, .04, 2.2), new THREE.Vector3(sx[4], .04, 2.2), new THREE.Vector3(sx[4], .04, 0)];
+let items = [], yard = [], complaintItem = null;
+const tracePts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
 const trace = place(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tracePts), new THREE.LineBasicMaterial({color:AMBER, transparent:true})), 0, 0, 0);
-const ring = place(new THREE.Mesh(new THREE.RingGeometry(2.3, 2.45, 64), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, side:THREE.DoubleSide})), sx[4], .03, 0);
+const pin = place(new THREE.Mesh(new THREE.OctahedronGeometry(.4), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0})), 0, 3, 0);
+const ring = place(new THREE.Mesh(new THREE.RingGeometry(2.3, 2.45, 64), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, side:THREE.DoubleSide})), 0, .03, 0);
 ring.rotation.x = -Math.PI/2;
-const chart = new THREE.Group(); place(chart, sx[4]-2.6, 4.2, -2);
+const chart = new THREE.Group(); scene.add(chart);
 const fr = edges(new THREE.PlaneGeometry(5.2, 2.2), 0x4a535a); fr.position.set(2.6, 1.1, 0); chart.add(fr);
 const lim = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.5,0), new THREE.Vector3(5.2,1.5,0)]), new THREE.LineDashedMaterial({color:0x9aa3ab, dashSize:.12, gapSize:.08})); lim.computeLineDistances(); chart.add(lim);
 const N = 64, pts = Array.from({length:N}, (_, i) => new THREE.Vector3(i/(N-1)*5.2, 0, 0));
@@ -487,18 +557,47 @@ const hot = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new TH
 chart.traverse(o => o.material && (o.material.transparent = true, o.material.opacity = 0));
 
 const labelsEl = document.getElementById("labels");
-const labels = ST.map(([n]) => { const d = document.createElement("div"); d.className = "plabel"; d.textContent = n; labelsEl.appendChild(d); return d; });
-const chartLabel = Object.assign(document.createElement("div"), {className:"plabel hot", textContent:"TORQUE N·m · LIMIT 250"}); labelsEl.appendChild(chartLabel);
-const LH = [4.4, 4.2, 4, 3.8, 3.8, 3.4, 4, 2.6];
+const labels = sx.map(() => { const d = document.createElement("div"); d.className = "plabel"; labelsEl.appendChild(d); return d; });
+const chartLabel = Object.assign(document.createElement("div"), {className:"plabel hot"}); labelsEl.appendChild(chartLabel);
+let KEYS = [];
 
-const KEYS = [
-  {p:[24, 17, 34], t:[-6, 1, 0]},
-  {p:[sx[7]+6, 7, 20], t:[sx[7]-7, 1, 5]},
-  {p:[sx[6]+2, 13, 21], t:[sx[4]-8, 1, 1]},
-  {p:[sx[4]+5, 6.5, 12], t:[sx[4]-4, 3.2, -1.5]},
-  {p:[sx[4]+8, 14, 18], t:[sx[3]-6, 1, 0]},
-  {p:[sx[1]+4, 16, 32], t:[sx[2]-10, 1, 0]},
-];
+function setPlant(key){
+  P = PLANTS[key];
+  [...items, ...yard].forEach(o => scene.remove(o));
+  items = []; yard = [];
+  for (let i = 0; i < 16; i++){ const c = makeProduct(P.product); c.position.set(-25 + i * 3.2, .58, 0); c.userData.batch = i % 6; scene.add(c); items.push(c); }
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++){
+    const c = makeProduct(P.product === "bin" ? "bin" : P.product);
+    if (P.product === "car") c.rotation.y = Math.PI/2;
+    c.position.set(sx[7] - 2.5 + k * 1.9, 0, 5.5 + r * 3.6); styleItem(c, 99); scene.add(c); yard.push(c);
+  }
+  complaintItem = yard[5];
+  const f = P.fault, cp = complaintItem.position;
+  [[cp.x, .04, cp.z], [cp.x, .04, 2.2], [sx[f], .04, 2.2], [sx[f], .04, 0]].forEach((p, i) => tracePts[i].set(...p));
+  trace.geometry.setFromPoints(tracePts);
+  pin.position.set(cp.x, 2.6, cp.z);
+  ring.position.x = sx[f]; faultBox.position.x = sx[f]; chart.position.set(sx[f] - 2.6, 4.2, -2);
+  labels.forEach((el, i) => el.textContent = `ST-0${i+1} ${P.st[i]}`);
+  chartLabel.textContent = P.chart;
+  KEYS = [
+    {p:[24, 17, 34], t:[-6, 1, 0]},
+    {p:[sx[7]+6, 7, 20], t:[sx[7]-7, 1, 5]},
+    {p:[sx[6]+2, 13, 21], t:[sx[f]-8, 1, 1]},
+    {p:[sx[f]+5, 8, 13], t:[sx[f]-4, 3.2, -1.5]},
+    {p:[sx[f]+8, 14, 18], t:[sx[f]-7, 1, 0]},
+    {p:[sx[1]+4, 16, 32], t:[sx[2]-10, 1, 0]},
+  ];
+  document.querySelectorAll(".step").forEach((el, i) => { el.querySelector("h3").textContent = P.steps[i][0]; el.querySelector(".rec").innerHTML = P.steps[i][1]; });
+  document.querySelectorAll(".plant-pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.plant === key));
+  document.getElementById("plantName").textContent = P.name;
+}
+// plant switcher: cycles by itself in the hero until someone picks one
+let picked = false;
+document.querySelectorAll(".plant-pick button").forEach(b => b.addEventListener("click", () => { picked = true; setPlant(b.dataset.plant); }));
+const order = Object.keys(PLANTS); let cur = 0;
+setPlant("car");
+if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
+
 const steps = [document.querySelector(".hero"), ...document.querySelectorAll(".step")];
 const rail = [...document.querySelectorAll(".rail b")];
 let progress = 0, shown = 0;
@@ -506,6 +605,7 @@ function readScroll(){
   const mid = innerHeight * .55; let k = 0;
   steps.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < mid) k = i + Math.min(1, Math.max(0, (mid - r.top) / r.height)) - 1; });
   progress = Math.max(0, Math.min(KEYS.length - 1, k + .5));
+  if (progress > .6) picked = true;            // stop cycling once the story starts
   rail.forEach((b, i) => b.classList.toggle("on", Math.round(progress) === i));
   const under = document.elementsFromPoint(innerWidth/2, 70).find(el => el.matches("section, #stage, footer")); document.getElementById("nav").classList.toggle("light", !!under && under.matches("section.l"));
 }
@@ -521,42 +621,46 @@ new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(docum
 function tick(){
   requestAnimationFrame(tick);
   if (!stageVisible) return;
-  const t = clock.getElapsedTime();
+  const t = clock.getElapsedTime(), f = P.fault;
   shown += (progress - shown) * (reduce ? 1 : .06);
   key(shown, cp, "p"); key(shown, ct, "t");
   if (shown < .3 && !reduce){ cp.x += Math.sin(t*.1)*3; cp.z += Math.cos(t*.1)*1.5; }
   camera.position.copy(cp); camera.lookAt(ct);
   const flag = amt(3.3, 3.8) * (1 - amt(4.6, 5));
-  cars.forEach(c => {
-    if (!reduce){ c.position.x += .03; if (c.position.x > 24.5) c.position.x = -25; }
-    styleCar(c, c.position.x);
-    if (flag > .3 && c.userData.batch < 2 && c.position.x > sx[4]) c.userData.body.material.color.setHex(AMBER);
+  items.forEach(c => {
+    if (!reduce){ c.position.x += .03; if (c.position.x > 24.5) c.position.x = -25; if (P.product === "coil") c.rotation.z -= .02; }
+    styleItem(c, c.position.x);
+    if (flag > .3 && c.userData.batch < 2 && c.position.x > sx[f]) c.userData.mat.color.setHex(AMBER);
   });
   if (!reduce){
-    robots.forEach((r, i) => { r.s.rotation.z = Math.sin(t*1.4 + i)*.35; r.e.rotation.z = -.5 + Math.sin(t*1.4 + i + 1)*.35; r.spark.intensity = i < 2 && Math.random() < .3 ? 3 : 0; });
+    robots.forEach((r, i) => { r.s.rotation.z = Math.sin(t*1.4 + i)*.35; r.e.rotation.z = -.5 + Math.sin(t*1.4 + i + 1)*.35; r.spark.intensity = i < 2 && P.product !== "bin" && Math.random() < .3 ? 3 : 0; });
     ram.position.y = 3.7 + Math.abs(Math.sin(t*1.5))*.5;
     spindle.rotation.y = t*8;
   }
   const p1 = amt(.5, 1) * (1 - amt(2.6, 3.2));
   pin.material.opacity = p1; pin.rotation.y = t; pin.position.y = 2.6 + Math.sin(t*2)*.15;
-  complaintCar.userData.body.material.color.setHex(p1 > .3 ? AMBER : 0x66717b);
+  complaintItem.userData.mat.color.setHex(p1 > .3 ? AMBER : DONE[P.product]);
   trace.geometry.setDrawRange(0, Math.floor(amt(1.3, 2.1) * 4)); trace.material.opacity = 1 - amt(4.4, 5);
   const c = amt(2.3, 2.9) * (1 - amt(4.4, 5));
   chart.traverse(o => o.material && (o.material.opacity = c));
   const sp = ser.geometry.attributes.position, hp = hot.geometry.attributes.position;
-  for (let i = 0; i < N; i++){ const d = i > 30 ? (i-30)/(N-30) : 0, y = .7 + d*1.15 + Math.sin(i*1.7 + t*2)*.05; sp.setY(i, Math.min(y, 1.5)); hp.setY(i, Math.max(y, 1.5)); }
+  for (let i = 0; i < N; i++){
+    const d = i > 30 ? (i-30)/(N-30) : 0, wob = Math.sin(i*1.7 + t*2)*.05;
+    if (P.dir > 0){ const y = .7 + d*1.15 + wob; sp.setY(i, Math.min(y, 1.5)); hp.setY(i, Math.max(y, 1.5)); }
+    else { const y = 1.9 - d*1.15 + wob; sp.setY(i, Math.max(y, 1.5)); hp.setY(i, Math.min(y, 1.5)); }
+  }
   sp.needsUpdate = hp.needsUpdate = true;
   const fault = amt(2.3, 2.9) * (1 - amt(4.6, 5));
   ring.material.opacity = fault * (.55 + .45*Math.sin(t*4));
-  torquePortal.children.forEach(m => m.material.color.setHex(fault > .3 ? AMBER : LINE));
+  faultBox.material.opacity = fault;
   renderer.render(scene, camera);
   const w = canvas.clientWidth, h = canvas.clientHeight;
-  ST.forEach(([n, x], i) => {
-    v.set(x, LH[i], i === 7 ? 4 : 0).project(camera);
+  sx.forEach((x, i) => {
+    v.set(x, i === 7 ? 2.6 : 4.2, i === 7 ? 4 : 0).project(camera);
     const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
-    el.classList.toggle("hot", (i === 4 && fault > .3) || (i === 7 && p1 > .3));
+    el.classList.toggle("hot", (i === f && fault > .3) || (i === 7 && p1 > .3));
   });
-  v.set(sx[4]-2.6, 6.7, -2).project(camera);
+  v.set(sx[f]-2.6, 6.7, -2).project(camera);
   chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
 }
 tick();
@@ -589,8 +693,8 @@ const FAQ = [
   [/\bsap\b|servicenow|\bmes\b|connect|integrat|\bopc\b|ignition|\bsystems?\b|trace through|\bread\b/i, "SAP (OData), ServiceNow, OPC UA (Ignition, Kepware), SQL, REST, plus Excel, PDFs and scans. Read-only by default. A pilot can start from exports alone."],
   [/\bdata\b|secur|\bcloud\b|servers?|prem|privacy/i, "Your own workspace, named sign-offs and a tamper-evident log. If data can't leave the plant, it runs on your servers with open-weight models."],
   [/accura|proof|replay|score|history/i, "We replay your closed complaints blind. Pilot target: right cause in 8 of 10, and 9 of 10 affected batches found. Every miss is shown."],
-  [/sign|8d|approve/i, "VERITAS drafts the 8D. A named engineer approves it with a reason, and the case only closes once new readings stay in limits."],
-  [/complaint|dealer|claim/i, "It reads the claim text, photos and dealer notes, even scans, then links the vehicles to their batch and the stations they passed."],
+  [/sign|8d|approve/i, "VERITAS drafts the 8D, or the deviation and CAPA in pharma. A named person approves it with a reason, and the case only closes once new readings stay in limits."],
+  [/complaint|dealer|claim/i, "It reads the complaint, photos, lab results and notes, even scans, then links the product to its batch and every station it passed."],
   [/test each|station|hypothes/i, "Each station is a hypothesis. VERITAS checks its readings for the batch's time window, clears the normal ones and names the one that drifted."],
   [/root cause/i, "Root Cause: complaint → vehicles → batch → stations → the reading that drifted, with the records that prove it."],
   [/\beco\b/i, "ECO: when a part goes Rev B → C, it lists every affected assembly, drawing, BOM and work instruction, and checks the line data for a change point."],
@@ -606,7 +710,7 @@ const FAQ = [
   [/jepa|technolog|proprietar|\bmodels?\b|\bai\b|intelligen/i, "VERITAS has its own models built on JEPA (joint-embedding predictive architecture). They learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find past cases that look like a new failure. The sensor models are in development and the parts model is a prototype. Every suggestion is scored on your closed cases first."],
   [/stack|tech|built with|under the hood|llm|claude/i, "The stack: an AI investigator (Claude, or open-weight models on your servers), a vision reader for scans and drawings, our JEPA models for similar cases and early warning, a rule engine for limits and tolerances, a 3D digital twin, and a hash-chained evidence ledger."],
   [/nucleus|who are you|your name/i, "I'm Nucleus, the VERITAS assistant. Ask me about investigations, workflows, our JEPA-based technology or a pilot."],
-  [/what|veritas|about|\bdo\b|hello|\bhi\b/i, "I find why something failed in a car plant: from the dealer complaint back to the station, batch and reading that caused it, with the proof. An engineer signs off."],
+  [/what|veritas|about|\bdo\b|hello|\bhi\b/i, "I'm manufacturing intelligence: I find why something failed in any plant, car, pharma, fasteners, steel or moulding, from the complaint back to the station, batch and reading that caused it, with the proof. A person signs off."],
 ];
 const CHIPS = ["What does VERITAS do?", "What is your JEPA technology?", "How does the pilot work?", "Can it run on our servers?"];
 const log = document.getElementById("log"), chat = document.getElementById("chat"), bot = document.getElementById("bot"), bubble = document.getElementById("bubble");
@@ -636,11 +740,12 @@ async function answer(q){
   } catch (e) {}
   if (reply){ t.innerHTML = md(reply); history.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
   else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; history.pop(); }
+  if (window.followCards) window.followCards(q + " " + (reply || ""), q);
   setState(false); log.scrollTop = log.scrollHeight;
 }
 function openChat(q){
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
-  if (!log.children.length) add("b", "Hi, I'm Nucleus, the VERITAS assistant. Type or tap the mic and ask me anything: how I investigate a failure, the workflows, or a pilot at your plant.");
+  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6,7]); }
   if (typeof q === "string") answer(q); else document.getElementById("chatIn").focus();
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
@@ -650,6 +755,38 @@ document.getElementById("chatClose").onclick = closeChat;
 CHIPS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => answer(c); document.getElementById("chips").appendChild(b); });
 document.getElementById("chatForm").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatIn"); if (i.value.trim()) answer(i.value.trim()); i.value = ""; };
 addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.contains("open")) closeChat(); });
+
+// ---- carousel cards: swipeable prompts with a little depth
+const CARDS = [
+  {k:"60-sec tour", t:"Watch an investigation", d:"Complaint to root cause", g:"rgba(240,165,48,.55)", q:"Walk me through how VERITAS investigates a complaint, step by step."},
+  {k:"our tech", t:"JEPA intelligence", d:"Learns your plant, no labels", g:"rgba(139,124,255,.6)", q:"What is your JEPA technology and how does it help?"},
+  {k:"9 workflows", t:"ECO · BOM · Drawing", d:"and six more", g:"rgba(79,209,181,.5)", q:"Which workflows does VERITAS cover?"},
+  {k:"proof", t:"8 in 10 right cause", d:"Scored on your history", g:"rgba(255,122,107,.5)", q:"How do you prove accuracy on our plant?"},
+  {k:"4 weeks", t:"Pilot plan", d:"Load, replay, shadow, decide", g:"rgba(240,165,48,.5)", q:"How does the pilot work?"},
+  {k:"on-prem", t:"Your servers", d:"Data never leaves the plant", g:"rgba(139,124,255,.5)", q:"Can VERITAS run on our own servers?"},
+  {k:"the stack", t:"What's under the hood", d:"AI, vision, rules, twin", g:"rgba(79,209,181,.45)", q:"What technology is VERITAS built on?"},
+  {k:"team", t:"Meet the founder", d:"Fawaz, Founder & CEO", g:"rgba(255,122,107,.45)", q:"Who founded VERITAS?"},
+];
+const FOLLOW = [
+  [/jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [4,3,5]], [/server|data|secur|prem/i, [5,6,4]],
+  [/workflow|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]], [/found|ceo|team|fawaz/i, [7,0,4]],
+];
+function showCards(idx){
+  const wrap = document.createElement("div"); wrap.className = "m cards";
+  const rail = document.createElement("div"); rail.className = "rail2"; rail.setAttribute("role", "list");
+  idx.forEach(i => { const c = CARDS[i], b = document.createElement("button"); b.type = "button"; b.className = "cc"; b.style.setProperty("--g", c.g); b.setAttribute("role", "listitem");
+    b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => answer(c.q); rail.appendChild(b); });
+  const dots = document.createElement("div"); dots.className = "dots"; dots.innerHTML = idx.map((_, i) => `<b class="${i ? "" : "on"}"></b>`).join("");
+  rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / (rail.firstChild.offsetWidth + 10)); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i)); }, {passive:true});
+  wrap.append(rail, dots); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+}
+window.followCards = (q, asked) => {
+  const f = FOLLOW.find(([re]) => re.test(q));
+  let idx = (f ? f[1] : [0, 4, 1]).filter(i => CARDS[i].q !== asked);
+  for (let i = 0; idx.length < 3 && i < CARDS.length; i++) if (!idx.includes(i) && CARDS[i].q !== asked) idx.push(i);
+  showCards(idx.slice(0, 3));
+};
+
 // ---- voice: English speech-to-text (mic) and text-to-speech (spoken answers), using the browser's own engines
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const synth = window.speechSynthesis;

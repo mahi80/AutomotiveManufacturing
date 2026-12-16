@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VERITAS: find why it failed, prove it</title>
+<meta name="description" content="VERITAS investigates quality failures in car plants: from a dealer complaint back to the station, batch and reading that caused it.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<style>
+:root{
+  --ink:#0d1013; --ink2:#4a5056; --ink3:#80878e; --rule:#d9dcdf; --paper:#fff; --paper2:#f2f3f4;
+  --night:#14171a; --night2:#1c2024; --nrule:#2c3237; --ntext:#e9ecee; --ntext2:#9aa3ab;
+  --signal:#f0a530;
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);font-size:12.5px}
+.idx{font-family:var(--mono);font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:10px}
+.idx i{width:7px;height:7px;background:var(--signal);display:inline-block}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:28px;padding:18px 32px;color:var(--ntext);background:linear-gradient(#14171ae6,#14171a00);transition:background .3s,color .3s}
+nav.light{background:#ffffffee;color:var(--ink);border-bottom:1px solid var(--rule)}
+.brand{font-weight:500;letter-spacing:.18em;font-size:15px;display:flex;align-items:center;gap:10px;text-decoration:none}
+nav .links{display:flex;gap:24px;margin-left:auto;font-size:14.5px}
+nav .links a{text-decoration:none;opacity:.8}
+nav .links a:hover{opacity:1}
+.btn{font:500 14.5px var(--sans);border:1px solid currentColor;background:none;color:inherit;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn.solid{background:var(--signal);border-color:var(--signal);color:#14171a}
+@media (max-width:860px){nav .links{display:none}nav{gap:12px}nav .btn{margin-left:auto}}
+
+#stage{position:relative;background:var(--night);color:var(--ntext);overflow:clip}
+#gl{position:sticky;top:0;height:100vh;width:100%;display:block}
+#shade{position:sticky;top:0;height:100vh;margin-top:-100vh;pointer-events:none;background:linear-gradient(90deg,#14171ae0 0%,#14171a80 26%,#14171a00 50%)}
+#labels{position:sticky;top:0;height:0;z-index:1}
+.plabel{position:absolute;font-family:var(--mono);font-size:11px;color:#b9c1c8;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%);transition:color .3s}
+.plabel.hot{color:var(--signal)}
+.over{position:relative;margin-top:-100vh;z-index:2}
+.hero,.step{min-height:100vh;display:flex;pointer-events:none}
+.hero{flex-direction:column;justify-content:flex-end;padding:110px 0 10vh}
+.step{align-items:center}
+.hero .wrap,.step .wrap{max-width:none;width:100%;padding-left:max(32px,6vw)}
+.hero .wrap>*,.card{pointer-events:auto}
+.hero h1{font-weight:500;font-size:clamp(48px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;margin-top:22px}
+.hero p{color:var(--ntext2);font-size:19px;margin-top:22px;max-width:34ch}
+.hero .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.card{max-width:380px;border-left:2px solid var(--signal);padding:6px 0 6px 22px}
+.card .n{font-family:var(--mono);font-size:13px;color:var(--signal)}
+.card h3{font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 14px}
+.card .rec{font-family:var(--mono);font-size:12.5px;color:var(--ntext2)}
+.card .rec b{color:var(--ntext);font-weight:400}
+.rail{position:sticky;top:50vh;float:right;margin-right:28px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.rail b{width:7px;height:7px;background:#3a4147;display:block;transition:background .3s,transform .3s}
+.rail b.on{background:var(--signal);transform:scale(1.4)}
+
+section{padding:120px 0}
+section.l{border-top:1px solid var(--rule)}
+section.d{background:var(--night);color:var(--ntext)}
+section.d .idx{color:var(--ntext2)}
+.head{display:flex;align-items:baseline;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.head h2{font-weight:500;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.03em;line-height:1.02}
+
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.app{background:#fff;padding:26px 24px 28px}
+.app svg{display:block;margin-bottom:28px}
+.app h3{font-weight:500;font-size:22px;letter-spacing:-.01em}
+.app p{color:var(--ink2);font-size:15px;margin-top:4px}
+.app .st{margin-top:22px;font-family:var(--mono);font-size:12px;display:flex;gap:8px;align-items:center;color:var(--ink3)}
+.app .st i{width:7px;height:7px;border:1px solid var(--ink3)}
+.app .st.live{color:var(--ink)}.app .st.live i{background:var(--signal);border-color:var(--signal)}
+@media (max-width:900px){.apps{grid-template-columns:1fr 1fr}}
+
+.wfs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.wf{background:var(--paper2);padding:26px 24px;display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:start;cursor:pointer;transition:background .2s;border:0;text-align:left;font:inherit;color:inherit}
+.wf:hover{background:#fff}
+.wf b{font-weight:500;font-size:19px;display:block}
+.wf span{color:var(--ink2);font-size:14.5px}
+.wf em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink3);display:block;margin-top:10px}
+@media (max-width:900px){.wfs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.wfs,.apps{grid-template-columns:1fr}}
+
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.nums b{display:block;font:500 clamp(64px,8vw,112px) var(--sans);letter-spacing:-.05em;line-height:.9}
+.nums span{font-family:var(--mono);font-size:12.5px;color:var(--ntext2)}
+.board{border:1px solid var(--nrule);background:var(--night2);font-family:var(--mono);font-size:12.5px}
+.board .r{display:grid;grid-template-columns:1.1fr 1.4fr 1.4fr .6fr;padding:12px 16px;border-bottom:1px solid var(--nrule);color:#cfd6dc}
+.board .r:first-child{color:#6d767e}.board .r:last-child{border:0}
+.board .x{color:var(--signal)}
+.fine{margin-top:18px;font-family:var(--mono);font-size:12px;color:#6d767e}
+@media (max-width:900px){.proof{grid-template-columns:1fr}}
+
+#jepa{width:100%;height:auto;display:block;margin:10px 0 30px}
+.lede{color:var(--ntext2);font-size:19px;max-width:58ch;margin:-28px 0 30px}
+.jcols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--nrule);padding-top:24px}
+.jcols b{display:block;font-weight:500;font-size:19px}
+.jcols span{color:var(--ntext2);font-size:15px;display:block}
+.jcols em{display:inline-flex;gap:8px;align-items:center;font-style:normal;font-family:var(--mono);font-size:12px;color:#6d767e;margin-top:12px}
+.jcols em:before{content:"";width:7px;height:7px;border:1px solid #6d767e}
+.jcols em.dev{color:#cfd6dc}.jcols em.dev:before{background:var(--signal);border-color:var(--signal)}
+@media (max-width:760px){.jcols{grid-template-columns:1fr}}
+.stack{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--nrule);border:1px solid var(--nrule)}
+.stack>div{background:var(--night);padding:22px 22px 24px}
+.stack .stk-h{grid-column:1/-1;padding:12px 22px;font-family:var(--mono);font-size:12.5px;color:var(--ntext2);background:var(--night2)}
+.stack em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--signal)}
+.stack b{display:block;font-weight:500;font-size:19px;margin:6px 0 4px}
+.stack span{color:var(--ntext2);font-size:14.5px}
+@media (max-width:760px){.stack{grid-template-columns:1fr}}
+.founder{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:56px;align-items:end}
+.ph{position:relative;margin:0;border:1px solid var(--nrule);overflow:hidden}
+.ph img{display:block;width:100%;height:auto;filter:contrast(1.04)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .tag{position:absolute;font-family:var(--mono);font-size:11px;color:#14171a;background:var(--signal);padding:3px 7px;white-space:nowrap}
+.ph .tag.dim{background:#14171ad9;color:var(--signal);border:1px solid var(--signal)}
+.who em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--signal)}
+.who b{display:block;font-weight:500;font-size:clamp(56px,7vw,96px);letter-spacing:-.04em;line-height:.95;margin:10px 0 18px}
+.who p{color:var(--ntext2);font-size:18px;max-width:34ch}
+@media (max-width:760px){.founder{grid-template-columns:1fr;gap:28px}}
+#hub{width:100%;height:auto;display:block}
+
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.ctrl svg{display:block;margin-bottom:16px}
+.ctrl b{font-weight:500;font-size:19px}
+.ctrl p{color:var(--ntext2);font-size:15px}
+@media (max-width:900px){.ctrl{grid-template-columns:1fr 1fr}}
+
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.weeks div{border-top:4px solid var(--ink);padding-top:18px}
+.weeks div:nth-child(1){border-color:#c9cdd1}.weeks div:nth-child(2){border-color:#9aa1a7}.weeks div:nth-child(3){border-color:#5d646a}.weeks div:nth-child(4){border-color:var(--signal)}
+.weeks em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.weeks b{display:block;font-weight:500;font-size:26px;letter-spacing:-.02em;margin:4px 0}
+.weeks span{color:var(--ink2);font-size:15px}
+@media (max-width:760px){.weeks{grid-template-columns:1fr 1fr;row-gap:24px}}
+footer{background:var(--night);color:var(--ntext2);padding:30px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+#bot{position:fixed;right:26px;bottom:26px;z-index:42;width:96px;height:96px;cursor:pointer;border:0;background:none;padding:0;transition:all .45s cubic-bezier(.2,.8,.2,1)}
+#bot canvas{width:100%;height:100%;display:block}
+#bot.docked{right:calc(min(420px,100vw - 32px) + 24px - 74px);bottom:calc(min(640px,100vh - 48px) + 24px - 70px);width:64px;height:64px}
+#bubble{position:fixed;right:132px;bottom:54px;z-index:41;max-width:250px;background:var(--night);color:var(--ntext);border:1px solid #3a4147;padding:11px 14px;font-size:14px;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
+#bubble.show{opacity:1;transform:none;pointer-events:auto}
+#bubble:after{content:"";position:absolute;right:-6px;bottom:16px;width:10px;height:10px;background:var(--night);border-right:1px solid #3a4147;border-top:1px solid #3a4147;transform:rotate(45deg)}
+#bubble small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--signal);margin-bottom:2px}
+#chat{position:fixed;right:24px;bottom:24px;z-index:41;width:min(420px,calc(100vw - 32px));height:min(640px,calc(100vh - 48px));background:var(--night);color:var(--ntext);border:1px solid #3a4147;display:flex;flex-direction:column;box-shadow:0 24px 60px #000a;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:opacity .3s,transform .3s}
+#chat.open{opacity:1;transform:none;pointer-events:auto}
+#chat header{display:flex;align-items:center;gap:12px;padding:18px 18px 18px 88px;border-bottom:1px solid var(--nrule);min-height:76px}
+#chat header b{font-weight:500;display:block}
+#chat header span{font-family:var(--mono);font-size:11px;color:var(--ntext2)}
+#chat header #voice{margin-left:auto}
+#chat header button{background:none;border:0;color:var(--ntext2);font-size:22px;cursor:pointer}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.m{max-width:88%;font-size:15px}
+.m.b{align-self:flex-start;color:#dfe4e8}
+.m.u{align-self:flex-end;background:#262b30;padding:9px 13px}
+.m.b ul{margin:6px 0 6px 18px}.m.b p+p{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chips button{background:none;border:1px solid #3a4147;color:#cfd6dc;font:13px var(--sans);padding:6px 10px;cursor:pointer}
+.chips button:hover{border-color:var(--signal)}
+#chat form{display:flex;border-top:1px solid var(--nrule)}
+#chat input{flex:1;background:none;border:0;color:var(--ntext);font:15px var(--sans);padding:16px 18px}
+#chat input:focus{outline:none}
+.ib{background:none;border:0;color:var(--ntext2);cursor:pointer;padding:0 12px;display:flex;align-items:center}
+.ib:hover{color:var(--ntext)}
+#voice[aria-pressed="false"] .wave{opacity:.25}
+#voice[aria-pressed="true"]{color:var(--signal)}
+#mic.on{color:#14171a;background:var(--signal);animation:blink 1.2s infinite}
+#chat form button[type=submit]{background:var(--signal);border:0;color:#14171a;font:500 14px var(--sans);padding:0 18px;cursor:pointer}
+.typing{display:inline-flex;gap:4px}.typing i{width:5px;height:5px;background:var(--ntext2);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.typing i{animation:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
+  <div class="links"><a href="#how">How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a><a href="#team">Team</a></div>
+  <button class="btn" type="button" data-chat>Ask Nucleus</button>
+</nav>
+
+<div id="stage">
+  <canvas id="gl" aria-label="3D car plant: body shop, paint, assembly, wheel torque, test and yard"></canvas>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="labels"></div>
+  <div class="over" id="top">
+    <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
+      <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Quality investigation for car plants</div>
+      <h1>Find why it failed.<br>Prove it.</h1>
+      <p>From a dealer complaint to the exact station, batch and reading.</p>
+      <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
+    </div></div>
+    <div id="how"></div>
+    <div class="step" data-tip="How does VERITAS read a dealer complaint?"><div class="wrap"><div class="card"><div class="n">/0.1 Complaint</div><h3>Loose wheel nuts on 14 cars.</h3><div class="rec">QM-200481 · <b>dealer claim + photos</b></div></div></div></div>
+    <div class="step" data-tip="Which systems does it trace through?"><div class="wrap"><div class="card"><div class="n">/0.2 Trace</div><h3>Back to batch R-1002.</h3><div class="rec">8 stations · <b>shift B</b></div></div></div></div>
+    <div class="step" data-tip="How does it test each station?"><div class="wrap"><div class="card"><div class="n">/0.3 Test</div><h3>Torque drifted to 262 N·m.</h3><div class="rec">limit 250 · <b>station 5, wheel torque</b></div></div></div></div>
+    <div class="step" data-tip="How accurate is it?"><div class="wrap"><div class="card"><div class="n">/0.4 Prove</div><h3>Every affected car, found.</h3><div class="rec">also at risk · <b>R-1003, R-1004</b></div></div></div></div>
+    <div class="step" data-tip="Who signs off the 8D?"><div class="wrap"><div class="card"><div class="n">/0.5 Close</div><h3>8D drafted. Engineer signs.</h3><div class="rec">CASE-2026-014 · <b>fix verified on new readings</b></div></div></div></div>
+  </div>
+</div>
+
+<section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/1.0</div><h2>One engine. Four applications.</h2></div>
+  <div class="apps">
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Plant quality and root cause</p><div class="st live"><i></i>Working demo</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
+  </div>
+</div></section>
+
+<section class="d" id="core" data-tip="What is JEPA and why does it matter?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/2.0</div><h2>Our own manufacturing intelligence.</h2></div>
+  <p class="lede">Proprietary models built on JEPA, the joint-embedding predictive architecture. They learn how a plant normally behaves from its own sensor, part and drawing data, without labels, then find the past cases a new failure looks like.</p>
+  <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into the JEPA encoder, which predicts the hidden part in latent space and finds the nearest past cases">
+    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
+      <text x="0" y="24">1  plant signal, part hidden</text>
+      <path d="M0 150 C30 140 50 160 80 150 S130 140 160 152 S210 160 240 146" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
+      <rect x="244" y="90" width="92" height="120" fill="none" stroke="#f0a530" stroke-dasharray="5 4"/>
+      <text x="252" y="232" fill="#f0a530">hidden</text>
+      <path d="M340 148 C370 152 390 140 420 150" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
+      <path d="M440 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
+      <text x="530" y="24">2  JEPA predicts it</text>
+      <rect x="530" y="95" width="210" height="110" fill="#1c2024" stroke="#2c3237"/>
+      <text x="548" y="140" fill="#e9ecee" font-family="Inter Tight, sans-serif" font-size="20">encoder</text>
+      <text x="548" y="168">in latent space,</text>
+      <text x="548" y="186">not pixel by pixel</text>
+      <path d="M750 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
+      <text x="840" y="24">3  nearest past cases</text>
+      <g id="dots"></g>
+    </g>
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5d646a"/></marker></defs>
+  </svg>
+  <div class="jcols">
+    <div><b>Sensor patterns</b><span>Matches a drift to past root causes, and warns early</span><em class="dev">In development</em></div>
+    <div><b>Parts and drawings</b><span>Finds look-alike parts for ECO impact and reuse</span><em class="dev">Prototype</em></div>
+    <div><b>Defect images</b><span>Recognises a defect seen before</span><em>Planned</em></div>
+  </div>
+  <p class="fine">Every suggestion is scored against your closed cases before it is used, and people still decide.</p>
+  <div class="stack" aria-label="The VERITAS technology stack">
+    <div class="stk-h"><span>/2.1 The stack</span></div>
+    <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
+    <div><em>Vision</em><b>Document reader</b><span>Scans, handwritten CAPAs, drawings, GD&amp;T, photos</span></div>
+    <div><em>Learning</em><b>JEPA models</b><span>Similar past cases and early warning</span></div>
+    <div><em>Rules</em><b>Check engine</b><span>Limits, control plans, tolerances. No AI in the final check</span></div>
+    <div><em>Simulation</em><b>Digital twin</b><span>3D replica of the line, for demos and replay</span></div>
+    <div><em>Trust</em><b>Evidence ledger</b><span>Hash-chained log of every read and sign-off</span></div>
+  </div>
+</div></section>
+
+<section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Nine workflows.</h2></div>
+  <div class="wfs" id="wfs"></div>
+</div></section>
+
+<section class="d" id="proof" data-tip="How do you score it on my plant's history?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/4.0</div><h2>Scored on your closed cases first.</h2></div>
+  <div class="proof">
+    <div class="nums"><div><b>8<span style="font:inherit;color:#5d646a">/10</span></b><span>right root cause</span></div><div><b>9<span style="font:inherit;color:#5d646a">/10</span></b><span>affected batches found</span></div></div>
+    <div><div class="board" role="img" aria-label="Example replay scoreboard">
+      <div class="r"><span>complaint</span><span>expected</span><span>found</span><span>score</span></div>
+      <div class="r"><span>QM-200481</span><span>ST-05 torque</span><span>ST-05 torque</span><span>100</span></div>
+      <div class="r"><span>QM-200517</span><span>ST-02 weld</span><span>ST-02 weld</span><span>100</span></div>
+      <div class="r"><span>QM-200533</span><span>supplier lot L-77</span><span>supplier lot L-77</span><span class="x">85</span></div>
+      <div class="r"><span>QM-200560</span><span>ST-07 water test</span><span class="x">ST-06 alignment</span><span class="x">0</span></div>
+    </div><p class="fine">Pilot targets. Example rows. Demo plants are simulated.</p></div>
+  </div>
+</div></section>
+
+<section class="l" data-tip="Can it read our SAP and MES?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/5.0</div><h2>Reads what you already run.</h2></div>
+  <svg id="hub" viewBox="0 0 1180 360" role="img" aria-label="SAP, ServiceNow, OPC UA, SQL, REST and file scans feed into VERITAS, which sends cases, 8D reports and evidence packs back">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#80878e"/></marker></defs>
+    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#0d1013">
+      <g id="srcs"></g>
+      <rect x="470" y="120" width="240" height="120" fill="#14171a"/>
+      <rect x="682" y="212" width="16" height="16" fill="#f0a530"/>
+      <text x="590" y="175" text-anchor="middle" fill="#e9ecee" font-family="Inter Tight, sans-serif" font-size="26" letter-spacing="4">VERITAS</text>
+      <text x="590" y="202" text-anchor="middle" fill="#9aa3ab" font-size="12">read-only by default</text>
+      <g id="outs"></g>
+    </g>
+  </svg>
+</div></section>
+
+<section class="d" data-tip="Can it run on our own servers?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/6.0</div><h2>You stay in control.</h2></div>
+  <div class="ctrl">
+    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="11" height="11"/><rect x="18" y="18" width="11" height="11"/><rect x="18" y="3" width="11" height="11" fill="#f0a530" stroke="none"/></svg><b>Own workspace</b><p>Nothing shared between companies</p></div>
+    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><path d="M4 26c4-1 6-9 9-9s3 6 6 6 4-4 9-5"/><path d="M4 29h24"/><rect x="23" y="4" width="6" height="6" fill="#f0a530" stroke="none"/></svg><b>Named sign-off</b><p>People approve, with a reason</p></div>
+    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="8" height="8"/><rect x="12" y="12" width="8" height="8"/><rect x="21" y="20" width="8" height="8" fill="#f0a530" stroke="none"/><path d="M11 8h5v4M20 16h5v4"/></svg><b>Audit trail</b><p>Tamper-evident, IATF-ready</p></div>
+    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="26" height="9"/><rect x="3" y="18" width="26" height="9"/><rect x="22" y="21" width="4" height="3" fill="#f0a530" stroke="none"/></svg><b>Your servers</b><p>Open-weight models, on-prem</p></div>
+  </div>
+</div></section>
+
+<section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/7.0</div><h2>Four-week pilot.</h2></div>
+  <div class="weeks">
+    <div><em>Week 1</em><b>Load</b><span>Exports + 30 closed cases</span></div>
+    <div><em>Week 2</em><b>Replay</b><span>Scored blind</span></div>
+    <div><em>Week 3</em><b>Shadow</b><span>Runs beside your team</span></div>
+    <div><em>Week 4</em><b>Decide</b><span>Go or no-go</span></div>
+  </div>
+</div></section>
+
+<section class="d" id="team" data-tip="Who is behind VERITAS?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/8.0</div><h2>Founder.</h2></div>
+  <div class="founder">
+    <figure class="ph">
+      <img src="fawaz.jpg" alt="Fawaz, Founder and CEO of VERITAS, at a car" width="582" height="891" loading="lazy">
+      <svg viewBox="0 0 100 153" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M30 58v-4h4M92 54h4v4M96 96v4h-4M34 100h-4v-4" fill="none" stroke="#f0a530" stroke-width=".6"/>
+        <path d="M14 103 L100 55" stroke="#f0a530" stroke-width=".45" stroke-dasharray="1.6 1.2"/>
+        <circle cx="76" cy="64" r="1.6" fill="#f0a530"/><path d="M76 64 L86 46" stroke="#f0a530" stroke-width=".35"/>
+      </svg>
+      <figcaption>
+        <span class="tag" style="left:58%;top:24%">QM-200533 · door seal</span>
+        <span class="tag dim" style="left:6%;top:71%">gap 4.2 mm · limit 4.5</span>
+      </figcaption>
+    </figure>
+    <div class="who">
+      <em>Founder &amp; CEO</em>
+      <b>Fawaz</b>
+      <p>Leads VERITAS: customers, partners and the company.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown.</span></div></footer>
+
+<div id="bubble" role="button" tabindex="0"><small>NUCLEUS</small><span id="bubbleText"></span></div>
+<button id="bot" type="button" aria-label="Ask Nucleus" data-chat><canvas id="botgl" width="192" height="192"></canvas></button>
+<div id="chat" role="dialog" aria-label="Ask Nucleus">
+  <header><div><b>Nucleus</b><span id="botState">VERITAS assistant · online</span></div><button type="button" id="voice" class="ib" aria-pressed="false" aria-label="Read answers aloud" title="Read answers aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button type="button" id="chatClose" aria-label="Close chat">×</button></header>
+  <div id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Ask anything…" autocomplete="off" aria-label="Your question"><button type="button" id="mic" class="ib" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="submit">Send</button></form>
+</div>
+
+<script>
+const I = {
+  root:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  eco:'<path d="M4 8h13l-3-3M20 16H7l3 3"/><rect x="17" y="14" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  bom:'<rect x="9" y="2" width="6" height="5"/><rect x="2" y="16" width="6" height="5"/><rect x="16" y="16" width="6" height="5" fill="#f0a530" stroke="none"/><path d="M12 7v5H5v4M12 12h7v4"/>',
+  draw:'<path d="M3 20h18M3 20V4M7 16l5-8 5 8"/><rect x="15" y="3" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  asm:'<rect x="4" y="14" width="16" height="6"/><rect x="7" y="8" width="10" height="6"/><rect x="10" y="3" width="4" height="5" fill="#f0a530" stroke="none"/>',
+  review:'<rect x="4" y="3" width="14" height="18"/><path d="M8 12l3 3 5-6"/><rect x="16" y="17" width="5" height="5" fill="#f0a530" stroke="none"/>',
+  search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/><rect x="8" y="8" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  warranty:'<path d="M2 16h20v-3l-3-1-3-4H8l-3 4-3 1z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2" fill="#f0a530" stroke="#f0a530"/>',
+  recover:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/>',
+};
+const WF = [
+  ["root","Root Cause","Complaint → station → reading","Industrial"],
+  ["eco","ECO","Rev B → C: what's affected","Industrial"],
+  ["bom","BOM","Compare versions, wastage","Industrial"],
+  ["draw","Drawing","Title block, GD&T check","Industrial"],
+  ["asm","Assembly","Steps from BOM and SOPs","Industrial"],
+  ["review","Design Review","What blocks release","Industrial"],
+  ["search","Search","Cited answers by revision","Industrial"],
+  ["warranty","Warranty","Group claims, find the lot","Automotive"],
+  ["recover","Recovery","Supplier chargeback evidence","Finance"],
+];
+document.getElementById("wfs").innerHTML = WF.map(([k,n,d,a]) =>
+  `<button class="wf" type="button" data-ask="Explain the ${n} workflow"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}</em></div></button>`).join("");
+const SRC = ["SAP · OData","ServiceNow","OPC UA · Ignition","SQL · MES, historian","REST APIs","Excel, PDF, scans"];
+const OUT = ["Cases + 8D","Evidence pack","ServiceNow tasks"];
+const box = (x,y,w,t,dark) => `<rect x="${x}" y="${y}" width="${w}" height="40" fill="${dark?"#14171a":"#fff"}" stroke="#0d1013"/><text x="${x+16}" y="${y+25}" fill="${dark?"#e9ecee":"#0d1013"}">${t}</text>`;
+document.getElementById("srcs").innerHTML = SRC.map((t,i)=>{const y=10+i*58; return box(0,y,250,t)+`<path d="M250 ${y+20} C360 ${y+20} 360 180 466 180" fill="none" stroke="#80878e" marker-end="url(#ar)"/>`;}).join("");
+document.getElementById("outs").innerHTML = OUT.map((t,i)=>{const y=70+i*90; return `<path d="M710 180 C820 180 820 ${y+20} 926 ${y+20}" fill="none" stroke="#80878e" marker-end="url(#ar)"/>`+box(930,y,250,t,i===0);}).join("");
+
+// latent-space scatter for the technology diagram: the new case (amber) and its three nearest past cases
+(() => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const q = [1010, 150], pts = [];
+  for (let i = 0; i < 46; i++){ const a = rnd()*6.28, r = 20 + rnd()*110; pts.push([q[0] + Math.cos(a)*r*1.25, q[1] + Math.sin(a)*r*.95]); }
+  pts.sort((a, b) => Math.hypot(a[0]-q[0], a[1]-q[1]) - Math.hypot(b[0]-q[0], b[1]-q[1]));
+  let h = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i < 3 ? 4.5 : 3}" fill="${i < 3 ? "#e9ecee" : "#4a535a"}"/>`).join("");
+  h += pts.slice(0, 3).map(p => `<line x1="${q[0]}" y1="${q[1]}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#f0a530"/>`).join("");
+  h += `<rect x="${q[0]-6}" y="${q[1]-6}" width="12" height="12" fill="#f0a530"/><text x="${pts[0][0]+10}" y="${pts[0][1]-8}" fill="#e9ecee">CASE-2025-014</text>`;
+  document.getElementById("dots").innerHTML = h;
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const AMBER = 0xf0a530, LINE = 0x8e979f;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- the car plant ---------- */
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14171a);
+scene.fog = new THREE.Fog(0x14171a, 38, 95);
+const camera = new THREE.PerspectiveCamera(38, 1, .1, 200);
+scene.add(new THREE.HemisphereLight(0xdfe6ec, 0x14171a, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(10, 20, 12); scene.add(sun);
+scene.add(new THREE.GridHelper(110, 110, 0x2c3237, 0x22272b));
+const edges = (geo, color=LINE, opacity=1) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color, transparent:opacity<1, opacity}));
+const dark = new THREE.MeshStandardMaterial({color:0x23282d, roughness:.85, metalness:.1});
+const steel = new THREE.MeshStandardMaterial({color:0x5b646c, roughness:.5, metalness:.5});
+const place = (o, x, y, z) => (o.position.set(x, y, z), scene.add(o), o);
+
+place(edges(new THREE.BoxGeometry(58, 10, 18), 0x4a535a, .5), 3, 5, -1);
+for (let x = -26; x <= 32; x += 6) place(edges(new THREE.BoxGeometry(.3, 10, .3), 0x3a4147, .6), x, 5, -10);
+
+// a car silhouette, extruded: bare metal, then painted, then wheels fitted
+const prof = new THREE.Shape();
+[[-2,.35],[2,.35],[2.05,.8],[1.35,.95],[.7,1.45],[-.85,1.45],[-1.55,1],[-2.05,.9]].forEach(([x,y],i)=> i ? prof.lineTo(x,y) : prof.moveTo(x,y));
+const carGeo = new THREE.ExtrudeGeometry(prof, {depth:1.7, bevelEnabled:true, bevelSize:.06, bevelThickness:.06, bevelSegments:1});
+carGeo.translate(0, 0, -.85); carGeo.scale(.62, .62, .62);
+const carEdges = new THREE.EdgesGeometry(carGeo, 30);
+const wheelGeo = new THREE.CylinderGeometry(.24, .24, .16, 18); wheelGeo.rotateX(Math.PI/2);
+function makeCar(){
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(carGeo, new THREE.MeshStandardMaterial({color:0xaab2b9, roughness:.45, metalness:.55}));
+  const line = new THREE.LineSegments(carEdges, new THREE.LineBasicMaterial({color:0x14171a, transparent:true, opacity:.35}));
+  g.add(body, line);
+  const wheels = new THREE.Group();
+  [[-.75,.58],[.75,.58],[-.75,-.58],[.75,-.58]].forEach(([x,z]) => { const w = new THREE.Mesh(wheelGeo, new THREE.MeshStandardMaterial({color:0x0e1114, roughness:.9})); w.position.set(x, .22, z); wheels.add(w); });
+  g.add(wheels); g.userData = {body, wheels};
+  return g;
+}
+
+const ST = [["ST-01 PRESS",-22],["ST-02 BODY WELD",-15],["ST-03 PAINT",-7.5],["ST-04 TRIM",-.5],["ST-05 WHEEL TORQUE",6],["ST-06 ALIGNMENT",12],["ST-07 WATER TEST",18.5],["ST-08 YARD",27]];
+const sx = ST.map(s => s[1]);
+place(new THREE.Mesh(new THREE.BoxGeometry(4, 3.6, 3.4), dark), sx[0], 1.8, -4.2); place(edges(new THREE.BoxGeometry(4, 3.6, 3.4)), sx[0], 1.8, -4.2);
+const ram = place(new THREE.Mesh(new THREE.BoxGeometry(2.4, .5, 2), steel), sx[0], 4, -4.2);
+function portal(x, w=3.4, h=3.6){ const g = new THREE.Group(); [-w/2, w/2].forEach(dx => { const p = edges(new THREE.BoxGeometry(.25, h, 2.4)); p.position.set(dx, h/2, 0); g.add(p); }); const top = edges(new THREE.BoxGeometry(w+.25, .3, 2.4)); top.position.y = h; g.add(top); g.position.x = x; scene.add(g); return g; }
+portal(sx[1], 4.2, 3.4);
+function robot(x, z){
+  const r = new THREE.Group(); r.position.set(x, 0, z); scene.add(r);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,.5,16), dark); base.position.y = .25; r.add(base);
+  const s = new THREE.Group(); s.position.y = .5; r.add(s);
+  const u = new THREE.Mesh(new THREE.BoxGeometry(.26,1.7,.26), steel); u.position.y = .85; s.add(u);
+  const e = new THREE.Group(); e.position.y = 1.7; s.add(e);
+  const f = new THREE.Mesh(new THREE.BoxGeometry(1.4,.2,.2), steel); f.position.x = .7; e.add(f);
+  const spark = new THREE.PointLight(AMBER, 0, 2.5); spark.position.x = 1.4; e.add(spark);
+  return {r, s, e, spark};
+}
+const robots = [robot(sx[1]-.6, -2.1), robot(sx[1]+.6, 2.1), robot(sx[4], 2.2)];
+robots[0].r.rotation.y = Math.PI/2; robots[1].r.rotation.y = -Math.PI/2; robots[2].r.rotation.y = -Math.PI/2;
+place(new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.4, 3.4), new THREE.MeshStandardMaterial({color:0x2a3035, transparent:true, opacity:.55})), sx[2], 1.7, 0);
+place(edges(new THREE.BoxGeometry(5.5, 3.4, 3.4)), sx[2], 1.7, 0);
+const torquePortal = portal(sx[4], 3.4, 3.2);
+portal(sx[3], 3.6, 3); portal(sx[5], 3.2, 2.6); portal(sx[6], 3.6, 3.2);
+place(edges(new THREE.BoxGeometry(3.8, 2.6, 3.6), 0x5b8fb0, .35), sx[6], 1.4, 0);
+const spindle = place(new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1.2,12), steel), sx[4], 2.4, .6);
+
+const belt = place(new THREE.Mesh(new THREE.BoxGeometry(50, .16, 2.2), new THREE.MeshStandardMaterial({color:0x1c2024})), 0, .5, 0);
+belt.add(edges(new THREE.BoxGeometry(50,.16,2.2), 0x4a535a));
+for (let x = -24.5; x <= 24.5; x += 2.5) place(edges(new THREE.BoxGeometry(.08, .5, 2), 0x3a4147), x, .25, 0);
+
+const cars = [];
+for (let i = 0; i < 16; i++){ const c = makeCar(); c.position.set(-25 + i * 3.2, .58, 0); c.userData.batch = i % 6; scene.add(c); cars.push(c); }
+function styleCar(c, x){
+  const {body, wheels} = c.userData;
+  const painted = x >= sx[2]-2.5;
+  body.material.color.setHex(painted ? 0x66717b : 0xc3cad0);
+  body.material.metalness = painted ? .3 : .65;
+  wheels.visible = x > sx[3];
+}
+const yard = [];
+for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++){
+  const c = makeCar(); c.rotation.y = Math.PI/2; c.position.set(sx[7] - 2.5 + k * 1.9, 0, 5.5 + r * 3.6); styleCar(c, 99); scene.add(c); yard.push(c);
+}
+const complaintCar = yard[5];
+
+const pin = place(new THREE.Mesh(new THREE.OctahedronGeometry(.4), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0})), complaintCar.position.x, 3, complaintCar.position.z);
+const tracePts = [complaintCar.position.clone().setY(.04), new THREE.Vector3(complaintCar.position.x, .04, 2.2), new THREE.Vector3(sx[4], .04, 2.2), new THREE.Vector3(sx[4], .04, 0)];
+const trace = place(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tracePts), new THREE.LineBasicMaterial({color:AMBER, transparent:true})), 0, 0, 0);
+const ring = place(new THREE.Mesh(new THREE.RingGeometry(2.3, 2.45, 64), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, side:THREE.DoubleSide})), sx[4], .03, 0);
+ring.rotation.x = -Math.PI/2;
+const chart = new THREE.Group(); place(chart, sx[4]-2.6, 4.2, -2);
+const fr = edges(new THREE.PlaneGeometry(5.2, 2.2), 0x4a535a); fr.position.set(2.6, 1.1, 0); chart.add(fr);
+const lim = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.5,0), new THREE.Vector3(5.2,1.5,0)]), new THREE.LineDashedMaterial({color:0x9aa3ab, dashSize:.12, gapSize:.08})); lim.computeLineDistances(); chart.add(lim);
+const N = 64, pts = Array.from({length:N}, (_, i) => new THREE.Vector3(i/(N-1)*5.2, 0, 0));
+const ser = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xcfd6dc})); chart.add(ser);
+const hot = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:AMBER})); chart.add(hot);
+chart.traverse(o => o.material && (o.material.transparent = true, o.material.opacity = 0));
+
+const labelsEl = document.getElementById("labels");
+const labels = ST.map(([n]) => { const d = document.createElement("div"); d.className = "plabel"; d.textContent = n; labelsEl.appendChild(d); return d; });
+const chartLabel = Object.assign(document.createElement("div"), {className:"plabel hot", textContent:"TORQUE N·m · LIMIT 250"}); labelsEl.appendChild(chartLabel);
+const LH = [4.4, 4.2, 4, 3.8, 3.8, 3.4, 4, 2.6];
+
+const KEYS = [
+  {p:[24, 17, 34], t:[-6, 1, 0]},
+  {p:[sx[7]+6, 7, 20], t:[sx[7]-7, 1, 5]},
+  {p:[sx[6]+2, 13, 21], t:[sx[4]-8, 1, 1]},
+  {p:[sx[4]+5, 6.5, 12], t:[sx[4]-4, 3.2, -1.5]},
+  {p:[sx[4]+8, 14, 18], t:[sx[3]-6, 1, 0]},
+  {p:[sx[1]+4, 16, 32], t:[sx[2]-10, 1, 0]},
+];
+const steps = [document.querySelector(".hero"), ...document.querySelectorAll(".step")];
+const rail = [...document.querySelectorAll(".rail b")];
+let progress = 0, shown = 0;
+function readScroll(){
+  const mid = innerHeight * .55; let k = 0;
+  steps.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < mid) k = i + Math.min(1, Math.max(0, (mid - r.top) / r.height)) - 1; });
+  progress = Math.max(0, Math.min(KEYS.length - 1, k + .5));
+  rail.forEach((b, i) => b.classList.toggle("on", Math.round(progress) === i));
+  const under = document.elementsFromPoint(innerWidth/2, 70).find(el => el.matches("section, #stage, footer")); document.getElementById("nav").classList.toggle("light", !!under && under.matches("section.l"));
+}
+addEventListener("scroll", readScroll, {passive:true});
+function resize(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = w < 700 ? 55 : 38; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize(); readScroll();
+
+const v = new THREE.Vector3(), cp = new THREE.Vector3(), ct = new THREE.Vector3(), clock = new THREE.Clock();
+const key = (f, out, k) => { const a = KEYS[Math.floor(f)], b = KEYS[Math.min(KEYS.length-1, Math.floor(f)+1)], u = f - Math.floor(f), e = u*u*(3-2*u); return out.set(...a[k]).lerp(v.set(...b[k]), e); };
+const amt = (a, b) => Math.max(0, Math.min(1, (shown - a) / (b - a)));
+let stageVisible = true;
+new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(document.getElementById("stage"));
+function tick(){
+  requestAnimationFrame(tick);
+  if (!stageVisible) return;
+  const t = clock.getElapsedTime();
+  shown += (progress - shown) * (reduce ? 1 : .06);
+  key(shown, cp, "p"); key(shown, ct, "t");
+  if (shown < .3 && !reduce){ cp.x += Math.sin(t*.1)*3; cp.z += Math.cos(t*.1)*1.5; }
+  camera.position.copy(cp); camera.lookAt(ct);
+  const flag = amt(3.3, 3.8) * (1 - amt(4.6, 5));
+  cars.forEach(c => {
+    if (!reduce){ c.position.x += .03; if (c.position.x > 24.5) c.position.x = -25; }
+    styleCar(c, c.position.x);
+    if (flag > .3 && c.userData.batch < 2 && c.position.x > sx[4]) c.userData.body.material.color.setHex(AMBER);
+  });
+  if (!reduce){
+    robots.forEach((r, i) => { r.s.rotation.z = Math.sin(t*1.4 + i)*.35; r.e.rotation.z = -.5 + Math.sin(t*1.4 + i + 1)*.35; r.spark.intensity = i < 2 && Math.random() < .3 ? 3 : 0; });
+    ram.position.y = 3.7 + Math.abs(Math.sin(t*1.5))*.5;
+    spindle.rotation.y = t*8;
+  }
+  const p1 = amt(.5, 1) * (1 - amt(2.6, 3.2));
+  pin.material.opacity = p1; pin.rotation.y = t; pin.position.y = 2.6 + Math.sin(t*2)*.15;
+  complaintCar.userData.body.material.color.setHex(p1 > .3 ? AMBER : 0x66717b);
+  trace.geometry.setDrawRange(0, Math.floor(amt(1.3, 2.1) * 4)); trace.material.opacity = 1 - amt(4.4, 5);
+  const c = amt(2.3, 2.9) * (1 - amt(4.4, 5));
+  chart.traverse(o => o.material && (o.material.opacity = c));
+  const sp = ser.geometry.attributes.position, hp = hot.geometry.attributes.position;
+  for (let i = 0; i < N; i++){ const d = i > 30 ? (i-30)/(N-30) : 0, y = .7 + d*1.15 + Math.sin(i*1.7 + t*2)*.05; sp.setY(i, Math.min(y, 1.5)); hp.setY(i, Math.max(y, 1.5)); }
+  sp.needsUpdate = hp.needsUpdate = true;
+  const fault = amt(2.3, 2.9) * (1 - amt(4.6, 5));
+  ring.material.opacity = fault * (.55 + .45*Math.sin(t*4));
+  torquePortal.children.forEach(m => m.material.color.setHex(fault > .3 ? AMBER : LINE));
+  renderer.render(scene, camera);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  ST.forEach(([n, x], i) => {
+    v.set(x, LH[i], i === 7 ? 4 : 0).project(camera);
+    const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
+    el.classList.toggle("hot", (i === 4 && fault > .3) || (i === 7 && p1 > .3));
+  });
+  v.set(sx[4]-2.6, 6.7, -2).project(camera);
+  chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
+}
+tick();
+
+/* ---------- the bot: a rotating wireframe core ---------- */
+const bc = document.getElementById("botgl");
+const br = new THREE.WebGLRenderer({canvas:bc, antialias:true, alpha:true});
+br.setPixelRatio(1); br.setSize(192, 192, false);
+const bs = new THREE.Scene(), bcam = new THREE.PerspectiveCamera(35, 1, .1, 20); bcam.position.z = 6;
+const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.35, 1)), new THREE.LineBasicMaterial({color:0xcfd6dc}));
+const orbit = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.TorusGeometry(1.75, .02, 3, 48)), new THREE.LineBasicMaterial({color:0x6d767e}));
+const core = new THREE.Mesh(new THREE.BoxGeometry(.62, .62, .62), new THREE.MeshBasicMaterial({color:AMBER}));
+const disc = new THREE.Mesh(new THREE.CircleGeometry(1.25, 40), new THREE.MeshBasicMaterial({color:0x14171a}));
+bs.add(disc, shell, orbit, core);
+window.botState = "idle";
+const bclock = new THREE.Clock();
+(function spin(){
+  requestAnimationFrame(spin);
+  const t = bclock.getElapsedTime(), fast = window.botState === "thinking" ? 4 : window.botState === "speaking" ? 2.2 : 1;
+  if (!reduce){ shell.rotation.y += .008*fast; shell.rotation.x += .004*fast; core.rotation.x += .02*fast; core.rotation.y += .03*fast; orbit.rotation.x = 1.2 + Math.sin(t*.8)*.2; orbit.rotation.y += .01*fast; }
+  core.scale.setScalar(window.botState === "thinking" ? 1 + Math.sin(t*10)*.12 : window.botState === "speaking" ? 1 + Math.abs(Math.sin(t*7))*.22 : 1 + Math.sin(t*2)*.04);
+  br.render(bs, bcam);
+})();
+</script>
+
+<script>
+// Preview answers from a fixed set. On the live site every question goes to Claude.
+const FAQ = [
+  [/\bpilot|\btrial|\bcost|\bprice|\bweeks?\b|\bneed from/i, "Four weeks, fixed price:<ul><li>Week 1: your exports + ~30 closed complaints</li><li>Week 2: replayed blind and scored</li><li>Week 3: runs beside your team</li><li>Week 4: go or no-go</li></ul>No integration needed to start."],
+  [/\bsap\b|servicenow|\bmes\b|connect|integrat|\bopc\b|ignition|\bsystems?\b|trace through|\bread\b/i, "SAP (OData), ServiceNow, OPC UA (Ignition, Kepware), SQL, REST, plus Excel, PDFs and scans. Read-only by default. A pilot can start from exports alone."],
+  [/\bdata\b|secur|\bcloud\b|servers?|prem|privacy/i, "Your own workspace, named sign-offs and a tamper-evident log. If data can't leave the plant, it runs on your servers with open-weight models."],
+  [/accura|proof|replay|score|history/i, "We replay your closed complaints blind. Pilot target: right cause in 8 of 10, and 9 of 10 affected batches found. Every miss is shown."],
+  [/sign|8d|approve/i, "VERITAS drafts the 8D. A named engineer approves it with a reason, and the case only closes once new readings stay in limits."],
+  [/complaint|dealer|claim/i, "It reads the claim text, photos and dealer notes, even scans, then links the vehicles to their batch and the stations they passed."],
+  [/test each|station|hypothes/i, "Each station is a hypothesis. VERITAS checks its readings for the batch's time window, clears the normal ones and names the one that drifted."],
+  [/root cause/i, "Root Cause: complaint → vehicles → batch → stations → the reading that drifted, with the records that prove it."],
+  [/\beco\b/i, "ECO: when a part goes Rev B → C, it lists every affected assembly, drawing, BOM and work instruction, and checks the line data for a change point."],
+  [/\bbom\b|wastage/i, "BOM: compares two versions or variants, shows added, removed and changed parts, cost impact, and material wastage against the drawing's weights."],
+  [/drawing|gd&?t/i, "Drawing: reads the title block, revision, dimensions and GD&T, checks them against standards and the control plan, and flags gaps."],
+  [/assembly/i, "Assembly: builds ordered shop-floor steps from the BOM and SOPs, and flags missing torque, safety or inspection steps."],
+  [/design review|release/i, "Design Review: checks BOM completeness, drawing revisions, open ECOs and approvals, and lists what blocks release."],
+  [/search|torque value/i, "Search: answers like 'which torque for bracket BR-44021 at Rev C' from manuals and drawings, citing the section."],
+  [/warranty/i, "Warranty: groups dealer claims describing the same failure in different words, and links them to the component, supplier lot and plant."],
+  [/recover|chargeback|supplier/i, "Recovery: when a defect is traced to a supplier lot, it assembles the evidence for a debit note: lot, failure, cost and records."],
+  [/application|fit/i, "Industrial (working demo), Automotive (claim reading built), Finance and Insurance (planned). Same engine underneath."],
+  [/customer|client|\breal\b|\blive\b|demo/i, "The demo runs on simulated plants with planted faults. First pilots are being set up, so no customer results yet."],
+  [/jepa|technolog|proprietar|\bmodels?\b|\bai\b|intelligen/i, "VERITAS has its own models built on JEPA (joint-embedding predictive architecture). They learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find past cases that look like a new failure. The sensor models are in development and the parts model is a prototype. Every suggestion is scored on your closed cases first."],
+  [/stack|tech|built with|under the hood|llm|claude/i, "The stack: an AI investigator (Claude, or open-weight models on your servers), a vision reader for scans and drawings, our JEPA models for similar cases and early warning, a rule engine for limits and tolerances, a 3D digital twin, and a hash-chained evidence ledger."],
+  [/nucleus|who are you|your name/i, "I'm Nucleus, the VERITAS assistant. Ask me about investigations, workflows, our JEPA-based technology or a pilot."],
+  [/what|veritas|about|\bdo\b|hello|\bhi\b/i, "I find why something failed in a car plant: from the dealer complaint back to the station, batch and reading that caused it, with the proof. An engineer signs off."],
+];
+const CHIPS = ["What does VERITAS do?", "What is your JEPA technology?", "How does the pilot work?", "Can it run on our servers?"];
+const log = document.getElementById("log"), chat = document.getElementById("chat"), bot = document.getElementById("bot"), bubble = document.getElementById("bubble");
+function add(cls, text){ const d = document.createElement("div"); d.className = "m " + cls; if (cls === "u") d.textContent = text; else d.innerHTML = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+const history = [];
+const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function md(t){
+  const out = []; let list = false;
+  esc(t).split(/\n+/).forEach(line => {
+    const l = line.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    if (/^\s*[-•]\s+/.test(l)){ if (!list){ out.push("<ul>"); list = true; } out.push("<li>" + l.replace(/^\s*[-•]\s+/, "") + "</li>"); }
+    else { if (list){ out.push("</ul>"); list = false; } out.push("<p>" + l + "</p>"); }
+  });
+  if (list) out.push("</ul>");
+  return out.join("");
+}
+function setState(busy){ window.botState = busy ? "thinking" : "open"; document.getElementById("botState").textContent = busy ? "thinking…" : "VERITAS assistant · online"; }
+async function answer(q){
+  add("u", q); setState(true);
+  const t = add("b", '<span class="typing"><i></i><i></i><i></i></span>');
+  history.push({role:"user", content:q});
+  let reply = "";
+  try {
+    const r = await fetch("/api/nucleus", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({messages:history.slice(-12)})});
+    const j = await r.json().catch(() => ({}));
+    if (r.ok) reply = j.reply; else if (r.status === 429) reply = j.detail;
+  } catch (e) {}
+  if (reply){ t.innerHTML = md(reply); history.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
+  else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; history.pop(); }
+  setState(false); log.scrollTop = log.scrollHeight;
+}
+function openChat(q){
+  chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
+  if (!log.children.length) add("b", "Hi, I'm Nucleus, the VERITAS assistant. Type or tap the mic and ask me anything: how I investigate a failure, the workflows, or a pilot at your plant.");
+  if (typeof q === "string") answer(q); else document.getElementById("chatIn").focus();
+}
+function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
+document.querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click", () => chat.classList.contains("open") && b === bot ? closeChat() : openChat()));
+document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => openChat(b.dataset.ask)));
+document.getElementById("chatClose").onclick = closeChat;
+CHIPS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => answer(c); document.getElementById("chips").appendChild(b); });
+document.getElementById("chatForm").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatIn"); if (i.value.trim()) answer(i.value.trim()); i.value = ""; };
+addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.contains("open")) closeChat(); });
+// ---- voice: English speech-to-text (mic) and text-to-speech (spoken answers), using the browser's own engines
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const synth = window.speechSynthesis;
+const micBtn = document.getElementById("mic"), voiceBtn = document.getElementById("voice"), input = document.getElementById("chatIn");
+const LANG = (navigator.language || "").toLowerCase().startsWith("en") ? navigator.language : "en-US";
+let speakOn = false, rec = null, voices = [];
+const loadVoices = () => { voices = synth ? synth.getVoices().filter(v => v.lang.toLowerCase().startsWith("en")) : []; };
+if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; } else voiceBtn.style.display = "none";
+function pickVoice(){
+  const pref = [/natural|neural|online/i, /google uk english|google us english|samantha|daniel|serena|aria|guy/i];
+  for (const re of pref){ const v = voices.find(v => re.test(v.name)); if (v) return v; }
+  return voices.find(v => v.lang === LANG) || voices[0];
+}
+function setSpeak(on){ speakOn = on; voiceBtn.setAttribute("aria-pressed", on); if (!on && synth) synth.cancel(); }
+voiceBtn.onclick = () => setSpeak(!speakOn);
+window.speakReply = text => {
+  if (!speakOn || !synth) return;
+  synth.cancel();
+  const plain = text.replace(/\*\*/g, "").replace(/^\s*[-•]\s+/gm, "").replace(/·/g, ",").replace(/→/g, " to ").replace(/N·m/g, "newton metres");
+  const u = new SpeechSynthesisUtterance(plain);
+  const v = pickVoice(); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = LANG;
+  u.rate = 1.02;
+  u.onstart = () => { window.botState = "speaking"; document.getElementById("botState").textContent = "speaking…"; };
+  u.onend = u.onerror = () => { window.botState = "open"; document.getElementById("botState").textContent = "VERITAS assistant · online"; };
+  synth.speak(u);
+};
+if (!SR){ micBtn.title = "Voice input works in Chrome, Edge and Safari"; micBtn.disabled = true; micBtn.style.opacity = .35; }
+micBtn.onclick = () => {
+  if (!SR) return;
+  if (rec){ rec.stop(); return; }
+  if (synth) synth.cancel();
+  setSpeak(true);                       // asked by voice, answered by voice
+  rec = new SR(); rec.lang = LANG; rec.interimResults = true; rec.maxAlternatives = 1;
+  let finalText = "";
+  micBtn.classList.add("on"); input.placeholder = "Listening…"; document.getElementById("botState").textContent = "listening…";
+  rec.onresult = e => { let t = ""; for (const r of e.results){ t += r[0].transcript; if (r.isFinal) finalText = t; } input.value = t; };
+  rec.onerror = e => { if (e.error === "not-allowed") add("b", "<p>Microphone access was blocked. Allow it in your browser to ask by voice.</p>"); };
+  rec.onend = () => {
+    micBtn.classList.remove("on"); input.placeholder = "Ask anything…"; rec = null;
+    document.getElementById("botState").textContent = "VERITAS assistant · online";
+    const q = (finalText || input.value).trim(); input.value = "";
+    if (q) answer(q);
+  };
+  rec.start();
+};
+
+
+// the bot follows you down the page and offers a question that fits the section on screen
+let tip = "", tipTimer;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || chat.classList.contains("open")) return;
+  const next = e.target.dataset.tip; if (next === tip) return;
+  tip = next; bubble.classList.remove("show");
+  clearTimeout(tipTimer); tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = tip; bubble.classList.add("show"); }, 500);
+}), {threshold:.55});
+document.querySelectorAll("[data-tip]").forEach(el => io.observe(el));
+bubble.onclick = () => openChat(tip);
+bubble.onkeydown = e => e.key === "Enter" && openChat(tip);
+</script>
+</body>
+</html>

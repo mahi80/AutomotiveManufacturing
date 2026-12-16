@@ -38,7 +38,7 @@ nav .links a:hover{opacity:1}
 #stage{position:relative;background:var(--night);color:var(--ntext);overflow:clip}
 #gl{position:sticky;top:0;height:100vh;width:100%;display:block}
 #shade{position:sticky;top:0;height:100vh;margin-top:-100vh;pointer-events:none;background:linear-gradient(90deg,#14171ae0 0%,#14171a80 26%,#14171a00 50%)}
-#labels{position:sticky;top:0;height:0;z-index:1}
+#labels{position:sticky;top:0;height:100vh;margin-top:-100vh;z-index:3;pointer-events:none;overflow:hidden}
 .plabel{position:absolute;font-family:var(--mono);font-size:11px;color:#b9c1c8;pointer-events:none;white-space:nowrap;transform:translate(-50%,-100%);transition:color .3s}
 .plabel.hot{color:var(--signal)}
 .over{position:relative;margin-top:-100vh;z-index:2}
@@ -118,6 +118,45 @@ section.d .idx{color:var(--ntext2)}
 .stack b{display:block;font-weight:500;font-size:19px;margin:6px 0 4px}
 .stack span{color:var(--ntext2);font-size:14.5px}
 @media (max-width:760px){.stack{grid-template-columns:1fr}}
+.over{pointer-events:none}
+.hero .wrap>*{pointer-events:none}
+.hero .wrap>.plant-pick,.hero .wrap>.cta{pointer-events:auto}
+.plant-pick .yours{border-style:dashed}
+.pop{position:absolute;z-index:4;width:280px;background:rgba(18,21,25,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;color:var(--ntext);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:13px;pointer-events:auto;transition:left .35s,top .35s,opacity .3s}
+.pop[hidden]{display:none}
+.pop-h{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pop-h b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.02em}
+.chip{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:999px}
+.chip.s0{background:rgba(31,191,106,.15);color:#5fe3a0}.chip.s1{background:rgba(240,165,48,.18);color:var(--signal)}.chip.s2{background:rgba(229,72,77,.2);color:#ff8a8d;animation:blink .8s infinite}
+.pop-v{margin:10px 0 8px}.pop-v small{display:block;color:var(--ntext2);font-size:12px}.pop-v strong{font-weight:500;font-size:28px;letter-spacing:-.02em}
+.pop dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:11px;color:var(--ntext2)}.pop dd{color:#cfd6dc;word-break:break-word}
+.pop p{color:#cfd6dc;margin:8px 0 0;line-height:1.45}
+.pop button{margin-top:12px;width:100%;border:0;border-radius:999px;padding:8px 10px;font:500 13px var(--sans);color:#17120a;background:linear-gradient(135deg,var(--signal),#ff7a6b);cursor:pointer}
+#feed{position:absolute;top:84px;right:56px;width:300px;font-size:12px;color:var(--ntext2);background:rgba(18,21,25,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+#feed h4{font:500 11px var(--mono);color:#cfd6dc;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+#feed h4:before{content:"";width:7px;height:7px;border-radius:50%;background:#e5484d;box-shadow:0 0 8px #e5484d;animation:blink 1.6s infinite}
+#feed ol{list-style:none;display:grid;gap:4px;min-height:20px}
+#feed li{font-family:var(--mono);font-size:10.5px;line-height:1.35;animation:pop .35s}
+#feed li span{color:#6d767e;margin-right:6px}#feed li b{font-weight:400;color:#cfd6dc}
+#feed li.k0 b{color:#5fe3a0}#feed li.k1 b{color:var(--signal)}#feed li.k2 b{color:#ff8a8d}
+#feed p{margin-top:6px;font-family:var(--mono);font-size:10px;color:#6d767e}
+@media (max-width:860px){#feed{display:none}.pop{width:240px}}
+.arch{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+.arch-stage{position:relative;height:min(680px,78vh);border:1px solid var(--nrule);border-radius:20px;overflow:hidden;background:#111418}
+#archgl{width:100%;height:100%;display:block;touch-action:pan-y}
+#archlabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.alabel,.alevel,.aflow{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.alabel{font:500 11.5px var(--sans);color:#e9ecee;text-shadow:0 1px 6px #000}
+.alevel{font:400 11px var(--mono);color:var(--ntext2)}
+.aflow{font:400 10px var(--mono);color:#7fc4ff;background:rgba(17,20,24,.7);padding:2px 6px;border-radius:6px}
+.arch-hint{position:absolute;left:14px;bottom:12px;font:400 11px var(--mono);color:#6d767e}
+.arch-tour{list-style:none;display:grid;gap:6px;counter-reset:s}
+.arch-tour button{width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--nrule);color:#cfd6dc;font:500 14px var(--sans);padding:10px 12px 10px 40px;border-radius:12px;cursor:pointer;position:relative;counter-increment:s}
+.arch-tour button:before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;border:1px solid #3a4147;font:400 10px var(--mono);display:grid;place-items:center;color:var(--ntext2)}
+.arch-tour button[aria-current="step"]{border-color:var(--signal);background:rgba(240,165,48,.08);color:#fff}
+.arch-tour button[aria-current="step"]:before{background:var(--signal);border-color:var(--signal);color:#17120a}
+.arch-note{margin-top:14px;color:var(--ntext2);font-size:15px;min-height:96px}.arch-note b{display:block;color:var(--ntext);font-weight:500;margin-bottom:4px}
+@media (max-width:900px){.arch{grid-template-columns:1fr}}
 #hub{width:100%;height:auto;display:block}
 
 .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -227,15 +266,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div id="stage">
   <canvas id="gl" aria-label="3D production line being investigated; switch between car, pharma, fastener, steel and moulding plants"></canvas>
   <div id="shade" aria-hidden="true"></div>
-  <div id="labels"></div>
+  <div id="labels"><div id="pop" class="pop" hidden></div><div id="feed" aria-live="polite"><h4>Live alarms · <span>Car assembly</span></h4><ol></ol><p>Kepware · Ignition · MES · SAP</p></div></div>
   <div class="over" id="top">
     <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
     <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
       <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
       <h1>Find why it failed.<br>Prove it.</h1>
-      <p>From a complaint to the exact station, batch and reading. In any plant.</p>
+      <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
       <div class="plant-pick" role="group" aria-label="Choose a plant"><span>Showing <b id="plantName">Car assembly</b></span>
-        <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button></div>
+        <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
       <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
     </div></div>
     <div id="how"></div>
@@ -250,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
   <div class="head"><div class="idx"><i></i>/1.0</div><h2>One engine. Four applications.</h2></div>
   <div class="apps">
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Auto, pharma, fasteners, steel, moulding</p><div class="st live"><i></i>Working demo</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
@@ -315,19 +354,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="l" data-tip="Can it read our SAP and MES?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/5.0</div><h2>Reads what you already run.</h2></div>
-  <svg id="hub" viewBox="0 0 1180 360" role="img" aria-label="SAP, ServiceNow, OPC UA, SQL, REST and file scans feed into VERITAS, which sends cases, 8D reports and evidence packs back">
-    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#80878e"/></marker></defs>
-    <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#0d1013">
-      <g id="srcs"></g>
-      <rect x="470" y="120" width="240" height="120" fill="#14171a"/>
-      <rect x="682" y="212" width="16" height="16" fill="#f0a530"/>
-      <text x="590" y="175" text-anchor="middle" fill="#e9ecee" font-family="Inter Tight, sans-serif" font-size="26" letter-spacing="4">VERITAS</text>
-      <text x="590" y="202" text-anchor="middle" fill="#9aa3ab" font-size="12">read-only by default</text>
-      <g id="outs"></g>
-    </g>
-  </svg>
+<section class="d" id="arch" data-tip="How does VERITAS connect to Kepware and SAP?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/5.0</div><h2>How it connects.</h2></div>
+  <div class="arch">
+    <div class="arch-stage"><canvas id="archgl" aria-label="3D architecture: plant floor, OT edge with Kepware and Ignition, industrial DMZ, SAP, MES and ServiceNow, data plane, the VERITAS engine and the people who approve"></canvas><div id="archlabels"></div><div id="archpop" class="pop" hidden></div><span class="arch-hint">Drag to turn · tap a block</span></div>
+    <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
+  </div>
 </div></section>
 
 <section class="d" data-tip="Can it run on our own servers?"><div class="wrap">
@@ -386,12 +418,6 @@ const WF = [
 ];
 document.getElementById("wfs").innerHTML = WF.map(([k,n,d,a]) =>
   `<button class="wf" type="button" data-ask="Explain the ${n} workflow"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}</em></div></button>`).join("");
-const SRC = ["SAP · OData","ServiceNow","OPC UA · Ignition","SQL · MES, historian","REST APIs","Excel, PDF, scans"];
-const OUT = ["Cases + 8D","Evidence pack","ServiceNow tasks"];
-const box = (x,y,w,t,dark) => `<rect x="${x}" y="${y}" width="${w}" height="40" fill="${dark?"#14171a":"#fff"}" stroke="#0d1013"/><text x="${x+16}" y="${y+25}" fill="${dark?"#e9ecee":"#0d1013"}">${t}</text>`;
-document.getElementById("srcs").innerHTML = SRC.map((t,i)=>{const y=10+i*58; return box(0,y,250,t)+`<path d="M250 ${y+20} C360 ${y+20} 360 180 466 180" fill="none" stroke="#80878e" marker-end="url(#ar)"/>`;}).join("");
-document.getElementById("outs").innerHTML = OUT.map((t,i)=>{const y=70+i*90; return `<path d="M710 180 C820 180 820 ${y+20} 926 ${y+20}" fill="none" stroke="#80878e" marker-end="url(#ar)"/>`+box(930,y,250,t,i===0);}).join("");
-
 // latent-space scatter for the technology diagram: the new case (amber) and its three nearest past cases
 (() => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -431,6 +457,24 @@ const PLANTS = {
   moulding: {name:"Plastic moulding", product:"housing", fault:2, chart:"CLAMP FORCE t · MIN 210", dir:-1,
     st:["DRYER","INJECTION 1","INJECTION 2","COOLING","DEMOULD","TRIM","VISION CHECK","PACKING"],
     steps:[["Flash on 2,000 housings.","QM-118 · <b>customer complaint + photos</b>"],["Back to mould M-14, run 3.","8 stations · <b>press 2</b>"],["Clamp force fell to 180 t.","minimum 210 · <b>injection 2</b>"],["Every affected run, found.","also at risk · <b>runs 4 and 5</b>"],["8D drafted. Engineer signs.","CASE-2026-040 · <b>tool fixed, verified</b>"]]},
+};
+Object.assign(PLANTS, {
+  electronics: {name:"Electronics", product:"pcb", fault:4, chart:"REFLOW PEAK °C · MIN 235", dir:-1,
+    st:["PCB LOADER","PASTE PRINTER","SPI","PICK & PLACE","REFLOW OVEN","AOI","ICT TEST","BOX BUILD"],
+    steps:[["Field returns: cracked solder joints.","RMA-2204 · <b>returns + X-ray images</b>"],["Back to panel lot P-0917.","8 stations · <b>SMT line 3</b>"],["Reflow peak fell to 228 °C.","minimum 235 · <b>reflow oven, zone 7</b>"],["Every cold-joint lot, found.","also at risk · <b>P-0918, P-0919</b>"],["8D drafted. Engineer signs.","CASE-2026-052 · <b>profile fixed, verified</b>"]]},
+  food: {name:"Food & beverage", product:"bottle", fault:1, chart:"HOLD TEMP °C · MIN 72", dir:-1,
+    st:["MIXING","PASTEURISER","FILLER","CAPPER","LABELLER","CHECKWEIGHER","CASE PACKER","WAREHOUSE"],
+    steps:[["Spoiled bottles from batch B-77.","QC-0311 · <b>retailer complaint + lab micro</b>"],["Back to pasteuriser run B-77.","8 stations · <b>line 1, night</b>"],["Hold temperature dipped to 69 °C.","minimum 72 · <b>pasteuriser hold tube</b>"],["Every under-processed batch, found.","also on hold · <b>B-78, B-79</b>"],["CAPA drafted. QA signs.","CASE-2026-061 · <b>valve fixed, verified</b>"]]},
+});
+// one live tag per station, for the machine popups: [label, unit, normal value, decimals, source]
+const TAGS = {
+  car:[["Tonnage","t",800,0,"Kepware"],["Weld current","kA",11.2,1,"Kepware"],["Film build","µm",42,0,"Ignition"],["Line speed","jobs/h",58,0,"MES"],["Torque","N·m",240,0,"Kepware"],["Toe angle","°",.08,2,"Ignition"],["Leak rate","l/min",0,1,"Ignition"],["Cars in yard","",312,0,"SAP"]],
+  pharma:[["Weighed","kg",120,1,"MES"],["Moisture","%",2.4,1,"Ignition"],["Outlet temp","°C",41,1,"Ignition"],["Blend RSD","%",2.1,1,"LIMS"],["Tablet weight","mg",250,1,"Kepware"],["Pan speed","rpm",8,1,"Kepware"],["Rejects","%",.3,1,"MES"],["Lots on hold","",2,0,"SAP"]],
+  fasteners:[["Wire dia","mm",9.98,2,"Kepware"],["Strokes","/min",180,0,"Kepware"],["Die load","kN",64,0,"Kepware"],["Oven temp","°C",860,0,"Ignition"],["Oil temp","°C",62,0,"Ignition"],["Zinc","µm",8.4,1,"MES"],["Hardness","HRC",34,0,"LIMS"],["Boxes shipped","",1840,0,"SAP"]],
+  steel:[["Furnace temp","°C",1240,0,"Ignition"],["Roll force","MN",22,1,"Kepware"],["Exit speed","m/s",9.6,1,"Kepware"],["Coiling temp","°C",620,0,"Ignition"],["Gauge offset","mm",.01,2,"Kepware"],["Tension","kN",48,0,"Kepware"],["Defects","/coil",1,0,"MES"],["Coils in yard","",146,0,"SAP"]],
+  moulding:[["Dew point","°C",-40,0,"Ignition"],["Clamp force","t",220,0,"Kepware"],["Clamp force","t",220,0,"Kepware"],["Water temp","°C",18,1,"Ignition"],["Cycle time","s",28,1,"Kepware"],["Trim rate","/min",12,0,"MES"],["Rejects","%",.6,1,"MES"],["Boxes packed","",420,0,"SAP"]],
+  electronics:[["Panels in","/h",140,0,"MES"],["Paste height","µm",120,0,"Kepware"],["SPI yield","%",99.2,1,"MES"],["Placement","cph",42000,0,"Kepware"],["Peak temp","°C",245,0,"Ignition"],["AOI yield","%",98.7,1,"MES"],["ICT pass","%",99.4,1,"MES"],["Units shipped","",960,0,"SAP"]],
+  food:[["Brix","°Bx",11.2,1,"LIMS"],["Hold temp","°C",74,1,"Ignition"],["Fill level","ml",500,0,"Kepware"],["Cap torque","N·m",2.2,1,"Kepware"],["Label skew","°",.4,1,"Kepware"],["Weight","g",512,0,"Kepware"],["Cases","/min",24,0,"MES"],["Pallets out","",88,0,"SAP"]],
 };
 let P = PLANTS.car;
 
@@ -600,6 +644,59 @@ station("moulding", 6, g => { portal(g, 2.8, 2.6, C.bodyLight); const bar = glow
   on("moulding", t => bar.material.emissiveIntensity = 1.6 + Math.sin(t*3)*.6); });
 station("moulding", 7, g => { for (let c = 0; c < 3; c++){ const x = -1.4 + c*1.4; part(g, [1.2, .15, 1.1], [x, .08, BACK], C.wood, {m:0, r:.9}); part(g, [1.1, 1, 1], [x, .65, BACK], c === 1 ? C.bin : C.carton, {m:0, r:.8}); } });
 
+// electronics (SMT line)
+station("electronics", 0, g => { part(g, [1.6, 2.2, 1.6], [0, 1.1, BACK], C.light, {m:.3}); for (let i = 0; i < 6; i++) part(g, [1.2, .04, 1], [0, .5 + i*.28, BACK + .2], C.green, {m:.2, r:.5}); cabinet(g, 1.5, -2.2); });
+station("electronics", 1, g => { part(g, [2.6, 1.2, 2], [0, .6, BACK + .6], C.white, {m:.25}); glass(g, [2.4, .8, 1.8], [0, 1.6, BACK + .6], C.glass, .25); const sq = part(g, [.2, .25, 1.6], [0, 1.4, BACK + .6], C.yellow, {m:.3}); screen(g, [1.35, 1.5, -1.6], -.6, .4, .3);
+  on("electronics", t => sq.position.x = Math.sin(t*1.8)*.9); });
+station("electronics", 2, g => { part(g, [1.8, 1.1, 1.8], [0, .55, BACK + .7], C.white, {m:.25}); part(g, [.5, .7, .5], [0, 1.45, BACK + .7], C.dark); glow(g, [.9, .05, .9], [0, 1.12, BACK + .7], 0x9fe0ff, 1.6); });
+station("electronics", 3, g => { part(g, [3, 1.3, 2.2], [0, .65, BACK + .5], C.white, {m:.25}); glass(g, [2.8, 1, 2], [0, 1.8, BACK + .5], C.glass, .22); part(g, [2.8, .12, .12], [0, 2.2, BACK + .5], C.steelDark);
+  const head = part(g, [.35, .5, .35], [0, 1.95, BACK + .5], C.bin, {m:.4}); for (let i = 0; i < 5; i++) part(g, [.3, .5, .9], [-1.2 + i*.6, .5, -4.4], C.dark);
+  on("electronics", t => { head.position.x = Math.sin(t*3.1)*1.1; head.position.z = BACK + .5 + Math.cos(t*2.3)*.5; }); });
+station("electronics", 4, g => { part(g, [5, 1.6, 2.6], [0, 1.2, 0], C.light, {m:.35}); part(g, [5, .3, 2.7], [0, 2.1, 0], C.body); for (let i = 0; i < 6; i++) glow(g, [.6, .18, .05], [-2 + i*.8, 1.5, 1.32], i < 4 ? 0xff7a1a : 0xff4a10, 1.8 + i*.2);
+  screen(g, [2.3, 2.3, 1.36], 0, .5, .3); const fl = new THREE.PointLight(0xff6a20, 5, 5); fl.position.set(0, .8, 1.8); g.add(fl); });
+station("electronics", 5, g => { part(g, [1.8, 1.3, 1.8], [0, .65, BACK + .7], C.white, {m:.25}); const ring = glow(g, [1.2, .06, 1.2], [0, 1.32, BACK + .7], 0xf0f8ff, 2.2); screen(g, [1, 1.6, -1.7], -.4, .45, .3); on("electronics", t => ring.material.emissiveIntensity = 1.6 + Math.sin(t*4)*.6); });
+station("electronics", 6, g => { part(g, [2, 1, 1.6], [0, .5, BACK], C.bodyLight); const plate = part(g, [1.6, .2, 1.2], [0, 1.6, BACK], C.steel, {m:.8}); [-.7, .7].forEach(x => part(g, [.12, 1.4, .12], [x, 1.4, BACK], C.steelDark)); cabinet(g, 1.6, -2.2);
+  on("electronics", t => plate.position.y = 1.35 + Math.abs(Math.sin(t*1.6))*.35); });
+station("electronics", 7, g => { part(g, [3, .9, 1.2], [0, .45, BACK], C.wood, {m:0, r:.8}); const r = robot(g, -.6, BACK + 1, Math.PI/2, C.white); for (let i = 0; i < 3; i++) part(g, [.6, .4, .5], [.5 + i*.6, 1.1, BACK], C.carton, {m:0, r:.85});
+  on("electronics", t => { r.s.rotation.y = Math.sin(t*1.2)*.6; r.fore.rotation.z = -.5 + Math.sin(t*1.2)*.3; }); });
+// food & beverage
+station("food", 0, g => { [-1, 1].forEach(x => { cyl(g, .85, .85, 2.4, [x, 1.6, BACK], C.steel, TANK); cyl(g, .85, .5, .5, [x, .25, BACK], C.steel, TANK); }); const ag = part(g, [.15, .5, .15], [-1, 3.1, BACK], C.body); cyl(g, .08, .08, 2.2, [0, 2.4, BACK + .9], C.steel, {rot:ROT_Z});
+  on("food", t => ag.rotation.y = t*4); });
+station("food", 1, g => { for (let i = 0; i < 5; i++) part(g, [.18, 1.8, 1.2], [-.8 + i*.4, .9, BACK], i % 2 ? C.steel : C.light, {m:.8}); part(g, [2.4, .3, 1.4], [0, 1.95, BACK], C.body);
+  for (let k = 0; k < 4; k++) cyl(g, .1, .1, 2.6, [0, .5 + k*.35, -1.5], C.steel, {rot:ROT_Z}); glow(g, [.5, .3, .05], [1.6, 1.2, -2.2], 0xff7a1a, 1.2); cabinet(g, 2.1, -3.3); });
+station("food", 2, g => { const car = cyl(g, 1.1, 1.1, .3, [0, 1.3, BACK + .6], C.steel, {seg:16}); cyl(g, .3, .3, 1.3, [0, .65, BACK + .6], C.steelDark); for (let i = 0; i < 10; i++){ const a = i/10*Math.PI*2; const v = cyl(car, .05, .05, .5, [Math.cos(a)*.95, .4, Math.sin(a)*.95], C.steel); }
+  cyl(g, .5, .5, .8, [0, 2.4, BACK + .6], C.steel, TANK); on("food", t => car.rotation.y = t*1.6); });
+station("food", 3, g => { const tur = cyl(g, .7, .7, .3, [0, 1.9, BACK + .9], C.light, {seg:12}); cyl(g, .25, .25, 1.6, [0, .8, BACK + .9], C.steelDark); part(g, [.9, .9, .9], [1.3, 2.3, BACK + .3], C.bin, {m:.3}); on("food", t => tur.rotation.y = -t*2); });
+station("food", 4, g => { part(g, [1.6, 1.2, 1.4], [0, .6, BACK + .6], C.white, {m:.25}); const drum = cyl(g, .5, .5, .3, [0, 1.35, BACK + .6], 0xdfe4e8, {seg:24, m:.2}); cyl(g, .45, .45, .25, [.9, 1.35, BACK + .1], 0xd3643b, {m:.2}); on("food", t => drum.rotation.y = t*3); });
+station("food", 5, g => { part(g, [1.2, .9, 1.4], [0, .45, -.2], C.white, {m:.25}); part(g, [.5, .8, .3], [.9, 1, -1.2], C.dark); screen(g, [.9, 1.15, -1.04], 0, .38, .26); });
+station("food", 6, g => { part(g, [2.6, 2.4, 2.2], [0, 1.2, BACK], C.white, {m:.25}); glass(g, [2.4, 1.8, .05], [0, 1.4, -1.78], C.glass, .25); const r = robot(g, 0, BACK, 0, C.bin); r.s.position.y = .3;
+  part(g, [1.2, .9, 1], [2.1, .45, BACK], C.carton, {m:0, r:.85}); on("food", t => { r.s.rotation.y = t*1.3; }); });
+station("food", 7, g => { for (let r = 0; r < 2; r++){ const z = -3.2 - r*1.6; [-1.8, 1.8].forEach(x => part(g, [.12, 3.6, .12], [x, 1.8, z], 0xd3643b, {m:.4})); for (let s = 0; s < 3; s++){ part(g, [3.7, .08, 1], [0, .4 + s*1.2, z], 0xd3643b, {m:.4}); for (let b = 0; b < 3; b++) part(g, [.9, .7, .8], [-1.15 + b*1.15, .8 + s*1.2, z], C.carton, {m:0, r:.85}); } } });
+
+/* ---------- alarms: a stack light on every station, cabled to the edge gateway ---------- */
+const LIGHT = [0x1fbf6a, 0xf0a530, 0xe5484d];
+const stack = sx.map((x, i) => {
+  const g = new THREE.Group(); g.position.set(x + 2.4, 0, -4.7); scene.add(g);
+  part(g, [.12, 2.7, .12], [0, 1.35, 0], C.steelDark);
+  const segs = LIGHT.map((c, k) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .27, 18), new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:.05, roughness:.3, transparent:true, opacity:.92})); m.position.y = 2.85 + k*.29; g.add(m); return m; });
+  return segs;
+});
+const status = sx.map(() => 0);   // 0 running, 1 warning, 2 alarm
+// edge gateway on the back wall: where Kepware / Ignition collect every station's tags
+const gw = new THREE.Group(); gw.position.set(3, 0, -9.3); scene.add(gw);
+part(gw, [3.2, 2.6, 1], [0, 1.3, 0], C.dark, {m:.5}); part(gw, [3.2, .25, 1.05], [0, 2.7, 0], C.bin, {m:.3}); screen(gw, [-.7, 1.6, .51], 0, 1.1, .7); screen(gw, [.75, 1.6, .51], 0, 1.1, .7);
+for (let i = 0; i < 6; i++) glow(gw, [.1, .1, .05], [-1.3 + i*.2, .6, .52], i % 3 ? 0x1fbf6a : 0x38bdf8, 3);
+function polyline(points){ const P2 = points.map(p => new THREE.Vector3(...p)); const seg = P2.slice(1).map((p, i) => p.distanceTo(P2[i])); const total = seg.reduce((a, b) => a + b, 0);
+  return {pts:P2, at(u, out){ let d = u*total; for (let i = 0; i < seg.length; i++){ if (d <= seg[i]) return out.copy(P2[i]).lerp(P2[i+1], seg[i] ? d/seg[i] : 0); d -= seg[i]; } return out.copy(P2[P2.length-1]); }}; }
+const cableMat = new THREE.LineBasicMaterial({color:0x3f6c8a, transparent:true, opacity:.75});
+const cables = sx.map((x, i) => { const pl = polyline([[x + 2.4, 3.8, -4.7], [x + 2.4, 6.6, -4.7], [x + 2.4, 6.6, -8.2], [3 + (i - 3.5)*.3, 6.6, -8.2], [3 + (i - 3.5)*.3, 2.8, -9.3]]);
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pl.pts), cableMat)); return pl; });
+const upLink = polyline([[3, 2.8, -9.3], [3, 11, -9.3]]); scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(upLink.pts), new THREE.LineDashedMaterial({color:0x38bdf8, dashSize:.3, gapSize:.2})));
+const pktGeo = new THREE.SphereGeometry(.11, 10, 8);
+const packets = [];
+cables.forEach((c, i) => { for (let k = 0; k < 2; k++){ const m = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({color:0x38bdf8, toneMapped:false})); m.userData = {c, i, u:k*.5 + i*.07}; scene.add(m); packets.push(m); } });
+for (let k = 0; k < 4; k++){ const m = new THREE.Mesh(pktGeo, new THREE.MeshBasicMaterial({color:0x38bdf8, toneMapped:false})); m.userData = {c:upLink, i:-1, u:k*.25}; m.scale.setScalar(1.3); scene.add(m); packets.push(m); }
+
 /* ---------- conveyor and products ---------- */
 const beltMat = mat(C.belt, .3, .8);
 const belt = shadowy(new THREE.Mesh(new THREE.BoxGeometry(50, .16, 2.2), beltMat)); belt.position.set(0, .5, 0); scene.add(belt);
@@ -619,8 +716,12 @@ const shaftGeo = new THREE.CylinderGeometry(.14, .14, 1.4, 12); shaftGeo.rotateZ
 const coilGeo = new THREE.TorusGeometry(.55, .3, 14, 36); coilGeo.translate(0, .85, 0);
 const housingGeo = new RoundedBoxGeometry(1.1, .5, .8, 2, .08); housingGeo.translate(0, .25, 0);
 const bossGeo = new RoundedBoxGeometry(.5, .25, .5, 2, .06); bossGeo.translate(.15, .62, 0);
-const RAW = {car:0xc3cad0, bin:0xe8ecef, bolt:0xc9ced3, coil:0xd2622a, housing:0xc9cfd5};
-const DONE = {car:0x5f7a96, bin:0xb9c6d3, bolt:0x8f9aa4, coil:0x9aa3ab, housing:0x3e6f8f};
+const pcbGeo = new RoundedBoxGeometry(1.3, .07, .9, 1, .02); pcbGeo.translate(0, .06, 0);
+const chipGeo = new THREE.BoxGeometry(.22, .06, .22);
+const bottleGeo = new THREE.CylinderGeometry(.2, .2, .7, 16); bottleGeo.translate(0, .35, 0);
+const neckGeo = new THREE.CylinderGeometry(.08, .18, .25, 16); neckGeo.translate(0, .82, 0);
+const RAW = {car:0xc3cad0, bin:0xe8ecef, bolt:0xc9ced3, coil:0xd2622a, housing:0xc9cfd5, pcb:0x2a7a52, bottle:0xb9dcef};
+const DONE = {car:0x5f7a96, bin:0xb9c6d3, bolt:0x8f9aa4, coil:0x9aa3ab, housing:0x3e6f8f, pcb:0x1f6e49, bottle:0x7fb3d6};
 function makeProduct(kind){
   const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({color:RAW[kind], roughness:kind === "car" ? .25 : .45, metalness:kind === "bin" || kind === "housing" ? .15 : .7});
   if (kind === "coil") { m.emissive = new THREE.Color(0xff5a14); m.emissiveIntensity = .0; }
@@ -631,6 +732,8 @@ function makeProduct(kind){
   if (kind === "bolt"){ add(headGeo); add(shaftGeo); }
   if (kind === "coil") add(coilGeo);
   if (kind === "housing"){ add(housingGeo); add(bossGeo); }
+  if (kind === "pcb"){ add(pcbGeo); extra = new THREE.Group(); [[-.35,-.2],[.1,.15],[.4,-.15],[-.1,.25]].forEach(([x,z]) => { const ch = new THREE.Mesh(chipGeo, mat(0x111418, .3, .5)); ch.position.set(x, .12, z); extra.add(ch); }); g.add(extra); }
+  if (kind === "bottle"){ for (const dz of [-.3, .3]) { const b = new THREE.Group(); b.position.z = dz; [bottleGeo, neckGeo].forEach(geo => b.add(shadowy(new THREE.Mesh(geo, m)))); g.add(b); } extra = new THREE.Group(); [-.3, .3].forEach(dz => { const cap = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .08, 12), mat(0xd3643b, .2, .5)); cap.position.set(0, .98, dz); extra.add(cap); }); g.add(extra); }
   g.userData = {mat:m, extra, kind};
   return g;
 }
@@ -639,7 +742,7 @@ function styleItem(it, x){
   const done = x >= sx[2] - 2.5;
   m.color.setHex(done ? DONE[kind] : RAW[kind]);
   if (kind === "coil") m.emissiveIntensity = x < sx[3] ? .9 : 0;   // hot strip glows until it is cooled
-  if (extra) extra.visible = x > sx[3];
+  if (extra) extra.visible = kind === "pcb" ? x > sx[3] - 1 : kind === "bottle" ? x > sx[3] - 1 : x > sx[3];
 }
 let items = [], yard = [], complaintItem = null;
 const tracePts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
@@ -660,6 +763,32 @@ const labelsEl = document.getElementById("labels");
 const labels = sx.map(() => { const d = document.createElement("div"); d.className = "plabel"; labelsEl.appendChild(d); return d; });
 const chartLabel = Object.assign(document.createElement("div"), {className:"plabel hot"}); labelsEl.appendChild(chartLabel);
 let KEYS = [];
+// hit boxes for clicking a station, a popup that follows it, and the live alarm feed
+const hits = sx.map((x, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(5.6, 5, 8), new THREE.MeshBasicMaterial({visible:false})); m.position.set(x, 2.5, -1.6); m.userData.i = i; scene.add(m); return m; });
+const pop = document.getElementById("pop"), feed = document.getElementById("feed");
+let popAt = -1, popPinned = false, lastTouch = -99;
+const pathFor = (i, src) => { const t = TAGS[order[cur]][i], st = P.st[i].replace(/[^A-Z0-9]/gi, ""), tag = t[0].replace(/[^A-Za-z0-9]/g, "");
+  return src === "Kepware" ? `Kepware · Channel1.${st}.${tag}` : src === "Ignition" ? `Ignition · [default]${st}/${tag}` : src === "SAP" ? "SAP S/4HANA · QM / inventory" : src === "LIMS" ? `LIMS · ${tag} results` : `MES · ${st} counts`; };
+function reading(i, t){ const [lab, unit, nom, dec] = TAGS[order[cur]][i]; let v = nom * (1 + Math.sin(t*1.3 + i*2)*.004) + (Math.random() - .5) * Math.abs(nom) * .002;
+  if (status[i] === 2){ const bad = {car:262, pharma:4.1, fasteners:812, steel:.06, moulding:180, electronics:228, food:69}[order[cur]]; v = bad; }
+  return `${v.toFixed(dec)}${unit ? " " + unit : ""}`; }
+function showPop(i, pinned){ popAt = i; popPinned = pinned; pop.hidden = false; renderPop(clock.getElapsedTime()); }
+function renderPop(t){
+  if (popAt < 0) return;
+  const i = popAt, [lab, unit, nom, dec, src] = TAGS[order[cur]][i], s = status[i];
+  pop.innerHTML = `<div class="pop-h"><b>ST-0${i+1} ${P.st[i]}</b><span class="chip s${s}">${["Running","Warning","Alarm"][s]}</span></div>
+    <div class="pop-v"><small>${lab}</small><strong>${reading(i, t)}</strong></div>
+    <dl><dt>Normal</dt><dd>${nom.toFixed(dec)} ${unit}</dd><dt>Source</dt><dd>${pathFor(i, src)}</dd><dt>Batch here</dt><dd>${["R-1002","G-0412","H-221","C-5530","M-14/3","P-0917","B-77"][Object.keys(PLANTS).indexOf(order[cur])]}</dd></dl>
+    <button type="button" data-q="What does VERITAS check at the ${P.st[i].toLowerCase()} station in a ${P.name.toLowerCase()} plant, and which data does it read?">Ask Nucleus about this station</button>`;
+}
+pop.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b && window.openChat) window.openChat(b.dataset.q); });
+const lines = [];
+function log(kind, i, text){ const d = new Date(); const ts = d.toTimeString().slice(0, 8);
+  lines.unshift(`<li class="k${kind}"><span>${ts}</span><b>ST-0${i+1} ${P.st[i]}</b> ${text}</li>`); lines.length = Math.min(lines.length, 4); feed.querySelector("ol").innerHTML = lines.join(""); }
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(hits)[0]; return h ? h.object.userData.i : -1; }
+canvas.addEventListener("pointermove", e => { canvas.style.cursor = pick(e) >= 0 ? "pointer" : "default"; });
+canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.getElapsedTime(); if (i >= 0) showPop(i, true); else { pop.hidden = true; popAt = -1; } });
 
 function setPlant(key){
   P = PLANTS[key];
@@ -690,10 +819,13 @@ function setPlant(key){
   document.querySelectorAll(".step").forEach((el, i) => { el.querySelector("h3").textContent = P.steps[i][0]; el.querySelector(".rec").innerHTML = P.steps[i][1]; });
   document.querySelectorAll(".plant-pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.plant === key));
   document.getElementById("plantName").textContent = P.name;
+  status.fill(0); lines.length = 0; feed.querySelector("ol").innerHTML = ""; feed.querySelector("h4 span").textContent = P.name;
+  [7, 4, 0].forEach(i => log(0, i, `connected · ${TAGS[key][i][4]}`));
+  if (popAt >= 0) renderPop(0);
 }
 let picked = false, progress = 0, shown = 0;
 const order = Object.keys(PLANTS); let cur = 0;
-document.querySelectorAll(".plant-pick button").forEach(b => b.addEventListener("click", () => { picked = true; cur = order.indexOf(b.dataset.plant); setPlant(b.dataset.plant); }));
+document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEventListener("click", () => { picked = true; cur = order.indexOf(b.dataset.plant); setPlant(b.dataset.plant); }));
 setPlant("car");
 if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
 
@@ -746,6 +878,17 @@ function tick(){
   }
   sp.needsUpdate = hp.needsUpdate = true;
   const fault = amt(2.3, 2.9) * (1 - amt(4.6, 5));
+  // alarms: the fault station goes red during the story; other stations raise the odd warning
+  const wasAlarm = status[f] === 2;
+  status[f] = fault > .3 ? 2 : (status[f] === 2 ? 0 : status[f]);
+  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab} ${reading(f, t)} · limit breached`); if (popAt !== f) showPop(f, false); }
+  if (!reduce && Math.random() < .004){ const i = Math.floor(Math.random()*7); if (i !== f && status[i] === 0){ status[i] = 1; log(1, i, `${TAGS[order[cur]][i][0]} drifting · ${TAGS[order[cur]][i][4]}`); setTimeout(() => { if (status[i] === 1) status[i] = 0; }, 4500); } }
+  stack.forEach((segs, i) => { const s = status[i], blink = s === 2 ? (Math.sin(t*12) > 0) : s === 1 ? (Math.sin(t*6) > 0) : true;
+    segs[0].material.emissiveIntensity = s === 0 ? 2.2 : .05; segs[1].material.emissiveIntensity = s === 1 && blink ? 2.6 : .05; segs[2].material.emissiveIntensity = s === 2 && blink ? 3 : .05; });
+  packets.forEach(p => { p.userData.u = (p.userData.u + (reduce ? 0 : .004)) % 1; p.userData.c.at(p.userData.u, p.position); p.material.color.setHex(p.userData.i >= 0 && status[p.userData.i] === 2 ? AMBER : 0x38bdf8); });
+  // in the hero, the popup tours the stations by itself until someone clicks
+  if (!popPinned && shown < .4 && t - lastTouch > 6 && Math.floor(t / 3.6) !== tick.lastTour){ tick.lastTour = Math.floor(t / 3.6); showPop((popAt + 1) % 8, false); }
+  if (popAt >= 0 && Math.floor(t*4) !== tick.lastPop){ tick.lastPop = Math.floor(t*4); renderPop(t); }
   ring.material.opacity = fault * (.55 + .45*Math.sin(t*4));
   faultBox.material.opacity = fault;
   renderer.render(scene, camera);
@@ -755,6 +898,7 @@ function tick(){
     const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
     el.classList.toggle("hot", (i === f && fault > .3) || (i === 7 && p1 > .3));
   });
+  if (popAt >= 0){ v.set(sx[popAt] + 1.2, 4.6, -1).project(camera); pop.style.left = Math.min(w - 300, Math.max(w < 860 ? 12 : w*.47, (v.x*.5+.5)*w + 30)) + "px"; pop.style.top = Math.min(h - 260, Math.max(80, (-v.y*.5+.5)*h - 60)) + "px"; pop.style.opacity = v.z < 1 ? 1 : 0; }
   v.set(sx[f]-2.6, 7.9, -3.6).project(camera);
   chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
 }
@@ -780,12 +924,138 @@ const bclock = new THREE.Clock();
   br.render(bs, bcam);
 })();
 </script>
+<script type="module">
+/* ---------- the architecture in 3D: Purdue-style levels from plant floor to people ---------- */
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = document.getElementById("archgl"), stage = cv.parentElement, labelsEl = document.getElementById("archlabels"), pop = document.getElementById("archpop");
+const r = new THREE.WebGLRenderer({canvas:cv, antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x111418); scene.fog = new THREE.Fog(0x111418, 40, 80);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
+scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x111418, 1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(10, 30, 14); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(36, 1, .1, 200);
+
+// level: [id, title, y, x offset, tone, blocks [name, what]]
+const LEVELS = [
+  ["floor", "Plant floor · Level 0–1", 0, 0, 0xd97706, [["PLCs", "Furnaces, presses, robots, fillers. Untouched: nothing is ever written to a PLC."], ["Sensors", "Torque, temperature, pressure, vision: the readings an investigation needs."], ["Machines", "Every station on every line, in any kind of plant."]]],
+  ["ot", "OT edge · Level 2", 4.5, 0, 0xf59e0b, [["Ignition SCADA", "Already collects tag values, alarms and history from the PLCs."], ["Kepware OPC UA", "Where the PLCs speak OPC UA, Kepware serves their tags. Read-only."], ["MQTT Sparkplug B", "Tag changes published as they happen. VERITAS only subscribes."], ["Tag historian", "History for any time window, fetched when an investigation needs it."], ["Edge vision", "Optional camera defect detection at the line."]]],
+  ["dmz", "Industrial DMZ · Level 3.5", 9, -4.5, 0xe5484d, [["Site connector", "Inside the plant network. Sends data out over a private link; no inbound port is ever opened."], ["Secure data broker", "Buffers data if the link drops, so nothing is lost."], ["Integration runtime", "Reaches on-premise SAP and MES with a read-only account."]]],
+  ["ent", "Enterprise systems", 9, 7.5, 0x0ea5e9, [["SAP S/4HANA", "Quality notifications, inspection lots, orders, deliveries. Read through a read-only role over OData / RFC."], ["MES · LIMS · QMS", "Line records, lab results and existing CAPAs."], ["ServiceNow", "Complaints come in; cases and tasks go back out."]]],
+  ["data", "Data plane · your cloud or on-prem", 13.5, 0, 0x38bdf8, [["Event stream", "Machine values and alarms as they happen."], ["Data pipelines", "Delta pulls of changed SAP quality records and lab results."], ["Plant model", "Postgres: lots, readings, complaints, joined by lot and time. One schema per plant."], ["Semantic layer", "Plant ontology and catalog: the agent knows which SAP field means what."], ["Vector search", "Finds past 8Ds and SOPs by meaning, not only by name."]]],
+  ["agent", "VERITAS investigation engine", 18, 0, 0xf0a530, [["Agent orchestrator", "Frames the problem, plans, tests each hypothesis, verifies and drafts."], ["LLM", "Claude, or open-weight models on your own servers. Your records are never used for training."], ["Beyond-LLM models", "Our own models that learn how the plant behaves and find look-alike past cases."], ["Query sandbox", "Every query parsed and run read-only, with row limits and timeouts."], ["Evidence ledger", "Every claim cites a record; a deterministic checker re-reads it."]]],
+  ["people", "People decide", 22.5, 0, 0x8b7cff, [["Engineer approval", "Nothing goes to a customer or SAP until a named engineer signs the 8D or CAPA."], ["Audit trail", "Who asked what, which records were read, who approved. Hash-chained."], ["Users · SSO", "Sign in with existing company accounts; roles decide who can approve."]]],
+];
+const FLOWS = [["floor", "ot", "tags, alarms"], ["ot", "dmz", "OPC UA · MQTT"], ["ent", "dmz", "read-only OData / RFC"], ["dmz", "data", "private link"], ["data", "agent", "read-only queries"], ["agent", "people", "draft 8D / CAPA"]];
+const TOUR = [
+  ["On the plant floor", "PLCs and machines stay exactly as they are. Nothing is written to them.", ["floor", "ot"]],
+  ["Kepware and Ignition", "Tags, alarms and history are read from Kepware OPC UA, Ignition and MQTT Sparkplug B.", ["ot"]],
+  ["The industrial DMZ", "A site connector sends data out over a private link. No inbound port is opened at the plant.", ["dmz", "ent"]],
+  ["SAP, MES and ServiceNow", "Quality notifications, batches, lab results and complaints are read with read-only accounts.", ["ent", "dmz"]],
+  ["One plant model", "Machine values and business records are joined by lot and time, in your cloud or on your servers.", ["data"]],
+  ["The investigation engine", "The agent tests hypotheses against the records. Every claim cites a record that is re-checked.", ["agent", "data"]],
+  ["A person decides", "A named engineer approves the 8D or CAPA. Every step is in the audit trail.", ["people", "agent"]],
+];
+
+const mats = new Map(), mat = (c, extra={}) => { const k = c + JSON.stringify(extra); if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({color:c, metalness:.35, roughness:.4, ...extra})); return mats.get(k); };
+const groups = {}, blocks = [], labels = [], flows = [];
+const W = 15, D = 5.2;
+LEVELS.forEach(([id, title, y, x0, tone, items]) => {
+  const g = new THREE.Group(); g.position.set(x0, y, 0); scene.add(g); groups[id] = g;
+  const w = id === "dmz" || id === "ent" ? 10.5 : W;
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, .18, D, 2, .06), new THREE.MeshStandardMaterial({color:0x1c2128, metalness:.2, roughness:.5, transparent:true, opacity:.78})); g.add(slab);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, .18, D)), new THREE.LineBasicMaterial({color:tone, transparent:true, opacity:.75})); g.add(edge);
+  const n = items.length, gap = w / n;
+  items.forEach(([name, what], k) => {
+    const bw = Math.min(2.5, gap - .5), x = -w/2 + gap*(k + .5);
+    const b = new THREE.Mesh(new RoundedBoxGeometry(bw, .7, 1.6, 3, .14), mat(tone, {metalness:.25, roughness:.35, emissive:tone, emissiveIntensity:.08}).clone());
+    b.position.set(x, .45, 0); b.userData = {name, what, level:id, tone, k}; g.add(b); blocks.push(b);
+    const cap = new THREE.Mesh(new RoundedBoxGeometry(bw*.8, .06, .5, 1, .02), new THREE.MeshBasicMaterial({color:new THREE.Color(tone).multiplyScalar(1.6), toneMapped:false})); cap.position.set(x, .83, .3); g.add(cap);
+    const el = document.createElement("div"); el.className = "alabel"; el.textContent = name; labelsEl.appendChild(el); labels.push([el, b]);
+  });
+  const lt = document.createElement("div"); lt.className = "alevel"; lt.textContent = title; labelsEl.appendChild(lt); labels.push([lt, slab, w]);
+  g.userData = {slab, edge, tone};
+});
+// firewall between the DMZ and everything below / beside it
+const fw = new THREE.Mesh(new THREE.PlaneGeometry(12, 5.6), new THREE.MeshBasicMaterial({color:0xe5484d, transparent:true, opacity:.08, side:THREE.DoubleSide, wireframe:false}));
+fw.rotation.x = -Math.PI/2; fw.position.set(-4.5, 7.6, 0); scene.add(fw);
+const fwGrid = new THREE.GridHelper(12, 24, 0xe5484d, 0xe5484d); fwGrid.material.transparent = true; fwGrid.material.opacity = .25; fwGrid.scale.z = 5.6/12; fwGrid.position.copy(fw.position); scene.add(fwGrid);
+// flows: dashed pipes between levels with packets moving up
+const pkt = new THREE.SphereGeometry(.13, 10, 8);
+FLOWS.forEach(([a, b, label], k) => {
+  const A = groups[a].position, B = groups[b].position, x1 = A.x + (k % 2 ? 2.5 : -2.5) * (a === "ent" ? 0 : 1), x2 = B.x + (k % 2 ? 2.5 : -2.5) * (b === "dmz" && a === "ent" ? 0 : 1);
+  const p1 = new THREE.Vector3(a === "ent" ? A.x - 4.6 : x1, A.y + .1, -1.9), p2 = new THREE.Vector3(a === "ent" ? B.x + 4.6 : x2, B.y - .1, -1.9);
+  const pts = a === "ent" ? [p1, new THREE.Vector3(p1.x, p1.y + .9, -1.9), new THREE.Vector3(p2.x, p2.y + .9, -1.9)] : [p1, new THREE.Vector3(p1.x, (p1.y + p2.y)/2, -1.9), p2];
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .05, 6), new THREE.MeshBasicMaterial({color:0x2f6f95, transparent:true, opacity:.8})); scene.add(tube);
+  const ps = [0, .33, .66].map(o => { const m = new THREE.Mesh(pkt, new THREE.MeshBasicMaterial({color:b === "people" ? 0xf0a530 : 0x38bdf8, toneMapped:false})); m.userData.o = o; scene.add(m); return m; });
+  const el = document.createElement("div"); el.className = "aflow"; el.textContent = label; labelsEl.appendChild(el);
+  flows.push({curve, ps, el, a, b, tube});
+});
+// cloud badge on top
+const halo = new THREE.Mesh(new THREE.TorusGeometry(3.2, .03, 6, 80), new THREE.MeshBasicMaterial({color:0xf0a530, toneMapped:false})); halo.rotation.x = Math.PI/2; halo.position.set(0, 18.5, 0); scene.add(halo);
+
+// tour + popups
+const tourEl = document.getElementById("archTour"), note = document.getElementById("archNote");
+tourEl.innerHTML = TOUR.map(([t], i) => `<li><button type="button" data-i="${i}">${t}</button></li>`).join("");
+let step = -1, auto = true, lastStep = 0, focus = [];
+const view = {pos:new THREE.Vector3(26, 18, 32), tgt:new THREE.Vector3(0, 11, 0)}, goal = {pos:view.pos.clone(), tgt:view.tgt.clone()};
+function setStep(i){
+  step = i; const [t, text, ids] = TOUR[i]; focus = ids;
+  tourEl.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === i ? "step" : "false"));
+  note.innerHTML = `<b>${t}</b>${text}`;
+  const g = groups[ids[0]].position; goal.tgt.set(g.x * .6, g.y + .5, 0); goal.pos.set(g.x * .6 + 15, g.y + 6.5, 17);
+  Object.entries(groups).forEach(([id, gr]) => { const on = ids.includes(id); gr.userData.edge.material.opacity = on ? 1 : .25; gr.children.forEach(c => { if (c.material && c.material.emissive) c.material.emissiveIntensity = on ? .35 : .04; }); });
+  flows.forEach(f => f.tube.material.opacity = ids.includes(f.a) || ids.includes(f.b) ? 1 : .3);
+}
+tourEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b){ auto = false; setStep(+b.dataset.i); } });
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+cv.addEventListener("pointermove", e => { const rc = cv.getBoundingClientRect(); ndc.set((e.clientX - rc.left)/rc.width*2 - 1, -(e.clientY - rc.top)/rc.height*2 + 1); ray.setFromCamera(ndc, cam); cv.style.cursor = ray.intersectObjects(blocks)[0] ? "pointer" : "grab"; });
+let popB = null;
+cv.addEventListener("click", e => { const rc = cv.getBoundingClientRect(); ndc.set((e.clientX - rc.left)/rc.width*2 - 1, -(e.clientY - rc.top)/rc.height*2 + 1); ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(blocks)[0];
+  if (!h){ pop.hidden = true; popB = null; return; } auto = false; popB = h.object; const u = popB.userData;
+  pop.innerHTML = `<div class="pop-h"><b>${u.name}</b></div><p>${u.what}</p><button type="button" data-q="How does VERITAS use ${u.name} in its architecture?">Ask Nucleus</button>`; pop.hidden = false; });
+pop.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b && window.openChat) window.openChat(b.dataset.q); });
+// drag to orbit
+let drag = null, yaw = 0;
+cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointerup", () => drag = null);
+cv.addEventListener("pointermove", e => { if (drag !== null){ yaw += (e.clientX - drag) * .006; drag = e.clientX; auto = false; } });
+
+function size(){ const w = stage.clientWidth, h = stage.clientHeight; r.setSize(w, h, false); cam.aspect = w/h; cam.fov = w < 700 ? 50 : 36; cam.updateProjectionMatrix(); }
+addEventListener("resize", size); size();
+let visible = false; new IntersectionObserver(([e]) => visible = e.isIntersecting, {threshold:.05}).observe(stage);
+const v = new THREE.Vector3(), clock = new THREE.Clock(), tmp = new THREE.Vector3();
+setStep(0);
+(function loop(){
+  requestAnimationFrame(loop);
+  if (!visible) return;
+  const t = clock.getElapsedTime();
+  if (auto && t - lastStep > 4.5){ lastStep = t; setStep((step + 1) % TOUR.length); }
+  view.pos.lerp(goal.pos, .04); view.tgt.lerp(goal.tgt, .04);
+  const ang = yaw + (reduce ? 0 : Math.sin(t*.15)*.25);
+  tmp.copy(view.pos).sub(view.tgt).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(view.tgt);
+  cam.position.copy(tmp); cam.lookAt(view.tgt);
+  if (!reduce){ flows.forEach(f => f.ps.forEach(p => { const u = (t*.25 + p.userData.o) % 1; p.position.copy(f.curve.getPointAt(u)); })); halo.rotation.z = t*.3; halo.scale.setScalar(1 + Math.sin(t*2)*.03); fwGrid.material.opacity = .18 + Math.sin(t*2)*.08; }
+  blocks.forEach(b => { b.position.y = .45 + (popB === b ? .2 + Math.sin(t*4)*.05 : 0); });
+  r.render(scene, cam);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  labels.forEach(([el, obj, lw]) => { if (!lw && !focus.includes(obj.userData.level) && obj !== popB){ el.style.opacity = 0; return; } obj.getWorldPosition(v); if (lw) v.x -= lw/2 - .2, v.y += .1, v.z += 2.6; else v.y += obj.userData.k % 2 ? 1.25 : .55, v.z += .85; v.project(cam);
+    el.style.transform = `translate(${(v.x*.5+.5)*w}px, ${(-v.y*.5+.5)*h}px) translate(${lw ? "0" : "-50%"}, -100%)`; el.style.opacity = v.z < 1 ? 1 : 0; });
+  flows.forEach(f => { f.el.style.opacity = focus.includes(f.a) || focus.includes(f.b) ? 1 : 0; f.curve.getPointAt(.5, v); v.project(cam); f.el.style.transform = `translate(${(v.x*.5+.5)*w + 10}px, ${(-v.y*.5+.5)*h}px)`; });
+  if (popB){ popB.getWorldPosition(v); v.y += 1.2; v.project(cam); pop.style.left = Math.min(w - 290, Math.max(8, (v.x*.5+.5)*w + 20)) + "px"; pop.style.top = Math.max(8, (-v.y*.5+.5)*h - 40) + "px"; }
+})();
+</script>
+
 
 <script>
 // Preview answers from a fixed set. On the live site every question goes to Claude.
 const FAQ = [
   [/\bpilot|\btrial|\bcost|\bprice|\bweeks?\b|\bneed from/i, "Four weeks, fixed price:<ul><li>Week 1: your exports + ~30 closed complaints</li><li>Week 2: replayed blind and scored</li><li>Week 3: runs beside your team</li><li>Week 4: go or no-go</li></ul>No integration needed to start."],
-  [/\bsap\b|servicenow|\bmes\b|connect|integrat|\bopc\b|ignition|\bsystems?\b|trace through|\bread\b/i, "SAP (OData), ServiceNow, OPC UA (Ignition, Kepware), SQL, REST, plus Excel, PDFs and scans. Read-only by default. A pilot can start from exports alone."],
+  [/\bsap\b|servicenow|\bmes\b|connect|integrat|\bopc\b|ignition|kepware|architect|\bsystems?\b|trace through|\bread\b/i, "Plant floor to people, read-only at every level: Kepware OPC UA, Ignition and MQTT Sparkplug B at the OT edge; a site connector in the industrial DMZ with no inbound ports; SAP S/4HANA, MES, LIMS and ServiceNow read with read-only accounts; a plant model joined by lot and time; then the VERITAS engine and engineer approval. Runs in your cloud or on your servers."],
   [/\bdata\b|secur|\bcloud\b|servers?|prem|privacy/i, "Your own workspace, named sign-offs and a tamper-evident log. If data can't leave the plant, it runs on your servers with open-weight models."],
   [/accura|proof|replay|score|history/i, "We replay your closed complaints blind. Pilot target: right cause in 8 of 10, and 9 of 10 affected batches found. Every miss is shown."],
   [/sign|8d|approve/i, "VERITAS drafts the 8D, or the deviation and CAPA in pharma. A named person approves it with a reason, and the case only closes once new readings stay in limits."],

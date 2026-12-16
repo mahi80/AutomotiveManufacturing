@@ -32,7 +32,6 @@ def client(monkeypatch):
 def test_site_is_public_and_app_still_needs_sign_in(client):
     r = client.get("/veritas/", follow_redirects=False)
     assert r.status_code == 200 and "Nucleus" in r.text
-    assert client.get("/veritas/fawaz.jpg").status_code == 200
     assert client.get("/veritas", follow_redirects=False).headers["location"] == "/veritas/"
     # only the site and the assistant are opened up; the rest of the app stays behind sign-in
     from qinv.web.auth import OPEN_PATHS

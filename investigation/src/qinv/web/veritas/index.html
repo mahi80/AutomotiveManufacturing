@@ -118,16 +118,6 @@ section.d .idx{color:var(--ntext2)}
 .stack b{display:block;font-weight:500;font-size:19px;margin:6px 0 4px}
 .stack span{color:var(--ntext2);font-size:14.5px}
 @media (max-width:760px){.stack{grid-template-columns:1fr}}
-.founder{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:56px;align-items:end}
-.ph{position:relative;margin:0;border:1px solid var(--nrule);overflow:hidden}
-.ph img{display:block;width:100%;height:auto;filter:contrast(1.04)}
-.ph svg{position:absolute;inset:0;width:100%;height:100%}
-.ph .tag{position:absolute;font-family:var(--mono);font-size:11px;color:#14171a;background:var(--signal);padding:3px 7px;white-space:nowrap}
-.ph .tag.dim{background:#14171ad9;color:var(--signal);border:1px solid var(--signal)}
-.who em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--signal)}
-.who b{display:block;font-weight:500;font-size:clamp(56px,7vw,96px);letter-spacing:-.04em;line-height:.95;margin:10px 0 18px}
-.who p{color:var(--ntext2);font-size:18px;max-width:34ch}
-@media (max-width:760px){.founder{grid-template-columns:1fr;gap:28px}}
 #hub{width:100%;height:auto;display:block}
 
 .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -230,7 +220,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
-  <div class="links"><a href="#how">How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a><a href="#team">Team</a></div>
+  <div class="links"><a href="#how">How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
   <button class="btn" type="button" data-chat>Ask Nucleus</button>
 </nav>
 
@@ -267,10 +257,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="d" id="core" data-tip="What is JEPA and why does it matter?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/2.0</div><h2>Our own manufacturing intelligence.</h2></div>
-  <p class="lede">Proprietary models built on JEPA, the joint-embedding predictive architecture. They learn how a plant normally behaves from its own sensor, part and drawing data, without labels, then find the past cases a new failure looks like.</p>
-  <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into the JEPA encoder, which predicts the hidden part in latent space and finds the nearest past cases">
+<section class="d" id="core" data-tip="What does beyond LLM mean?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/2.0</div><h2>Beyond LLM.</h2></div>
+  <p class="lede">Language models read documents. Our own proprietary models go further: they learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find the past cases a new failure looks like.</p>
+  <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into our encoder, which predicts the hidden part in latent space and finds the nearest past cases">
     <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
       <text x="0" y="24">1  plant signal, part hidden</text>
       <path d="M0 150 C30 140 50 160 80 150 S130 140 160 152 S210 160 240 146" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
@@ -278,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <text x="252" y="232" fill="#f0a530">hidden</text>
       <path d="M340 148 C370 152 390 140 420 150" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
       <path d="M440 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
-      <text x="530" y="24">2  JEPA predicts it</text>
+      <text x="530" y="24">2  our model predicts it</text>
       <rect x="530" y="95" width="210" height="110" fill="#1c2024" stroke="#2c3237"/>
       <text x="548" y="140" fill="#e9ecee" font-family="Inter Tight, sans-serif" font-size="20">encoder</text>
       <text x="548" y="168">in latent space,</text>
@@ -299,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="stk-h"><span>/2.1 The stack</span></div>
     <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
     <div><em>Vision</em><b>Document reader</b><span>Scans, handwritten CAPAs, drawings, GD&amp;T, photos</span></div>
-    <div><em>Learning</em><b>JEPA models</b><span>Similar past cases and early warning</span></div>
+    <div><em>Learning</em><b>Beyond-LLM models</b><span>Our own JEPA-based models: similar past cases and early warning</span></div>
     <div><em>Rules</em><b>Check engine</b><span>Limits, control plans, tolerances. No AI in the final check</span></div>
     <div><em>Simulation</em><b>Digital twin</b><span>3D replica of the line, for demos and replay</span></div>
     <div><em>Trust</em><b>Evidence ledger</b><span>Hash-chained log of every read and sign-off</span></div>
@@ -360,29 +350,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="d" id="team" data-tip="Who is behind VERITAS?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/8.0</div><h2>Founder.</h2></div>
-  <div class="founder">
-    <figure class="ph">
-      <img src="fawaz.jpg" alt="Fawaz, Founder and CEO of VERITAS, at a car" width="582" height="891" loading="lazy">
-      <svg viewBox="0 0 100 153" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M30 58v-4h4M92 54h4v4M96 96v4h-4M34 100h-4v-4" fill="none" stroke="#f0a530" stroke-width=".6"/>
-        <path d="M14 103 L100 55" stroke="#f0a530" stroke-width=".45" stroke-dasharray="1.6 1.2"/>
-        <circle cx="76" cy="64" r="1.6" fill="#f0a530"/><path d="M76 64 L86 46" stroke="#f0a530" stroke-width=".35"/>
-      </svg>
-      <figcaption>
-        <span class="tag" style="left:58%;top:24%">QM-200533 · door seal</span>
-        <span class="tag dim" style="left:6%;top:71%">gap 4.2 mm · limit 4.5</span>
-      </figcaption>
-    </figure>
-    <div class="who">
-      <em>Founder &amp; CEO</em>
-      <b>Fawaz</b>
-      <p>Leads VERITAS: customers, partners and the company.</p>
-    </div>
-  </div>
-</div></section>
-
 <footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown.</span></div></footer>
 
 <div id="bubble" role="button" tabindex="0"><small>NUCLEUS</small><span id="bubbleText"></span></div>
@@ -438,13 +405,16 @@ document.getElementById("outs").innerHTML = OUT.map((t,i)=>{const y=70+i*90; ret
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from "three";
-const AMBER = 0xf0a530, LINE = 0x8e979f;
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const AMBER = 0xf0a530;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small = innerWidth < 760;
 
-/* ---------- plants: one line, five kinds of factory ---------- */
+/* ---------- plants: same story, five different factories ---------- */
 const PLANTS = {
   car: {name:"Car assembly", product:"car", fault:4, chart:"TORQUE N·m · LIMIT 250", dir:1,
     st:["PRESS","BODY WELD","PAINT","TRIM","WHEEL TORQUE","ALIGNMENT","WATER TEST","YARD"],
@@ -464,95 +434,225 @@ const PLANTS = {
 };
 let P = PLANTS.car;
 
+/* ---------- renderer, light, floor ---------- */
 const canvas = document.getElementById("gl");
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x14171a);
-scene.fog = new THREE.Fog(0x14171a, 38, 95);
+scene.background = new THREE.Color(0x13161a);
+scene.fog = new THREE.Fog(0x13161a, 42, 100);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
 const camera = new THREE.PerspectiveCamera(38, 1, .1, 200);
-scene.add(new THREE.HemisphereLight(0xdfe6ec, 0x14171a, 1.2));
-const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(10, 20, 12); scene.add(sun);
-scene.add(new THREE.GridHelper(110, 110, 0x2c3237, 0x22272b));
-const edges = (geo, color=LINE, opacity=1) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color, transparent:opacity<1, opacity}));
-const dark = new THREE.MeshStandardMaterial({color:0x23282d, roughness:.85, metalness:.1});
-const steel = new THREE.MeshStandardMaterial({color:0x5b646c, roughness:.5, metalness:.5});
-const place = (o, x, y, z) => (o.position.set(x, y, z), scene.add(o), o);
-place(edges(new THREE.BoxGeometry(58, 10, 18), 0x4a535a, .5), 3, 5, -1);
-for (let x = -26; x <= 32; x += 6) place(edges(new THREE.BoxGeometry(.3, 10, .3), 0x3a4147, .6), x, 5, -10);
+scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x15181c, .9));
+const sun = new THREE.DirectionalLight(0xfff4e6, 2.2); sun.position.set(14, 26, 16);
+sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+Object.assign(sun.shadow.camera, {left:-36, right:36, top:22, bottom:-22, near:1, far:80}); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
+scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(130, 70), new THREE.MeshStandardMaterial({color:0x1a1e23, roughness:.85, metalness:.15}));
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(110, 55, 0x2c3237, 0x23282d); grid.position.y = .01; scene.add(grid);
+const lane = new THREE.MeshStandardMaterial({color:0x3a4249, roughness:.8});
+[-3.9, 3.9].forEach(z => { const l = new THREE.Mesh(new THREE.BoxGeometry(56, .02, .12), lane); l.position.set(1, .02, z); scene.add(l); });
+const edges = (geo, color, opacity=1) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color, transparent:opacity<1, opacity}));
+const hall = edges(new THREE.BoxGeometry(60, 11, 20), 0x4a535a, .35); hall.position.set(3, 5.5, -1); scene.add(hall);
+for (let x = -27; x <= 33; x += 6){ const c = edges(new THREE.BoxGeometry(.35, 11, .35), 0x3a4147, .5); c.position.set(x, 5.5, -11); scene.add(c); }
 
-const sx = [-22, -15, -7.5, -.5, 6, 12, 18.5, 27];
-// generic machines: a press block, a welding/handling cell, an enclosed booth, portals over the line
-place(new THREE.Mesh(new THREE.BoxGeometry(4, 3.6, 3.4), dark), sx[0], 1.8, -4.2); place(edges(new THREE.BoxGeometry(4, 3.6, 3.4)), sx[0], 1.8, -4.2);
-const ram = place(new THREE.Mesh(new THREE.BoxGeometry(2.4, .5, 2), steel), sx[0], 4, -4.2);
-function portal(x, w=3.4, h=3.6){ const g = new THREE.Group(); [-w/2, w/2].forEach(dx => { const p = edges(new THREE.BoxGeometry(.25, h, 2.4)); p.position.set(dx, h/2, 0); g.add(p); }); const top = edges(new THREE.BoxGeometry(w+.25, .3, 2.4)); top.position.y = h; g.add(top); g.position.x = x; scene.add(g); return g; }
-portal(sx[1], 4.2, 3.4);
-function robot(x, z){
-  const r = new THREE.Group(); r.position.set(x, 0, z); scene.add(r);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,.5,16), dark); base.position.y = .25; r.add(base);
-  const s = new THREE.Group(); s.position.y = .5; r.add(s);
-  const u = new THREE.Mesh(new THREE.BoxGeometry(.26,1.7,.26), steel); u.position.y = .85; s.add(u);
-  const e = new THREE.Group(); e.position.y = 1.7; s.add(e);
-  const f = new THREE.Mesh(new THREE.BoxGeometry(1.4,.2,.2), steel); f.position.x = .7; e.add(f);
-  const spark = new THREE.PointLight(AMBER, 0, 2.5); spark.position.x = 1.4; e.add(spark);
-  return {r, s, e, spark};
+/* ---------- machine kit (same language as the twin) ---------- */
+const C = {body:0x3b4756, bodyLight:0x5a6878, steel:0x93a1af, steelDark:0x2a333e, dark:0x171d25, belt:0x10151b, yellow:0xf2c230,
+  bin:0x2f79b3, glass:0x86b9d4, carton:0xa8845a, light:0xc3cad2, mid:0x8a95a2, green:0x1f9e7b, white:0xdfe4e8, red:0xa23a32, wood:0x9b7648};
+const MATS = new Map();
+function mat(c, m=.55, r=.45, e=0, ei=0, extra={}){
+  const k = [c, m, r, e, ei, JSON.stringify(extra)].join("|");
+  if (!MATS.has(k)) MATS.set(k, new THREE.MeshStandardMaterial({color:c, metalness:m, roughness:r, emissive:e, emissiveIntensity:ei, ...extra}));
+  return MATS.get(k);
 }
-const robots = [robot(sx[1]-.6, -2.1), robot(sx[1]+.6, 2.1), robot(sx[4], 2.2)];
-robots[0].r.rotation.y = Math.PI/2; robots[1].r.rotation.y = -Math.PI/2; robots[2].r.rotation.y = -Math.PI/2;
-place(new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.4, 3.4), new THREE.MeshStandardMaterial({color:0x2a3035, transparent:true, opacity:.55})), sx[2], 1.7, 0);
-place(edges(new THREE.BoxGeometry(5.5, 3.4, 3.4)), sx[2], 1.7, 0);
-portal(sx[3], 3.6, 3); portal(sx[4], 3.4, 3.2); portal(sx[5], 3.2, 2.6); portal(sx[6], 3.6, 3.2);
-place(edges(new THREE.BoxGeometry(3.8, 2.6, 3.6), 0x5b8fb0, .35), sx[6], 1.4, 0);
-const spindle = place(new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,1.2,12), steel), sx[4], 2.4, .6);
-const belt = place(new THREE.Mesh(new THREE.BoxGeometry(50, .16, 2.2), new THREE.MeshStandardMaterial({color:0x1c2024})), 0, .5, 0);
-belt.add(edges(new THREE.BoxGeometry(50,.16,2.2), 0x4a535a));
-for (let x = -24.5; x <= 24.5; x += 2.5) place(edges(new THREE.BoxGeometry(.08, .5, 2), 0x3a4147), x, .25, 0);
-const faultBox = place(edges(new THREE.BoxGeometry(4.2, 3.8, 3.4), AMBER), 0, 1.9, 0); faultBox.material.transparent = true;
+const shadowy = m => (m.castShadow = m.receiveShadow = true, m);
+function part(g, s, p, c=C.body, o={}){
+  const rad = Math.min(o.radius ?? .05, Math.min(...s) / 2.2);
+  const m = shadowy(new THREE.Mesh(new RoundedBoxGeometry(s[0], s[1], s[2], 2, rad), o.mat || mat(c, o.m ?? .55, o.r ?? .45, o.e ?? 0, o.ei ?? 0)));
+  m.position.set(...p); if (o.rot) m.rotation.set(...o.rot); g.add(m); return m;
+}
+function cyl(g, rt, rb, h, p, c=C.steel, o={}){
+  const m = shadowy(new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, o.seg ?? 28), o.mat || mat(c, o.m ?? .8, o.r ?? .32, o.e ?? 0, o.ei ?? 0)));
+  m.position.set(...p); if (o.rot) m.rotation.set(...o.rot); g.add(m); return m;
+}
+const ROT_X = [Math.PI/2, 0, 0], ROT_Z = [0, 0, Math.PI/2];
+function screen(g, p, ry=0, w=.5, h=.32){ const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(0x38bdf8).multiplyScalar(1.3), toneMapped:false, side:THREE.DoubleSide})); s.position.set(...p); s.rotation.y = ry; g.add(s); return s; }
+function cabinet(g, x, z){ part(g, [.75, 1.5, .42], [x, .75, z], C.dark, {m:.6, r:.4}); screen(g, [x, 1.08, z + .22]); }
+function glow(g, s, p, color=0xff7a1a, ei=2.2){ return part(g, s, p, 0x1a1208, {m:.2, r:.6, e:color, ei}); }
+function glass(g, s, p, tint=C.glass, op=.28){ const m = new THREE.Mesh(new THREE.BoxGeometry(...s), new THREE.MeshStandardMaterial({color:tint, metalness:.3, roughness:.05, transparent:true, opacity:op, depthWrite:false})); m.position.set(...p); g.add(m); return m; }
+function portal(g, w, h, c=C.body){ [-1.5, 1.5].forEach(z => [-w/2, w/2].forEach(x => part(g, [.22, h, .22], [x, h/2, z], c))); part(g, [w + .3, .3, .3], [0, h, -1.5], c); part(g, [w + .3, .3, .3], [0, h, 1.5], c); part(g, [.3, .3, 3.3], [-w/2, h, 0], c); part(g, [.3, .3, 3.3], [w/2, h, 0], c); }
+function robot(g, x, z, ry, color=C.yellow){
+  const r = new THREE.Group(); r.position.set(x, 0, z); r.rotation.y = ry; g.add(r);
+  cyl(r, .42, .5, .45, [0, .22, 0], C.steelDark, {m:.6});
+  const s = new THREE.Group(); s.position.y = .45; r.add(s);
+  cyl(s, .32, .36, .4, [0, .2, 0], color, {m:.35, r:.45});
+  const up = new THREE.Group(); up.position.y = .4; s.add(up);
+  part(up, [.3, 1.6, .3], [0, .8, 0], color, {m:.35, r:.45, radius:.1});
+  const fore = new THREE.Group(); fore.position.y = 1.6; up.add(fore);
+  part(fore, [1.3, .24, .24], [.62, 0, 0], color, {m:.35, r:.45, radius:.08});
+  cyl(fore, .1, .1, .3, [1.3, -.12, 0], C.steelDark);
+  const spark = new THREE.PointLight(0xffb347, 0, 3); spark.position.set(1.3, -.3, 0); fore.add(spark);
+  return {s, up, fore, spark};
+}
 
-/* ---------- products ---------- */
+/* ---------- the eight stations of each plant; x positions are shared ---------- */
+const sx = [-22, -15, -7.5, -.5, 6, 12, 18.5, 27];
+const BACK = -2.9;   // machines stand behind the conveyor
+const plants = {}, anims = {};
+function station(key, i, build){ const g = new THREE.Group(); g.position.x = sx[i]; plants[key].add(g); build(g); }
+const on = (key, fn) => (anims[key] = anims[key] || []).push(fn);
+for (const k of Object.keys(PLANTS)){ plants[k] = new THREE.Group(); plants[k].visible = false; scene.add(plants[k]); }
+
+// car assembly
+station("car", 0, g => { part(g, [3.8, .6, 3], [0, .3, BACK], C.steelDark, {m:.7}); [-1.5, 1.5].forEach(x => part(g, [.55, 4.2, .7], [x, 2.4, BACK], C.body));
+  part(g, [3.8, 1, 3.2], [0, 4.7, BACK], C.body); const ram = part(g, [2.7, .55, 2.3], [0, 3.6, BACK], C.steel, {m:.8, r:.3}); part(g, [2.7, .3, 2.3], [0, .75, BACK], C.yellow, {m:.3});
+  cabinet(g, 2.6, -1.8); on("car", t => ram.position.y = 3.2 + Math.abs(Math.sin(t*1.5))*.6); });
+station("car", 1, g => { [[-2,-1.7],[2,-1.7],[-2,1.7],[2,1.7]].forEach(([x,z]) => part(g, [.08, 1.6, .08], [x, .8, z], C.yellow, {m:.3})); part(g, [4, .06, .06], [0, 1.55, -1.7], C.yellow, {m:.3});
+  const a = robot(g, -.6, -1.8, Math.PI/2), b = robot(g, .7, 1.8, -Math.PI/2);
+  on("car", t => [a, b].forEach((r, i) => { r.s.rotation.y = Math.sin(t*1.2 + i)*.5; r.up.rotation.z = -.25 + Math.sin(t*1.6 + i)*.2; r.fore.rotation.z = -.6 + Math.sin(t*1.6 + i + 1)*.3; r.spark.intensity = Math.random() < .35 ? 6 : 0; })); });
+station("car", 2, g => { part(g, [5.4, 3.6, .2], [0, 1.8, -1.9], C.bodyLight); part(g, [5.4, .3, 4], [0, 3.6, 0], C.bodyLight); [-2.7, 2.7].forEach(x => part(g, [.2, 3.6, 4], [x, 1.8, 0], C.bodyLight));
+  glass(g, [5, 3.2, .05], [0, 1.8, 1.95], 0x9fd0ff, .22); glow(g, [4.6, .1, 3.4], [0, 3.42, 0], 0xe8f4ff, 1.2); part(g, [1.2, 2.2, 1.4], [3.8, 1.1, BACK], C.body); cabinet(g, -3.6, -2.2); });
+station("car", 3, g => { portal(g, 3.8, 3.4); for (let i = -1; i <= 1; i++){ cyl(g, .03, .03, 1.2, [i*1.1, 2.8, 0], C.steelDark); part(g, [.3, .3, .3], [i*1.1, 2.15, 0], C.yellow, {m:.3}); }
+  for (let s = 0; s < 3; s++){ part(g, [3.2, .08, 1], [0, .5 + s*.7, BACK], C.steelDark); for (let b = 0; b < 4; b++) part(g, [.6, .35, .7], [-1.15 + b*.77, .72 + s*.7, BACK], C.bin, {m:.2, r:.5}); } });
+station("car", 4, g => { portal(g, 3.4, 3.3, C.bodyLight); const runners = []; for (let i = 0; i < 4; i++){ runners.push(cyl(g, .09, .09, 1.1, [-.9 + i*.6, 2.5, .2], C.steel)); part(g, [.24, .3, .24], [-.9 + i*.6, 3.1, .2], C.dark); }
+  const r = robot(g, .4, -2.1, Math.PI/2, C.bodyLight); cabinet(g, 2.3, -2.1); on("car", t => { runners.forEach((m, i) => m.rotation.y = t*9 + i); r.s.rotation.y = Math.sin(t*.9)*.4; }); });
+station("car", 5, g => { part(g, [3.2, .08, 2.6], [0, .05, 0], C.steelDark, {m:.7}); [-1.4, 1.4].forEach(z => { part(g, [.3, 1.4, .3], [-1.3, .7, z*1.3], C.body); glow(g, [.06, .06, 1.4], [-1.3, .9, z*.7], 0xff3b30, 2.5); part(g, [.3, 1.4, .3], [1.3, .7, z*1.3], C.body); });
+  part(g, [1.6, 1, .12], [0, 2.1, -2.3], C.dark); screen(g, [0, 2.1, -2.23], 0, 1.4, .8); });
+station("car", 6, g => { part(g, [4, .3, 4], [0, 3.4, 0], C.bodyLight); [-2, 2].forEach(x => part(g, [.2, 3.4, 4], [x, 1.7, 0], C.bodyLight)); glass(g, [3.8, 3, .05], [0, 1.7, 1.95], 0x5b8fb0, .3);
+  const drops = glass(g, [3.6, 2.8, 3.2], [0, 1.8, 0], 0x7fc4ff, .12); for (let i = -1; i <= 1; i++) cyl(g, .06, .06, 3.6, [0, 3.1, i*1.1], C.steel, {rot:ROT_Z}); on("car", t => drops.material.opacity = .1 + .05*Math.sin(t*6)); });
+station("car", 7, g => { for (let i = 0; i < 4; i++) part(g, [.08, .02, 9], [-2.5 + i*1.9 + .95, .03, 9], 0xdfe4e8, {m:0, r:.9}); });
+
+// pharma tablets
+const TANK = {m:.85, r:.22};
+station("pharma", 0, g => { part(g, [3.4, 3.4, .2], [0, 1.7, -3.9], C.white, {m:.2, r:.5}); part(g, [3.4, .5, 2.2], [0, 3.6, BACK], C.white, {m:.2, r:.5}); glow(g, [3, .06, 1.8], [0, 3.32, BACK], 0xf2fbff, 1.4);
+  [-1.7, 1.7].forEach(x => glass(g, [.04, 3, 2], [x, 1.6, BACK], C.glass, .25)); part(g, [1.2, .5, .9], [-.6, .25, BACK], C.steel, {m:.8}); cyl(g, .38, .38, .9, [-.6, .95, BACK], C.white, {m:.3}); cabinet(g, 1, -2.6); });
+station("pharma", 1, g => { part(g, [3, .3, 2.2], [0, .15, BACK], C.steelDark, {m:.7}); cyl(g, 1.05, .85, 1.25, [-.3, .95, BACK], C.steel, TANK); cyl(g, 1.08, 1.08, .12, [-.3, 1.64, BACK], C.steel);
+  part(g, [.7, .85, .7], [-.3, 2.13, BACK], C.body); const blade = part(g, [.95, .08, .16], [-.3, 2.62, BACK], C.yellow, {m:.3}); part(g, [.8, .8, .7], [1.15, .7, -1.8], C.bodyLight); cyl(g, .3, .3, .7, [1.15, 1.45, -1.8], C.steel, TANK); cabinet(g, 1.9, -3.4);
+  on("pharma", t => blade.rotation.y = t*5); });
+station("pharma", 2, g => { [[.6,-2.3],[-.6,-2.3],[0,-3.4]].forEach(([x,z]) => part(g, [.12, .5, .12], [x, .25, z], C.steelDark)); cyl(g, .95, .5, .9, [0, .9, BACK], C.steel, TANK); cyl(g, .95, .95, 1.7, [0, 2.2, BACK], C.steel, TANK); cyl(g, .65, .95, .6, [0, 3.35, BACK], C.steel, TANK);
+  cyl(g, .2, .2, 1.5, [.55, 4.1, -3.2], C.steel, {rot:[.5, 0, -.75]}); part(g, [1.2, 1.2, 1.1], [-1.8, .6, BACK], C.body); glow(g, [.62, .5, .06], [-1.8, .66, -2.32]); cabinet(g, 1.7, -2.5); });
+station("pharma", 3, g => { [-1.25, 1.25].forEach(x => { part(g, [.34, 2.3, .9], [x, 1.15, BACK], C.bodyLight); part(g, [.6, .2, 1.6], [x, .1, BACK], C.steelDark, {m:.7}); }); cyl(g, .09, .09, 2.5, [0, 1.8, BACK], C.steelDark, {rot:ROT_Z});
+  const bin = new THREE.Group(); bin.position.set(0, 1.8, BACK); g.add(bin); part(bin, [1.5, 1.2, 1.2], [0, 0, 0], C.steel, {m:.85, r:.22, rot:[.6, 0, 0], radius:.12}); part(bin, [.5, .3, .5], [0, .62, .42], C.steel, {rot:[.6, 0, 0]}); cabinet(g, 2, -1.9);
+  on("pharma", t => bin.rotation.x = t*.9); });
+station("pharma", 4, g => { part(g, [1.9, 1, 1.9], [0, .5, BACK], C.white, {m:.25, r:.4}); const turret = cyl(g, .72, .72, .5, [0, 1.32, BACK], C.light, {m:.6, r:.35, seg:14}); [[-.88,-.88],[.88,-.88],[-.88,.88],[.88,.88]].forEach(([x,z]) => part(g, [.1, 1.1, .1], [x, 1.55, BACK + z], C.steelDark));
+  part(g, [1.9, .5, 1.9], [0, 2.35, BACK], C.white, {m:.25, r:.4}); cyl(g, .5, .16, .6, [0, 2.9, BACK], C.steel, TANK); part(g, [.26, 4.7, .26], [1.3, 2.35, BACK], C.bodyLight); part(g, [.78, .66, .78], [0, 4.05, BACK], C.bin, {m:.45}); glass(g, [1.92, .8, 1.92], [0, 1.4, BACK], C.glass, .18); cabinet(g, 2.1, -2.2);
+  on("pharma", t => turret.rotation.y = t*2.4); });
+station("pharma", 5, g => { part(g, [3, 2.6, 2.2], [0, 1.3, BACK], C.white, {m:.25, r:.4}); glass(g, [1.4, 1.4, .05], [0, 1.4, -1.78], C.glass, .35); const drum = new THREE.Group(); drum.position.set(0, 1.4, BACK); g.add(drum);
+  cyl(drum, .75, .75, 1.6, [0, 0, 0], C.steel, {m:.85, r:.25, seg:12, rot:ROT_X}); part(g, [1, 1.8, 1], [2.1, .9, BACK], C.bodyLight); cyl(g, .25, .25, 1.2, [2.1, 2.3, BACK], C.steel); on("pharma", t => drum.rotation.z = t*.8); });
+station("pharma", 6, g => { portal(g, 3, 2.6, C.white); const bar = glow(g, [2.8, .08, .2], [0, 2.4, 0], 0xf0f8ff, 2.5); for (let i = -1; i <= 1; i++) part(g, [.22, .22, .35], [i*.9, 2.25, .6], C.dark, {rot:[.5, 0, 0]}); part(g, [1.4, .9, .12], [0, 2, -2.4], C.dark); screen(g, [0, 2, -2.33], 0, 1.2, .7);
+  on("pharma", t => bar.material.emissiveIntensity = 1.6 + Math.sin(t*3)*.6); });
+station("pharma", 7, g => { for (let r = 0; r < 2; r++){ const z = -3.2 - r*1.6; [-1.8, 1.8].forEach(x => part(g, [.12, 3.6, .12], [x, 1.8, z], 0xd3643b, {m:.4})); for (let s = 0; s < 3; s++){ part(g, [3.7, .08, 1], [0, .4 + s*1.2, z], 0xd3643b, {m:.4}); for (let b = 0; b < 3; b++) part(g, [.9, .7, .8], [-1.15 + b*1.15, .8 + s*1.2, z], C.carton, {m:0, r:.85}); } } });
+
+// fasteners
+station("fasteners", 0, g => { [-1.2, 1.2].forEach(x => { part(g, [.2, 1.2, .2], [x, .6, BACK], C.steelDark); const c = new THREE.Mesh(new THREE.TorusGeometry(.65, .22, 12, 30), mat(0x8a6a4a, .7, .4)); shadowy(c); c.position.set(x, 1.4, BACK); g.add(c); });
+  const cap = cyl(g, .55, .55, .5, [0, 1.1, -2], C.steel, {rot:ROT_X}); part(g, [1.5, .8, 1.2], [0, .4, -2], C.body); on("fasteners", t => cap.rotation.y = t*3); });
+station("fasteners", 1, g => { part(g, [3.2, 2.2, 2], [0, 1.1, BACK], C.body); part(g, [3.2, .4, 2], [0, 2.4, BACK], C.bodyLight); const fly = cyl(g, 1.1, 1.1, .3, [-1.75, 1.6, BACK], C.steelDark, {rot:ROT_Z, seg:24});
+  for (let i = 0; i < 6; i++){ const sp = part(fly, [.08, .3, 2], [0, 0, 0], C.steel, {rot:[i*Math.PI/6, 0, 0]}); } part(g, [.6, .4, .6], [1, 2.8, BACK], C.yellow, {m:.3}); cabinet(g, 2.3, -2.2); on("fasteners", t => fly.rotation.x = t*4); });
+station("fasteners", 2, g => { part(g, [2.6, 1.6, 1.8], [0, .8, BACK], C.body); const d1 = part(g, [.9, .8, .18], [-.2, 1.9, -2.3], C.steel, {m:.85}), d2 = part(g, [.9, .8, .18], [.2, 1.9, -3.5], C.steel, {m:.85});
+  cabinet(g, 1.9, -2); on("fasteners", t => { d1.position.x = -.2 + Math.sin(t*4)*.3; d2.position.x = .2 - Math.sin(t*4)*.3; }); });
+station("fasteners", 3, g => { part(g, [4.6, 2.2, 3.2], [0, 1.6, 0], C.body); part(g, [4.6, .5, 3.4], [0, 2.9, 0], C.bodyLight); glow(g, [.1, .8, 2], [-2.32, 1.1, 0], 0xff5a14, 3); glow(g, [.1, .8, 2], [2.32, 1.1, 0], 0xff5a14, 3);
+  for (let i = -1; i <= 1; i++) glow(g, [.6, .16, .06], [i*1.3, 2, 1.63], 0xff7a1a, 2); cyl(g, .25, .25, 1.8, [1.4, 3.9, -.8], C.steelDark); const fl = new THREE.PointLight(0xff7a2a, 8, 7); fl.position.set(0, .8, 2.2); g.add(fl);
+  on("fasteners", t => fl.intensity = 7 + Math.sin(t*13)*1.5 + Math.random()); });
+station("fasteners", 4, g => { part(g, [3.2, 1, 2], [0, .5, BACK], C.steelDark, {m:.7}); const oil = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.8), new THREE.MeshStandardMaterial({color:0x1e3a52, metalness:.6, roughness:.1, emissive:0x0b2236, emissiveIntensity:.6})); oil.rotation.x = -Math.PI/2; oil.position.set(0, 1.01, BACK); g.add(oil);
+  part(g, [.3, 1.8, .3], [1.6, .9, -1.9], C.body); cabinet(g, -2, -2.2); });
+station("fasteners", 5, g => { const barrels = []; for (let i = 0; i < 3; i++){ const x = -1.4 + i*1.4; part(g, [1.2, .9, 1.6], [x, .45, BACK], [0x2f79b3, 0x1f9e7b, 0x8a95a2][i], {m:.3, r:.3}); barrels.push(cyl(g, .38, .38, 1.2, [x, 1.1, BACK], C.steelDark, {seg:8, rot:ROT_X})); }
+  part(g, [4.4, .15, .15], [0, 2.2, BACK], C.yellow, {m:.3}); on("fasteners", t => barrels.forEach((b, i) => b.rotation.z = t*(1.2 + i*.2))); });
+station("fasteners", 6, g => { part(g, [2.2, .9, 1.2], [0, .45, BACK], C.bodyLight); part(g, [.4, 1.4, .5], [-.4, 1.6, BACK], C.body); part(g, [.9, .35, .5], [0, 2.2, BACK], C.body); const tip = cyl(g, .06, .02, .5, [.35, 1.75, BACK], C.steel);
+  screen(g, [.7, 1.3, -2.6], 0, .5, .35); on("fasteners", t => tip.position.y = 1.65 + Math.abs(Math.sin(t*2))*.2); });
+station("fasteners", 7, g => { for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++){ const x = -1 + c*2, z = BACK - r*1.6; part(g, [1.3, .15, 1.1], [x, .08, z], C.wood, {m:0, r:.9}); for (let l = 0; l < 2; l++) part(g, [1.1, .45, .95], [x, .4 + l*.46, z], C.carton, {m:0, r:.85}); } });
+
+// steel coils
+station("steel", 0, g => { part(g, [5, 3, 3.2], [0, 1.5, BACK - .3], C.body); part(g, [5, .4, 3.4], [0, 3.2, BACK - .3], C.steelDark); glow(g, [1.4, 1, .1], [1.8, .9, -1.25], 0xff4a10, 3.5); for (let i = -2; i <= 1; i++) glow(g, [.5, .25, .06], [i*.9, 2.2, -1.25], 0xff6a1a, 1.8);
+  cyl(g, .35, .35, 3, [-1.6, 4.6, BACK], C.steelDark); const fl = new THREE.PointLight(0xff6a20, 9, 8); fl.position.set(1.8, 1, -.6); g.add(fl); on("steel", t => fl.intensity = 8 + Math.sin(t*11)*2 + Math.random()); });
+function stand(g, x, h=3.8){ [-1.5, 1.5].forEach(z => part(g, [.9, h, .5], [x, h/2, z], C.body)); part(g, [.9, .5, 3.5], [x, h, 0], C.bodyLight); const r1 = cyl(g, .38, .38, 2.6, [x, 1.25, 0], C.steel, {rot:ROT_X, m:.9, r:.2}), r2 = cyl(g, .38, .38, 2.6, [x, .72 + .05, 0], C.steel, {rot:ROT_X, m:.9, r:.2}); r2.position.y = .3; return [r1, r2]; }
+station("steel", 1, g => { const rolls = stand(g, 0, 4.2); part(g, [1.6, 1.6, 1.6], [0, .8, -3.4], C.body); cyl(g, .25, .25, 1.4, [0, 1.2, -2.3], C.steelDark, {rot:ROT_X}); on("steel", t => rolls.forEach(r => r.rotation.y = t*3)); });
+station("steel", 2, g => { const rolls = [...stand(g, -1.3, 3.6), ...stand(g, 1.3, 3.6)]; cabinet(g, 0, -3.2); on("steel", t => rolls.forEach(r => r.rotation.y = t*4)); });
+station("steel", 3, g => { const sprays = []; for (let i = -1; i <= 1; i++){ cyl(g, .07, .07, 3.4, [i*1.3, 2.2, 0], C.steel, {rot:ROT_X}); sprays.push(glass(g, [.9, 1.4, 2.6], [i*1.3, 1.5, 0], 0x7fc4ff, .14)); }
+  part(g, [4.2, .25, .25], [0, 3.4, -1.6], C.body); [-2, 2].forEach(x => part(g, [.25, 3.4, .25], [x, 1.7, -1.6], C.body)); on("steel", t => sprays.forEach((s, i) => s.material.opacity = .1 + .06*Math.sin(t*8 + i))); });
+station("steel", 4, g => { part(g, [.5, 3.2, .5], [0, 1.6, -1.8], C.yellow, {m:.3}); part(g, [.5, .5, 3.4], [0, 3, -.2], C.yellow, {m:.3}); part(g, [.5, .4, 1.6], [0, .2, -.8], C.yellow, {m:.3});
+  const scan = glow(g, [.04, 1.8, 2], [0, 1.8, 0], 0x38bdf8, 2.5); scan.material = scan.material.clone(); scan.material.transparent = true; cabinet(g, 1.6, -2.6); on("steel", t => scan.material.opacity = .4 + .4*Math.abs(Math.sin(t*3))); });
+station("steel", 5, g => { part(g, [2.2, 2.4, 2.2], [0, 1.2, BACK], C.body); const drum = cyl(g, .8, .8, 1.8, [0, 1.4, -1.6], C.steel, {rot:ROT_X, m:.9, r:.25, seg:16}); const c = new THREE.Mesh(new THREE.TorusGeometry(.7, .35, 14, 30), mat(0x9aa3ab, .85, .3)); shadowy(c); c.position.set(0, 1.4, -1.6); g.add(c);
+  part(g, [1.2, 1.2, 1.2], [1.8, .6, BACK], C.bodyLight); on("steel", t => { drum.rotation.y = t*3; c.rotation.z = -t*3; }); });
+station("steel", 6, g => { part(g, [2.4, .9, 1.4], [0, .45, BACK], C.bodyLight); const c = new THREE.Mesh(new THREE.TorusGeometry(.5, .28, 12, 26), mat(0x9aa3ab, .85, .3)); shadowy(c); c.position.set(-.5, 1.4, BACK); g.add(c); part(g, [1, 1.2, .12], [1.4, 1.6, -2.4], C.dark); screen(g, [1.4, 1.6, -2.33], 0, .8, .9); });
+station("steel", 7, g => { part(g, [.3, 5, .3], [-3, 2.5, 3], C.yellow, {m:.3}); part(g, [.3, 5, .3], [3.6, 2.5, 3], C.yellow, {m:.3}); part(g, [6.9, .4, .4], [.3, 5, 3], C.yellow, {m:.3}); });
+
+// plastic moulding
+station("moulding", 0, g => { [[.5,-2.4],[-.5,-2.4],[0,-3.3]].forEach(([x,z]) => part(g, [.12, 1.4, .12], [x, .7, z], C.steelDark)); cyl(g, .9, .2, 1, [0, 1.9, BACK], C.steel, TANK); cyl(g, .9, .9, 1.4, [0, 3.1, BACK], C.steel, TANK); cyl(g, .12, .12, 3.4, [1.6, 2.4, -2.2], C.steel, {rot:[0, 0, .9]});
+  part(g, [1.3, 1.6, 1], [-2, .8, BACK], C.body); glow(g, [.5, .3, .05], [-2, 1.1, -2.39], 0xff7a1a, 1.6); });
+function injection(g, key){ part(g, [5.2, 1, 1.7], [0, .5, BACK], C.body); part(g, [1.6, 1.8, 1.6], [-1.4, 1.9, BACK], C.bodyLight); const platen = part(g, [.3, 1.5, 1.5], [-.4, 1.9, BACK], C.steel, {m:.8});
+  [-.5, .5].forEach(z => cyl(g, .07, .07, 2.4, [-1.1, 2.4 + z*.6, BACK + z], C.steel, {rot:ROT_Z})); cyl(g, .22, .22, 2.4, [1.2, 1.6, BACK], C.steelDark, {rot:ROT_Z}); cyl(g, .45, .15, .8, [1.6, 2.4, BACK], C.steel, TANK);
+  glass(g, [2.4, 1.6, .05], [-1, 1.9, -2], C.glass, .25); part(g, [.4, .6, .3], [2.3, 1.4, -1.9], C.dark); screen(g, [2.3, 1.45, -1.74], 0, .3, .3);
+  const r = robot(g, -.5, -1.3, Math.PI/2, C.bodyLight); r.up.position.y = .4;
+  on(key, t => { platen.position.x = -.4 + Math.max(0, Math.sin(t*1.3))*.45; r.s.rotation.y = Math.sin(t*1.3)*.7; r.fore.rotation.z = -.7 + Math.sin(t*1.3)*.3; }); }
+station("moulding", 1, g => injection(g, "moulding"));
+station("moulding", 2, g => injection(g, "moulding"));
+station("moulding", 3, g => { part(g, [2, 2, 1.4], [0, 1, BACK], C.white, {m:.25}); const fans = [-.5, .5].map(x => cyl(g, .38, .38, .1, [x, 2.05, BACK], C.dark, {seg:6})); cyl(g, .12, .12, 2.8, [0, 1.6, -1.6], C.bin, {rot:ROT_Z, m:.3});
+  on("moulding", t => fans.forEach(f => f.rotation.y = t*10)); });
+station("moulding", 4, g => { const r = robot(g, 0, -1.9, Math.PI/2); part(g, [1.6, .6, 1.1], [1.6, .3, BACK], C.steelDark); on("moulding", t => { r.s.rotation.y = Math.sin(t*1.5)*.8; r.fore.rotation.z = -.5 + Math.sin(t*1.5 + 1)*.3; }); });
+station("moulding", 5, g => { part(g, [1.6, 1.2, 1.4], [0, .6, BACK], C.body); part(g, [.3, 1.4, .3], [-.6, 1.9, BACK], C.body); part(g, [.3, 1.4, .3], [.6, 1.9, BACK], C.body); const head = part(g, [1.4, .3, 1], [0, 2.4, BACK], C.yellow, {m:.3});
+  on("moulding", t => head.position.y = 2.1 + Math.abs(Math.sin(t*2.2))*.4); });
+station("moulding", 6, g => { portal(g, 2.8, 2.6, C.bodyLight); const bar = glow(g, [2.6, .08, .2], [0, 2.42, 0], 0xf0f8ff, 2.5); part(g, [.3, .3, .4], [0, 2.2, .4], C.dark, {rot:[.5, 0, 0]}); screen(g, [1.9, 1.3, -1.6], 0, .5, .35); part(g, [.5, 1, .3], [1.9, .5, -1.8], C.dark);
+  on("moulding", t => bar.material.emissiveIntensity = 1.6 + Math.sin(t*3)*.6); });
+station("moulding", 7, g => { for (let c = 0; c < 3; c++){ const x = -1.4 + c*1.4; part(g, [1.2, .15, 1.1], [x, .08, BACK], C.wood, {m:0, r:.9}); part(g, [1.1, 1, 1], [x, .65, BACK], c === 1 ? C.bin : C.carton, {m:0, r:.8}); } });
+
+/* ---------- conveyor and products ---------- */
+const beltMat = mat(C.belt, .3, .8);
+const belt = shadowy(new THREE.Mesh(new THREE.BoxGeometry(50, .16, 2.2), beltMat)); belt.position.set(0, .5, 0); scene.add(belt);
+[-1.15, 1.15].forEach(z => { const r = shadowy(new THREE.Mesh(new THREE.BoxGeometry(50, .14, .1), mat(C.steelDark, .7, .4))); r.position.set(0, .56, z); scene.add(r); });
+for (let x = -24.5; x <= 24.5; x += 2.5) { const l = shadowy(new THREE.Mesh(new THREE.BoxGeometry(.12, .45, 2), mat(C.steelDark, .6))); l.position.set(x, .22, 0); scene.add(l); }
+const faultBox = edges(new THREE.BoxGeometry(5.4, 4.6, 7.2), AMBER); faultBox.position.set(0, 2.3, -1.5); faultBox.material.transparent = true; scene.add(faultBox);
+
 const prof = new THREE.Shape();
 [[-2,.35],[2,.35],[2.05,.8],[1.35,.95],[.7,1.45],[-.85,1.45],[-1.55,1],[-2.05,.9]].forEach(([x,y],i)=> i ? prof.lineTo(x,y) : prof.moveTo(x,y));
-const carGeo = new THREE.ExtrudeGeometry(prof, {depth:1.7, bevelEnabled:true, bevelSize:.06, bevelThickness:.06, bevelSegments:1});
+const carGeo = new THREE.ExtrudeGeometry(prof, {depth:1.7, bevelEnabled:true, bevelSize:.08, bevelThickness:.08, bevelSegments:2});
 carGeo.translate(0, 0, -.85); carGeo.scale(.62, .62, .62);
 const wheelGeo = new THREE.CylinderGeometry(.24, .24, .16, 18); wheelGeo.rotateX(Math.PI/2);
 const binGeo = new THREE.CylinderGeometry(.55, .5, 1.05, 24); binGeo.translate(0, .52, 0);
 const lidGeo = new THREE.CylinderGeometry(.58, .58, .08, 24); lidGeo.translate(0, 1.08, 0);
-const cartonGeo = new THREE.BoxGeometry(.9, .7, .9); cartonGeo.translate(0, .35, 0);
 const headGeo = new THREE.CylinderGeometry(.34, .34, .26, 6); headGeo.rotateZ(Math.PI/2); headGeo.translate(-.7, .34, 0);
 const shaftGeo = new THREE.CylinderGeometry(.14, .14, 1.4, 12); shaftGeo.rotateZ(Math.PI/2); shaftGeo.translate(.1, .34, 0);
 const coilGeo = new THREE.TorusGeometry(.55, .3, 14, 36); coilGeo.translate(0, .85, 0);
-const housingGeo = new THREE.BoxGeometry(1.1, .5, .8); housingGeo.translate(0, .25, 0);
-const bossGeo = new THREE.BoxGeometry(.5, .25, .5); bossGeo.translate(.15, .62, 0);
-const RAW = {car:0xc3cad0, bin:0xe3e7ea, bolt:0xc9ced3, coil:0x8b5a3c, housing:0xbcc3c9};
-const DONE = {car:0x66717b, bin:0x9fb4c7, bolt:0x7c8791, coil:0x9aa3ab, housing:0x5f6d7a};
+const housingGeo = new RoundedBoxGeometry(1.1, .5, .8, 2, .08); housingGeo.translate(0, .25, 0);
+const bossGeo = new RoundedBoxGeometry(.5, .25, .5, 2, .06); bossGeo.translate(.15, .62, 0);
+const RAW = {car:0xc3cad0, bin:0xe8ecef, bolt:0xc9ced3, coil:0xd2622a, housing:0xc9cfd5};
+const DONE = {car:0x5f7a96, bin:0xb9c6d3, bolt:0x8f9aa4, coil:0x9aa3ab, housing:0x3e6f8f};
 function makeProduct(kind){
-  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({color:RAW[kind], roughness:.45, metalness:kind === "bin" || kind === "housing" ? .1 : .55});
-  const add = geo => { const m = new THREE.Mesh(geo, mat); g.add(m); const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({color:0x14171a, transparent:true, opacity:.3})); g.add(e); };
+  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({color:RAW[kind], roughness:kind === "car" ? .25 : .45, metalness:kind === "bin" || kind === "housing" ? .15 : .7});
+  if (kind === "coil") { m.emissive = new THREE.Color(0xff5a14); m.emissiveIntensity = .0; }
+  const add = geo => g.add(shadowy(new THREE.Mesh(geo, m)));
   let extra = null;
-  if (kind === "car"){ add(carGeo); extra = new THREE.Group(); [[-.75,.58],[.75,.58],[-.75,-.58],[.75,-.58]].forEach(([x,z]) => { const w = new THREE.Mesh(wheelGeo, new THREE.MeshStandardMaterial({color:0x0e1114})); w.position.set(x, .22, z); extra.add(w); }); g.add(extra); }
+  if (kind === "car"){ add(carGeo); extra = new THREE.Group(); [[-.75,.58],[.75,.58],[-.75,-.58],[.75,-.58]].forEach(([x,z]) => { const w = shadowy(new THREE.Mesh(wheelGeo, mat(0x0e1114, .2, .8))); w.position.set(x, .22, z); extra.add(w); }); g.add(extra); }
   if (kind === "bin"){ add(binGeo); add(lidGeo); }
   if (kind === "bolt"){ add(headGeo); add(shaftGeo); }
-  if (kind === "coil"){ add(coilGeo); }
+  if (kind === "coil") add(coilGeo);
   if (kind === "housing"){ add(housingGeo); add(bossGeo); }
-  g.userData = {mat, extra, kind};
+  g.userData = {mat:m, extra, kind};
   return g;
 }
 function styleItem(it, x){
-  const {mat, extra, kind} = it.userData;
-  mat.color.setHex(x >= sx[2] - 2.5 ? DONE[kind] : RAW[kind]);
+  const {mat:m, extra, kind} = it.userData;
+  const done = x >= sx[2] - 2.5;
+  m.color.setHex(done ? DONE[kind] : RAW[kind]);
+  if (kind === "coil") m.emissiveIntensity = x < sx[3] ? .9 : 0;   // hot strip glows until it is cooled
   if (extra) extra.visible = x > sx[3];
 }
 let items = [], yard = [], complaintItem = null;
 const tracePts = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
-const trace = place(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tracePts), new THREE.LineBasicMaterial({color:AMBER, transparent:true})), 0, 0, 0);
-const pin = place(new THREE.Mesh(new THREE.OctahedronGeometry(.4), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0})), 0, 3, 0);
-const ring = place(new THREE.Mesh(new THREE.RingGeometry(2.3, 2.45, 64), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, side:THREE.DoubleSide})), 0, .03, 0);
-ring.rotation.x = -Math.PI/2;
+const trace = new THREE.Line(new THREE.BufferGeometry().setFromPoints(tracePts), new THREE.LineBasicMaterial({color:AMBER, transparent:true})); scene.add(trace);
+const pin = new THREE.Mesh(new THREE.OctahedronGeometry(.4), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, toneMapped:false})); scene.add(pin);
+const ring = new THREE.Mesh(new THREE.RingGeometry(2.8, 2.95, 64), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, side:THREE.DoubleSide, toneMapped:false}));
+ring.rotation.x = -Math.PI/2; ring.position.y = .04; scene.add(ring);
 const chart = new THREE.Group(); scene.add(chart);
-const fr = edges(new THREE.PlaneGeometry(5.2, 2.2), 0x4a535a); fr.position.set(2.6, 1.1, 0); chart.add(fr);
+const fr = edges(new THREE.PlaneGeometry(5.2, 2.2), 0x6d767e); fr.position.set(2.6, 1.1, 0); chart.add(fr);
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.2), new THREE.MeshBasicMaterial({color:0x14171a, transparent:true, opacity:0})); bg.position.set(2.6, 1.1, -.01); chart.add(bg);
 const lim = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.5,0), new THREE.Vector3(5.2,1.5,0)]), new THREE.LineDashedMaterial({color:0x9aa3ab, dashSize:.12, gapSize:.08})); lim.computeLineDistances(); chart.add(lim);
 const N = 64, pts = Array.from({length:N}, (_, i) => new THREE.Vector3(i/(N-1)*5.2, 0, 0));
-const ser = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xcfd6dc})); chart.add(ser);
+const ser = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xdfe4e8})); chart.add(ser);
 const hot = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:AMBER})); chart.add(hot);
 chart.traverse(o => o.material && (o.material.transparent = true, o.material.opacity = 0));
 
@@ -563,27 +663,27 @@ let KEYS = [];
 
 function setPlant(key){
   P = PLANTS[key];
+  Object.entries(plants).forEach(([k, g]) => g.visible = k === key);
   [...items, ...yard].forEach(o => scene.remove(o));
   items = []; yard = [];
   for (let i = 0; i < 16; i++){ const c = makeProduct(P.product); c.position.set(-25 + i * 3.2, .58, 0); c.userData.batch = i % 6; scene.add(c); items.push(c); }
   for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++){
-    const c = makeProduct(P.product === "bin" ? "bin" : P.product);
-    if (P.product === "car") c.rotation.y = Math.PI/2;
+    const c = makeProduct(P.product); if (P.product === "car") c.rotation.y = Math.PI/2;
     c.position.set(sx[7] - 2.5 + k * 1.9, 0, 5.5 + r * 3.6); styleItem(c, 99); scene.add(c); yard.push(c);
   }
   complaintItem = yard[5];
   const f = P.fault, cp = complaintItem.position;
-  [[cp.x, .04, cp.z], [cp.x, .04, 2.2], [sx[f], .04, 2.2], [sx[f], .04, 0]].forEach((p, i) => tracePts[i].set(...p));
+  [[cp.x, .05, cp.z], [cp.x, .05, 2.6], [sx[f], .05, 2.6], [sx[f], .05, 0]].forEach((p, i) => tracePts[i].set(...p));
   trace.geometry.setFromPoints(tracePts);
   pin.position.set(cp.x, 2.6, cp.z);
-  ring.position.x = sx[f]; faultBox.position.x = sx[f]; chart.position.set(sx[f] - 2.6, 4.2, -2);
+  ring.position.x = sx[f]; ring.position.z = -1.2; faultBox.position.x = sx[f]; chart.position.set(sx[f] - 2.6, 5.4, -3.6);
   labels.forEach((el, i) => el.textContent = `ST-0${i+1} ${P.st[i]}`);
   chartLabel.textContent = P.chart;
   KEYS = [
     {p:[24, 17, 34], t:[-6, 1, 0]},
     {p:[sx[7]+6, 7, 20], t:[sx[7]-7, 1, 5]},
     {p:[sx[6]+2, 13, 21], t:[sx[f]-8, 1, 1]},
-    {p:[sx[f]+5, 8, 13], t:[sx[f]-4, 3.2, -1.5]},
+    {p:[sx[f]+5, 8, 13], t:[sx[f]-4, 3.4, -2]},
     {p:[sx[f]+8, 14, 18], t:[sx[f]-7, 1, 0]},
     {p:[sx[1]+4, 16, 32], t:[sx[2]-10, 1, 0]},
   ];
@@ -591,21 +691,19 @@ function setPlant(key){
   document.querySelectorAll(".plant-pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.plant === key));
   document.getElementById("plantName").textContent = P.name;
 }
-// plant switcher: cycles by itself in the hero until someone picks one
-let picked = false;
-document.querySelectorAll(".plant-pick button").forEach(b => b.addEventListener("click", () => { picked = true; setPlant(b.dataset.plant); }));
+let picked = false, progress = 0, shown = 0;
 const order = Object.keys(PLANTS); let cur = 0;
+document.querySelectorAll(".plant-pick button").forEach(b => b.addEventListener("click", () => { picked = true; cur = order.indexOf(b.dataset.plant); setPlant(b.dataset.plant); }));
 setPlant("car");
 if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
 
 const steps = [document.querySelector(".hero"), ...document.querySelectorAll(".step")];
 const rail = [...document.querySelectorAll(".rail b")];
-let progress = 0, shown = 0;
 function readScroll(){
   const mid = innerHeight * .55; let k = 0;
   steps.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < mid) k = i + Math.min(1, Math.max(0, (mid - r.top) / r.height)) - 1; });
   progress = Math.max(0, Math.min(KEYS.length - 1, k + .5));
-  if (progress > .6) picked = true;            // stop cycling once the story starts
+  if (progress > .6) picked = true;
   rail.forEach((b, i) => b.classList.toggle("on", Math.round(progress) === i));
   const under = document.elementsFromPoint(innerWidth/2, 70).find(el => el.matches("section, #stage, footer")); document.getElementById("nav").classList.toggle("light", !!under && under.matches("section.l"));
 }
@@ -621,28 +719,25 @@ new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(docum
 function tick(){
   requestAnimationFrame(tick);
   if (!stageVisible) return;
-  const t = clock.getElapsedTime(), f = P.fault;
+  const t = clock.getElapsedTime(), f = P.fault, plantKey = order[cur];
   shown += (progress - shown) * (reduce ? 1 : .06);
   key(shown, cp, "p"); key(shown, ct, "t");
   if (shown < .3 && !reduce){ cp.x += Math.sin(t*.1)*3; cp.z += Math.cos(t*.1)*1.5; }
   camera.position.copy(cp); camera.lookAt(ct);
+  if (!reduce) (anims[plantKey] || []).forEach(fn => fn(t));
   const flag = amt(3.3, 3.8) * (1 - amt(4.6, 5));
   items.forEach(c => {
-    if (!reduce){ c.position.x += .03; if (c.position.x > 24.5) c.position.x = -25; if (P.product === "coil") c.rotation.z -= .02; }
+    if (!reduce){ c.position.x += .03; if (c.position.x > 24.5) c.position.x = -25; }
     styleItem(c, c.position.x);
     if (flag > .3 && c.userData.batch < 2 && c.position.x > sx[f]) c.userData.mat.color.setHex(AMBER);
   });
-  if (!reduce){
-    robots.forEach((r, i) => { r.s.rotation.z = Math.sin(t*1.4 + i)*.35; r.e.rotation.z = -.5 + Math.sin(t*1.4 + i + 1)*.35; r.spark.intensity = i < 2 && P.product !== "bin" && Math.random() < .3 ? 3 : 0; });
-    ram.position.y = 3.7 + Math.abs(Math.sin(t*1.5))*.5;
-    spindle.rotation.y = t*8;
-  }
   const p1 = amt(.5, 1) * (1 - amt(2.6, 3.2));
   pin.material.opacity = p1; pin.rotation.y = t; pin.position.y = 2.6 + Math.sin(t*2)*.15;
   complaintItem.userData.mat.color.setHex(p1 > .3 ? AMBER : DONE[P.product]);
   trace.geometry.setDrawRange(0, Math.floor(amt(1.3, 2.1) * 4)); trace.material.opacity = 1 - amt(4.4, 5);
   const c = amt(2.3, 2.9) * (1 - amt(4.4, 5));
-  chart.traverse(o => o.material && (o.material.opacity = c));
+  chart.traverse(o => o.material && (o.material.opacity = o === bg ? c*.8 : c));
+  chart.lookAt(camera.position.x, chart.position.y, camera.position.z);
   const sp = ser.geometry.attributes.position, hp = hot.geometry.attributes.position;
   for (let i = 0; i < N; i++){
     const d = i > 30 ? (i-30)/(N-30) : 0, wob = Math.sin(i*1.7 + t*2)*.05;
@@ -656,11 +751,11 @@ function tick(){
   renderer.render(scene, camera);
   const w = canvas.clientWidth, h = canvas.clientHeight;
   sx.forEach((x, i) => {
-    v.set(x, i === 7 ? 2.6 : 4.2, i === 7 ? 4 : 0).project(camera);
+    v.set(x, i === 7 ? 2.6 : 5, i === 7 ? 4 : -2).project(camera);
     const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
     el.classList.toggle("hot", (i === f && fault > .3) || (i === 7 && p1 > .3));
   });
-  v.set(sx[f]-2.6, 6.7, -2).project(camera);
+  v.set(sx[f]-2.6, 7.9, -3.6).project(camera);
   chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
 }
 tick();
@@ -707,12 +802,12 @@ const FAQ = [
   [/recover|chargeback|supplier/i, "Recovery: when a defect is traced to a supplier lot, it assembles the evidence for a debit note: lot, failure, cost and records."],
   [/application|fit/i, "Industrial (working demo), Automotive (claim reading built), Finance and Insurance (planned). Same engine underneath."],
   [/customer|client|\breal\b|\blive\b|demo/i, "The demo runs on simulated plants with planted faults. First pilots are being set up, so no customer results yet."],
-  [/jepa|technolog|proprietar|\bmodels?\b|\bai\b|intelligen/i, "VERITAS has its own models built on JEPA (joint-embedding predictive architecture). They learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find past cases that look like a new failure. The sensor models are in development and the parts model is a prototype. Every suggestion is scored on your closed cases first."],
+  [/beyond|llm|jepa|technolog|proprietar|\bmodels?\b|\bai\b|intelligen/i, "Beyond LLM: language models read documents, but VERITAS also has its own models, built on JEPA (joint-embedding predictive architecture). They learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find past cases that look like a new failure. The sensor models are in development and the parts model is a prototype. Every suggestion is scored on your closed cases first."],
   [/stack|tech|built with|under the hood|llm|claude/i, "The stack: an AI investigator (Claude, or open-weight models on your servers), a vision reader for scans and drawings, our JEPA models for similar cases and early warning, a rule engine for limits and tolerances, a 3D digital twin, and a hash-chained evidence ledger."],
   [/nucleus|who are you|your name/i, "I'm Nucleus, the VERITAS assistant. Ask me about investigations, workflows, our JEPA-based technology or a pilot."],
   [/what|veritas|about|\bdo\b|hello|\bhi\b/i, "I'm manufacturing intelligence: I find why something failed in any plant, car, pharma, fasteners, steel or moulding, from the complaint back to the station, batch and reading that caused it, with the proof. A person signs off."],
 ];
-const CHIPS = ["What does VERITAS do?", "What is your JEPA technology?", "How does the pilot work?", "Can it run on our servers?"];
+const CHIPS = ["What does VERITAS do?", "What does beyond LLM mean?", "How does the pilot work?", "Can it run on our servers?"];
 const log = document.getElementById("log"), chat = document.getElementById("chat"), bot = document.getElementById("bot"), bubble = document.getElementById("bubble");
 function add(cls, text){ const d = document.createElement("div"); d.className = "m " + cls; if (cls === "u") d.textContent = text; else d.innerHTML = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
 const history = [];
@@ -745,7 +840,7 @@ async function answer(q){
 }
 function openChat(q){
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
-  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6,7]); }
+  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6]); }
   if (typeof q === "string") answer(q); else document.getElementById("chatIn").focus();
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
@@ -759,17 +854,16 @@ addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.cont
 // ---- carousel cards: swipeable prompts with a little depth
 const CARDS = [
   {k:"60-sec tour", t:"Watch an investigation", d:"Complaint to root cause", g:"rgba(240,165,48,.55)", q:"Walk me through how VERITAS investigates a complaint, step by step."},
-  {k:"our tech", t:"JEPA intelligence", d:"Learns your plant, no labels", g:"rgba(139,124,255,.6)", q:"What is your JEPA technology and how does it help?"},
+  {k:"our tech", t:"Beyond LLM", d:"Models that learn your plant", g:"rgba(139,124,255,.6)", q:"What do you mean by beyond LLM?"},
   {k:"9 workflows", t:"ECO · BOM · Drawing", d:"and six more", g:"rgba(79,209,181,.5)", q:"Which workflows does VERITAS cover?"},
   {k:"proof", t:"8 in 10 right cause", d:"Scored on your history", g:"rgba(255,122,107,.5)", q:"How do you prove accuracy on our plant?"},
   {k:"4 weeks", t:"Pilot plan", d:"Load, replay, shadow, decide", g:"rgba(240,165,48,.5)", q:"How does the pilot work?"},
   {k:"on-prem", t:"Your servers", d:"Data never leaves the plant", g:"rgba(139,124,255,.5)", q:"Can VERITAS run on our own servers?"},
   {k:"the stack", t:"What's under the hood", d:"AI, vision, rules, twin", g:"rgba(79,209,181,.45)", q:"What technology is VERITAS built on?"},
-  {k:"team", t:"Meet the founder", d:"Fawaz, Founder & CEO", g:"rgba(255,122,107,.45)", q:"Who founded VERITAS?"},
 ];
 const FOLLOW = [
-  [/jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [4,3,5]], [/server|data|secur|prem/i, [5,6,4]],
-  [/workflow|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]], [/found|ceo|team|fawaz/i, [7,0,4]],
+  [/beyond|llm|jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [4,3,5]], [/server|data|secur|prem/i, [5,6,4]],
+  [/workflow|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]],
 ];
 function showCards(idx){
   const wrap = document.createElement("div"); wrap.className = "m cards";

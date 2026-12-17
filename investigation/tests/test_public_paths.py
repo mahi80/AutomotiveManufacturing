@@ -19,14 +19,17 @@ def test_lead_list_stays_private():
 
 
 def test_with_sign_in_on_leads_go_in_but_do_not_come_out(monkeypatch):
-    for k, v in {"AUTH_MODE": "google", "SESSION_SECRET": "t", "GOOGLE_CLIENT_ID": "t", "GOOGLE_CLIENT_SECRET": "t", "SYNC_SCHEDULER": "0", "LEADS_DB_FILE": "/tmp/leads_auth_test.db"}.items():
-        monkeypatch.setenv(k, v)
-    monkeypatch.delenv("PLANT_DB_URL", raising=False)
+    """The real sign-in guard in front of the VERITAS module, as on the hosted site, whatever order tests run in."""
+    monkeypatch.setenv("LEADS_DB_FILE", "/tmp/leads_auth_test.db"); monkeypatch.delenv("PLANT_DB_URL", raising=False)
+    from fastapi import FastAPI
     from fastapi.testclient import TestClient
-    from qinv.web.app import app
+    from starlette.middleware.sessions import SessionMiddleware
+    from qinv.web.auth import RequireLogin
+    app = FastAPI(); veritas_site.mount(app)
+    app.add_middleware(RequireLogin); app.add_middleware(SessionMiddleware, secret_key="t")
     c = TestClient(app)
-    ok = c.post("/api/lead/new", json={"name": "Asha", "company": "Example Co", "contact": "asha@example.com"})
-    assert ok.status_code == 200
+    assert c.post("/api/lead/new", json={"name": "Asha", "company": "Example Co", "contact": "asha@example.com"}).status_code == 200
+    assert c.get("/veritas/").status_code == 200
     for path in ("/api/leads", "/api/insight"):
         r = c.get(path, follow_redirects=False)
         assert r.status_code in (302, 303, 307, 401, 403), (path, r.status_code)

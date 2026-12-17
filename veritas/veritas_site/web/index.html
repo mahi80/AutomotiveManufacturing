@@ -713,6 +713,47 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 .mission .inds a:hover{transform:translateY(-1px)}
 .xcard.app .xt{flex:1 1 calc(100% - 40px)}
 .xcard.app .xs{order:3;margin-top:2px}
+
+/* cards: even heights, an open card spans the row with its demo */
+.xgrid{align-items:stretch}
+.xcard{display:block}
+.xcard .xt small{min-height:2.7em}
+.xcard.app .xt small{min-height:4em}
+.xcard[open]{grid-column:1/-1}
+.xbody{display:grid;grid-template-columns:minmax(220px,1fr) 1.5fr;gap:18px;padding:0 16px 16px 16px;align-items:start}
+.xbody ul{padding:0 0 0 18px !important}
+.xdemo{background:#f7f8fa;border:1px solid #e3e7eb;border-radius:14px;padding:12px 14px;min-height:170px;font-size:12.5px;position:relative;overflow:hidden}
+.xdemo .lab{font:600 10.5px var(--mono);color:var(--ink3);display:flex;justify-content:space-between;margin-bottom:8px}
+.xdemo .lab em{font-style:normal;color:#a3181f}
+.xdemo .out{margin-top:8px;font-weight:600;font-size:13px;opacity:0;animation:fadein .5s forwards}
+.xdemo svg{width:100%;height:auto;display:block}
+.xdemo .chip{display:inline-block;font:500 11px var(--mono);border:1px solid #dfe3e7;background:#fff;border-radius:7px;padding:3px 7px;margin:2px}
+.xdemo .bad{color:#c4262e;border-color:#e5484d;background:#fff1f1}.xdemo .good{color:#138a4c;border-color:#1fbf6a;background:#f0fbf5}
+.ctrl2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ctrl2 span{font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid #e3e7eb;border-radius:12px;padding:8px 12px}
+.ctrl2 b{display:block;color:#14171a;font-size:13px}
+.ctrl2 a{font:600 13px var(--sans);color:#8a5a06;background:#fff8ec;border:1px solid #f0a530;border-radius:999px;padding:7px 13px;text-decoration:none}
+@media (max-width:760px){.xbody{grid-template-columns:1fr}}
+
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{to{transform:scaleY(1)}}
+
+/* Beyond LLM: a grid of cards; hover shows what each one does */
+.bl{display:grid !important;grid-template-columns:repeat(4,1fr);gap:14px;border-top:0 !important;margin-top:18px}
+.blu{position:relative;display:flex !important;flex-direction:column;gap:0;padding:0 !important;border:1px solid #dfe3e7 !important;border-radius:16px;background:linear-gradient(180deg,#fff,#f6f7f9) !important;overflow:hidden;text-align:left;box-shadow:0 5px 0 #d9dee3,0 12px 22px rgba(20,23,26,.05);transition:transform .2s,box-shadow .2s;min-height:236px}
+.blu:hover,.blu:focus-visible{transform:translateY(-3px);box-shadow:0 8px 0 #d9dee3,0 18px 28px rgba(20,23,26,.1)}
+.blu img{width:100% !important;height:150px !important;object-fit:cover;border-radius:0 !important;border:0 !important;border-bottom:1px solid #e3e7eb !important;box-shadow:none !important}
+.blu .blt{padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.blu .blt h4{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+.blu .stat{margin:0 !important}
+.blu .blo{position:absolute;inset:0;padding:16px;background:rgba(255,255,255,.97);display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none}
+.blu:hover .blo,.blu:focus-visible .blo{opacity:1;transform:none}
+.blu .blo h4{font-size:15px;font-weight:600;margin:0}
+.blu .blo p{font-size:13px;color:var(--ink2);margin:0}
+.blu .blo .ex b{color:#14171a}
+.blu .blo .see{margin:auto 0 0 !important;align-self:flex-start;font:600 13px var(--sans);color:#14171a;background:linear-gradient(180deg,#ffd27a,#f0a530);border:1px solid #e0951f;border-radius:10px;padding:6px 12px;box-shadow:0 3px 0 #c47f12;text-decoration:none !important}
+@media (max-width:1000px){.bl{grid-template-columns:repeat(2,1fr)}}
+@media (pointer:coarse){.blu .blo{position:static;opacity:1;transform:none;background:none;padding:0 14px 14px}.blu .blo h4{display:none}.blu{min-height:0}}
 </style>
 </head>
 <body>
@@ -843,7 +884,8 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
     <div class="arch-stage"><canvas id="archgl" aria-label="3D architecture: plant floor, OT edge with Kepware and Ignition, industrial DMZ, SAP, MES and ServiceNow, data plane, the VERITAS engine and the people who approve"></canvas><div id="archlabels"></div><div id="archpop" class="pop" hidden></div><span class="arch-hint">Drag to turn · tap a block</span></div>
     <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
   </div>
-</div>
+
+  <div class="ctrl2"><span><b>Own workspace</b>nothing shared between companies</span><span><b>Named sign-off</b>people approve, with a reason</span><span><b>Tamper-evident audit trail</b>every read and decision on record</span><span><b>Your servers</b>open-weight models on-prem</span><a href="security.html" target="_blank" rel="noopener">IT and security, one page</a></div></div>
 <div class="tp" id="audit" role="tabpanel" aria-labelledby="t-audit" hidden><h3 class="tph">Audit evidence, gathered by the agent.</h3><p class=tpl>The AI agent pulls 8Ds, CAPAs, control plans, calibration, training and supplier PPAP records, maps each to IATF 16949 (formerly ISO/TS 16949) and ISO 9001 clauses, and drafts an audit-readiness report. Every finding links to its evidence. Your auditor decides. <span class="stat s-in">In development</span></p><div class="t3" data-s="audit"><span class="arch-hint">Drag to turn</span></div></div>
 <div class="tp" id="proof" role="tabpanel" aria-labelledby="t-proof" hidden><h3 class="tph">Scored on your closed cases first.</h3><p class=tpl>Before it touches a live case, VERITAS replays complaints you have already solved and is scored against your own answers.</p><div class="proof">
     <div class="t3" data-s="proof"><span class="arch-hint">Drag to turn</span></div>
@@ -871,18 +913,10 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 
 
 
-<section class="d" data-tip="Can it run on our own servers?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/03 Control</div><h2>People decide. Everything is on record.</h2></div>
-  <div class="ctrl">
-    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="11" height="11"/><rect x="18" y="18" width="11" height="11"/><rect x="18" y="3" width="11" height="11" fill="#f0a530" stroke="none"/></svg><b>Own workspace</b><p>Nothing shared between companies</p></div>
-    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><path d="M4 26c4-1 6-9 9-9s3 6 6 6 4-4 9-5"/><path d="M4 29h24"/><rect x="23" y="4" width="6" height="6" fill="#f0a530" stroke="none"/></svg><b>Named sign-off</b><p>People approve, with a reason</p></div>
-    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="8" height="8"/><rect x="12" y="12" width="8" height="8"/><rect x="21" y="20" width="8" height="8" fill="#f0a530" stroke="none"/><path d="M11 8h5v4M20 16h5v4"/></svg><b>Audit trail</b><p>Tamper-evident, IATF-ready</p></div>
-    <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="26" height="9"/><rect x="3" y="18" width="26" height="9"/><rect x="22" y="21" width="4" height="3" fill="#f0a530" stroke="none"/></svg><b>Your servers</b><p>Open-weight models, on-prem</p></div>
-  </div>
-</div></section>
+
 
 <section class="l" id="partners" data-tip="How do integration partners deploy VERITAS?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/04 Partners</div><h2>It drops into what your integrator already built.</h2></div>
+  <div class="head"><div class="idx"><i></i>/03 Partners</div><h2>It drops into what your integrator already built.</h2></div>
   <p class="lede">Plants on Ignition already have their machines, historian, ERP and MES connected by a certified integrator. VERITAS adds one read-only connection to that gateway. Nothing is rewired, no tags are rebuilt, and the integrator stays the plant's single point of contact.</p>
   <div class="t3" data-s="partners"><span class="arch-hint">Drag to turn</span></div>
   <div class="pgrid">
@@ -894,13 +928,13 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 </div></section>
 
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/05 The platform</div><h2>One engine. Four applications.</h2></div>
+  <div class="head"><div class="idx"><i></i>/04 The platform</div><h2>One engine. Four applications.</h2></div>
   <p class="lede">VERITAS owns the investigation engine. Each application adds its own industry workflows, rules and integrations on top. Tap any card to open it.</p>
-  <p class="xh">The core engine · shared by every application</p><div class="xgrid core"><details class="xcard "><summary><span class="xt"><b>Document and data intelligence</b><small>Reads every record</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Ingests PDFs, spreadsheets, emails, reports and system records</li><li>Extracts and normalises the facts that matter</li><li>Spots missing, inconsistent and conflicting records</li><li>Builds a connected timeline of the case</li></ul></details><details class="xcard "><summary><span class="xt"><b>AI investigation and reasoning</b><small>Thinks like an investigator</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Understands the problem or exception</li><li>Generates competing explanations</li><li>Works out the evidence each one needs</li><li>Plans the next most useful query and updates as evidence arrives</li></ul></details><details class="xcard "><summary><span class="xt"><b>Evidence verification</b><small>Nothing unproven gets through</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Links every finding to the original record and field</li><li>Re-fetches sources to verify key claims</li><li>Deterministic calculations and business rules</li><li>Flags uncertainty and blocks unsupported conclusions</li></ul></details><details class="xcard "><summary><span class="xt"><b>Impact and risk</b><small>What it costs, what it touches</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Quantifies financial and operational exposure</li><li>Finds every affected batch, supplier, claim or record</li><li>Prioritises by severity, value and risk</li><li>Shows the assumptions behind every number</li></ul></details><details class="xcard "><summary><span class="xt"><b>Reporting and workflow</b><small>Ready for sign-off</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Structured, evidence-linked reports (8D, CAPA, case reports)</li><li>Routes cases to the right reviewer</li><li>Captures approvals, corrections and outcomes</li><li>Complete investigation and audit history</li></ul></details><details class="xcard "><summary><span class="xt"><b>Continuous learning</b><small>Gets measurably better</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Measures accuracy and completeness</li><li>Learns from human corrections and final outcomes</li><li>Builds benchmarks from your closed cases</li><li>Tests every change against history before release</li></ul></details></div><p class="xh">Applications</p><div class="xgrid apps2"><details class="xcard app"><summary><span class="xt"><b>VERITAS Industrial</b><small>Manufacturing quality, production and root cause</small></span><span class="xs live">Working demo</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Production defects and quality failures</li><li>Compares defective batches with good runs</li><li>Traces affected lots, components and supplier materials</li><li>Evidence-backed 8D, CAPA and corrective-action reports</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Automotive</b><small>Vehicle warranty, component failure and dealer claims</small></span><span class="xs mid">Claim reading built</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Warranty claims grouped by failure, not by wording</li><li>Repair histories, service records and component data</li><li>Recurring failures and supplier defect patterns</li><li>Warranty exposure across affected vehicles</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Finance</b><small>Accounts payable, procurement and supplier investigations</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Invoice vs purchase order and goods receipt discrepancies</li><li>Duplicate invoices and payment exceptions</li><li>Supplier bank-detail changes and pricing anomalies</li><li>Contract compliance and audit-ready case reports</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Insurance</b><small>Claims, coverage and claims evidence</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Claim submissions against policy terms</li><li>Missing, conflicting or contradictory documents</li><li>Repair estimates, invoices, photos and incident reports</li><li>Evidence-backed recommendations for adjusters</li></ul></details></div><p class="fine">Applications are product specialisations of one engine, not separate businesses. Statuses are honest: only Industrial runs as a working demo today.</p>
+  <p class="xh">The core engine · shared by every application</p><div class="xgrid core"><details class="xcard "><summary><span class="xt"><b>Document and data intelligence</b><small>Reads every record</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Ingests PDFs, spreadsheets, emails, reports and system records</li><li>Extracts and normalises the facts that matter</li><li>Spots missing, inconsistent and conflicting records</li><li>Builds a connected timeline of the case</li></ul><div class="xdemo"></div></div></details><details class="xcard "><summary><span class="xt"><b>AI investigation and reasoning</b><small>Thinks like an investigator</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Understands the problem or exception</li><li>Generates competing explanations</li><li>Works out the evidence each one needs</li><li>Plans the next most useful query and updates as evidence arrives</li></ul><div class="xdemo"></div></div></details><details class="xcard "><summary><span class="xt"><b>Evidence verification</b><small>Nothing unproven gets through</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Links every finding to the original record and field</li><li>Re-fetches sources to verify key claims</li><li>Deterministic calculations and business rules</li><li>Flags uncertainty and blocks unsupported conclusions</li></ul><div class="xdemo"></div></div></details><details class="xcard "><summary><span class="xt"><b>Impact and risk</b><small>What it costs, what it touches</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Quantifies financial and operational exposure</li><li>Finds every affected batch, supplier, claim or record</li><li>Prioritises by severity, value and risk</li><li>Shows the assumptions behind every number</li></ul><div class="xdemo"></div></div></details><details class="xcard "><summary><span class="xt"><b>Reporting and workflow</b><small>Ready for sign-off</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Structured, evidence-linked reports (8D, CAPA, case reports)</li><li>Routes cases to the right reviewer</li><li>Captures approvals, corrections and outcomes</li><li>Complete investigation and audit history</li></ul><div class="xdemo"></div></div></details><details class="xcard "><summary><span class="xt"><b>Continuous learning</b><small>Gets measurably better</small></span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Measures accuracy and completeness</li><li>Learns from human corrections and final outcomes</li><li>Builds benchmarks from your closed cases</li><li>Tests every change against history before release</li></ul><div class="xdemo"></div></div></details></div><p class="xh">Applications</p><div class="xgrid apps2"><details class="xcard app"><summary><span class="xt"><b>VERITAS Industrial</b><small>Manufacturing quality, production and root cause</small></span><span class="xs live">Working demo</span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Production defects and quality failures</li><li>Compares defective batches with good runs</li><li>Traces affected lots, components and supplier materials</li><li>Evidence-backed 8D, CAPA and corrective-action reports</li></ul><div class="xdemo"></div></div></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Automotive</b><small>Vehicle warranty, component failure and dealer claims</small></span><span class="xs mid">Claim reading built</span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Warranty claims grouped by failure, not by wording</li><li>Repair histories, service records and component data</li><li>Recurring failures and supplier defect patterns</li><li>Warranty exposure across affected vehicles</li></ul><div class="xdemo"></div></div></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Finance</b><small>Accounts payable, procurement and supplier investigations</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Invoice vs purchase order and goods receipt discrepancies</li><li>Duplicate invoices and payment exceptions</li><li>Supplier bank-detail changes and pricing anomalies</li><li>Contract compliance and audit-ready case reports</li></ul><div class="xdemo"></div></div></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Insurance</b><small>Claims, coverage and claims evidence</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><div class="xbody"><ul><li>Claim submissions against policy terms</li><li>Missing, conflicting or contradictory documents</li><li>Repair estimates, invoices, photos and incident reports</li><li>Evidence-backed recommendations for adjusters</li></ul><div class="xdemo"></div></div></details></div><p class="fine">Applications are product specialisations of one engine, not separate businesses. Statuses are honest: only Industrial runs as a working demo today.</p>
 </div></section>
 
 <section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/06 Start</div><h2>Four-week pilot.</h2></div>
+  <div class="head"><div class="idx"><i></i>/05 Start</div><h2>Four-week pilot.</h2></div>
   <div class="weeks">
     <div><em>Week 1</em><b>Load</b><span>Exports + 30 closed cases</span></div>
     <div><em>Week 2</em><b>Replay</b><span>Scored blind</span></div>
@@ -2020,7 +2054,7 @@ const BL = [
 ];
 const list = document.getElementById("blList");
 if (list){
-  list.innerHTML = BL.map(([k, t, d, ex, st], i) => `<button type="button" class="blu" data-wf="${k}"><img alt="" data-i="${i}"><div><h4>${i + 1}. ${t}</h4><p>${d}</p><p class="ex"><b>Example:</b> ${ex}</p><span class="stat s-${st.split(" ")[0].toLowerCase()}">${st}</span><span class="see">See it in 3D</span></div></button>`).join("");
+  list.innerHTML = BL.map(([k, t, d, ex, st], i) => `<button type="button" class="blu" data-wf="${k}" aria-label="${t}: ${d}"><img alt="" data-i="${i}"><div class="blt"><h4>${t}</h4><span class="stat s-${st.split(" ")[0].toLowerCase()}">${st}</span></div><div class="blo"><h4>${t}</h4><p>${d}</p><p class="ex"><b>Example:</b> ${ex}</p><span class="see">See it in 3D</span></div></button>`).join("");
   const imgs = list.querySelectorAll("img"); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const i = +e.target.dataset.i; e.target.src = thumb(BL[i][5]()); io.unobserve(e.target); } }), {rootMargin:"300px"}); imgs.forEach(im => io.observe(im));
   list.addEventListener("click", e => { const b = e.target.closest("[data-wf]"); if (b) open(b.dataset.wf); });
 }
@@ -2812,6 +2846,69 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   head.addEventListener("dblclick", e => { if (e.target.closest("button")) return; box = null; try { localStorage.removeItem("nucleusChat"); } catch (er) {} apply(); });
   new MutationObserver(() => { if (chat.classList.contains("open")) apply(); }).observe(chat, {attributes:true, attributeFilter:["class"]});
   addEventListener("resize", () => box && apply());
+})();
+</script>
+<script>
+/* a small live demo inside each engine and application card (examples, simulated) */
+(() => {
+  const ease = t => t*t*(3-2*t);
+  const D = {
+  "Document and data intelligence": el => {
+    const f = [["Supplier","Apex Forge"],["Invoice","INV-2231"],["PO","4500018"],["Amount","$4,960.00"],["Due","30 days"]];
+    el.innerHTML = `<div class="lab"><span>Messy PDF → clean record</span><span>Example</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:#fff;border:1px solid #e3e7eb;border-radius:8px;padding:8px;transform:rotate(-2deg);font:11px/1.5 var(--mono);color:#8a929a">APEX FORGE PVT LTD<br>Inv no: INV-2231 dt 02/12<br>Ref P.O. 4500018 …<br>Tot amt USD 4,960.00<br>Terms: net 30 ✎</div>
+      <table style="width:100%;font-size:12px">${f.map((r,i)=>`<tr style="opacity:0;animation:fadein .4s ${.3+i*.3}s forwards"><td style="color:#8a929a">${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>
+      <p class="out" style="animation-delay:2s">Extracted and linked to its PO. Missing: goods receipt, flagged.</p>`; },
+  "AI investigation and reasoning": el => {
+    el.innerHTML = `<div class="lab"><span>Competing explanations, updated by evidence</span><span>Example</span></div><div class="hy"></div><div class="ev" style="margin-top:6px"></div>`;
+    const H = [["Torque tool drift",33,72],["Fastener lot out of spec",33,18],["Dealer handling",34,10]], hy = el.querySelector(".hy"), ev = el.querySelector(".ev");
+    hy.innerHTML = H.map(h=>`<div style="margin:5px 0"><div style="display:flex;justify-content:space-between"><span>${h[0]}</span><b class="v">${h[1]}%</b></div><div style="height:7px;background:#e3e7eb;border-radius:4px"><i style="display:block;height:7px;border-radius:4px;background:#f0a530;width:${h[1]}%;transition:width 1.2s"></i></div></div>`).join("");
+    const E = ["Torque traces: 262 N·m on station 5","Fastener hardness: in spec","Failures cluster by build time, not dealer"];
+    E.forEach((e,i)=>setTimeout(()=>{ ev.insertAdjacentHTML("beforeend",`<span class="chip">${e}</span>`);
+      if (i===E.length-1) hy.querySelectorAll("i").forEach((b,k)=>{ b.style.width = H[k][2]+"%"; b.closest("div").parentElement.querySelector(".v").textContent = H[k][2]+"%"; }); }, 500+i*700)); },
+  "Evidence verification": el => {
+    const R = [["Station 5 torque exceeded the limit","Ignition · ST05/Torque",1],["14 vehicles built in the drift window","SAP PP · R-1002",1],["Operator skipped a check","no record found",0]];
+    el.innerHTML = `<div class="lab"><span>Every claim checked against its source</span><span>Example</span></div>`+R.map((r,i)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eef0f2;opacity:0;animation:fadein .4s ${.3+i*.5}s forwards"><span ${r[2]?"":'style="text-decoration:line-through;color:#8a929a"'}>${r[0]}</span><span class="chip ${r[2]?"good":"bad"}">${r[2]?"✓ "+r[1]:"✕ "+r[1]}</span></div>`).join("")+`<p class="out" style="animation-delay:2s">Unsupported claim held back from the report.</p>`; },
+  "Impact and risk": el => {
+    el.innerHTML = `<div class="lab"><span>What it touches and what it costs</span><span>Example</span></div><div class="g" style="display:grid;grid-template-columns:repeat(20,1fr);gap:3px"></div><p class="out" style="animation-delay:2.2s"><span class="n">0</span> batches at risk · exposure <span class="m">$0</span></p>`;
+    const g = el.querySelector(".g"); for (let i=0;i<60;i++) g.insertAdjacentHTML("beforeend",`<i style="aspect-ratio:1;border-radius:3px;background:#e3e7eb;transition:background .3s"></i>`);
+    const hit = [5,6,7,8,25,26,27,45,46]; hit.forEach((h,k)=>setTimeout(()=>{ g.children[h].style.background="#e5484d"; el.querySelector(".n").textContent = k+1; el.querySelector(".m").textContent = "$"+Math.round((k+1)*3500).toLocaleString("en-US"); }, 400+k*180)); },
+  "Reporting and workflow": el => {
+    const S = ["Draft 8D","Engineer review","Quality head","Signed · on record"];
+    el.innerHTML = `<div class="lab"><span>From draft to signed, every step logged</span><span>Example</span></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${S.map((x,i)=>`<span class="chip st" style="opacity:.35;transition:all .3s">${x}</span>${i<3?"→":""}`).join("")}</div><p class="out" style="animation-delay:2.4s">Signed by R. Kumar · reason: fix verified on 3 shifts · 17 Dec 2026, 14:02</p>`;
+    el.querySelectorAll(".st").forEach((c,i)=>setTimeout(()=>{ c.style.opacity=1; if (i===3) c.classList.add("good"); }, 300+i*550)); },
+  "Continuous learning": el => {
+    const v = [62,68,71,77,84];
+    el.innerHTML = `<div class="lab"><span>Right root cause, replayed on closed cases</span><span>Example</span></div><svg viewBox="0 0 300 120"><line x1="0" y1="20" x2="300" y2="20" stroke="#cfd5db" stroke-dasharray="4 4"/><text x="2" y="14" font-size="10" fill="#8a929a">target 80%</text><polyline fill="none" stroke="#f0a530" stroke-width="3" stroke-linecap="round" points="${v.map((y,i)=>`${20+i*65},${120-(y-50)*2.6}`).join(" ")}" stroke-dasharray="400" stroke-dashoffset="400" style="animation:draw 1.6s .3s forwards"/>${v.map((y,i)=>`<text x="${12+i*65}" y="${112-(y-50)*2.6}" font-size="10" fill="#14171a">v${i+1} ${y}%</text>`).join("")}</svg><p class="out" style="animation-delay:1.9s">Each version is replayed on 120 closed cases before it ships.</p>`; },
+  "VERITAS Industrial": el => {
+    el.innerHTML = `<div class="lab"><span>Complaint → station → reading</span><span>Example</span></div><div style="display:flex;gap:4px;margin-bottom:8px">${[1,2,3,4,5,6,7,8].map(i=>`<span class="chip s${i}" style="transition:all .3s">ST-0${i}</span>`).join("")}</div>
+      <svg viewBox="0 0 300 90"><rect x="0" y="30" width="300" height="30" fill="#f0fbf5"/><line x1="0" y1="22" x2="300" y2="22" stroke="#e5484d" stroke-dasharray="4 4"/><text x="236" y="16" font-size="10" fill="#c4262e">limit 250</text><polyline fill="none" stroke="#14171a" stroke-width="2" points="0,46 30,44 60,47 90,45 120,43 150,40 180,33 210,24 240,15 270,12 300,10" stroke-dasharray="420" stroke-dashoffset="420" style="animation:draw 1.8s .2s forwards"/></svg>
+      <p class="out" style="animation-delay:2s">ST-05 wheel torque reached 262 N·m. 14 cars from batch R-1002, plus 2 batches at risk.</p>`;
+    setTimeout(()=>el.querySelector(".s5").classList.add("bad"), 1600); },
+  "VERITAS Automotive": el => {
+    const g = [["Brake judder",121,"#e5484d"],["Door rattle",55,"#2f79b3"],["Wiper noise",36,"#8b7cff"]];
+    el.innerHTML = `<div class="lab"><span>212 claims, written 212 ways</span><span>Example</span></div><div class="cl" style="position:relative;height:120px"></div><p class="out" style="animation-delay:2.2s">Brake judder → rotor RT-55 → supplier lot L-77 · 2,140 vehicles exposed</p>`;
+    const cl = el.querySelector(".cl"), words = ["vibration braking","shake at stop","pulsing pedal","door noise","rattle bumps","wiper squeak","chatter glass","judder","steering shake"];
+    for (let i=0;i<36;i++){ const k = i<20?0:i<29?1:2, d = document.createElement("span"); d.className = "chip"; d.textContent = words[(i*7)%words.length];
+      Object.assign(d.style,{position:"absolute",left:(Math.random()*75)+"%",top:(Math.random()*80)+"%",fontSize:"9.5px",padding:"1px 5px",transition:"all 1.2s cubic-bezier(.2,.8,.2,1)",borderColor:g[k][2]}); cl.appendChild(d);
+      setTimeout(()=>{ d.style.left = (6+k*33+Math.random()*14)+"%"; d.style.top = (18+Math.random()*48)+"%"; d.style.background = g[k][2]+"22"; }, 600); }
+    g.forEach((x,k)=>{ const t = document.createElement("b"); t.textContent = `${x[0]} · ${x[1]}`; Object.assign(t.style,{position:"absolute",left:(4+k*33)+"%",bottom:"0",fontSize:"11.5px",opacity:0,transition:"opacity .5s 1.6s"}); cl.appendChild(t); setTimeout(()=>t.style.opacity=1,50); }); },
+  "VERITAS Finance": el => {
+    const nat = [30.1,17.6,12.5,9.7,7.9,6.7,5.8,5.1,4.6], sup = [22,9,7,31,6,5,4,3,13];
+    const bars = (arr,c,dx) => arr.map((v,i)=>`<rect x="${14+i*31+dx}" y="${100-v*2.6}" width="11" height="${v*2.6}" fill="${c}" style="transform-origin:0 100px;transform:scaleY(0);animation:grow .6s ${.2+i*.07}s forwards"/>`).join("");
+    el.innerHTML = `<div class="lab"><span>Supplier S-114 · first digit of 412 invoice amounts</span><span>Example</span></div>
+      <svg viewBox="0 0 300 118">${bars(nat,"#cfd5db",0)}${bars(sup,"#f0a530",12)}${[1,2,3,4,5,6,7,8,9].map((d,i)=>`<text x="${18+i*31}" y="114" font-size="10" fill="#59616a">${d}</text>`).join("")}<text x="190" y="12" font-size="10" fill="#8a929a">■ genuine pattern</text><text x="190" y="24" font-size="10" fill="#b9770e">■ this supplier</text></svg>
+      <p class="out" style="animation-delay:1.6s">Amounts don't follow the pattern genuine invoices do: too many start with 4. 38 invoices sit between $4,800 and $4,999, just under the $5,000 approval limit. Also INV-2231 and INV-2231A: same amount, 3 days apart.</p>`; },
+  "VERITAS Insurance": el => {
+    el.innerHTML = `<div class="lab"><span>Claim CL-7781 · does the evidence agree?</span><span>Example</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><svg viewBox="0 0 140 70"><path d="M10 50h120v-12l-14-6-12-14H42L28 32 10 38z" fill="#e3e7eb" stroke="#59616a"/><circle cx="36" cy="52" r="8" fill="#59616a"/><circle cx="104" cy="52" r="8" fill="#59616a"/><circle cx="122" cy="40" r="14" fill="none" stroke="#e5484d" stroke-width="2.5" style="opacity:0;animation:fadein .4s .5s forwards"/></svg><span class="chip">Photo: front-right damage</span></div>
+      <div><span class="chip" style="opacity:0;animation:fadein .4s .8s forwards">Estimate: rear bumper</span><span class="chip" style="opacity:0;animation:fadein .4s 1s forwards">Estimate: tail lamp</span><span class="chip bad" style="opacity:0;animation:fadein .4s 1.4s forwards">✕ parts don't match the photo</span><span class="chip bad" style="opacity:0;animation:fadein .4s 1.7s forwards">✕ incident 3 days after policy start</span></div></div>
+      <p class="out" style="animation-delay:2.1s">Two conflicts found. Routed to an adjuster with the evidence; no automatic decision.</p>`; },
+  };
+  document.querySelectorAll("details.xcard").forEach(d => d.addEventListener("toggle", () => {
+    const el = d.querySelector(".xdemo"), name = d.querySelector(".xt b").textContent;
+    if (d.open && D[name]){ D[name](el); window.veritasTrack && window.veritasTrack("hover", "platform", "opened " + name); }
+  }));
 })();
 </script>
 </body>

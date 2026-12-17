@@ -223,6 +223,10 @@ These are source-review findings, not executed security-test results.
 - Engineering imports, uploads, upload downloads, audit-pack source files and audit-log writes use the tenant-scoped plant key in the inspected code paths.
 - These code paths have not yet received complete two-workspace negative integration coverage. Source review alone is not a release gate.
 
+### Multi-replica scheduler coordination — unresolved reliability risk
+
+The web application starts the sync scheduler from its startup hook when SYNC_SCHEDULER is enabled. Each application process therefore starts its own loop. There is no distributed lease or database claim/lock around a due sync row in the inspected implementation. In a deployment with multiple web replicas or workers, two processes can select and run the same due sync concurrently. This can duplicate upstream reads/raw batches and race while replacing target records. Before horizontal scaling, move scheduling to a single dedicated worker or implement an atomic distributed claim/lease with expiry, retry semantics and idempotent writes; add a multi-worker concurrency test.
+
 ### Workspace identity collision — unresolved release blocker
 
 The current workspace derivation needs a compatibility-safe redesign before multi-customer production use:

@@ -311,6 +311,8 @@ For a pilot, gates A–D must be met for the scoped workflow; production expansi
 - [ ] Paid persistent deployment and managed database backups.
 - [ ] Tenant isolation and role enforcement test suite.
 - [ ] Security review of auth, connector SSRF, secrets, logs and uploads.
+- [ ] Enforce default-off ServiceNow write-back with explicit workspace role checks.
+- [ ] Run the investigation pytest suite automatically on pull requests.
 - [ ] Retention, deletion, restore and incident runbooks.
 - [ ] One real read-only customer connector and approved mapping.
 - [ ] Mapping quality report and recoverable sync operations.

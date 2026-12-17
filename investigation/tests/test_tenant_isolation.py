@@ -104,3 +104,40 @@ def test_custom_plant_and_its_resources_are_not_visible_to_another_workspace():
         write("DELETE FROM qi_app.cases WHERE id = :id", {"id": "case-" + plant_id})
         write("DELETE FROM qi_app.plants WHERE id = :id", {"id": plant_id})
         custom_plants(force=True)
+
+
+def test_background_sync_status_update_is_scoped_to_the_tenant_plant(monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    from qinv.connectors import api as connector_api
+    from qinv.connectors import mapping
+
+    async def fake_fetch(cfg, sec, item, limit):
+        return {"rows": [], "count": 0}
+
+    monkeypatch.setattr(connector_api, "_load", lambda p, cid: {
+        "type": "test", "id": "connector-1", "name": "test", "cfg": {}, "sec": {}
+    })
+    monkeypatch.setattr(mapping, "TYPES", {"test": SimpleNamespace(fetch=fake_fetch)})
+    monkeypatch.setattr(mapping, "scope", lambda p: "tenant-a|" + p)
+    monkeypatch.setattr(mapping, "store", SimpleNamespace(save=lambda *args: {"batch": "batch-1"}))
+    monkeypatch.setattr(mapping, "transform", lambda *args: {
+        "rows": [], "new_tags": [], "skipped": 0, "why": {}, "newest": None
+    })
+    monkeypatch.setattr(mapping, "load", lambda *args: {"written": 0})
+    monkeypatch.setattr(mapping, "pg", lambda: False)
+    writes = []
+    monkeypatch.setattr(mapping, "write", lambda sql, params: writes.append((sql, params)))
+
+    row = {
+        "id": "sync-1", "plant": "tenant-a|c0123456789",
+        "connector_id": "connector-1", "item": "orders",
+        "spec": '{"target":"batches"}', "cursor_ts": None,
+    }
+    asyncio.run(mapping.run_sync("c0123456789", row))
+
+    assert len(writes) == 1
+    sql, params = writes[0]
+    assert "WHERE plant = :p AND id = :i" in sql
+    assert params["p"] == "tenant-a|c0123456789"
+    assert params["i"] == "sync-1"

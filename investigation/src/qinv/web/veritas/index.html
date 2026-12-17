@@ -11,7 +11,7 @@
 <style>
 :root{
   --ink:#0d1013; --ink2:#4a5056; --ink3:#80878e; --rule:#d9dcdf; --paper:#fff; --paper2:#f2f3f4;
-  --night:#14171a; --night2:#1c2024; --nrule:#2c3237; --ntext:#e9ecee; --ntext2:#9aa3ab;
+  --night:#f3f4f6; --night2:#ffffff; --nrule:#dde1e5; --ntext:#14171a; --ntext2:#59616a;
   --signal:#f0a530;
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
@@ -47,7 +47,7 @@ nav .links a:hover{opacity:1}
 .step{align-items:center}
 .hero .wrap,.step .wrap{max-width:none;width:100%;padding-left:max(32px,6vw)}
 .hero .wrap>*,.card{pointer-events:auto}
-.hero h1{font-weight:500;font-size:clamp(48px,7.4vw,112px);line-height:.95;letter-spacing:-.04em;margin-top:22px}
+.hero h1{font-weight:500;font-size:clamp(38px,4.6vw,68px);line-height:1;letter-spacing:-.035em;margin-top:18px}
 .hero p{color:var(--ntext2);font-size:19px;margin-top:22px;max-width:34ch}
 .plant-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:26px;font-size:13px}
 .plant-pick span{font-family:var(--mono);font-size:12px;color:var(--ntext2);margin-right:6px}
@@ -157,6 +157,38 @@ section.d .idx{color:var(--ntext2)}
 .arch-tour button[aria-current="step"]:before{background:var(--signal);border-color:var(--signal);color:#17120a}
 .arch-note{margin-top:14px;color:var(--ntext2);font-size:15px;min-height:96px}.arch-note b{display:block;color:var(--ntext);font-weight:500;margin-bottom:4px}
 @media (max-width:900px){.arch{grid-template-columns:1fr}}
+.solo-ui{display:none}
+body.solo{overflow:hidden}
+body.solo section,body.solo footer,body.solo .over,body.solo #shade,body.solo nav .links{display:none}
+body.solo .solo-ui{display:block}
+.solo-top{position:fixed;top:72px;left:24px;right:24px;z-index:20;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.solo-back{font:500 13px var(--mono);color:var(--ntext2);text-decoration:none;border:1px solid #3a4147;border-radius:999px;padding:7px 12px;background:rgba(18,21,25,.7)}
+.solo-back:hover{color:#fff}
+#soloPills .plant-pick{margin:0}
+.solo-card{position:fixed;left:24px;bottom:24px;z-index:20;width:min(440px,calc(100vw - 48px));background:rgba(18,21,25,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px 20px 18px;color:var(--ntext)}
+.solo-card .n{font-family:var(--mono);font-size:12px;color:var(--signal);margin-top:14px}
+.solo-card h3{font-weight:500;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
+.solo-card .rec{font-family:var(--mono);font-size:12px;color:var(--ntext2)}.solo-card .rec b{color:var(--ntext);font-weight:400}
+.solo-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.solo-tabs button{flex:1;min-width:54px;background:rgba(255,255,255,.04);border:1px solid #2c3237;color:var(--ntext2);font:500 11.5px var(--sans);padding:6px 4px;border-radius:8px;cursor:pointer}
+.solo-tabs button[aria-current="step"]{background:var(--signal);border-color:var(--signal);color:#17120a}
+.solo-ctl{display:flex;gap:8px;margin-top:16px}
+.solo-ctl button{background:none;border:1px solid #3a4147;color:#cfd6dc;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+.solo-ctl .go{margin-left:auto;background:linear-gradient(135deg,var(--signal),#ff7a6b);border:0;color:#17120a}
+body.solo #feed{top:128px}
+@media (max-width:760px){.solo-top{top:64px}.solo-card{bottom:130px}}
+.ucs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.uc{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:22px 20px 20px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.uc:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,23,26,.08)}
+.uc h3{font-weight:500;font-size:21px;letter-spacing:-.01em;margin:18px 0 6px}
+.uc .q{color:var(--ink);font-size:15px;margin-bottom:10px}
+.uc p{color:var(--ink2);font-size:14.5px}
+.uc .ex{margin:16px 0 14px;padding:10px 12px;border-radius:10px;background:#fff6e8;font-family:var(--mono);font-size:12px;color:var(--ink)}
+.uc .ex em{display:block;font-style:normal;color:#b9770e;font-size:10.5px;margin-bottom:2px}
+.uc .src{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.uc .src li{font-family:var(--mono);font-size:10.5px;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+@media (max-width:1050px){.ucs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.ucs{grid-template-columns:1fr}}
 #hub{width:100%;height:auto;display:block}
 
 .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -253,6 +285,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 #chat form button[type=submit]{width:40px;height:40px;border-radius:50%;padding:0;font-size:0;background:linear-gradient(135deg,var(--signal),var(--coral));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(240,165,48,.35)}
 #chat form button[type=submit]:after{content:"";width:16px;height:16px;background:#17120a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l15-7-5 15-2.5-6.5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l15-7-5 15-2.5-6.5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (prefers-reduced-motion:reduce){#chat,.cc,.m{transition:none;animation:none}#bot:before{animation:none}}
+
+/* ---- light theme ---- */
+nav{color:var(--ink);background:linear-gradient(#ffffffeb,#ffffff00)}
+#stage{background:#e9ecef}
+#shade{background:linear-gradient(90deg,rgba(233,236,239,.95) 0%,rgba(233,236,239,.62) 28%,rgba(233,236,239,0) 52%)}
+.plabel{color:#3d444b;text-shadow:0 1px 0 #fff}
+.plant-pick button{background:#fff;border-color:#cdd2d7;color:var(--ink)}
+.plant-pick button:hover{border-color:#8a929a}
+.plant-pick span{color:var(--ink2)}
+.rail b{background:#c9ced3}
+.board{background:#fff}.board .r{color:var(--ink)}.board .r:first-child{color:var(--ink3)}
+.fine{color:var(--ink3)}
+.jcols em{color:var(--ink3)}.jcols em:before{border-color:var(--ink3)}.jcols em.dev{color:var(--ink)}
+.stack>div{background:#fff}.stack .stk-h{background:#f7f8f9}
+.pop{background:rgba(255,255,255,.95);border-color:#dfe3e7;color:var(--ink);box-shadow:0 20px 50px rgba(20,23,26,.18)}
+.pop dl,.pop-v small{color:var(--ink3)}.pop dd,.pop p{color:var(--ink2)}
+.chip.s0{color:#138a4c}.chip.s2{color:#c4262e}
+#feed{background:rgba(255,255,255,.88);border-color:#dfe3e7;color:var(--ink2)}
+#feed h4,#feed li b{color:var(--ink)}#feed li span,#feed p{color:var(--ink3)}#feed li.k0 b{color:#138a4c}#feed li.k1 b{color:#b9770e}#feed li.k2 b{color:#c4262e}
+.arch-stage{background:#f3f5f7}
+.alabel{color:#14171a;text-shadow:0 1px 0 #fff,0 0 6px #fff}
+.aflow{color:#1f6fa8;background:rgba(255,255,255,.88)}
+.arch-hint{color:var(--ink3)}
+.arch-tour button{background:#fff;border-color:#dfe3e7;color:var(--ink)}
+.arch-tour button:before{border-color:#c9ced3;color:var(--ink3)}
+.arch-tour button[aria-current="step"]{background:#fff6e8;color:var(--ink)}
+.solo-back{background:rgba(255,255,255,.92);border-color:#cdd2d7;color:var(--ink2)}
+.solo-card{background:rgba(255,255,255,.94);border-color:#dfe3e7;color:var(--ink);box-shadow:0 20px 50px rgba(20,23,26,.15)}
+.solo-tabs button{background:#f3f4f6;border-color:#dfe3e7}
+.solo-ctl button{border-color:#cdd2d7;color:var(--ink)}
+body.solo #bubble{display:none}
+#bubble{background:#fff;color:var(--ink);border-color:#dfe3e7;box-shadow:0 10px 30px rgba(20,23,26,.12)}
+#bubble:after{background:#fff;border-color:#dfe3e7}
+#chat{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(244,246,249,.97));color:var(--ink);box-shadow:0 40px 90px rgba(20,23,26,.25),0 0 0 1px rgba(20,23,26,.07)}
+#chat header{border-bottom-color:#e6e9ec}
+#chat header b{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+#chat header span{color:var(--ink3)}
+#chat header button,.ib{color:var(--ink3)}.ib:hover{color:var(--ink)}
+.m.b{background:#f1f3f6;border-color:#e6e9ec;color:var(--ink)}
+.cc{color:var(--ink);background:radial-gradient(120% 90% at 100% 0%,var(--g) 0%,transparent 60%),linear-gradient(160deg,#ffffff,#eef1f4);box-shadow:0 10px 26px rgba(20,23,26,.12),inset 0 0 0 1px rgba(20,23,26,.06)}
+.cc:hover,.cc:focus-visible{box-shadow:0 18px 36px rgba(20,23,26,.18),inset 0 0 0 1px rgba(20,23,26,.12)}
+.cc i{color:rgba(20,23,26,.55)}.cc span{color:rgba(20,23,26,.66)}
+.dots b{background:rgba(20,23,26,.15)}
+#chat form{background:#fff;box-shadow:inset 0 0 0 1px #dfe3e7}
+#chat input{color:var(--ink)}
+.typing i{background:var(--ink3)}
+footer{background:#f3f4f6;color:var(--ink2);border-top:1px solid var(--rule)}
+section.d{border-top:1px solid var(--rule)}
 </style>
 </head>
 <body>
@@ -266,14 +346,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <div id="stage">
   <canvas id="gl" aria-label="3D production line being investigated; switch between car, pharma, fastener, steel and moulding plants"></canvas>
   <div id="shade" aria-hidden="true"></div>
+  <div id="solo" class="solo-ui">
+    <div class="solo-top"><a class="solo-back" href="./">← VERITAS</a><div id="soloPills"></div></div>
+    <div class="solo-card">
+      <div class="solo-tabs" id="soloTabs"></div>
+      <div class="n" id="soloN"></div><h3 id="soloH"></h3><div class="rec" id="soloR"></div>
+      <div class="solo-ctl"><button type="button" id="soloPrev">Back</button><button type="button" id="soloPlay">Pause</button><button type="button" id="soloNext" class="go">Next</button></div>
+    </div>
+  </div>
   <div id="labels"><div id="pop" class="pop" hidden></div><div id="feed" aria-live="polite"><h4>Live alarms · <span>Car assembly</span></h4><ol></ol><p>Kepware · Ignition · MES · SAP</p></div></div>
   <div class="over" id="top">
     <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
     <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
       <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
-      <h1>Find why it failed.<br>Prove it.</h1>
+      <h1>Root cause.<br>Proven.</h1>
       <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
-      <div class="plant-pick" role="group" aria-label="Choose a plant"><span>Showing <b id="plantName">Car assembly</b></span>
+      <div class="plant-pick" role="group" aria-label="Open a plant in a new window"><span>Showing <b id="plantName">Car assembly</b> · open a plant ↗</span>
         <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
       <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
     </div></div>
@@ -296,20 +384,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </div></section>
 
+<section class="l" id="usecases" data-tip="Which problems does VERITAS solve first?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/1.5</div><h2>Problems it solves.</h2></div>
+  <div class="ucs">
+    <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M2 16h20v-3l-3-1-3-4H8l-3 4-3 1z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2" fill="#f0a530" stroke="#f0a530"/></svg>
+      <h3>Warranty failures</h3><p class="q">Claims arrive months after shipping, each written a different way.</p>
+      <p>Groups claims by failure, traces each to the component, supplier lot and the line readings from the week it was built, and sizes the exposure.</p>
+      <div class="ex"><em>Example</em>212 claims → 3 failure modes → 1 supplier lot</div>
+      <ul class="src"><li>Warranty claims</li><li>Dealer reports</li><li>Serial genealogy</li><li>SAP QM</li></ul></article>
+    <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><rect x="15" y="14" width="5" height="5" fill="#f0a530" stroke="none"/></svg>
+      <h3>Incoming inspection</h3><p class="q">A supplier lot passes on paper and fails on the line.</p>
+      <p>Checks each lot's certificate against the spec and the supplier's history, sets the sampling level, and flags lots to hold before they reach production.</p>
+      <div class="ex"><em>Example</em>Lot L-77: certificate 34 HRC, our test 29 HRC → hold</div>
+      <ul class="src"><li>Goods receipts</li><li>Inspection lots</li><li>Certificates (PDF)</li><li>AQL plans</li></ul></article>
+    <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8l4 7H0zM20 8l4 7h-8z"/><path d="M4 8h16"/><rect x="10" y="1" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
+      <h3>Wastage: BOM vs actual</h3><p class="q">The BOM says 12.4 kg per unit. The plant uses 13.1.</p>
+      <p>Reconciles the standard BOM with actual goods issues and scrap, by station and revision, and shows whether the gap is scrap, a wrong allowance or an outdated drawing.</p>
+      <div class="ex"><em>Example</em>+5.6% steel · most of it blanking scrap at the press</div>
+      <ul class="src"><li>BOM</li><li>Goods issues</li><li>Scrap logs</li><li>Drawing weights</li></ul></article>
+    <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
+      <h3>Customer complaints</h3><p class="q">A complaint names a symptom, not a cause.</p>
+      <p>Traces it to the batch, station and reading that caused it, proves it from the records, and drafts the 8D or CAPA for sign-off.</p>
+      <div class="ex"><em>Example</em>Loose wheel nuts → torque tool drift at station 5</div>
+      <ul class="src"><li>Complaints</li><li>Batches</li><li>Sensor history</li><li>ServiceNow</li></ul></article>
+  </div>
+</div></section>
+
 <section class="d" id="core" data-tip="What does beyond LLM mean?"><div class="wrap">
   <div class="head"><div class="idx"><i></i>/2.0</div><h2>Beyond LLM.</h2></div>
   <p class="lede">Language models read documents. Our own proprietary models go further: they learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find the past cases a new failure looks like.</p>
   <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into our encoder, which predicts the hidden part in latent space and finds the nearest past cases">
     <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
       <text x="0" y="24">1  plant signal, part hidden</text>
-      <path d="M0 150 C30 140 50 160 80 150 S130 140 160 152 S210 160 240 146" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
+      <path d="M0 150 C30 140 50 160 80 150 S130 140 160 152 S210 160 240 146" fill="none" stroke="#3d444b" stroke-width="1.6"/>
       <rect x="244" y="90" width="92" height="120" fill="none" stroke="#f0a530" stroke-dasharray="5 4"/>
       <text x="252" y="232" fill="#f0a530">hidden</text>
-      <path d="M340 148 C370 152 390 140 420 150" fill="none" stroke="#cfd6dc" stroke-width="1.6"/>
+      <path d="M340 148 C370 152 390 140 420 150" fill="none" stroke="#3d444b" stroke-width="1.6"/>
       <path d="M440 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
       <text x="530" y="24">2  our model predicts it</text>
-      <rect x="530" y="95" width="210" height="110" fill="#1c2024" stroke="#2c3237"/>
-      <text x="548" y="140" fill="#e9ecee" font-family="Inter Tight, sans-serif" font-size="20">encoder</text>
+      <rect x="530" y="95" width="210" height="110" fill="#ffffff" stroke="#cdd2d7"/>
+      <text x="548" y="140" fill="#14171a" font-family="Inter Tight, sans-serif" font-size="20">encoder</text>
       <text x="548" y="168">in latent space,</text>
       <text x="548" y="186">not pixel by pixel</text>
       <path d="M750 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
@@ -336,7 +450,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div></section>
 
 <section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Nine workflows.</h2></div>
+  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Workflows.</h2></div>
   <div class="wfs" id="wfs"></div>
 </div></section>
 
@@ -404,29 +518,35 @@ const I = {
   search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/><rect x="8" y="8" width="4" height="4" fill="#f0a530" stroke="none"/>',
   warranty:'<path d="M2 16h20v-3l-3-1-3-4H8l-3 4-3 1z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2" fill="#f0a530" stroke="#f0a530"/>',
   recover:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  incoming:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><rect x="15" y="14" width="5" height="5" fill="#f0a530" stroke="none"/>',
+  waste:'<path d="M12 3v18M5 21h14M4 8l4 7H0zM20 8l4 7h-8z"/><path d="M4 8h16"/><rect x="10" y="1" width="4" height="4" fill="#f0a530" stroke="none"/>',
+  yours:'<circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 8v8M8 12h8"/>',
 };
 const WF = [
   ["root","Root Cause","Complaint → station → reading","Industrial"],
   ["eco","ECO","Rev B → C: what's affected","Industrial"],
-  ["bom","BOM","Compare versions, wastage","Industrial"],
+  ["bom","BOM","Compare versions and variants","Industrial"],
+  ["waste","Wastage","BOM standard vs actual use","Industrial"],
+  ["incoming","Incoming QC","Supplier lots vs spec and certificate","Industrial"],
   ["draw","Drawing","Title block, GD&T check","Industrial"],
   ["asm","Assembly","Steps from BOM and SOPs","Industrial"],
   ["review","Design Review","What blocks release","Industrial"],
   ["search","Search","Cited answers by revision","Industrial"],
   ["warranty","Warranty","Group claims, find the lot","Automotive"],
   ["recover","Recovery","Supplier chargeback evidence","Finance"],
+  ["yours","Your workflow","Ask if it fits your plant","Any industry"],
 ];
 document.getElementById("wfs").innerHTML = WF.map(([k,n,d,a]) =>
-  `<button class="wf" type="button" data-ask="Explain the ${n} workflow"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}</em></div></button>`).join("");
+  `<button class="wf" type="button" data-ask="${k === "yours" ? "Can VERITAS handle a workflow specific to my plant?" : `Explain the ${n} workflow`}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}</em></div></button>`).join("");
 // latent-space scatter for the technology diagram: the new case (amber) and its three nearest past cases
 (() => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const q = [1010, 150], pts = [];
   for (let i = 0; i < 46; i++){ const a = rnd()*6.28, r = 20 + rnd()*110; pts.push([q[0] + Math.cos(a)*r*1.25, q[1] + Math.sin(a)*r*.95]); }
   pts.sort((a, b) => Math.hypot(a[0]-q[0], a[1]-q[1]) - Math.hypot(b[0]-q[0], b[1]-q[1]));
-  let h = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i < 3 ? 4.5 : 3}" fill="${i < 3 ? "#e9ecee" : "#4a535a"}"/>`).join("");
+  let h = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i < 3 ? 4.5 : 3}" fill="${i < 3 ? "#14171a" : "#b5bcc3"}"/>`).join("");
   h += pts.slice(0, 3).map(p => `<line x1="${q[0]}" y1="${q[1]}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#f0a530"/>`).join("");
-  h += `<rect x="${q[0]-6}" y="${q[1]-6}" width="12" height="12" fill="#f0a530"/><text x="${pts[0][0]+10}" y="${pts[0][1]-8}" fill="#e9ecee">CASE-2025-014</text>`;
+  h += `<rect x="${q[0]-6}" y="${q[1]-6}" width="12" height="12" fill="#f0a530"/><text x="${pts[0][0]+10}" y="${pts[0][1]-8}" fill="#14171a">CASE-2025-014</text>`;
   document.getElementById("dots").innerHTML = h;
 })();
 </script>
@@ -485,25 +605,25 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x13161a);
-scene.fog = new THREE.Fog(0x13161a, 42, 100);
+scene.background = new THREE.Color(0xe9ecef);
+scene.fog = new THREE.Fog(0xe9ecef, 46, 105);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
 scene.environmentIntensity = .55;
 const camera = new THREE.PerspectiveCamera(38, 1, .1, 200);
-scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x15181c, .9));
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c0c8, 1.15));
 const sun = new THREE.DirectionalLight(0xfff4e6, 2.2); sun.position.set(14, 26, 16);
 sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
 Object.assign(sun.shadow.camera, {left:-36, right:36, top:22, bottom:-22, near:1, far:80}); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03;
 scene.add(sun);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(130, 70), new THREE.MeshStandardMaterial({color:0x1a1e23, roughness:.85, metalness:.15}));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(130, 70), new THREE.MeshStandardMaterial({color:0xdde1e5, roughness:.9, metalness:0}));
 floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
-const grid = new THREE.GridHelper(110, 55, 0x2c3237, 0x23282d); grid.position.y = .01; scene.add(grid);
-const lane = new THREE.MeshStandardMaterial({color:0x3a4249, roughness:.8});
+const grid = new THREE.GridHelper(110, 55, 0xc3c9cf, 0xd0d5da); grid.position.y = .01; scene.add(grid);
+const lane = new THREE.MeshStandardMaterial({color:0xf0b85a, roughness:.8});
 [-3.9, 3.9].forEach(z => { const l = new THREE.Mesh(new THREE.BoxGeometry(56, .02, .12), lane); l.position.set(1, .02, z); scene.add(l); });
 const edges = (geo, color, opacity=1) => new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), new THREE.LineBasicMaterial({color, transparent:opacity<1, opacity}));
-const hall = edges(new THREE.BoxGeometry(60, 11, 20), 0x4a535a, .35); hall.position.set(3, 5.5, -1); scene.add(hall);
-for (let x = -27; x <= 33; x += 6){ const c = edges(new THREE.BoxGeometry(.35, 11, .35), 0x3a4147, .5); c.position.set(x, 5.5, -11); scene.add(c); }
+const hall = edges(new THREE.BoxGeometry(60, 11, 20), 0xa9b0b7, .45); hall.position.set(3, 5.5, -1); scene.add(hall);
+for (let x = -27; x <= 33; x += 6){ const c = edges(new THREE.BoxGeometry(.35, 11, .35), 0xbcc3c9, .6); c.position.set(x, 5.5, -11); scene.add(c); }
 
 /* ---------- machine kit (same language as the twin) ---------- */
 const C = {body:0x3b4756, bodyLight:0x5a6878, steel:0x93a1af, steelDark:0x2a333e, dark:0x171d25, belt:0x10151b, yellow:0xf2c230,
@@ -752,10 +872,10 @@ const ring = new THREE.Mesh(new THREE.RingGeometry(2.8, 2.95, 64), new THREE.Mes
 ring.rotation.x = -Math.PI/2; ring.position.y = .04; scene.add(ring);
 const chart = new THREE.Group(); scene.add(chart);
 const fr = edges(new THREE.PlaneGeometry(5.2, 2.2), 0x6d767e); fr.position.set(2.6, 1.1, 0); chart.add(fr);
-const bg = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.2), new THREE.MeshBasicMaterial({color:0x14171a, transparent:true, opacity:0})); bg.position.set(2.6, 1.1, -.01); chart.add(bg);
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 2.2), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0})); bg.position.set(2.6, 1.1, -.01); chart.add(bg);
 const lim = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.5,0), new THREE.Vector3(5.2,1.5,0)]), new THREE.LineDashedMaterial({color:0x9aa3ab, dashSize:.12, gapSize:.08})); lim.computeLineDistances(); chart.add(lim);
 const N = 64, pts = Array.from({length:N}, (_, i) => new THREE.Vector3(i/(N-1)*5.2, 0, 0));
-const ser = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0xdfe4e8})); chart.add(ser);
+const ser = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x3d444b})); chart.add(ser);
 const hot = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:AMBER})); chart.add(hot);
 chart.traverse(o => o.material && (o.material.transparent = true, o.material.opacity = 0));
 
@@ -788,7 +908,7 @@ function log(kind, i, text){ const d = new Date(); const ts = d.toTimeString().s
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(hits)[0]; return h ? h.object.userData.i : -1; }
 canvas.addEventListener("pointermove", e => { canvas.style.cursor = pick(e) >= 0 ? "pointer" : "default"; });
-canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.getElapsedTime(); if (i >= 0) showPop(i, true); else { pop.hidden = true; popAt = -1; } });
+canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.getElapsedTime(); if (!SOLO && i >= 0 && shown < .4){ window.open(`?plant=${order[cur]}`, "_blank", "noopener"); return; } if (i >= 0) showPop(i, true); else { pop.hidden = true; popAt = -1; } });
 
 function setPlant(key){
   P = PLANTS[key];
@@ -809,7 +929,7 @@ function setPlant(key){
   labels.forEach((el, i) => el.textContent = `ST-0${i+1} ${P.st[i]}`);
   chartLabel.textContent = P.chart;
   KEYS = [
-    {p:[24, 17, 34], t:[-6, 1, 0]},
+    SOLO ? {p:[14, 15, 30], t:[2, 1, -1]} : {p:[24, 17, 34], t:[-6, 1, 0]},
     {p:[sx[7]+6, 7, 20], t:[sx[7]-7, 1, 5]},
     {p:[sx[6]+2, 13, 21], t:[sx[f]-8, 1, 1]},
     {p:[sx[f]+5, 8, 13], t:[sx[f]-4, 3.4, -2]},
@@ -823,15 +943,44 @@ function setPlant(key){
   [7, 4, 0].forEach(i => log(0, i, `connected · ${TAGS[key][i][4]}`));
   if (popAt >= 0) renderPop(0);
 }
-let picked = false, progress = 0, shown = 0;
+const SOLO = (() => { const q = new URLSearchParams(location.search).get("plant"); return q && PLANTS[q] ? q : null; })();
+if (SOLO) document.body.classList.add("solo");
+let picked = !!SOLO, progress = 0, shown = 0;
 const order = Object.keys(PLANTS); let cur = 0;
-document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEventListener("click", () => { picked = true; cur = order.indexOf(b.dataset.plant); setPlant(b.dataset.plant); }));
-setPlant("car");
+document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEventListener("click", () => {
+  if (!SOLO){ window.open(`?plant=${b.dataset.plant}`, "_blank", "noopener"); return; }      // each plant opens in its own window
+  cur = order.indexOf(b.dataset.plant); window.history.replaceState(null, "", `?plant=${b.dataset.plant}`); setPlant(b.dataset.plant); soloGo(0);
+}));
+// the plant window: step through the investigation with buttons instead of scrolling
+const NAMES = ["Overview", "Complaint", "Trace", "Test", "Prove", "Close"];
+let soloStep = 0, soloPlaying = true, soloTimer = 0;
+function soloGo(i){
+  if (!SOLO) return;
+  soloStep = (i + NAMES.length) % NAMES.length; progress = soloStep; soloTimer = performance.now();
+  document.querySelectorAll("#soloTabs button").forEach((b, k) => b.setAttribute("aria-current", k === soloStep ? "step" : "false"));
+  document.getElementById("soloN").textContent = soloStep ? `/0.${soloStep} ${NAMES[soloStep]}` : `Live · simulated ${P.name.toLowerCase()} plant`;
+  document.getElementById("soloH").textContent = soloStep ? P.steps[soloStep - 1][0] : "Tap any machine to see its live data.";
+  document.getElementById("soloR").innerHTML = soloStep ? P.steps[soloStep - 1][1] : "Kepware · Ignition · MES · SAP · <b>press Next to watch an investigation</b>";
+  if (soloStep === 0){ popPinned = false; }
+}
+if (SOLO){
+  document.getElementById("soloPills").appendChild(document.querySelector(".plant-pick"));
+  document.getElementById("soloTabs").innerHTML = NAMES.map((n, i) => `<button type="button" data-s="${i}">${n}</button>`).join("");
+  document.getElementById("soloTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b){ soloPlaying = false; document.getElementById("soloPlay").textContent = "Play"; soloGo(+b.dataset.s); } });
+  document.getElementById("soloPrev").onclick = () => { soloPlaying = false; document.getElementById("soloPlay").textContent = "Play"; soloGo(soloStep - 1); };
+  document.getElementById("soloNext").onclick = () => { soloPlaying = false; document.getElementById("soloPlay").textContent = "Play"; soloGo(soloStep + 1); };
+  document.getElementById("soloPlay").onclick = e => { soloPlaying = !soloPlaying; e.target.textContent = soloPlaying ? "Pause" : "Play"; soloTimer = performance.now(); };
+  setInterval(() => { if (soloPlaying && performance.now() - soloTimer > (soloStep ? 5200 : 9000)) soloGo(soloStep + 1); }, 400);
+  cur = order.indexOf(SOLO); document.title = `${PLANTS[SOLO].name} · VERITAS`;
+}
+setPlant(SOLO || "car");
+if (SOLO) soloGo(0);
 if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
 
 const steps = [document.querySelector(".hero"), ...document.querySelectorAll(".step")];
 const rail = [...document.querySelectorAll(".rail b")];
 function readScroll(){
+  if (SOLO){ document.getElementById("nav").classList.remove("light"); return; }
   const mid = innerHeight * .55; let k = 0;
   steps.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < mid) k = i + Math.min(1, Math.max(0, (mid - r.top) / r.height)) - 1; });
   progress = Math.max(0, Math.min(KEYS.length - 1, k + .5));
@@ -881,13 +1030,13 @@ function tick(){
   // alarms: the fault station goes red during the story; other stations raise the odd warning
   const wasAlarm = status[f] === 2;
   status[f] = fault > .3 ? 2 : (status[f] === 2 ? 0 : status[f]);
-  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab} ${reading(f, t)} · limit breached`); if (popAt !== f) showPop(f, false); }
+  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab} ${reading(f, t)} · limit breached`); if (SOLO && popAt !== f) showPop(f, false); }
   if (!reduce && Math.random() < .004){ const i = Math.floor(Math.random()*7); if (i !== f && status[i] === 0){ status[i] = 1; log(1, i, `${TAGS[order[cur]][i][0]} drifting · ${TAGS[order[cur]][i][4]}`); setTimeout(() => { if (status[i] === 1) status[i] = 0; }, 4500); } }
   stack.forEach((segs, i) => { const s = status[i], blink = s === 2 ? (Math.sin(t*12) > 0) : s === 1 ? (Math.sin(t*6) > 0) : true;
     segs[0].material.emissiveIntensity = s === 0 ? 2.2 : .05; segs[1].material.emissiveIntensity = s === 1 && blink ? 2.6 : .05; segs[2].material.emissiveIntensity = s === 2 && blink ? 3 : .05; });
   packets.forEach(p => { p.userData.u = (p.userData.u + (reduce ? 0 : .004)) % 1; p.userData.c.at(p.userData.u, p.position); p.material.color.setHex(p.userData.i >= 0 && status[p.userData.i] === 2 ? AMBER : 0x38bdf8); });
   // in the hero, the popup tours the stations by itself until someone clicks
-  if (!popPinned && shown < .4 && t - lastTouch > 6 && Math.floor(t / 3.6) !== tick.lastTour){ tick.lastTour = Math.floor(t / 3.6); showPop((popAt + 1) % 8, false); }
+  if (SOLO && !popPinned && shown < .4 && t - lastTouch > 6 && Math.floor(t / 3.6) !== tick.lastTour){ tick.lastTour = Math.floor(t / 3.6); showPop((popAt + 1) % 8, false); }
   if (popAt >= 0 && Math.floor(t*4) !== tick.lastPop){ tick.lastPop = Math.floor(t*4); renderPop(t); }
   ring.material.opacity = fault * (.55 + .45*Math.sin(t*4));
   faultBox.material.opacity = fault;
@@ -898,7 +1047,7 @@ function tick(){
     const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
     el.classList.toggle("hot", (i === f && fault > .3) || (i === 7 && p1 > .3));
   });
-  if (popAt >= 0){ v.set(sx[popAt] + 1.2, 4.6, -1).project(camera); pop.style.left = Math.min(w - 300, Math.max(w < 860 ? 12 : w*.47, (v.x*.5+.5)*w + 30)) + "px"; pop.style.top = Math.min(h - 260, Math.max(80, (-v.y*.5+.5)*h - 60)) + "px"; pop.style.opacity = v.z < 1 ? 1 : 0; }
+  if (popAt >= 0){ v.set(sx[popAt] + 1.2, 4.6, -1).project(camera); pop.style.left = Math.min(w - 300, Math.max(w < 860 ? 12 : w*.47, (v.x*.5+.5)*w + 30)) + "px"; pop.style.top = Math.min(h - 260, Math.max(SOLO ? 130 : 80, (-v.y*.5+.5)*h - 60)) + "px"; pop.style.opacity = v.z < 1 ? 1 : 0; }
   v.set(sx[f]-2.6, 7.9, -3.6).project(camera);
   chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
 }
@@ -933,9 +1082,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv = document.getElementById("archgl"), stage = cv.parentElement, labelsEl = document.getElementById("archlabels"), pop = document.getElementById("archpop");
 const r = new THREE.WebGLRenderer({canvas:cv, antialias:true});
 r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping;
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x111418); scene.fog = new THREE.Fog(0x111418, 40, 80);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f7); scene.fog = new THREE.Fog(0xf3f5f7, 45, 90);
 scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
-scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x111418, 1));
+scene.add(new THREE.HemisphereLight(0xffffff, 0xc5ccd3, 1.2));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(10, 30, 14); scene.add(sun);
 const cam = new THREE.PerspectiveCamera(36, 1, .1, 200);
 
@@ -966,7 +1115,7 @@ const W = 15, D = 5.2;
 LEVELS.forEach(([id, title, y, x0, tone, items]) => {
   const g = new THREE.Group(); g.position.set(x0, y, 0); scene.add(g); groups[id] = g;
   const w = id === "dmz" || id === "ent" ? 10.5 : W;
-  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, .18, D, 2, .06), new THREE.MeshStandardMaterial({color:0x1c2128, metalness:.2, roughness:.5, transparent:true, opacity:.78})); g.add(slab);
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, .18, D, 2, .06), new THREE.MeshStandardMaterial({color:0xffffff, metalness:.05, roughness:.6, transparent:true, opacity:.85})); g.add(slab);
   const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, .18, D)), new THREE.LineBasicMaterial({color:tone, transparent:true, opacity:.75})); g.add(edge);
   const n = items.length, gap = w / n;
   items.forEach(([name, what], k) => {
@@ -1062,13 +1211,16 @@ const FAQ = [
   [/complaint|dealer|claim/i, "It reads the complaint, photos, lab results and notes, even scans, then links the product to its batch and every station it passed."],
   [/test each|station|hypothes/i, "Each station is a hypothesis. VERITAS checks its readings for the batch's time window, clears the normal ones and names the one that drifted."],
   [/root cause/i, "Root Cause: complaint → vehicles → batch → stations → the reading that drifted, with the records that prove it."],
+  [/incoming|supplier lot|certificate|\bcoa\b|inspection lot|\baql\b|goods receipt/i, "Incoming inspection: VERITAS checks each supplier lot's certificate against the spec and that supplier's history, sets the sampling level, and flags lots to hold before they reach production."],
+  [/wastage|scrap|yield|bom vs|actual consumption/i, "Wastage, BOM vs actual: it reconciles the standard BOM with actual goods issues and scrap, by station and revision, and shows whether the gap is scrap, a wrong allowance or an outdated drawing."],
+  [/problems|use cases|solve/i, "Four to start: warranty failures traced to the component and supplier lot; incoming inspection that holds bad lots before use; wastage from BOM standard vs actual; and customer complaints traced to the station and reading that caused them."],
   [/\beco\b/i, "ECO: when a part goes Rev B → C, it lists every affected assembly, drawing, BOM and work instruction, and checks the line data for a change point."],
   [/\bbom\b|wastage/i, "BOM: compares two versions or variants, shows added, removed and changed parts, cost impact, and material wastage against the drawing's weights."],
   [/drawing|gd&?t/i, "Drawing: reads the title block, revision, dimensions and GD&T, checks them against standards and the control plan, and flags gaps."],
   [/assembly/i, "Assembly: builds ordered shop-floor steps from the BOM and SOPs, and flags missing torque, safety or inspection steps."],
   [/design review|release/i, "Design Review: checks BOM completeness, drawing revisions, open ECOs and approvals, and lists what blocks release."],
   [/search|torque value/i, "Search: answers like 'which torque for bracket BR-44021 at Rev C' from manuals and drawings, citing the section."],
-  [/warranty/i, "Warranty: groups dealer claims describing the same failure in different words, and links them to the component, supplier lot and plant."],
+  [/warranty/i, "Warranty failures: VERITAS groups claims describing the same failure in different words, traces each to the component, supplier lot and the line readings from the week it was built, and sizes the exposure."],
   [/recover|chargeback|supplier/i, "Recovery: when a defect is traced to a supplier lot, it assembles the evidence for a debit note: lot, failure, cost and records."],
   [/application|fit/i, "Industrial (working demo), Automotive (claim reading built), Finance and Insurance (planned). Same engine underneath."],
   [/customer|client|\breal\b|\blive\b|demo/i, "The demo runs on simulated plants with planted faults. First pilots are being set up, so no customer results yet."],
@@ -1080,7 +1232,7 @@ const FAQ = [
 const CHIPS = ["What does VERITAS do?", "What does beyond LLM mean?", "How does the pilot work?", "Can it run on our servers?"];
 const log = document.getElementById("log"), chat = document.getElementById("chat"), bot = document.getElementById("bot"), bubble = document.getElementById("bubble");
 function add(cls, text){ const d = document.createElement("div"); d.className = "m " + cls; if (cls === "u") d.textContent = text; else d.innerHTML = text; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
-const history = [];
+const convo = [];
 const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function md(t){
   const out = []; let list = false;
@@ -1096,15 +1248,15 @@ function setState(busy){ window.botState = busy ? "thinking" : "open"; document.
 async function answer(q){
   add("u", q); setState(true);
   const t = add("b", '<span class="typing"><i></i><i></i><i></i></span>');
-  history.push({role:"user", content:q});
+  convo.push({role:"user", content:q});
   let reply = "";
   try {
-    const r = await fetch("/api/nucleus", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({messages:history.slice(-12)})});
+    const r = await fetch("/api/nucleus", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({messages:convo.slice(-12)})});
     const j = await r.json().catch(() => ({}));
     if (r.ok) reply = j.reply; else if (r.status === 429) reply = j.detail;
   } catch (e) {}
-  if (reply){ t.innerHTML = md(reply); history.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
-  else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; history.pop(); }
+  if (reply){ t.innerHTML = md(reply); convo.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
+  else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; convo.pop(); }
   if (window.followCards) window.followCards(q + " " + (reply || ""), q);
   setState(false); log.scrollTop = log.scrollHeight;
 }
@@ -1125,7 +1277,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.cont
 const CARDS = [
   {k:"60-sec tour", t:"Watch an investigation", d:"Complaint to root cause", g:"rgba(240,165,48,.55)", q:"Walk me through how VERITAS investigates a complaint, step by step."},
   {k:"our tech", t:"Beyond LLM", d:"Models that learn your plant", g:"rgba(139,124,255,.6)", q:"What do you mean by beyond LLM?"},
-  {k:"9 workflows", t:"ECO · BOM · Drawing", d:"and six more", g:"rgba(79,209,181,.5)", q:"Which workflows does VERITAS cover?"},
+  {k:"use cases", t:"Warranty · incoming QC · wastage", d:"and complaints", g:"rgba(79,209,181,.5)", q:"Which problems does VERITAS solve: warranty failures, incoming inspection, wastage and complaints?"},
   {k:"proof", t:"8 in 10 right cause", d:"Scored on your history", g:"rgba(255,122,107,.5)", q:"How do you prove accuracy on our plant?"},
   {k:"4 weeks", t:"Pilot plan", d:"Load, replay, shadow, decide", g:"rgba(240,165,48,.5)", q:"How does the pilot work?"},
   {k:"on-prem", t:"Your servers", d:"Data never leaves the plant", g:"rgba(139,124,255,.5)", q:"Can VERITAS run on our own servers?"},
@@ -1133,7 +1285,7 @@ const CARDS = [
 ];
 const FOLLOW = [
   [/beyond|llm|jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [4,3,5]], [/server|data|secur|prem/i, [5,6,4]],
-  [/workflow|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]],
+  [/workflow|warranty|incoming|wastage|scrap|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]],
 ];
 function showCards(idx){
   const wrap = document.createElement("div"); wrap.className = "m cards";

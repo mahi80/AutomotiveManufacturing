@@ -417,13 +417,30 @@ section.d{border-top:1px solid var(--rule)}
 .ucgo{margin-top:14px;align-self:flex-start;background:#fff8ec;border:1px solid #f0a530;color:#8a5a06;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
 .ucgo:hover{background:#f0a530;color:#14171a}
 section.l .lede{color:var(--ink2)}
+/* 3D tabs */
+.tabs3d{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:6px 0 34px;perspective:900px}
+.tabs3d button{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;transform-style:preserve-3d}
+.tabs3d .cap{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px 14px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#eef1f4);border:1px solid #d9dee3;box-shadow:0 1px 0 #fff inset,0 8px 0 #cfd5db,0 14px 24px rgba(20,23,26,.12);transform:rotateX(14deg) translateY(-4px);transition:transform .25s,box-shadow .25s,background .25s}
+.tabs3d .cap b{font-weight:600;font-size:16px}
+.tabs3d .cap small{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.tabs3d button:hover .cap{transform:rotateX(8deg) translateY(-7px);box-shadow:0 1px 0 #fff inset,0 11px 0 #cfd5db,0 20px 30px rgba(20,23,26,.14)}
+.tabs3d button[aria-selected=true] .cap{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;transform:rotateX(0) translateY(4px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 0 #c47f12,0 6px 12px rgba(240,165,48,.35)}
+.tabs3d button[aria-selected=true] .cap small{color:#5a3a05}
+.tabs3d button:focus-visible{outline:none}.tabs3d button:focus-visible .cap{outline:2px solid #14171a;outline-offset:3px}
+.tpanes{perspective:1400px}
+.tp{animation:tpin .5s cubic-bezier(.2,.8,.2,1);transform-origin:50% 0}
+@keyframes tpin{from{opacity:0;transform:rotateX(-10deg) translateY(18px)}to{opacity:1;transform:none}}
+.tph{font-weight:500;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:8px}
+.tpl{color:var(--ink2);font-size:17px;max-width:62ch;margin-bottom:26px}
+@media (max-width:860px){.tabs3d{grid-template-columns:repeat(5,minmax(132px,1fr));overflow-x:auto;padding:4px 2px 14px}}
+@media (prefers-reduced-motion:reduce){.tp{animation:none}.tabs3d .cap{transition:none}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
-  <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Why it works</a><a href="#proof">Proof</a><a href="#apps">Next</a><a href="#pilot">Pilot</a></div>
+  <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Beyond LLM</a><a href="#arch">How it fits</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
   <button class="btn" type="button" data-chat>Ask Nucleus</button>
 </nav>
 
@@ -479,15 +496,14 @@ section.l .lede{color:var(--ink2)}
   </div>
 </div></section>
 
-<section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
+<section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap a tab, then any tile to see it live."><div class="wrap">
   <div class="head"><div class="idx"><i></i>/02 What VERITAS does</div><h2>It runs the investigation an engineer would.</h2></div>
-  <p class="lede">Each problem becomes a workflow: read the records, trace, test, prove, draft the report. VERITAS runs it on your data in minutes, and an engineer signs. Tap one to watch it.</p>
-  <div class="wfs" id="wfs"></div>
-</div></section>
-
-<section class="d" id="core" data-tip="What does beyond LLM mean?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/03 Why it works</div><h2>Beyond LLM: models that learn the plant.</h2></div>
-  <p class="lede">Reading claims and manuals is the easy part, and language models do it well. The hard part is knowing which part, signal or past case a new failure looks like. Our own models learn that from your sensor, part and drawing data, without labels. Seven things they make possible:</p>
+  <p class="lede">Each problem becomes a workflow: read the records, trace, test, prove, draft the report. Our own Beyond-LLM models find what a new failure looks like, it plugs into what you already run, and it is scored before it goes live.</p>
+  <div class="tabs3d" role="tablist" aria-label="What VERITAS does"><button type="button" role="tab" id="t-wfp" aria-controls="wfp" aria-selected="true" tabindex="0" data-tab="wfp"><span class="cap"><b>Workflows</b><small>11 live</small></span></button><button type="button" role="tab" id="t-core" aria-controls="core" aria-selected="false" tabindex="-1" data-tab="core"><span class="cap"><b>Beyond LLM</b><small>7 models</small></span></button><button type="button" role="tab" id="t-stack" aria-controls="stack" aria-selected="false" tabindex="-1" data-tab="stack"><span class="cap"><b>The stack</b><small>6 layers</small></span></button><button type="button" role="tab" id="t-arch" aria-controls="arch" aria-selected="false" tabindex="-1" data-tab="arch"><span class="cap"><b>How it fits in</b><small>read-only</small></span></button><button type="button" role="tab" id="t-proof" aria-controls="proof" aria-selected="false" tabindex="-1" data-tab="proof"><span class="cap"><b>Proof</b><small>8/10</small></span></button></div>
+<div class="tpanes"><div class="tp" id="wfp" role="tabpanel" aria-labelledby="t-wfp"><h3 class="tph">The workflows. Tap one to watch it.</h3><div class="wfs" id="wfs"></div>
+</div>
+<div class="tp" id="core" role="tabpanel" aria-labelledby="t-core" hidden><h3 class="tph">Beyond LLM: models that learn the plant.</h3>
+  <p class="tpl">Reading claims and manuals is the easy part, and language models do it well. The hard part is knowing which part, signal or past case a new failure looks like. Our own models learn that from your sensor, part and drawing data, without labels. Seven things they make possible:</p>
   <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into our encoder, which predicts the hidden part in latent space and finds the nearest past cases">
     <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
       <text x="0" y="24">1  plant signal, part hidden</text>
@@ -509,32 +525,22 @@ section.l .lede{color:var(--ink2)}
   </svg>
   <div class="bl" id="blList"></div>
   <p class="fine">Every suggestion is scored against your closed cases before it is used, and people still decide.</p>
-  <div class="stack" aria-label="The VERITAS technology stack">
-    <div class="stk-h"><span>The stack behind it</span></div>
-    <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
+  </div>
+<div class="tp" id="stack" role="tabpanel" aria-labelledby="t-stack" hidden><h3 class="tph">The stack behind it.</h3><p class=tpl>Each layer does one job, and the final check is rules, not AI.</p><div class="stack" aria-label="The VERITAS technology stack">
+        <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
     <div><em>Vision</em><b>Document reader</b><span>Scans, handwritten CAPAs, drawings, GD&amp;T, photos</span></div>
     <div><em>Learning</em><b>Beyond-LLM models</b><span>Our own JEPA-based models: similar past cases and early warning</span></div>
     <div><em>Rules</em><b>Check engine</b><span>Limits, control plans, tolerances. No AI in the final check</span></div>
     <div><em>Simulation</em><b>Digital twin</b><span>3D replica of the line, for demos and replay</span></div>
     <div><em>Trust</em><b>Evidence ledger</b><span>Hash-chained log of every read and sign-off</span></div>
   </div>
-</div></section>
-
-
-
-<section class="d" id="arch" data-tip="How does VERITAS connect to Kepware and SAP?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/04 How it fits in</div><h2>It reads what you already run.</h2></div>
-  <p class="lede">No rip and replace. VERITAS connects read-only to the machines, Kepware or Ignition, SAP, the MES and ServiceNow. Tap a layer.</p>
-  <div class="arch">
+</div>
+<div class="tp" id="arch" role="tabpanel" aria-labelledby="t-arch" hidden><h3 class="tph">It reads what you already run.</h3><p class=tpl>No rip and replace. VERITAS connects read-only to the machines, Kepware or Ignition, SAP, the MES and ServiceNow. Tap a layer.</p><div class="arch">
     <div class="arch-stage"><canvas id="archgl" aria-label="3D architecture: plant floor, OT edge with Kepware and Ignition, industrial DMZ, SAP, MES and ServiceNow, data plane, the VERITAS engine and the people who approve"></canvas><div id="archlabels"></div><div id="archpop" class="pop" hidden></div><span class="arch-hint">Drag to turn · tap a block</span></div>
     <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
   </div>
-</div></section>
-
-<section class="d" id="proof" data-tip="How do you score it on my plant's history?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/05 Proof</div><h2>Scored on your closed cases first.</h2></div>
-  <p class="lede">Before it touches a live case, VERITAS replays complaints you have already solved and is scored against your own answers.</p>
-  <div class="proof">
+</div>
+<div class="tp" id="proof" role="tabpanel" aria-labelledby="t-proof" hidden><h3 class="tph">Scored on your closed cases first.</h3><p class=tpl>Before it touches a live case, VERITAS replays complaints you have already solved and is scored against your own answers.</p><div class="proof">
     <div class="nums"><div><b>8<span style="font:inherit;color:#5d646a">/10</span></b><span>right root cause</span></div><div><b>9<span style="font:inherit;color:#5d646a">/10</span></b><span>affected batches found</span></div></div>
     <div><div class="board" role="img" aria-label="Example replay scoreboard">
       <div class="r"><span>complaint</span><span>expected</span><span>found</span><span>score</span></div>
@@ -544,10 +550,17 @@ section.l .lede{color:var(--ink2)}
       <div class="r"><span>QM-200560</span><span>ST-07 water test</span><span class="x">ST-06 alignment</span><span class="x">0</span></div>
     </div><p class="fine">Pilot targets. Example rows. Demo plants are simulated.</p></div>
   </div>
+</div>
+</div>
 </div></section>
 
+
+
+
+
+
 <section class="d" data-tip="Can it run on our own servers?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/06 Control</div><h2>People decide. Everything is on record.</h2></div>
+  <div class="head"><div class="idx"><i></i>/03 Control</div><h2>People decide. Everything is on record.</h2></div>
   <div class="ctrl">
     <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="11" height="11"/><rect x="18" y="18" width="11" height="11"/><rect x="18" y="3" width="11" height="11" fill="#f0a530" stroke="none"/></svg><b>Own workspace</b><p>Nothing shared between companies</p></div>
     <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><path d="M4 26c4-1 6-9 9-9s3 6 6 6 4-4 9-5"/><path d="M4 29h24"/><rect x="23" y="4" width="6" height="6" fill="#f0a530" stroke="none"/></svg><b>Named sign-off</b><p>People approve, with a reason</p></div>
@@ -557,7 +570,7 @@ section.l .lede{color:var(--ink2)}
 </div></section>
 
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/07 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
+  <div class="head"><div class="idx"><i></i>/04 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
   <p class="lede">Any investigation built on scattered evidence works the same way. Manufacturing quality runs today. Warranty, finance and insurance use the same engine next.</p>
   <div class="apps">
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
@@ -568,7 +581,7 @@ section.l .lede{color:var(--ink2)}
 </div></section>
 
 <section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/08 Start</div><h2>Four-week pilot.</h2></div>
+  <div class="head"><div class="idx"><i></i>/05 Start</div><h2>Four-week pilot.</h2></div>
   <div class="weeks">
     <div><em>Week 1</em><b>Load</b><span>Exports + 30 closed cases</span></div>
     <div><em>Week 2</em><b>Replay</b><span>Scored blind</span></div>
@@ -1818,6 +1831,24 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll("[data-tip]").forEach(el => io.observe(el));
 bubble.onclick = () => openChat(tip);
 bubble.onkeydown = e => e.key === "Enter" && openChat(tip);
+</script>
+<script>
+/* chapter 02 tabs: click, arrow keys, and links like #core open the matching tab */
+(() => {
+  const bar = document.querySelector(".tabs3d"); if (!bar) return;
+  const tabs = [...bar.querySelectorAll("[role=tab]")];
+  function show(k, focus){
+    tabs.forEach(t => { const on = t.dataset.tab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    document.querySelectorAll(".tp").forEach(p => p.hidden = p.id !== k);
+    dispatchEvent(new Event("resize"));   // the 3D views size themselves once shown
+  }
+  bar.addEventListener("click", e => { const t = e.target.closest("[role=tab]"); if (t) show(t.dataset.tab); });
+  bar.addEventListener("keydown", e => { const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); show(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].dataset.tab, true); } });
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const k = a.getAttribute("href").slice(1);
+    if (tabs.some(t => t.dataset.tab === k)){ e.preventDefault(); show(k); document.getElementById("workflows").scrollIntoView({behavior:"smooth"}); } });
+  const h = location.hash.slice(1); if (tabs.some(t => t.dataset.tab === h)) show(h);
+})();
 </script>
 </body>
 </html>

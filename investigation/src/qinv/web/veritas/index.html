@@ -69,7 +69,7 @@ section{padding:120px 0}
 section.l{border-top:1px solid var(--rule)}
 section.d{background:var(--night);color:var(--ntext)}
 section.d .idx{color:var(--ntext2)}
-.head{display:flex;align-items:baseline;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:56px}
 .head h2{font-weight:500;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.03em;line-height:1.02}
 
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
@@ -413,13 +413,17 @@ section.d{border-top:1px solid var(--rule)}
 .wtag.wstep{font:600 12px var(--sans);background:#fff;border-radius:999px;padding:5px 10px;box-shadow:0 4px 14px rgba(20,23,26,.1)}.wtag.wstep.bad{background:#fff1f1}
 .wtag.dim2{opacity:.45 !important}
 .wtag.mono{font-family:var(--mono)}
+
+.ucgo{margin-top:14px;align-self:flex-start;background:#fff8ec;border:1px solid #f0a530;color:#8a5a06;border-radius:999px;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+.ucgo:hover{background:#f0a530;color:#14171a}
+section.l .lede{color:var(--ink2)}
 </style>
 </head>
 <body>
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
-  <div class="links"><a href="#top" data-watch>How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
+  <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Why it works</a><a href="#proof">Proof</a><a href="#apps">Next</a><a href="#pilot">Pilot</a></div>
   <button class="btn" type="button" data-chat>Ask Nucleus</button>
 </nav>
 
@@ -447,45 +451,43 @@ section.d{border-top:1px solid var(--rule)}
   </div>
 </div>
 
-<section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/1.0</div><h2>One engine. Four applications.</h2></div>
-  <div class="apps">
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
-  </div>
-</div></section>
 
 <section class="l" id="usecases" data-tip="Which problems does VERITAS solve first?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/1.5</div><h2>Problems it solves.</h2></div>
+  <div class="head"><div class="idx"><i></i>/01 The problem</div><h2>Every plant loses money in the same four places.</h2></div>
+  <p class="lede">The evidence is already there, spread across SAP, the MES, sensor history and PDFs. Nobody has the hours to join it up, so the same failures come back.</p>
   <div class="ucs">
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M2 16h20v-3l-3-1-3-4H8l-3 4-3 1z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2" fill="#f0a530" stroke="#f0a530"/></svg>
       <h3>Warranty failures</h3><p class="q">Claims arrive months after shipping, each written a different way.</p>
       <p>Groups claims by failure, traces each to the component, supplier lot and the line readings from the week it was built, and sizes the exposure.</p>
       <div class="ex"><em>Example</em>212 claims → 3 failure modes → 1 supplier lot</div>
-      <ul class="src"><li>Warranty claims</li><li>Dealer reports</li><li>Serial genealogy</li><li>SAP QM</li></ul></article>
+      <ul class="src"><li>Warranty claims</li><li>Dealer reports</li><li>Serial genealogy</li><li>SAP QM</li></ul><button type="button" class="ucgo" data-wf="warranty">VERITAS fix: Warranty failures · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><rect x="15" y="14" width="5" height="5" fill="#f0a530" stroke="none"/></svg>
       <h3>Incoming inspection</h3><p class="q">A supplier lot passes on paper and fails on the line.</p>
       <p>Checks each lot's certificate against the spec and the supplier's history, sets the sampling level, and flags lots to hold before they reach production.</p>
       <div class="ex"><em>Example</em>Lot L-77: certificate 34 HRC, our test 29 HRC → hold</div>
-      <ul class="src"><li>Goods receipts</li><li>Inspection lots</li><li>Certificates (PDF)</li><li>AQL plans</li></ul></article>
+      <ul class="src"><li>Goods receipts</li><li>Inspection lots</li><li>Certificates (PDF)</li><li>AQL plans</li></ul><button type="button" class="ucgo" data-wf="incoming">VERITAS fix: Incoming QC · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8l4 7H0zM20 8l4 7h-8z"/><path d="M4 8h16"/><rect x="10" y="1" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
       <h3>Wastage: BOM vs actual</h3><p class="q">The BOM says 12.4 kg per unit. The plant uses 13.1.</p>
       <p>Reconciles the standard BOM with actual goods issues and scrap, by station and revision, and shows whether the gap is scrap, a wrong allowance or an outdated drawing.</p>
       <div class="ex"><em>Example</em>+5.6% steel · most of it blanking scrap at the press</div>
-      <ul class="src"><li>BOM</li><li>Goods issues</li><li>Scrap logs</li><li>Drawing weights</li></ul></article>
+      <ul class="src"><li>BOM</li><li>Goods issues</li><li>Scrap logs</li><li>Drawing weights</li></ul><button type="button" class="ucgo" data-wf="waste">VERITAS fix: Wastage · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
       <h3>Customer complaints</h3><p class="q">A complaint names a symptom, not a cause.</p>
       <p>Traces it to the batch, station and reading that caused it, proves it from the records, and drafts the 8D or CAPA for sign-off.</p>
       <div class="ex"><em>Example</em>Loose wheel nuts → torque tool drift at station 5</div>
-      <ul class="src"><li>Complaints</li><li>Batches</li><li>Sensor history</li><li>ServiceNow</li></ul></article>
+      <ul class="src"><li>Complaints</li><li>Batches</li><li>Sensor history</li><li>ServiceNow</li></ul><button type="button" class="ucgo" data-wf="root">VERITAS fix: Root cause · see it</button></article>
   </div>
 </div></section>
 
+<section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/02 What VERITAS does</div><h2>It runs the investigation an engineer would.</h2></div>
+  <p class="lede">Each problem becomes a workflow: read the records, trace, test, prove, draft the report. VERITAS runs it on your data in minutes, and an engineer signs. Tap one to watch it.</p>
+  <div class="wfs" id="wfs"></div>
+</div></section>
+
 <section class="d" id="core" data-tip="What does beyond LLM mean?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/2.0</div><h2>Beyond LLM.</h2></div>
-  <p class="lede">Language models read documents. Our own proprietary models go further: they learn how a plant normally behaves from its sensor, part and drawing data, without labels, then find the past cases a new failure looks like.</p>
+  <div class="head"><div class="idx"><i></i>/03 Why it works</div><h2>Beyond LLM: models that learn the plant.</h2></div>
+  <p class="lede">Reading claims and manuals is the easy part, and language models do it well. The hard part is knowing which part, signal or past case a new failure looks like. Our own models learn that from your sensor, part and drawing data, without labels. Seven things they make possible:</p>
   <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into our encoder, which predicts the hidden part in latent space and finds the nearest past cases">
     <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
       <text x="0" y="24">1  plant signal, part hidden</text>
@@ -508,7 +510,7 @@ section.d{border-top:1px solid var(--rule)}
   <div class="bl" id="blList"></div>
   <p class="fine">Every suggestion is scored against your closed cases before it is used, and people still decide.</p>
   <div class="stack" aria-label="The VERITAS technology stack">
-    <div class="stk-h"><span>/2.1 The stack</span></div>
+    <div class="stk-h"><span>The stack behind it</span></div>
     <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
     <div><em>Vision</em><b>Document reader</b><span>Scans, handwritten CAPAs, drawings, GD&amp;T, photos</span></div>
     <div><em>Learning</em><b>Beyond-LLM models</b><span>Our own JEPA-based models: similar past cases and early warning</span></div>
@@ -518,13 +520,20 @@ section.d{border-top:1px solid var(--rule)}
   </div>
 </div></section>
 
-<section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Workflows. Tap one to see it live.</h2></div>
-  <div class="wfs" id="wfs"></div>
+
+
+<section class="d" id="arch" data-tip="How does VERITAS connect to Kepware and SAP?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/04 How it fits in</div><h2>It reads what you already run.</h2></div>
+  <p class="lede">No rip and replace. VERITAS connects read-only to the machines, Kepware or Ignition, SAP, the MES and ServiceNow. Tap a layer.</p>
+  <div class="arch">
+    <div class="arch-stage"><canvas id="archgl" aria-label="3D architecture: plant floor, OT edge with Kepware and Ignition, industrial DMZ, SAP, MES and ServiceNow, data plane, the VERITAS engine and the people who approve"></canvas><div id="archlabels"></div><div id="archpop" class="pop" hidden></div><span class="arch-hint">Drag to turn · tap a block</span></div>
+    <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
+  </div>
 </div></section>
 
 <section class="d" id="proof" data-tip="How do you score it on my plant's history?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/4.0</div><h2>Scored on your closed cases first.</h2></div>
+  <div class="head"><div class="idx"><i></i>/05 Proof</div><h2>Scored on your closed cases first.</h2></div>
+  <p class="lede">Before it touches a live case, VERITAS replays complaints you have already solved and is scored against your own answers.</p>
   <div class="proof">
     <div class="nums"><div><b>8<span style="font:inherit;color:#5d646a">/10</span></b><span>right root cause</span></div><div><b>9<span style="font:inherit;color:#5d646a">/10</span></b><span>affected batches found</span></div></div>
     <div><div class="board" role="img" aria-label="Example replay scoreboard">
@@ -537,16 +546,8 @@ section.d{border-top:1px solid var(--rule)}
   </div>
 </div></section>
 
-<section class="d" id="arch" data-tip="How does VERITAS connect to Kepware and SAP?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/5.0</div><h2>How it connects.</h2></div>
-  <div class="arch">
-    <div class="arch-stage"><canvas id="archgl" aria-label="3D architecture: plant floor, OT edge with Kepware and Ignition, industrial DMZ, SAP, MES and ServiceNow, data plane, the VERITAS engine and the people who approve"></canvas><div id="archlabels"></div><div id="archpop" class="pop" hidden></div><span class="arch-hint">Drag to turn · tap a block</span></div>
-    <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
-  </div>
-</div></section>
-
 <section class="d" data-tip="Can it run on our own servers?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/6.0</div><h2>You stay in control.</h2></div>
+  <div class="head"><div class="idx"><i></i>/06 Control</div><h2>People decide. Everything is on record.</h2></div>
   <div class="ctrl">
     <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="11" height="11"/><rect x="18" y="18" width="11" height="11"/><rect x="18" y="3" width="11" height="11" fill="#f0a530" stroke="none"/></svg><b>Own workspace</b><p>Nothing shared between companies</p></div>
     <div><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#9aa3ab" stroke-width="1.5" aria-hidden="true"><path d="M4 26c4-1 6-9 9-9s3 6 6 6 4-4 9-5"/><path d="M4 29h24"/><rect x="23" y="4" width="6" height="6" fill="#f0a530" stroke="none"/></svg><b>Named sign-off</b><p>People approve, with a reason</p></div>
@@ -555,8 +556,19 @@ section.d{border-top:1px solid var(--rule)}
   </div>
 </div></section>
 
+<section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/07 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
+  <p class="lede">Any investigation built on scattered evidence works the same way. Manufacturing quality runs today. Warranty, finance and insurance use the same engine next.</p>
+  <div class="apps">
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
+    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
+  </div>
+</div></section>
+
 <section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/7.0</div><h2>Four-week pilot.</h2></div>
+  <div class="head"><div class="idx"><i></i>/08 Start</div><h2>Four-week pilot.</h2></div>
   <div class="weeks">
     <div><em>Week 1</em><b>Load</b><span>Exports + 30 closed cases</span></div>
     <div><em>Week 2</em><b>Replay</b><span>Scored blind</span></div>
@@ -1050,7 +1062,7 @@ function soloGo(i){
   document.getElementById("soloN").textContent = soloStep ? `/0.${soloStep} ${NAMES[soloStep]}` : `Live · simulated ${P.name.toLowerCase()} plant`;
   document.getElementById("soloH").textContent = soloStep ? P.steps[soloStep - 1][0] : "Tap any machine to see its live data.";
   document.getElementById("soloR").innerHTML = soloStep ? P.steps[soloStep - 1][1] : "Kepware · Ignition · MES · SAP · <b>press Next to watch an investigation</b>";
-  if (soloStep === 0){ popPinned = false; }
+  popPinned = false; pop.hidden = true; popAt = -1;
 }
 if (SOLO){
   document.getElementById("soloPills").appendChild(document.querySelector(".plant-pick"));
@@ -1120,13 +1132,12 @@ function tick(){
   // alarms: the fault station goes red during the story; other stations raise the odd warning
   const wasAlarm = status[f] === 2;
   status[f] = fault > .3 ? 2 : (status[f] === 2 ? 0 : status[f]);
-  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab.toLowerCase()} ${reading(f, t)}`); if (SOLO && popAt !== f) showPop(f, false); }
+  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab.toLowerCase()} ${reading(f, t)}`); }
   if (!reduce && Math.random() < .0012){ const i = Math.floor(Math.random()*7); if (i !== f && status[i] === 0){ status[i] = 1; const line = `${TAGS[order[cur]][i][0].toLowerCase()} drifting`; log(1, i, line); setTimeout(() => { if (status[i] === 1) status[i] = 0; const k = lines.findIndex(l => l.includes(`<b>ST-0${i+1}</b><span>${line}`)); if (k >= 0){ lines.splice(k, 1); renderFeed(); } }, 6000); } }
   stack.forEach((segs, i) => { const s = status[i], blink = s === 2 ? (Math.sin(t*12) > 0) : s === 1 ? (Math.sin(t*6) > 0) : true;
     segs[0].material.emissiveIntensity = s === 0 ? 2.2 : .05; segs[1].material.emissiveIntensity = s === 1 && blink ? 2.6 : .05; segs[2].material.emissiveIntensity = s === 2 && blink ? 3 : .05; });
   packets.forEach(p => { p.userData.u = (p.userData.u + (reduce ? 0 : .004)) % 1; p.userData.c.at(p.userData.u, p.position); p.material.color.setHex(p.userData.i >= 0 && status[p.userData.i] === 2 ? AMBER : 0x38bdf8); });
   // in the hero, the popup tours the stations by itself until someone clicks
-  if (SOLO && !popPinned && shown < .4 && t - lastTouch > 6 && Math.floor(t / 3.6) !== tick.lastTour){ tick.lastTour = Math.floor(t / 3.6); showPop((popAt + 1) % 8, false); }
   if (popAt >= 0 && Math.floor(t*4) !== tick.lastPop){ tick.lastPop = Math.floor(t*4); renderPop(t); }
   ring.material.opacity = fault * (.55 + .45*Math.sin(t*4));
   faultBox.material.opacity = fault;

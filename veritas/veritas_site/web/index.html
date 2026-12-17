@@ -604,6 +604,19 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 #chat .ready em{font:600 12px var(--mono);color:#138a4c;font-style:normal}
 #chat .ready ul{margin:4px 0 0 16px;font-size:13px}
 @media (max-width:900px){.copq-in{grid-template-columns:repeat(2,1fr)}.copq-out{grid-template-columns:1fr}}
+
+/* chat cards: compact, and easy to move with a mouse */
+.cards .cshell{position:relative}
+.cards .rail2{gap:8px;padding:4px 16px 8px;scroll-snap-type:x proximity;cursor:grab}
+.cards .rail2.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.cc{flex:0 0 46%;min-height:92px;padding:11px 12px 10px;border-radius:14px}
+.cc i{font-size:10px}.cc b{font-size:14.5px;margin:auto 0 2px}.cc span{font-size:11.5px}
+.cnav{position:absolute;top:50%;z-index:2;width:28px;height:28px;margin-top:-18px;border-radius:50%;border:1px solid #dfe3e7;background:#fff;box-shadow:0 3px 0 #cfd5db,0 6px 12px rgba(20,23,26,.12);font:600 18px/1 var(--sans);color:#14171a;cursor:pointer;display:grid;place-items:center;padding:0 0 2px}
+.cnav.prev{left:4px}.cnav.next{right:4px}
+.cnav:disabled{opacity:0;pointer-events:none}
+.cnav:active{transform:translateY(2px);box-shadow:0 1px 0 #cfd5db}
+.dots b{cursor:pointer}
+@media (pointer:coarse){.cnav{display:none}.cc{flex-basis:58%}}
 </style>
 </head>
 <body>
@@ -2055,8 +2068,23 @@ function showCards(idx){
   idx.forEach(i => { const c = CARDS[i], b = document.createElement("button"); b.type = "button"; b.className = "cc"; b.style.setProperty("--g", c.g); b.setAttribute("role", "listitem");
     b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => c.lead ? startLead("card") : answer(c.q); rail.appendChild(b); });
   const dots = document.createElement("div"); dots.className = "dots"; dots.innerHTML = idx.map((_, i) => `<b class="${i ? "" : "on"}"></b>`).join("");
-  rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / (rail.firstChild.offsetWidth + 10)); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i)); }, {passive:true});
-  wrap.append(rail, dots); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
+  const step = () => rail.firstChild.offsetWidth + 8;
+  rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / step()); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
+    prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4; }, {passive:true});
+  // easy to move with a mouse: arrows, the wheel, drag, and the dots
+  const prev = document.createElement("button"), next = document.createElement("button");
+  prev.type = next.type = "button"; prev.className = "cnav prev"; next.className = "cnav next"; prev.innerHTML = "‹"; next.innerHTML = "›";
+  prev.setAttribute("aria-label", "Previous cards"); next.setAttribute("aria-label", "More cards"); prev.disabled = true;
+  prev.onclick = () => rail.scrollBy({left:-step()*2, behavior:"smooth"}); next.onclick = () => rail.scrollBy({left:step()*2, behavior:"smooth"});
+  rail.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && rail.scrollWidth > rail.clientWidth){ const before = rail.scrollLeft; rail.scrollLeft += e.deltaY; if (rail.scrollLeft !== before) e.preventDefault(); } }, {passive:false});
+  let dx = null, moved = 0;
+  rail.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; dx = e.clientX; moved = 0; rail.classList.add("drag"); });
+  addEventListener("pointermove", e => { if (dx === null) return; const d = e.clientX - dx; moved += Math.abs(d); rail.scrollLeft -= d; dx = e.clientX; });
+  addEventListener("pointerup", () => { if (dx === null) return; dx = null; rail.classList.remove("drag"); });
+  rail.addEventListener("click", e => { if (moved > 6){ e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+  [...dots.children].forEach((d, j) => d.onclick = () => rail.scrollTo({left:j*step(), behavior:"smooth"}));
+  const shell = document.createElement("div"); shell.className = "cshell"; shell.append(prev, rail, next);
+  wrap.append(shell, dots); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
 }
 window.followCards = (q, asked) => {
   const f = FOLLOW.find(([re]) => re.test(q));

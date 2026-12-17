@@ -570,6 +570,40 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
   .sapc-mods{display:none}
   section .wrap{padding-left:18px;padding-right:18px}
 }
+
+/* calculator */
+.copq{margin-top:34px;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:24px;box-shadow:0 10px 0 #e3e7eb,0 24px 40px rgba(20,23,26,.06)}
+.copq-h em{font:500 11.5px var(--mono);color:#b9770e;font-style:normal}
+.copq-h h3{font-weight:500;font-size:clamp(22px,2.3vw,28px);letter-spacing:-.02em;margin:4px 0 4px}
+.copq-h p{color:var(--ink2);font-size:14.5px}
+.copq-in{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0}
+.copq-in label{display:flex;flex-direction:column;gap:4px;font:500 13px var(--sans)}
+.copq-in label span{font:500 11px var(--mono);color:var(--ink3)}
+.copq-in input{font:600 17px var(--sans);padding:10px 12px;border:1px solid #cfd5db;border-radius:12px;background:#fbfbfc;width:100%}
+.copq-in input:focus{outline:2px solid #f0a530;border-color:#f0a530}
+.copq-out{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:stretch}
+.copq-out>div{background:#f3f5f7;border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.copq-out>div.win{background:#f0fbf5;border-color:#bfe8d1}
+.copq-out span{font:500 11.5px var(--mono);color:var(--ink3)}
+.copq-out b{display:block;font:600 clamp(22px,2.4vw,30px) var(--sans);letter-spacing:-.02em;margin:2px 0}
+.copq-out small{color:var(--ink2);font-size:12.5px}
+.copq-go{font:600 15px var(--sans);padding:13px 20px;border:1px solid #e0951f;border-radius:14px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 5px 0 #c47f12,0 12px 22px rgba(240,165,48,.3);cursor:pointer;color:#14171a;align-self:center}
+.copq-go:active{transform:translateY(4px);box-shadow:0 1px 0 #c47f12}
+.pilot-go{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
+.pilot-go span{color:var(--ink2);font-size:14.5px}
+/* pilot booking in the chat */
+#chat .qr{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#chat .qr button{font:500 12.5px var(--sans);padding:6px 11px;border-radius:10px;border:1px solid #dfe3e7;background:linear-gradient(180deg,#fff,#eef1f4);box-shadow:0 3px 0 #cfd5db;cursor:pointer;color:#14171a}
+#chat .qr button.on,#chat .qr button.done{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 2px 0 #c47f12}
+#chat .qr button.stop{background:none;box-shadow:none;border-style:dashed;color:var(--ink3)}
+#chat .qr button:disabled{opacity:.45;cursor:default}
+#chat .ready{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px}
+#chat .ring{--p:0;flex:none;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;align-content:center;background:conic-gradient(#1fbf6a calc(var(--p)*1%),#e3e7eb 0);position:relative}
+#chat .ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+#chat .ring b,#chat .ring small{position:relative;line-height:1}#chat .ring b{font:700 22px var(--sans)}#chat .ring small{font:500 10px var(--mono);color:var(--ink3)}
+#chat .ready em{font:600 12px var(--mono);color:#138a4c;font-style:normal}
+#chat .ready ul{margin:4px 0 0 16px;font-size:13px}
+@media (max-width:900px){.copq-in{grid-template-columns:repeat(2,1fr)}.copq-out{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -631,6 +665,24 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
       <p>Traces it to the batch, station and reading that caused it, proves it from the records, and drafts the 8D or CAPA for sign-off.</p>
       <div class="ex"><em>Example</em>Loose wheel nuts → torque tool drift at station 5</div>
       <ul class="src"><li>Complaints</li><li>Batches</li><li>Sensor history</li><li>ServiceNow</li></ul><button type="button" class="ucgo" data-wf="root">VERITAS fix: Root cause · see it</button></article>
+  </div>
+  <div class="copq" id="copq">
+    <div class="copq-h"><em>Your numbers · estimate</em><h3>What poor quality costs you, in 20 seconds.</h3><p>Change the numbers to your plant's. They stay in your browser.</p></div>
+    <div class="copq-in">
+      <label>Annual revenue<span>₹ crore</span><input type="number" id="cqRev" value="500" min="1" inputmode="decimal"></label>
+      <label>Scrap and rework<span>% of revenue</span><input type="number" id="cqScrap" value="2.5" min="0" step="0.1" inputmode="decimal"></label>
+      <label>Warranty claims<span>a year</span><input type="number" id="cqClaims" value="400" min="0" inputmode="numeric"></label>
+      <label>Cost per claim<span>₹</span><input type="number" id="cqCpc" value="25000" min="0" inputmode="numeric"></label>
+      <label>8Ds or CAPAs<span>a month</span><input type="number" id="cq8d" value="12" min="0" inputmode="numeric"></label>
+      <label>Hours per investigation<span>engineer hours</span><input type="number" id="cqHrs" value="30" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="copq-out">
+      <div><span>Lost to poor quality</span><b id="cqLost">—</b><small>scrap, rework and warranty, a year</small></div>
+      <div class="win"><span>Could come back</span><b id="cqBack">—</b><small>at pilot targets, a year</small></div>
+      <div><span>Engineer time freed</span><b id="cqTime">—</b><small>hours a year on investigations</small></div>
+      <button type="button" class="copq-go" data-lead="calculator">Check this on your own data</button>
+    </div>
+    <p class="fine">Pilot targets, not results: 15% less scrap and rework, 10% fewer warranty claims, 60% less investigation time. A pilot measures your real numbers.</p>
   </div>
 </div></section>
 
@@ -728,6 +780,7 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
     <div><em>Week 3</em><b>Shadow</b><span>Runs beside your team</span></div>
     <div><em>Week 4</em><b>Decide</b><span>Go or no-go</span></div>
   </div>
+  <div class="pilot-go"><button type="button" class="copq-go" data-lead="pilot">Book a 4-week pilot</button><span>Nucleus asks six quick questions and gives you a readiness score.</span></div>
 </div></section>
 
 <footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown. This page records anonymous clicks, scrolls and questions to improve it: no cookies, no personal data.</span></div></footer>
@@ -1877,6 +1930,7 @@ async function answer(q){
   } catch (e) {}
   if (reply){ t.innerHTML = md(reply); convo.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
   else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); if (!hit && window.veritasTrack) window.veritasTrack("unanswered", "", q); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; convo.pop(); }
+  if (LEADRE.test(q) && !lead.on) add("b", `<p>Want to try it on your plant?</p><div class="qr"><button type="button" data-lead="chat" class="done">Book a 4-week pilot</button></div>`);
   if (window.followCards) window.followCards(q + " " + (reply || ""), q);
   setState(false); log.scrollTop = log.scrollHeight;
 }
@@ -1904,11 +1958,71 @@ async function answerSap(q){
   } catch (e) { t.innerHTML = "The steel plant demo is waking up. Ask again in a minute."; }
   finally { setState(false); log.scrollTop = log.scrollHeight; }
 }
-function route(q){ window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
+// Pilot booking inside Nucleus: six quick questions, a readiness score, and the lead is saved for the team
+const LEADRE = /\b(pilot|book|demo|trial|pricing|price|quote|contact|call me|meet|talk to|get started|sign up|buy)\b/i;
+const lead = {on:false, step:0, a:{systems:[]}};
+const LQ = [
+  {k:"plant", q:"What kind of plant is it?", c:["Auto / Tier-1", "Pharma", "Steel", "Fasteners", "Moulding", "Electronics", "Food & beverage", "Other"]},
+  {k:"problem", q:"What hurts most right now?", c:["Warranty failures", "Incoming quality", "Wastage and scrap", "Customer complaints", "Audit preparation", "Other"]},
+  {k:"systems", q:"Which systems do you run? Tap all that apply, then Done.", c:["SAP", "Other ERP", "MES", "Ignition", "Kepware", "ServiceNow", "Excel mostly"], multi:true},
+  {k:"closed_cases", q:"About how many closed complaints or 8Ds from the last year could we replay?", c:["<10", "10-30", "30-100", "100+"]},
+  {k:"who", q:"Your name and role? For example: Ravi, Plant Head"},
+  {k:"reach", q:"Company, and the best email or phone to reach you? For example: Example Forgings, ravi@example.com. We use it only to contact you about a pilot."},
+];
+const qr = (list, multi) => `<div class="qr">${list.map(c => `<button type="button" data-qr="${esc(c)}"${multi ? ' data-multi="1"' : ""}>${esc(c)}</button>`).join("")}${multi ? '<button type="button" data-qr="__done" class="done">Done</button>' : ""}<button type="button" data-qr="__stop" class="stop">Not now</button></div>`;
+function leadAsk(){ const q = LQ[lead.step]; add("b lead", `<p>${q.q}</p>${qr(q.c || [], q.multi)}`); }
+function startLead(from){
+  chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show");
+  if (lead.on) return; lead.on = true; lead.step = 0; lead.a = {systems:[], section:from || ""}; setSap(false);
+  window.veritasTrack && window.veritasTrack("ask", "lead", "start pilot booking · " + (from || "chat"));
+  add("b", "<p>Let's set up a <b>4-week pilot</b>. Six quick questions, about a minute. At the end you get a readiness score and what we'd need from you.</p>"); leadAsk();
+}
+window.startLead = startLead;
+function leadInput(text){
+  const q = LQ[lead.step];
+  if (text === "__stop"){ lead.on = false; add("b", "<p>No problem. Ask me anything, or tap <b>Book a 4-week pilot</b> whenever you're ready.</p>"); return; }
+  if (q.multi){
+    if (text !== "__done") lead.a.systems = text.split(/,|\band\b/).map(t => t.trim()).filter(Boolean).slice(0, 10);
+    if (!lead.a.systems.length) lead.a.systems = ["Excel mostly"];
+    add("u", lead.a.systems.join(", "));
+  } else add("u", text);
+  if (["plant", "problem", "closed_cases"].includes(q.k)) lead.a[q.k] = text.slice(0, 40);
+  if (q.k === "who"){ const [n, ...r] = text.split(/,|\s[-–]\s/); lead.a.name = (n || text).trim().slice(0, 80); lead.a.role = r.join(", ").trim().slice(0, 80); }
+  if (q.k === "reach"){
+    const m = text.match(/[^\s,;]+@[^\s,;]+\.[a-z]{2,}|\+?\d[\d \-()]{7,18}\d/i);
+    if (!m){ add("b lead", "<p>I need an email address or a phone number to reach you. Could you add one?</p>" + qr([], false)); return; }
+    lead.a.contact = m[0].trim(); lead.a.company = text.replace(m[0], "").replace(/[,;]+/g, " ").trim().slice(0, 120) || "Not given";
+    return submitLead();
+  }
+  lead.step++; leadAsk();
+}
+async function submitLead(){
+  setState(true); const t = add("b", '<span class="typing"><i></i><i></i><i></i></span>');
+  const a = lead.a; if ((a.name || "").length < 2) a.name = "Not given"; if (a.company.length < 2) a.company = "Not given";
+  try {
+    const r = await fetch("/api/lead/new", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(a)});
+    const j = await r.json();
+    if (r.status === 422){ t.innerHTML = "<p>That contact didn't look right. Send your company and an email or phone again.</p>" + qr([], false); return; }
+    if (!r.ok){ t.innerHTML = md(j.detail || "I couldn't save that just now. Try again in a minute."); return; }
+    lead.on = false;
+    t.innerHTML = `<div class="ready"><div class="ring" style="--p:${j.score}"><b>${j.score}</b><small>/100</small></div><div><em>${esc(j.label)}</em><p>To start the 4-week pilot we'd need:</p><ul>${j.need.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div></div><p>Thanks, ${esc(a.name)}. The team will get in touch at <b>${esc(a.contact)}</b>.</p>`;
+    window.veritasTrack && window.veritasTrack("ask", "lead", "pilot booked · score " + j.score);
+  } catch (e) { t.innerHTML = "<p>The server is waking up. Tap Done again in a minute.</p>"; }
+  finally { setState(false); log.scrollTop = log.scrollHeight; }
+}
+log.addEventListener("click", e => {
+  const b = e.target.closest("[data-qr]"); if (b && lead.on){
+    if (b.dataset.multi){ b.classList.toggle("on"); const v = b.dataset.qr, i = lead.a.systems.indexOf(v); i < 0 ? lead.a.systems.push(v) : lead.a.systems.splice(i, 1); return; }
+    b.closest(".qr").querySelectorAll("button").forEach(x => x.disabled = true); return leadInput(b.dataset.qr);
+  }
+  const l = e.target.closest("[data-lead]"); if (l) startLead("chat");
+});
+document.addEventListener("click", e => { const l = e.target.closest("[data-lead]"); if (l && !l.closest("#chat")) startLead(l.dataset.lead); });
+function route(q){ if (lead.on) return leadInput(q); window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
 function openChat(q, opt){
   if (opt && opt.sap) setSap(true);
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
-  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6]); }
+  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6,7]); }
   if (typeof q === "string") route(q); else document.getElementById("chatIn").focus();
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
@@ -1922,6 +2036,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.cont
 
 // ---- carousel cards: swipeable prompts with a little depth
 const CARDS = [
+  {k:"1 minute", t:"Book a 4-week pilot", d:"Get a readiness score", g:"rgba(31,191,106,.45)", lead:true},
   {k:"60-sec tour", t:"Watch an investigation", d:"Complaint to root cause", g:"rgba(240,165,48,.55)", q:"Walk me through how VERITAS investigates a complaint, step by step."},
   {k:"our tech", t:"Beyond LLM", d:"Models that learn your plant", g:"rgba(139,124,255,.6)", q:"What do you mean by beyond LLM?"},
   {k:"use cases", t:"Warranty · incoming QC · wastage", d:"and complaints", g:"rgba(79,209,181,.5)", q:"Which problems does VERITAS solve: warranty failures, incoming inspection, wastage and complaints?"},
@@ -1931,22 +2046,22 @@ const CARDS = [
   {k:"the stack", t:"What's under the hood", d:"AI, vision, rules, twin", g:"rgba(79,209,181,.45)", q:"What technology is VERITAS built on?"},
 ];
 const FOLLOW = [
-  [/beyond|llm|jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [4,3,5]], [/server|data|secur|prem/i, [5,6,4]],
+  [/beyond|llm|jepa|model|learn|tech/i, [1,6,3]], [/pilot|week|price|cost/i, [-1,4,3]], [/server|data|secur|prem/i, [5,6,4]],
   [/workflow|warranty|incoming|wastage|scrap|eco|bom|drawing|assembly|design/i, [2,0,1]], [/accura|proof|replay|score/i, [3,4,0]],
 ];
 function showCards(idx){
   const wrap = document.createElement("div"); wrap.className = "m cards";
   const rail = document.createElement("div"); rail.className = "rail2"; rail.setAttribute("role", "list");
   idx.forEach(i => { const c = CARDS[i], b = document.createElement("button"); b.type = "button"; b.className = "cc"; b.style.setProperty("--g", c.g); b.setAttribute("role", "listitem");
-    b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => answer(c.q); rail.appendChild(b); });
+    b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => c.lead ? startLead("card") : answer(c.q); rail.appendChild(b); });
   const dots = document.createElement("div"); dots.className = "dots"; dots.innerHTML = idx.map((_, i) => `<b class="${i ? "" : "on"}"></b>`).join("");
   rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / (rail.firstChild.offsetWidth + 10)); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i)); }, {passive:true});
   wrap.append(rail, dots); log.appendChild(wrap); log.scrollTop = log.scrollHeight;
 }
 window.followCards = (q, asked) => {
   const f = FOLLOW.find(([re]) => re.test(q));
-  let idx = (f ? f[1] : [0, 4, 1]).filter(i => CARDS[i].q !== asked);
-  for (let i = 0; idx.length < 3 && i < CARDS.length; i++) if (!idx.includes(i) && CARDS[i].q !== asked) idx.push(i);
+  let idx = (f ? f[1].map(i => i + 1) : [0, 1, 5]).filter(i => CARDS[i].q !== asked);
+  for (let i = 1; idx.length < 3 && i < CARDS.length; i++) if (!idx.includes(i) && CARDS[i].q !== asked) idx.push(i);
   showCards(idx.slice(0, 3));
 };
 
@@ -2411,6 +2526,22 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
     tick();
   }
   document.addEventListener("plant:set", e => play(e.detail));
+})();
+</script>
+<script>
+/* cost of poor quality calculator: estimates only, nothing leaves the browser */
+(() => {
+  const $ = id => document.getElementById(id); if (!$("copq")) return;
+  const ids = ["cqRev", "cqScrap", "cqClaims", "cqCpc", "cq8d", "cqHrs"];
+  const cr = v => "₹" + (v/1e7).toLocaleString("en-IN", {maximumFractionDigits: v < 1e8 ? 2 : 1}) + " crore";
+  function calc(){
+    const [rev, scrap, claims, cpc, n8d, hrs] = ids.map(i => Math.max(0, parseFloat($(i).value) || 0));
+    const scrapCost = rev*1e7*scrap/100, warranty = claims*cpc;
+    $("cqLost").textContent = cr(scrapCost + warranty);
+    $("cqBack").textContent = cr(scrapCost*.15 + warranty*.10);
+    $("cqTime").textContent = Math.round(n8d*12*hrs*.6).toLocaleString("en-IN");
+  }
+  ids.forEach(i => $(i).addEventListener("input", calc)); calc();
 })();
 </script>
 </body>

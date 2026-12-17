@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-OPEN_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat", "/api/insight/event", "/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/", "/twin/media/", "/twin/thumbs/demo-poster.jpg")
+OPEN_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat", "/api/insight/event", "/api/lead/new", "/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/", "/twin/media/", "/twin/thumbs/demo-poster.jpg")
 
 # Microsoft sign-in (for Microsoft 365 companies such as aelumconsulting.com): only these Entra tenants.
 # A tenant can only own a domain it has verified, so the tenant check is what makes the domain trustworthy.
@@ -232,81 +232,67 @@ def _esc(s: str) -> str:
 MS_BUTTON = """<a class="btn ms" href="/login/microsoft"><svg viewBox="0 0 21 21" width="18" height="18"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg>Sign in with Microsoft</a>"""
 
 LOGIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in · Plant twins</title><style>
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font:15px/1.5 "IBM Plex Sans",Inter,ui-sans-serif,system-ui,sans-serif;color:#e9e7ff;background:#07050f;overflow-x:hidden}
-/* aurora */
-.aur{position:fixed;inset:-20%;filter:blur(80px);opacity:.55;pointer-events:none}
-.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:float 18s ease-in-out infinite alternate}
-.aur i:nth-child(1){width:46vw;height:46vw;left:5%;top:5%;background:#7c3aed}
-.aur i:nth-child(2){width:40vw;height:40vw;right:0;top:20%;background:#0ea5e9;animation-duration:22s}
-.aur i:nth-child(3){width:34vw;height:34vw;left:35%;bottom:-5%;background:#f59e0b;opacity:.55;animation-duration:26s}
-@keyframes float{to{transform:translate(6vw,-4vh) scale(1.15)}}
-/* neon floor */
-.floor{position:fixed;opacity:.35;left:-50%;right:-50%;bottom:-10%;height:70vh;transform:perspective(600px) rotateX(64deg);transform-origin:50% 100%;
- background-image:linear-gradient(rgba(196,181,253,.8) 2px,transparent 2px),linear-gradient(90deg,rgba(125,211,252,.7) 2px,transparent 2px);
- background-size:70px 70px;animation:run 3.2s linear infinite;mask-image:linear-gradient(to top,#000 35%,transparent 95%)}
-@keyframes run{to{background-position:0 70px}}
-/* floating 3D plant cubes */
-.cubes{position:fixed;inset:0;pointer-events:none;perspective:900px}
-.pc{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:bob 6s ease-in-out infinite alternate}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin var(--d) linear infinite}
-.cube b{position:absolute;inset:0;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);backdrop-filter:blur(2px);border-radius:10px;
- box-shadow:0 0 24px color-mix(in srgb,var(--c) 55%,transparent) inset}
-.cube b:nth-child(1){transform:translateZ(calc(var(--s)/2))}.cube b:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.cube b:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.cube b:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-.cube b:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.cube b:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-.pc span{position:absolute;left:50%;top:calc(100% + 18px);transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;color:#fff;
- background:rgba(15,10,30,.7);border:1px solid var(--c);padding:2px 9px;border-radius:999px}
-@keyframes spin{to{transform:rotateX(-18deg) rotateY(360deg)}}@keyframes bob{to{translate:0 -18px}}
-/* layout */
-.wrap{position:relative;z-index:2;min-height:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:34px;padding:28px 24px}
-.vid{width:min(640px,92vw)}
-.vid .frame{position:relative;border-radius:22px;padding:8px;background:rgba(18,12,38,.62);backdrop-filter:blur(14px);box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08) inset}
-.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:15px;background:#000}
-.vid h2{margin:0 0 10px;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px}
-.vid h2 i{font-style:normal;font-size:12px;font-weight:500;color:#a8a2c8}
-.vid p{margin:10px 2px 0;font-size:12.5px;color:#b9b3d9}
-@media (max-width:1180px){.vid{transform:none}}
+<title>Sign in · VERITAS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/index.css">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+:root{--ink:#14171a;--ink2:#59616a;--ink3:#8a929a;--rule:#dde1e5;--amber:#f0a530;--sans:"Inter Tight",Inter,ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+body{font:15px/1.5 var(--sans);color:var(--ink);background:#f3f4f6;overflow-x:hidden}
+/* light grid floor, like the site */
+.floor{position:fixed;left:-50%;right:-50%;bottom:-12%;height:70vh;transform:perspective(700px) rotateX(64deg);transform-origin:50% 100%;pointer-events:none;
+ background-image:linear-gradient(#d6dbe0 1.5px,transparent 1.5px),linear-gradient(90deg,#d6dbe0 1.5px,transparent 1.5px);background-size:72px 72px;
+ animation:run 4s linear infinite;mask-image:linear-gradient(to top,#000 30%,transparent 92%)}
+@keyframes run{to{background-position:0 72px}}
+.glow{position:fixed;width:46vw;height:46vw;right:-10vw;top:-12vw;border-radius:50%;background:radial-gradient(circle,rgba(240,165,48,.22),transparent 65%);pointer-events:none}
+.brand{position:fixed;top:22px;left:28px;display:flex;align-items:center;gap:10px;font:600 17px var(--sans);letter-spacing:.22em;color:var(--ink);text-decoration:none;z-index:3}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px;padding:84px 24px 40px}
 .card3d{perspective:1200px}
-.card{position:relative;width:min(470px,92vw);padding:34px 32px 26px;border-radius:26px;background:rgba(18,12,38,.62);backdrop-filter:blur(18px) saturate(1.3);
- box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06) inset;transform-style:preserve-3d;transition:transform .2s ease-out}
-.card:before{content:"";position:absolute;inset:-1.5px;border-radius:27px;padding:1.5px;background:conic-gradient(from var(--a),#a78bfa,#38bdf8,#f59e0b,#f472b6,#a78bfa);
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.35;pointer-events:none}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes ring{to{--a:360deg}}
+.card{position:relative;width:min(460px,92vw);padding:32px 30px 24px;border-radius:24px;background:#fff;border:1px solid var(--rule);
+ box-shadow:0 10px 0 #e3e7eb,0 40px 80px -30px rgba(20,23,26,.25);transform-style:preserve-3d;transition:transform .2s ease-out}
 .top{display:flex;align-items:center;gap:14px;transform:translateZ(40px)}
-.maya{flex:none;filter:drop-shadow(0 10px 20px rgba(124,58,237,.5))}
-.bubble{position:relative;background:#fff;color:#1e1b4b;font-weight:600;font-size:14px;padding:9px 13px;border-radius:16px 16px 16px 4px;line-height:1.35}
-.maya .lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
-.maya .hand{transform-box:view-box;transform-origin:92px 112px;animation:wave 2.6s ease-in-out infinite}
-@keyframes wave{0%,40%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}20%{transform:rotate(12deg)}30%{transform:rotate(-12deg)}}
-h1{margin:22px 0 8px;font-size:clamp(30px,4.2vw,40px);line-height:1.02;letter-spacing:-.035em;font-weight:800;transform:translateZ(60px);
- background:linear-gradient(100deg,#fff 30%,#d8d2f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{margin:0 0 16px;color:#b9b3d9;font-size:14.5px;transform:translateZ(30px)}
+.orb{flex:none;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a4552,#0e1114 70%);position:relative;box-shadow:0 10px 24px rgba(20,23,26,.25)}
+.orb:before{content:"";position:absolute;inset:16px;background:var(--amber);clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%);animation:spin 6s linear infinite}
+.orb:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(20,23,26,.25);transform:rotateX(70deg) rotateZ(20deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bubble{background:#f3f5f7;border:1px solid var(--rule);color:var(--ink);font-size:14px;padding:9px 13px;border-radius:14px 14px 14px 4px;line-height:1.35}
+.bubble small{display:block;font:500 10.5px var(--mono);color:#b9770e;letter-spacing:.04em}
+h1{margin:22px 0 8px;font-size:clamp(30px,4vw,40px);line-height:1.02;letter-spacing:-.035em;font-weight:600;transform:translateZ(60px)}
+.sub{margin:0 0 16px;color:var(--ink2);font-size:15px;transform:translateZ(30px)}
 .stickers{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px;transform:translateZ(50px)}
-.st{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;color:#cfcbe6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:14px 16px;border-radius:999px;font-weight:700;font-size:15.5px;
- text-decoration:none;border:1px solid rgba(255,255,255,.18);color:#f5f3ff;background:rgba(255,255,255,.06);transition:transform .15s,box-shadow .15s;transform:translateZ(70px)}
-.btn:hover{transform:translateZ(70px) translateY(-2px);box-shadow:0 14px 30px -10px rgba(167,139,250,.8)}
-.btn.g{background:#fff;color:#0b0618;border-color:#fff}
-.btn:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
-.foot{margin-top:14px;font-size:12px;color:#8b84ad;transform:translateZ(20px)}.err{color:#fecaca;background:rgba(190,18,60,.25);border:1px solid rgba(244,63,94,.5);border-radius:14px;padding:10px 12px}
-form{margin:0}.or{display:flex;align-items:center;gap:10px;color:#8b84ad;font-size:12px;margin:16px 0 4px}
-.or:before,.or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
-input{width:100%;margin-top:10px;padding:13px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit}
-input:focus{outline:3px solid #a78bfa;border-color:#a78bfa}button.btn{cursor:pointer;font-family:inherit}.sent{color:#ddd6fe;font-size:14px;margin:0 0 4px}
-.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#b9b3d9;margin-top:16px}
-.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80}
-@media (max-width:1250px){.pc{display:none}}
+.st{font:500 12px var(--sans);padding:5px 11px;border-radius:999px;color:var(--ink);background:#f3f5f7;border:1px solid var(--rule)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:13px 16px;border-radius:14px;font:600 15.5px var(--sans);
+ text-decoration:none;color:var(--ink);border:1px solid #cfd5db;background:linear-gradient(180deg,#fff,#eef1f4);box-shadow:0 5px 0 #cfd5db;
+ transition:transform .15s,box-shadow .15s;transform:translateZ(70px)}
+.btn:hover{transform:translateZ(70px) translateY(-2px);box-shadow:0 7px 0 #cfd5db,0 14px 24px rgba(20,23,26,.08)}
+.btn:active{transform:translateZ(70px) translateY(4px);box-shadow:0 1px 0 #cfd5db}
+.btn.g{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 5px 0 #c47f12}
+.btn.g:hover{box-shadow:0 7px 0 #c47f12,0 14px 26px rgba(240,165,48,.3)}.btn.g:active{box-shadow:0 1px 0 #c47f12}
+.btn.g svg{background:#fff;border-radius:50%;padding:2px;width:22px;height:22px}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.foot{margin-top:14px;font-size:12px;color:var(--ink3);transform:translateZ(20px)}
+.err{color:#a3181f;background:#fff1f1;border:1px solid #e5484d;border-radius:12px;padding:10px 12px}
+form{margin:0}.or{display:flex;align-items:center;gap:10px;color:var(--ink3);font:500 11.5px var(--mono);margin:18px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--rule)}
+input{width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:1px solid #cfd5db;background:#fbfbfc;color:var(--ink);font:inherit}
+input:focus{outline:2px solid var(--amber);border-color:var(--amber)}button.btn{cursor:pointer}.sent{color:var(--ink2);font-size:14px;margin:0 0 4px}
+.live{display:inline-flex;align-items:center;gap:7px;font:500 11.5px var(--mono);color:var(--ink2);margin-top:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#1fbf6a;box-shadow:0 0 0 4px rgba(31,191,106,.15)}
+.vid{width:min(640px,92vw)}
+.vid h2{margin:0 0 10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.vid h2 i{font:500 11.5px var(--mono);font-style:normal;color:var(--ink3)}
+.vid .frame{border-radius:20px;padding:8px;background:#fff;border:1px solid var(--rule);box-shadow:0 10px 0 #e3e7eb,0 40px 80px -30px rgba(20,23,26,.25)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:13px;background:#0e1114}
+.vid p{margin:12px 2px 0;font-size:13px;color:var(--ink2)}
+.vid a.site{display:inline-block;margin-top:10px;font:600 13px var(--sans);color:#8a5a06;background:#fff8ec;border:1px solid var(--amber);border-radius:999px;padding:6px 13px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.card{transition:none}}
 </style></head><body>
-<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div><div class="floor" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+<a class="brand" href="/veritas/" aria-label="VERITAS website"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
 <div class="wrap"><div class="card3d"><main class="card" id="card">
-<div class="top"><svg class="maya" viewBox="0 0 120 120" width="76" height="76" aria-hidden="true"><defs><linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><clipPath id="mcl"><circle cx="60" cy="60" r="58"/></clipPath></defs><circle cx="60" cy="60" r="58" fill="url(#mbg)"/><g clip-path="url(#mcl)"><path d="M30 62C26 30 46 16 62 17C82 18 96 33 92 64C91 80 88 92 84 100L36 100C32 90 30 76 30 62Z" fill="#2b1b17"/><path d="M22 120C24 98 40 90 60 90C80 90 96 98 98 120Z" fill="#6d28d9"/><path d="M53 78L53 90Q60 95 67 90L67 78Z" fill="#e2a97f"/><ellipse cx="60" cy="58" rx="23" ry="26" fill="#f2c29b"/><path d="M37 52C38 36 50 29 62 30C73 31 82 38 83 50C76 42 66 39 56 41C48 43 42 47 37 52Z" fill="#2b1b17"/><circle cx="37" cy="66" r="2.2" fill="#fbbf24"/><circle cx="83" cy="66" r="2.2" fill="#fbbf24"/><ellipse cx="50" cy="56" rx="4.2" ry="4.6" fill="#fff"/><circle cx="50.6" cy="56.6" r="2.7" fill="#3b2418"/><ellipse cx="70" cy="56" rx="4.2" ry="4.6" fill="#fff"/><circle cx="70.6" cy="56.6" r="2.7" fill="#3b2418"/><g class="lids"><rect x="45" y="50.6" width="10" height="11" rx="4" fill="#f2c29b"/><rect x="65" y="50.6" width="10" height="11" rx="4" fill="#f2c29b"/></g><circle cx="60" cy="47.5" r="1.3" fill="#be123c"/><path d="M60 58Q58 64 61 65" fill="none" stroke="#c98b66" stroke-width="1.4" stroke-linecap="round"/><circle cx="45" cy="66" r="4" fill="#f472b6" opacity=".3"/><circle cx="75" cy="66" r="4" fill="#f472b6" opacity=".3"/><path d="M51 69Q60 77 69 69" fill="none" stroke="#9f1239" stroke-width="2.2" stroke-linecap="round"/><g class="hand"><path d="M92 120L88 96" stroke="#7c3aed" stroke-width="9" stroke-linecap="round"/><g transform="translate(87 84)" fill="#f2c29b"><rect x="-6" y="-4" width="12" height="13" rx="5"/><rect x="-6" y="-13" width="3" height="11" rx="1.5"/><rect x="-2.4" y="-15" width="3" height="13" rx="1.5"/><rect x="1.2" y="-14" width="3" height="12" rx="1.5"/><rect x="4.6" y="-11" width="2.8" height="9" rx="1.4"/></g></g></g></svg><div class="bubble">hey 👋 I'm Maya. Sign in and I'll walk you through the plants.</div></div>
+<div class="top"><div class="orb" aria-hidden="true"></div><div class="bubble"><small>NUCLEUS</small>Sign in and I'll walk you through the plants.</div></div>
 <h1>Find the cause before the customer does.</h1>
-<p class="sub">3D plant twins on SAP + Ignition data, with an AI agent that traces every fault to its records.</p>
-<div class="stickers"><span class="st">Plant twins</span><span class="st">SAP · Ignition</span><span class="st">AI investigator</span><span class="st">human approves</span></div>
+<p class="sub">3D plant twins on SAP and Ignition data, with an AI investigator that traces every fault to its records. A person signs off.</p>
+<div class="stickers"><span class="st">Plant twins</span><span class="st">SAP · Ignition</span><span class="st">AI investigator</span><span class="st">People approve</span></div>
 <!--msg-->
 {{EMAIL_STEP}}
 <a class="btn g" href="/login/google"><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.4-4.6 7l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.7-4.2-13.6-10l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</a>
@@ -318,9 +304,10 @@ input:focus{outline:3px solid #a78bfa;border-color:#a78bfa}button.btn{cursor:poi
  <h2>See what it does <i>2 min · voice-over</i></h2>
  <div class="frame"><video controls playsinline preload="metadata" poster="/twin/thumbs/demo-poster.jpg"><source src="/twin/media/demo.mp4" type="video/mp4">Your browser cannot play this video.</video></div>
  <p>A night-shift fault in a simulated steel plant, traced to its cause, the coils at risk and a ServiceNow problem, with SAP and Ignition data.</p>
+ <a class="site" href="/veritas/">See the VERITAS website, no sign-in needed</a>
 </section></div>
-<script>(function(){var c=document.getElementById("card");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*12)+"deg)"});
+<script>(function(){var c=document.getElementById("card");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches||!matchMedia("(pointer:fine)").matches)return;
+addEventListener("pointermove",function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform="rotateY("+(x*10)+"deg) rotateX("+(-y*8)+"deg)"});
 addEventListener("pointerleave",function(){c.style.transform=""})})();</script>
 </body></html>"""
 
@@ -335,7 +322,7 @@ def login_html(microsoft: bool, step_email: str | None = None) -> str:
         step = f"""<p class="sent">If <b>{_esc(step_email)}</b> is approved, a 6-digit code is on its way. It expires in 10 minutes.</p>
 <form method="post" action="/login/email/verify"><input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{{6}}"
 maxlength="6" required placeholder="6-digit code" aria-label="Sign-in code" autofocus><button class="btn g" type="submit">Sign in</button></form>
-<p class="foot"><a href="/login" style="color:#94a3b8">Use a different email</a></p>"""
+<p class="foot"><a href="/login" style="color:#59616a">Use a different email</a></p>"""
         return LOGIN_PAGE.replace("{{EMAIL_STEP}}", step).split('<a class="btn g" href="/login/google">')[0] + "</main></div></div></body></html>"
     foot = ["Google for Gmail and Google Workspace accounts"]
     if microsoft:

@@ -14,6 +14,8 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 
 The detailed delivery plan, phases, priorities, engineering workstreams, pilot metrics and release gates are in [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md).
 
+The pilot security validation checklist is in [docs/PILOT_SECURITY_TEST_PLAN.md](docs/PILOT_SECURITY_TEST_PLAN.md).
+
 ## What it does
 
 | Capability | What happens |

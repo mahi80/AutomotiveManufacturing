@@ -51,3 +51,15 @@ choose the tool for free-form questions; answers still come only from the record
 3. In Render → Environment, add `RESEND_API_KEY`. `MAIL_FROM` is already set to `signin@vajra.ink`.
    The "Email me a sign-in code" box then appears. Codes are 6 digits, last 10 minutes, allow 5 tries and at most
    3 emails per address per 15 minutes, and are only sent to approved addresses.
+
+## ServiceNow write-back safety
+
+The `/api/servicenow/raise` endpoint can create an external ServiceNow problem or incident. **Live ServiceNow write-back is disabled by default** for the read-only customer pilot; the local/mock demonstration path remains available.
+
+- Keep `SERVICENOW_WRITEBACK_ENABLED` unset (or set it to `0`) for a read-only pilot.
+- Only set `SERVICENOW_WRITEBACK_ENABLED=1` after the customer has approved the integration, the target instance and permitted record types are agreed, and the write-back workflow has been security-reviewed.
+- When live write-back is enabled, the API additionally requires the signed-in user to have the workspace `admin` or `quality` role. Local development with `AUTH_MODE=off` retains its development-only behavior.
+- This flag does not replace source-system least-privilege permissions, customer approval, idempotency controls or a reviewed human-approval workflow.
+
+The automated tests in `tests/test_servicenow_safety.py` cover the default-off behavior and role gate. They must be run in the project test environment before release.
+

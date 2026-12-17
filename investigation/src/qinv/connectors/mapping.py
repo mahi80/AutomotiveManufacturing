@@ -325,8 +325,8 @@ async def run_sync(p: str, row: dict) -> dict:
     except Exception as e:  # keep the scheduler alive; the status says what failed
         log.exception("sync %s failed", row["id"])
         status, cursor = {"ok": False, "at": started.isoformat(), "error": f"{type(e).__name__}: {str(e)[:200]}"}, row.get("cursor_ts")
-    write("UPDATE qi_app.sync SET last_run = :t, last_status = :s, cursor_ts = :c WHERE id = :i",
-          {"t": started if pg() else started.isoformat(), "s": json.dumps(status), "c": cursor, "i": row["id"]})
+    write("UPDATE qi_app.sync SET last_run = :t, last_status = :s, cursor_ts = :c WHERE plant = :p AND id = :i",
+          {"t": started if pg() else started.isoformat(), "s": json.dumps(status), "c": cursor, "p": scope(p), "i": row["id"]})
     return status
 
 
@@ -359,9 +359,10 @@ async def create_sync(p: str, body: SyncIn, request: Request):
     write("INSERT INTO qi_app.sync VALUES (:i, :p, :c, :it, :s, :e, :en, :cu, :lr, :ls, :u, :at)",
           {"i": sid, "p": scope(p), "c": body.connector_id, "it": body.item, "s": body.spec.model_dump_json(), "e": body.every_min, "en": True, "cu": None, "lr": None,
            "ls": None, "u": user, "at": now if pg() else now.isoformat()})
-    row = _sync_rows("id = :i", {"i": sid})[0]
+    plant_key = scope(p)
+    row = _sync_rows("plant = :p AND id = :i", {"p": plant_key, "i": sid})[0]
     status = await run_sync(p, row)          # the first run happens now
-    return {**_pub(_sync_rows("id = :i", {"i": sid})[0]), "first_run": status}
+    return {**_pub(_sync_rows("plant = :p AND id = :i", {"p": plant_key, "i": sid})[0]), "first_run": status}
 
 
 @router.get("/api/plant/{p}/syncs")

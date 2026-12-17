@@ -172,6 +172,7 @@ Document any authentication flow that is intentionally unavailable in the pilot.
 Adapt names to the repository's actual test framework and application structure; these are logical suites, not claims that such files already exist.
 
 - test_tenant_isolation_api: cross-workspace access to every resource endpoint.
+- `investigation/tests/test_tenant_isolation.py`: currently adds an integration regression for custom-plant ownership across connector, engineering-import and case-list APIs; it is a focused starting point, not complete coverage of every resource surface.
 - test_tenant_isolation_workers: cross-workspace job submission and execution.
 - test_role_authorization: role-by-action permission matrix.
 - test_auth_sessions: expiry, revocation, invitation and abuse controls.
@@ -202,4 +203,4 @@ Record the reviewer, date, commit SHA, environment and any accepted exceptions. 
 
 | Date | Commit SHA | Environment | Test suite / review | Result | Evidence / issue |
 |---|---|---|---|---|---|
-| Not run | — | — | — | Not run | — |
+| 2026-12-17 | `a4e648b` | GitHub branch / CI pending | Added custom-plant cross-workspace API regression test | Not run | Workflow execution not yet observed; do not treat as passing. |

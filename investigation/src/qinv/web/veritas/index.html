@@ -419,7 +419,7 @@ section.d{border-top:1px solid var(--rule)}
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
-  <div class="links"><a href="#how">How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
+  <div class="links"><a href="#top" data-watch>How it works</a><a href="#apps">Applications</a><a href="#core">Technology</a><a href="#workflows">Workflows</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
   <button class="btn" type="button" data-chat>Ask Nucleus</button>
 </nav>
 
@@ -436,21 +436,14 @@ section.d{border-top:1px solid var(--rule)}
   </div>
   <div id="labels"><div id="pop" class="pop" hidden></div><div id="feed" aria-live="polite"><h4>Alarms · <span>Car assembly</span></h4><ol></ol></div></div>
   <div class="over" id="top">
-    <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-    <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
+    <div class="hero" data-tip="Tap a plant to watch an investigation run."><div class="wrap">
       <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
       <h1>Root cause.<br>Proven.</h1>
       <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
       <div class="plant-pick" role="group" aria-label="Explore a plant"><span>Showing <b id="plantName">Car assembly</b> · tap a plant to explore</span>
         <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
-      <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
+      <div class="cta"><button class="btn solid" type="button" id="watch">Watch it investigate</button><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
     </div></div>
-    <div id="how"></div>
-    <div class="step" data-tip="How does VERITAS read a complaint?"><div class="wrap"><div class="card"><div class="n">/0.1 Complaint</div><h3>Loose wheel nuts on 14 cars.</h3><div class="rec">QM-200481 · <b>dealer claim + photos</b></div></div></div></div>
-    <div class="step" data-tip="Which systems does it trace through?"><div class="wrap"><div class="card"><div class="n">/0.2 Trace</div><h3>Back to batch R-1002.</h3><div class="rec">8 stations · <b>shift B</b></div></div></div></div>
-    <div class="step" data-tip="How does it test each station?"><div class="wrap"><div class="card"><div class="n">/0.3 Test</div><h3>Torque drifted to 262 N·m.</h3><div class="rec">limit 250 · <b>station 5, wheel torque</b></div></div></div></div>
-    <div class="step" data-tip="How accurate is it?"><div class="wrap"><div class="card"><div class="n">/0.4 Prove</div><h3>Every affected car, found.</h3><div class="rec">also at risk · <b>R-1003, R-1004</b></div></div></div></div>
-    <div class="step" data-tip="Who signs off the 8D or CAPA?"><div class="wrap"><div class="card"><div class="n">/0.5 Close</div><h3>8D drafted. Engineer signs.</h3><div class="rec">CASE-2026-014 · <b>fix verified on new readings</b></div></div></div></div>
   </div>
 </div>
 
@@ -1026,7 +1019,7 @@ const EMBED = !!SOLO && new URLSearchParams(location.search).has("embed");
 if (SOLO) document.body.classList.add("solo");
 if (EMBED){ document.body.classList.add("embed"); addEventListener("keydown", e => { if (e.key === "Escape" && window.parent.closePlant) window.parent.closePlant(); }); }
 // on the homepage a plant opens in a popup: the plant view loads inside it, Nucleus stays on top
-function openPlant(k){
+function openPlant(k, step){
   let m = document.getElementById("plantModal");
   if (!m){
     m = document.createElement("div"); m.id = "plantModal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
@@ -1037,7 +1030,7 @@ function openPlant(k){
     m.addEventListener("click", e => { if (e.target === m) close(); });
     addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("modal-open") && !document.getElementById("chat").classList.contains("open")) close(); });
   }
-  m.querySelector("iframe").src = `?plant=${k}&embed=1`;
+  m.querySelector("iframe").src = `?plant=${k}&embed=1${step ? "&step=1" : ""}`;
   m.querySelector("iframe").setAttribute("aria-label", `${PLANTS[k].name}: live plant view`);
   document.body.classList.add("modal-open");
 }
@@ -1070,7 +1063,8 @@ if (SOLO){
   cur = order.indexOf(SOLO); document.title = `${PLANTS[SOLO].name} · VERITAS`;
 }
 setPlant(SOLO || "car");
-if (SOLO) soloGo(0);
+if (SOLO) soloGo(new URLSearchParams(location.search).has("step") ? 1 : 0);
+document.querySelectorAll("#watch,[data-watch]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openPlant(order[cur], true); }));
 if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
 
 const steps = [document.querySelector(".hero"), ...document.querySelectorAll(".step")];

@@ -484,13 +484,23 @@ section.l .lede{color:var(--ink2)}
 .sapc-tbl td{padding:7px 10px;border-top:1px solid #eef0f2;white-space:nowrap}
 .sapc-wait{font:500 13px var(--mono);color:var(--ink3)}
 @media (max-width:700px){.sapc{padding:18px}.sapc-in{flex-direction:column}.sapc-in button{height:46px}}
+
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.pcard{background:#fff;border:1px solid var(--rule);border-radius:18px;padding:20px 20px 16px;box-shadow:0 8px 0 #e3e7eb,0 18px 30px rgba(20,23,26,.06)}
+.pcard em{font:500 11.5px var(--mono);color:#b9770e;font-style:normal}
+.pcard ul{list-style:none;margin-top:10px;display:grid;gap:10px}
+.pcard li{color:var(--ink2);font-size:14.5px}.pcard li b{color:var(--ink);font-weight:600}
+.pchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.pchips span{font:500 12px var(--sans);background:#f3f5f7;border:1px solid #dfe3e7;border-radius:999px;padding:5px 10px}
+.pchips span.pl{background:#fff8ec;border-color:#f0a530}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
-  <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Beyond LLM</a><a href="#arch">How it fits</a><a href="#proof">Proof</a><a href="#pilot">Pilot</a></div>
+  <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Beyond LLM</a><a href="#arch">How it fits</a><a href="#proof">Proof</a><a href="#partners">Partners</a><a href="#pilot">Pilot</a></div>
   <button class="btn" type="button" data-chat>Ask Nucleus</button>
 </nav>
 
@@ -611,8 +621,20 @@ section.l .lede{color:var(--ink2)}
   </div>
 </div></section>
 
+<section class="l" id="partners" data-tip="How do integration partners deploy VERITAS?"><div class="wrap">
+  <div class="head"><div class="idx"><i></i>/04 Partners</div><h2>It drops into what your integrator already built.</h2></div>
+  <p class="lede">Plants on Ignition already have their machines, historian, ERP and MES connected by a certified integrator. VERITAS adds one read-only connection to that gateway. Nothing is rewired, no tags are rebuilt, and the integrator stays the plant's single point of contact.</p>
+  <div class="t3" data-s="partners"><span class="arch-hint">Drag to turn</span></div>
+  <div class="pgrid">
+    <div class="pcard"><em>For the plant</em><ul><li><b>No new SCADA, no new tags.</b> VERITAS reads the gateway your integrator runs today.</li><li><b>One support path.</b> Your integrator deploys and supports it.</li><li><b>Four weeks to first answers</b> on your own closed cases.</li></ul></div>
+    <div class="pcard"><em>For integration partners</em><ul><li><b>Reuse the project you built.</b> Same tag paths, UDTs, historian and ERP links.</li><li><b>A new service line</b> on installed sites: investigations, warranty analysis, audit evidence.</li><li><b>Open to partners.</b> Talk to us about deployment and margin.</li></ul></div>
+    <div class="pcard"><em>Connects to</em><div class="pchips"><span>Ignition gateway</span><span>Ignition historian</span><span>Kepware</span><span>OPC UA</span><span>MQTT Sparkplug B</span><span>SAP S/4HANA</span><span>MES · LIMS · QMS</span><span>ServiceNow</span><span class="pl">Results in Ignition Perspective · planned</span></div></div>
+  </div>
+  <p class="fine">Ignition is a product of Inductive Automation. VERITAS connects to it; it is not an Inductive Automation product.</p>
+</div></section>
+
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/04 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
+  <div class="head"><div class="idx"><i></i>/05 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
   <p class="lede">Any investigation built on scattered evidence works the same way. Manufacturing quality runs today. Warranty, finance and insurance use the same engine next.</p>
   <div class="apps">
     <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
@@ -623,7 +645,7 @@ section.l .lede{color:var(--ink2)}
 </div></section>
 
 <section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/05 Start</div><h2>Four-week pilot.</h2></div>
+  <div class="head"><div class="idx"><i></i>/06 Start</div><h2>Four-week pilot.</h2></div>
   <div class="weeks">
     <div><em>Week 1</em><b>Load</b><span>Exports + 30 closed cases</span></div>
     <div><em>Week 2</em><b>Replay</b><span>Scored blind</span></div>
@@ -2063,6 +2085,32 @@ audit:{cam:[1, 8.5, 21], tgt:[1.4, 2.4, 0], end:13.5, build(S){
     const rk = ease(ph(t, 9.6, 10.8)); rep.visible = rk > 0; rep.scale.setScalar(.01 + rk*.99); rep.position.y = (1 - rk)*-2; repT.on = ph(t, 11, 11.6);
   };
 }},
+partners:{cam:[0, 8, 14.5], tgt:[0, 1.2, 1], end:11, build(S){
+  const g = S.scene;
+  box(g, [3, .3, 2.2], [0, .15, 0], M(0x3d444b, {m:.5}), .06);
+  const gw = box(g, [2.6, 1.7, 1.8], [0, 1.15, 0], M(0x23344a, {m:.4, r:.35}), .12);
+  box(g, [1.9, .6, .04], [0, 1.4, .92], M(0x86b9d4, {e:0x86b9d4, ei:.5, m:.1, r:.1}), .03);
+  const gwT = tag(S, "<b>Ignition gateway</b>built and run by your integrator", [0, 2.6, 0], "card");
+  const L = [["PLC", -7.2, -2.6], ["Sensors", -7.6, -.6], ["Machines", -7.4, 1.4], ["Edge vision", -6.8, 3.2]], R = [["SAP S/4HANA", 7.2, -2.4], ["MES · QMS", 7.4, -.2], ["ServiceNow", 7, 2]];
+  const cables = [];
+  L.forEach(([n, x, z]) => { box(g, [1.2, .9, 1], [x, .45, z], M(0x5f7a96, {m:.5}), .08); const l = line(g, [x + .6, .5, z], [-1.3, .6, 0], 0x8a95a2); cables.push({l, a:new V(x + .6, .5, z), b:new V(-1.3, .6, 0)}); });
+  R.forEach(([n, x, z]) => { box(g, [1.7, .7, 1.2], [x, .35, z], M(0x2f79b3, {m:.3}), .1); const l = line(g, [1.3, .6, 0], [x - .85, .4, z], 0x8a95a2); cables.push({l, a:new V(1.3, .6, 0), b:new V(x - .85, .4, z)}); });
+  const lT = tag(S, "Machines · OPC UA · MQTT", [-7.3, 1.6, .2], "card sm"), rT = tag(S, "SAP · MES · ServiceNow", [7.2, 1.5, -.2], "card sm");
+  const done = tag(S, "<b>Already integrated</b>nothing here changes", [0, 4, -1.5], "card ok");
+  const pk = cables.map(() => sph(g, .09, [0, 0, 0], M(0xffffff, {e:0xffffff, ei:.6})));
+  const ver = box(g, [2.2, .9, 1.4], [0, .45, 4], M(AMBER, {m:.3, r:.35, e:AMBER, ei:.15}), .14);
+  const vT = tag(S, "<b>VERITAS</b>one read-only connection", [0, 1.5, 4], "card warn");
+  const link = line(g, [0, .6, .95], [0, .6, 3.3], AMBER), lpk = sph(g, .12, [0, .6, 1], M(AMBER, {e:AMBER, ei:1.2}));
+  const back = line(g, [1.1, .5, 4], [6.2, .45, 2], AMBER), bT = tag(S, "Draft 8D or CAPA into ServiceNow", [4.2, 1.3, 3.4], "card sm");
+  const no = tag(S, "No rewiring · no new tags · no new SCADA", [0, -.1, 5.6], "card sm");
+  return t => {
+    cables.forEach((c, i) => { c.l.material.opacity = .9*ph(t, .1 + i*.08, .5 + i*.08); const u = ((t*.45 + i*.17) % 1); pk[i].position.lerpVectors(c.a, c.b, u); pk[i].visible = t > .8; });
+    lT.on = ph(t, .4, .9); rT.on = ph(t, .6, 1.1); gwT.on = ph(t, .2, .8); done.on = ph(t, 1.4, 2)*(1 - ph(t, 6.5, 7));
+    const k = ease(ph(t, 2.4, 3.8)); ver.position.y = .45 + (1 - k)*6; ver.visible = t > 2.4; vT.on = ph(t, 3.6, 4.2); vT.p.y = ver.position.y + 1.05;
+    link.material.opacity = ph(t, 4.4, 4.9); lpk.visible = t > 4.9; lpk.position.z = 1 + ((t*.8) % 1)*2.3;
+    no.on = ph(t, 5.6, 6.2); back.material.opacity = ph(t, 7.4, 7.9)*.9; bT.on = ph(t, 7.8, 8.4);
+  };
+}},
 };
 
 /* ---------- one renderer, moved into whichever tab is showing ---------- */
@@ -2079,6 +2127,11 @@ function size(){ if (!active) return; const el = cv.parentElement, w = el.client
 addEventListener("resize", size);
 document.addEventListener("tab:show", e => activate(e.detail));
 const sel = document.querySelector(".tabs3d [aria-selected=true]"); if (sel) activate(sel.dataset.tab);
+// a stage outside the tabs (Partners) takes the renderer when it scrolls into view; the open tab takes it back
+const owner = el => el.closest(".tp, section");
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || e.target.closest("[hidden]")) return;
+  const id = owner(e.target)?.id; if (id && cv.parentElement !== e.target) activate(id); }), {threshold:.35});
+document.querySelectorAll(".t3[data-s]").forEach(st => io2.observe(st));
 cv.addEventListener("pointerdown", e => { drag = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener("pointermove", e => { if (drag !== null){ yaw += (e.clientX - drag)*.006; moved += Math.abs(e.clientX - drag); drag = e.clientX; } });
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();

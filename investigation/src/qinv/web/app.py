@@ -32,8 +32,7 @@ from ..connectors.api import router as connectors_router
 from ..connectors.mapping import router as mapping_router, scheduler_loop
 from ..plantdb import TenantScope
 from ..plantdb.team import Guard, on_sign_in, router as team_router
-from .nucleus import router as nucleus_router
-from .sapchat import router as sapchat_router
+import veritas_site
 from ..plantdb.cases import router as cases_router
 
 RAW_TABLES = [("QMEL", "Quality notifications"), ("QMUR", "Notification causes"), ("AFPO", "Order items: lot made"),
@@ -147,8 +146,6 @@ app.include_router(connectors_router)
 app.include_router(mapping_router)
 app.include_router(team_router)
 app.include_router(cases_router)
-app.include_router(nucleus_router)
-app.include_router(sapchat_router)
 
 
 @app.on_event("startup")
@@ -169,13 +166,8 @@ def _signed_in(email: str) -> None:
 
 
 site_auth.install(app, PAGE, on_login=_signed_in)
-# the public VERITAS site (no sign-in), with its assistant Nucleus at /api/nucleus
-@app.get("/veritas", include_in_schema=False)
-def veritas_root():
-    return RedirectResponse("/veritas/")
-
-
-app.mount("/veritas", StaticFiles(directory=Path(__file__).resolve().parent / "veritas", html=True), name="veritas")
+# the public VERITAS site (no sign-in): the page, Nucleus and Ask SAP, from the veritas/ module
+veritas_site.mount(app)
 app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent / "static"), name="static")
 TWIN_DIR = Path(os.environ.get("TWIN_STATIC_DIR", Path(__file__).resolve().parents[3] / "twin_static"))
 if TWIN_DIR.is_dir():

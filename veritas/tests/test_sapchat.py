@@ -1,12 +1,13 @@
-"""Ask SAP: every query pattern runs on the simulated data, the API answers without sign-in, and no real company name appears."""
-import os
-
-os.environ.setdefault("GOOGLE_CLIENT_ID", "x"); os.environ.setdefault("GOOGLE_CLIENT_SECRET", "x"); os.environ.setdefault("SESSION_SECRET", "x" * 32)
-
+"""Ask SAP: every query pattern runs on the simulated steel-plant data, the API answers, and no real company name appears."""
 from fastapi.testclient import TestClient
 
-from qinv.web import sapchat
-from qinv.web.app import app
+from fastapi import FastAPI
+
+import veritas_site
+from veritas_site import sapchat
+
+app = FastAPI()
+veritas_site.mount(app)
 
 
 def test_every_pattern_runs():

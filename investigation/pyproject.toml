@@ -22,4 +22,4 @@ where = ["src"]
 testpaths = ["tests"]
 
 [tool.setuptools.package-data]
-qinv = ["web/static/*", "web/veritas/*", "plantdb/seed/*.json.gz"]
+qinv = ["web/static/*", "plantdb/seed/*.json.gz"]

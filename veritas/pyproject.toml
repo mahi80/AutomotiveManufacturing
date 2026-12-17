@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritas-site"
+version = "0.1.0"
+description = "VERITAS public website: the 3D site, Nucleus assistant and Ask SAP steel-plant demo"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "httpx>=0.27", "pydantic>=2"]
+
+[project.optional-dependencies]
+test = ["pytest", "uvicorn"]
+
+[tool.setuptools.packages.find]
+include = ["veritas_site*"]
+
+[tool.setuptools.package-data]
+veritas_site = ["web/*"]

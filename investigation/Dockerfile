@@ -9,6 +9,8 @@ RUN TWIN_EXPORT=1 npx next build
 
 FROM python:3.12-slim
 WORKDIR /app
+COPY veritas/ /app/veritas/
+RUN pip install --no-cache-dir /app/veritas
 COPY investigation/ /app/investigation/
 RUN pip install --no-cache-dir "/app/investigation[web]"
 COPY twin/sim/sim/ /app/twin/sim/sim/

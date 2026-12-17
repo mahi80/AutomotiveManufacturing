@@ -512,6 +512,64 @@ nav .navask:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
 nav .navask .orb{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#14171a 60%);box-shadow:0 0 0 0 rgba(20,23,26,.35);animation:orb 2.4s infinite}
 @keyframes orb{0%{box-shadow:0 0 0 0 rgba(20,23,26,.35)}70%{box-shadow:0 0 0 7px rgba(20,23,26,0)}100%{box-shadow:0 0 0 0 rgba(20,23,26,0)}}
 @media (prefers-reduced-motion:reduce){nav .navask .orb{animation:none}}
+
+/* hero keys */
+.plant-pick{gap:8px;perspective:600px}
+.plant-pick button{font:500 13.5px var(--sans);color:#14171a;border-radius:12px;padding:8px 13px 7px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #dfe3e7;box-shadow:0 4px 0 #cfd5db,0 8px 14px rgba(20,23,26,.06);transform:rotateX(10deg) translateY(-1px);transition:transform .2s,box-shadow .2s,background .2s}
+.plant-pick button:hover{border-color:#cfd5db;transform:rotateX(4deg) translateY(-3px);box-shadow:0 6px 0 #cfd5db,0 12px 18px rgba(20,23,26,.1)}
+.plant-pick button[aria-pressed="true"]{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;color:#14171a;box-shadow:0 1px 0 #c47f12,0 4px 10px rgba(240,165,48,.3);transform:rotateX(0) translateY(3px)}
+.plant-pick .yours{border-style:dashed;background:#fff8ec}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero .cta .btn{font:600 15px var(--sans);border-radius:14px;padding:12px 20px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #cfd5db;color:#14171a;box-shadow:0 5px 0 #cfd5db,0 12px 20px rgba(20,23,26,.08);transition:transform .15s,box-shadow .15s}
+.hero .cta .btn.solid{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 5px 0 #c47f12,0 12px 22px rgba(240,165,48,.3)}
+.hero .cta .btn:hover{transform:translateY(-2px)}
+.hero .cta .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #cfd5db}
+.hero .cta .btn.solid:active{box-shadow:0 1px 0 #c47f12}
+#bubble{border-radius:14px}
+#bubble:after{border-radius:2px}
+
+/* wow: one orchestrated opening */
+h1.rise>span{display:block;overflow:hidden;padding-bottom:.06em}
+h1.rise>span>span{display:block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1.rise>span:nth-child(2)>span{animation-delay:.18s}
+@keyframes rise{to{transform:none}}
+.hero .wrap>p{opacity:0;animation:fadein .8s .5s forwards}
+@keyframes fadein{to{opacity:1}}
+.livechip{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:500 13px var(--mono);color:#14171a;background:rgba(255,255,255,.92);border:1px solid #dfe3e7;border-radius:999px;padding:8px 14px 8px 10px;box-shadow:0 10px 26px rgba(20,23,26,.1);backdrop-filter:blur(8px);pointer-events:none;max-width:min(560px,100%);opacity:0;animation:fadein .6s .8s forwards}
+.livechip i{width:10px;height:10px;border-radius:50%;background:#f0a530;box-shadow:0 0 0 0 rgba(240,165,48,.6);animation:ping 1.1s infinite;flex:none}
+.livechip.done{border-color:#1fbf6a;background:#f0fbf5}
+.livechip.done i{background:#1fbf6a;animation:none;box-shadow:0 0 0 4px rgba(31,191,106,.18)}
+.livechip b{font-weight:600}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(240,165,48,0)}100%{box-shadow:0 0 0 0 rgba(240,165,48,0)}}
+@media (prefers-reduced-motion:reduce){h1.rise>span>span,.hero .wrap>p,.livechip{animation:none;transform:none;opacity:1}}
+
+/* phones */
+@media (max-width:760px){
+  nav{flex-wrap:wrap;padding:10px 14px 8px;gap:8px}
+  nav .links{display:flex !important;order:3;width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;padding:4px;border-radius:13px}
+  nav .links::-webkit-scrollbar{display:none}
+  nav .links a{flex:none;font-size:12.5px;padding:6px 10px 5px}
+  nav .navask{padding:7px 12px;font-size:13px;margin-left:auto}
+  .hero .wrap{padding:0 18px 22px !important;margin-top:auto;background:linear-gradient(180deg,rgba(243,244,246,0),rgba(243,244,246,.94) 18%,rgba(243,244,246,.97));border-radius:0}
+  .hero{align-items:flex-end}
+  h1.rise{font-size:clamp(40px,12vw,56px) !important}
+  .livechip{font-size:11.5px;white-space:normal}
+  .plant-pick{margin-top:16px}.plant-pick>span{width:100%}
+  .plant-pick button{font-size:12.5px;padding:7px 11px 6px}
+  .hero .cta .btn{padding:11px 16px;font-size:14px}
+  #labels .plabel{display:none}
+  #feed{display:none}
+  #bubble{right:84px;bottom:30px;max-width:200px;font-size:13px;padding:9px 12px}
+  #bot{transform:scale(.8);transform-origin:bottom right}
+  #chat{left:8px;right:8px;bottom:8px;width:auto;height:min(78vh,620px)}
+  .t3{height:380px}
+  .t3l .wtag.card,.t3l .wtag.layer{max-width:150px;font-size:10.5px;padding:5px 8px}
+  .t3l .wtag.card b{font-size:11px}
+  .tabs3d .cap{padding:12px 13px 10px}
+  .wfs{grid-template-columns:1fr !important}
+  .sapc-mods{display:none}
+  section .wrap{padding-left:18px;padding-right:18px}
+}
 </style>
 </head>
 <body>
@@ -538,8 +596,9 @@ nav .navask .orb{width:14px;height:14px;border-radius:50%;background:radial-grad
   <div class="over" id="top">
     <div class="hero" data-tip="Tap a plant to watch an investigation run."><div class="wrap">
       <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
-      <h1>Root cause.<br>Proven.</h1>
+      <h1 class="rise"><span><span>Root cause.</span></span><span><span>Proven.</span></span></h1>
       <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
+      <div class="livechip" id="liveChip" aria-live="polite"><i></i><span id="lcText">Reading records…</span></div>
       <div class="plant-pick" role="group" aria-label="Explore a plant"><span>Showing <b id="plantName">Car assembly</b> · tap a plant to explore</span>
         <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
       <div class="cta"><button class="btn solid" type="button" id="watch">Watch it investigate</button><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
@@ -671,7 +730,7 @@ nav .navask .orb{width:14px;height:14px;border-radius:50%;background:radial-grad
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown.</span></div></footer>
+<footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown. This page records anonymous clicks, scrolls and questions to improve it: no cookies, no personal data.</span></div></footer>
 
 <div id="bubble" role="button" tabindex="0"><small>NUCLEUS</small><span id="bubbleText"></span></div>
 <button id="bot" type="button" aria-label="Ask Nucleus" data-chat><canvas id="botgl" width="192" height="192"></canvas></button>
@@ -1091,6 +1150,7 @@ canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.get
 
 function setPlant(key){
   P = PLANTS[key];
+  document.dispatchEvent(new CustomEvent("plant:set", {detail:{key, name:P.name, complaint:P.steps[0][0], cause:P.steps[2][0], where:P.steps[2][1]}}));
   Object.entries(plants).forEach(([k, g]) => g.visible = k === key);
   [...items, ...yard].forEach(o => scene.remove(o));
   items = []; yard = [];
@@ -1193,7 +1253,9 @@ function readScroll(){
   const under = document.elementsFromPoint(innerWidth/2, 70).find(el => el.matches("section, #stage, footer")); document.getElementById("nav").classList.toggle("light", !!under && under.matches("section.l"));
 }
 addEventListener("scroll", readScroll, {passive:true});
-function resize(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = w < 700 ? 55 : 38; camera.updateProjectionMatrix(); }
+function resize(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/h; camera.fov = w < 700 ? 55 : 38;
+  if (w < 700 && !SOLO) camera.setViewOffset(w*1.6, h*1.35, w*.42, h*.36, w, h); else camera.clearViewOffset();   // phones: plant sits above the headline
+  camera.updateProjectionMatrix(); }
 addEventListener("resize", resize); resize(); readScroll();
 
 const v = new THREE.Vector3(), cp = new THREE.Vector3(), ct = new THREE.Vector3(), clock = new THREE.Clock();
@@ -1814,7 +1876,7 @@ async function answer(q){
     if (r.ok) reply = j.reply; else if (r.status === 429) reply = j.detail;
   } catch (e) {}
   if (reply){ t.innerHTML = md(reply); convo.push({role:"assistant", content:reply}); window.speakReply && window.speakReply(reply); }
-  else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; convo.pop(); }
+  else { const hit = FAQ.find(([re]) => re.test(q)); if (hit && window.speakReply) window.speakReply(hit[1].replace(/<[^>]+>/g, " ")); if (!hit && window.veritasTrack) window.veritasTrack("unanswered", "", q); t.innerHTML = hit ? hit[1] : "I can't reach my full answers right now. Ask me about the investigation, workflows, technology or pilot, or try again shortly."; convo.pop(); }
   if (window.followCards) window.followCards(q + " " + (reply || ""), q);
   setState(false); log.scrollTop = log.scrollHeight;
 }
@@ -1832,7 +1894,7 @@ async function answerSap(q){
     const r = await fetch("/api/sapchat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({q})});
     const j = await r.json();
     if (r.status === 429){ t.innerHTML = md(j.detail || "Too many questions for now."); return; }
-    if (!j.pattern){ t.innerHTML = md(j.answer + " Or switch off Steel plant SAP to ask me about VERITAS."); return; }
+    if (!j.pattern){ window.veritasTrack && window.veritasTrack("unanswered", "sap", q); t.innerHTML = md(j.answer + " Or switch off Steel plant SAP to ask me about VERITAS."); return; }
     const tr = j.trace.map((s, i) => `<span style="animation-delay:${i*.1}s"><i>${i + 1}</i>${esc(s.step)}</span>`).join("");
     const tbl = `<div class="stbl"><table><thead><tr>${j.columns.map(c => `<th>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${j.rows.slice(0, 8).map(r => `<tr>${r.map(v => `<td>${fmtN(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     t.innerHTML = `<em class="sapk">Steel plant SAP · ${j.modules.join(" + ")}</em>${md(j.answer)}<div class="strace">${tr}</div>${tbl}<small class="sapf">${esc(j.pattern)} · ${j.row_count} rows${j.row_count > 8 ? " · first 8 shown" : ""} · simulated stainless-steel plant</small>`;
@@ -1842,7 +1904,7 @@ async function answerSap(q){
   } catch (e) { t.innerHTML = "The steel plant demo is waking up. Ask again in a minute."; }
   finally { setState(false); log.scrollTop = log.scrollHeight; }
 }
-function route(q){ return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
+function route(q){ window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
 function openChat(q, opt){
   if (opt && opt.sap) setSap(true);
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
@@ -1929,7 +1991,7 @@ micBtn.onclick = () => {
     micBtn.classList.remove("on"); input.placeholder = "Ask anything…"; rec = null;
     document.getElementById("botState").textContent = "VERITAS assistant · online";
     const q = (finalText || input.value).trim(); input.value = "";
-    if (q) answer(q);
+    if (q) route(q);
   };
   rec.start();
 };
@@ -1937,15 +1999,20 @@ micBtn.onclick = () => {
 
 // the bot follows you down the page and offers a question that fits the section on screen
 let tip = "", tipTimer;
+const QUIET = !matchMedia("(pointer:fine)").matches;   // phones and tablets: no pop-ups, the Nucleus button is enough
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting || chat.classList.contains("open")) return;
+  if (QUIET || !e.isIntersecting || chat.classList.contains("open")) return;
   const next = e.target.dataset.tip; if (next === tip) return;
-  tip = next; bubble.classList.remove("show");
+  tip = next; tipQ = next; bubble.classList.remove("show");
   clearTimeout(tipTimer); tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = tip; bubble.classList.add("show"); }, 500);
 }), {threshold:.55});
 document.querySelectorAll("[data-tip]").forEach(el => io.observe(el));
-bubble.onclick = () => openChat(tip);
-bubble.onkeydown = e => e.key === "Enter" && openChat(tip);
+let tipQ = "";
+window.showTip = (text, q) => { if (QUIET || chat.classList.contains("open")) return; tip = text; tipQ = q || text; bubble.classList.remove("show"); clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = text; bubble.classList.add("show"); }, 250); };
+const askTip = () => { window.veritasTrack && window.veritasTrack("nudge_open", "", tipQ || tip); openChat(tipQ || tip); };
+bubble.onclick = askTip;
+bubble.onkeydown = e => e.key === "Enter" && askTip();
 </script>
 <script type="module">
 /* ---------- chapter 02 tabs in 3D: Beyond LLM, the stack, proof, audit and compliance ---------- */
@@ -2237,6 +2304,113 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
     links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === href));
   }
   addEventListener("scroll", mark, {passive:true}); document.addEventListener("tab:show", mark); document.addEventListener("click", () => setTimeout(mark, 50)); mark();
+})();
+</script>
+<script>
+/* Nucleus watches how the page is used (anonymously) and offers help where people look stuck:
+   hover a section → its question; clicks that do nothing, repeated clicks, back-and-forth scrolling,
+   long pauses, selected words, heading to leave. Every signal is also sent to /api/insight/event. */
+(() => {
+  if (document.body.classList.contains("embed")) return;
+  const sid = Math.random().toString(36).slice(2, 12), chat = document.getElementById("chat"), bubble = document.getElementById("bubble");
+  const send = (kind, section, detail) => { try { fetch("/api/insight/event", {method:"POST", headers:{"content-type":"application/json"}, keepalive:true,
+    body:JSON.stringify({sid, kind, section:(section || "").slice(0, 40), detail:(detail || "").slice(0, 160)})}).catch(() => {}); } catch (e) {} };
+  window.veritasTrack = send;
+  const host = el => el && el.closest ? el.closest(".tp[id], section[id], #stage, [data-tip]") : null;
+  const secOf = el => { const h = host(el); return h ? (h.id || (h.closest("section[id]") || {}).id || "hero") : "page"; };
+  const tipOf = el => (el && el.closest && el.closest("[data-tip]") || {}).dataset?.tip || "";
+  const onScreen = () => secOf(document.elementFromPoint(innerWidth/2, innerHeight/2));
+  window.veritasSection = onScreen;
+  const NAME = {usecases:"the four problems", workflows:"the workflows", core:"Beyond LLM", stack:"the stack", arch:"how it connects", audit:"audit and compliance", proof:"the proof", partners:"partners", apps:"what comes next", pilot:"the pilot", hero:"the plant demo"};
+  const name = sec => NAME[sec] || "this part";
+  let last = 0, shown = 0, ignored = 0;
+  function nudge(kind, sec, text, q){
+    const now = Date.now(), gap = ignored >= 3 ? 45000 : 15000;
+    if (!fine || chat.classList.contains("open") || document.body.classList.contains("modal-open") || now - last < gap || shown >= 8) return;
+    last = now; shown++; window.showTip && window.showTip(text, q); send("nudge", sec, kind);
+    setTimeout(() => { if (bubble.classList.contains("show")) ignored++; }, 9000);
+  }
+  const busy = el => !!(el && el.closest && el.closest("a,button,input,textarea,select,label,canvas,[role=button],[role=tab],[data-wf],[data-ask],[data-q],#chat,#bubble,#bot,.t3,#plantModal,#wfModal"));
+  const fine = matchMedia("(pointer:fine)").matches;
+
+  // hover: rest on a section or a tile and Nucleus offers that question
+  let hovEl = null, hovT = 0, hovTip = "";
+  if (fine) addEventListener("mousemove", e => {
+    const el = e.target, tile = el.closest && el.closest("[data-wf],.blu,.uc,.app,.pcard,.tabs3d [role=tab]");
+    const key = tile || el.closest && el.closest("[data-tip]");
+    if (key !== hovEl){ hovEl = key; hovT = Date.now(); return; }
+    if (!key || Date.now() - hovT < (tile ? 2200 : 1300)) return;
+    hovT = Infinity;
+    if (tile){
+      const t = (tile.querySelector("b,h3,h4") || tile).textContent.trim().replace(/^\d+\.\s*/, "").slice(0, 60);
+      if (!t) return;
+      nudge("hover", secOf(tile), `“${t}”: want the 20-second version?`, `Explain "${t}" in plain words: what it does and how mature it is.`); send("hover", secOf(tile), t);
+    } else { const t = tipOf(key); if (t && t !== hovTip){ hovTip = t; window.showTip && !chat.classList.contains("open") && window.showTip(t, t); } }
+  }, {passive:true});
+
+  // clicks that do nothing, and repeated clicks in one spot
+  let clicks = [], dead = [];
+  addEventListener("click", e => {
+    if (busy(e.target)) return;
+    const now = Date.now(), sec = secOf(e.target);
+    clicks = clicks.filter(c => now - c.t < 900 && Math.hypot(c.x - e.clientX, c.y - e.clientY) < 40); clicks.push({t:now, x:e.clientX, y:e.clientY});
+    if (clicks.length >= 3){ clicks = []; send("rage", sec, (e.target.textContent || "").trim().slice(0, 60));
+      return nudge("rage", sec, `That part isn't clickable. Want me to explain ${name(sec)}?`, `Explain ${name(sec)} on this page simply.`); }
+    if (e.target.closest("p,h2,h3,h4,li,.uc,.app,.pcard,.board,.stack,img,svg")){
+      dead = dead.filter(d => now - d.t < 12000 && d.sec === sec); dead.push({t:now, sec}); send("dead", sec, (e.target.textContent || "").trim().slice(0, 60));
+      if (dead.length >= 2){ dead = []; nudge("dead", sec, `Trying to open something in ${name(sec)}? Ask me and I'll show it.`, `Show me more about ${name(sec)}.`); }
+    }
+  }, true);
+
+  // scrolling up and down, hunting for something
+  let lastY = scrollY, dir = 0, flips = [];
+  addEventListener("scroll", () => {
+    const d = Math.sign(scrollY - lastY); if (!d) return;
+    if (dir && d !== dir && Math.abs(scrollY - lastY) > 2){ const now = Date.now(); flips = flips.filter(t => now - t < 8000); flips.push(now);
+      if (flips.length >= 5){ flips = []; const sec = onScreen(); send("thrash", sec, ""); nudge("thrash", sec, "Looking for something? Ask me, e.g. how the pilot works or what it costs to try.", "I'm looking for the key facts: what VERITAS does, what a pilot needs and how long it takes."); } }
+    dir = d; lastY = scrollY; idleFrom = Date.now();
+  }, {passive:true});
+
+  // a long pause on one section
+  let idleFrom = Date.now(), idleSec = "";
+  ["mousemove", "keydown", "click", "touchstart"].forEach(k => addEventListener(k, () => idleFrom = Date.now(), {passive:true}));
+  setInterval(() => { const sec = onScreen(); if (sec !== idleSec){ idleSec = sec; idleFrom = Date.now(); return; }
+    if (Date.now() - idleFrom > 28000){ idleFrom = Infinity; send("dwell", sec, ""); nudge("dwell", sec, `Taking a while on ${name(sec)}? I can explain it in 30 seconds.`, `Explain ${name(sec)} in 30 seconds.`); } }, 2000);
+
+  // selected words: usually a term that needs explaining
+  let selT;
+  document.addEventListener("selectionchange", () => { clearTimeout(selT); selT = setTimeout(() => {
+    const sel = getSelection(), t = String(sel || "").trim().replace(/\s+/g, " ");
+    if (t.length < 2 || t.length > 60 || !sel.anchorNode || (sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest("#chat"))) return;
+    const sec = secOf(sel.anchorNode.parentElement); send("select", sec, t);
+    nudge("select", sec, `“${t}”: want me to explain it?`, `What does "${t}" mean here, in plain words?`);
+  }, 800); });
+
+  // heading for the tab bar or the close button
+  const born = Date.now(); let exited = false;
+  if (fine) document.addEventListener("mouseout", e => { if (exited || e.relatedTarget || e.clientY > 4 || Date.now() - born < 15000) return; exited = true;
+    const sec = onScreen(); send("exit", sec, ""); last = 0; nudge("exit", sec, "Before you go: want the 4-week pilot plan in one minute?", "How does the 4-week pilot work, and what do you need from us?"); });
+
+  // which chapters were seen
+  const seen = new Set();
+  const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target.id)){ seen.add(e.target.id); send("view", e.target.id, ""); } }), {threshold:.4});
+  document.querySelectorAll("section[id]").forEach(s => vio.observe(s));
+})();
+</script>
+<script>
+/* the live chip: reads the records, then lands on the proven cause for the plant on screen */
+(() => {
+  const chip = document.getElementById("liveChip"), txt = document.getElementById("lcText"); if (!chip) return;
+  let run = 0;
+  function play(d){
+    const me = ++run, total = 2400 + Math.floor(Math.random()*3600), t0 = performance.now();
+    chip.classList.remove("done");
+    const tick = () => { if (me !== run) return; const k = Math.min(1, (performance.now() - t0)/1700);
+      txt.innerHTML = `Investigating “${d.complaint.replace(/\.$/, "")}” · ${Math.round(total*k*k).toLocaleString("en-IN")} records read`;
+      if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (me !== run) return; chip.classList.add("done"); txt.innerHTML = `Root cause: <b>${d.cause.replace(/\.$/, "")}</b> · ${d.where.replace(/<[^>]+>/g, "")} · proven in ${(1.6 + Math.random()).toFixed(1)} s`; }, 250); };
+    tick();
+  }
+  document.addEventListener("plant:set", e => play(e.detail));
 })();
 </script>
 </body>

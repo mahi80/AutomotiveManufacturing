@@ -2,6 +2,7 @@
 
 - web/index.html : the whole site (3D plants, workflows, Beyond-LLM scenes, tabs, chat UI)
 - nucleus.py     : Nucleus, the site assistant (POST /api/nucleus)
+- insight.py     : anonymous visitor signals (POST /api/insight/event) and the team summary (GET /api/insight)
 - sapchat.py     : Ask SAP, plain-English questions over a simulated steel plant's SAP + MES (GET/POST /api/sapchat)
 
 Plug it into any FastAPI app with ``veritas_site.mount(app)``. The host app decides sign-in; these paths are meant to be public.
@@ -14,14 +15,16 @@ from fastapi.staticfiles import StaticFiles
 
 from .nucleus import router as nucleus_router
 from .sapchat import router as sapchat_router
+from .insight import router as insight_router
 
 WEB = Path(__file__).resolve().parent / "web"
-PUBLIC_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat")
+PUBLIC_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat", "/api/insight/event")   # GET /api/insight (the summary) stays behind the host app's sign-in
 
 
 def mount(app: FastAPI, prefix: str = "/veritas") -> None:
     app.include_router(nucleus_router)
     app.include_router(sapchat_router)
+    app.include_router(insight_router)
 
     @app.get(prefix, include_in_schema=False)
     def _veritas_root():

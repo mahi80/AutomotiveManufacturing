@@ -418,7 +418,7 @@ section.d{border-top:1px solid var(--rule)}
 .ucgo:hover{background:#f0a530;color:#14171a}
 section.l .lede{color:var(--ink2)}
 /* 3D tabs */
-.tabs3d{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:6px 0 34px;perspective:900px}
+.tabs3d{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:6px 0 34px;perspective:900px}
 .tabs3d button{border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;transform-style:preserve-3d}
 .tabs3d .cap{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px 14px;border-radius:16px;background:linear-gradient(180deg,#ffffff,#eef1f4);border:1px solid #d9dee3;box-shadow:0 1px 0 #fff inset,0 8px 0 #cfd5db,0 14px 24px rgba(20,23,26,.12);transform:rotateX(14deg) translateY(-4px);transition:transform .25s,box-shadow .25s,background .25s}
 .tabs3d .cap b{font-weight:600;font-size:16px}
@@ -432,8 +432,26 @@ section.l .lede{color:var(--ink2)}
 @keyframes tpin{from{opacity:0;transform:rotateX(-10deg) translateY(18px)}to{opacity:1;transform:none}}
 .tph{font-weight:500;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;margin-bottom:8px}
 .tpl{color:var(--ink2);font-size:17px;max-width:62ch;margin-bottom:26px}
-@media (max-width:860px){.tabs3d{grid-template-columns:repeat(5,minmax(132px,1fr));overflow-x:auto;padding:4px 2px 14px}}
+@media (max-width:860px){.tabs3d{grid-template-columns:repeat(6,minmax(132px,1fr));overflow-x:auto;padding:4px 2px 14px}}
 @media (prefers-reduced-motion:reduce){.tp{animation:none}.tabs3d .cap{transition:none}}
+
+.solo-app{display:flex;align-items:center;gap:10px;margin:10px 0 2px;flex-wrap:wrap}
+.solo-app a{font:600 13px var(--sans);color:#14171a;background:#fff8ec;border:1px solid #f0a530;border-radius:999px;padding:7px 13px;text-decoration:none}
+.solo-app a:hover{background:#f0a530}
+.solo-app span{font:500 11px var(--mono);color:var(--ink3)}
+
+.t3{position:relative;height:520px;border-radius:18px;overflow:hidden;border:1px solid var(--rule);background:#f3f5f7;margin:6px 0 26px}
+.t3 canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.t3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t3 .arch-hint{position:absolute;left:14px;bottom:12px;z-index:2}
+.wtag.layer{font:400 12px var(--sans);background:#fff;border:1px solid #dfe3e7;border-radius:10px;padding:7px 11px;box-shadow:0 6px 16px rgba(20,23,26,.1);white-space:normal;width:max-content;max-width:230px}
+.wtag.layer em{display:block;font:500 10.5px var(--mono);color:#b9770e;font-style:normal}
+.wtag.layer b{display:block;font-weight:600}
+.wtag.layer span{display:none;color:var(--ink2);margin-top:3px}
+.wtag.layer.on{border-color:#f0a530;background:#fff8ec}.wtag.layer.on span{display:block}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tp .proof{grid-template-columns:1fr;gap:18px}.tp .proof .board{max-width:760px}
+@media (max-width:860px){.t3{height:420px}.tp .proof{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -452,6 +470,7 @@ section.l .lede{color:var(--ink2)}
     <div class="solo-card">
       <div class="solo-tabs" id="soloTabs"></div>
       <div class="n" id="soloN"></div><h3 id="soloH"></h3><div class="rec" id="soloR"></div>
+      <div class="solo-app" id="soloApp"></div>
       <div class="solo-ctl"><button type="button" id="soloPrev">Back</button><button type="button" id="soloPlay">Pause</button><button type="button" id="soloNext" class="go">Next</button></div>
     </div>
   </div>
@@ -498,35 +517,17 @@ section.l .lede{color:var(--ink2)}
 
 <section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap a tab, then any tile to see it live."><div class="wrap">
   <div class="head"><div class="idx"><i></i>/02 What VERITAS does</div><h2>It runs the investigation an engineer would.</h2></div>
-  <p class="lede">Each problem becomes a workflow: read the records, trace, test, prove, draft the report. Our own Beyond-LLM models find what a new failure looks like, it plugs into what you already run, and it is scored before it goes live.</p>
-  <div class="tabs3d" role="tablist" aria-label="What VERITAS does"><button type="button" role="tab" id="t-wfp" aria-controls="wfp" aria-selected="true" tabindex="0" data-tab="wfp"><span class="cap"><b>Workflows</b><small>11 live</small></span></button><button type="button" role="tab" id="t-core" aria-controls="core" aria-selected="false" tabindex="-1" data-tab="core"><span class="cap"><b>Beyond LLM</b><small>7 models</small></span></button><button type="button" role="tab" id="t-stack" aria-controls="stack" aria-selected="false" tabindex="-1" data-tab="stack"><span class="cap"><b>The stack</b><small>6 layers</small></span></button><button type="button" role="tab" id="t-arch" aria-controls="arch" aria-selected="false" tabindex="-1" data-tab="arch"><span class="cap"><b>How it fits in</b><small>read-only</small></span></button><button type="button" role="tab" id="t-proof" aria-controls="proof" aria-selected="false" tabindex="-1" data-tab="proof"><span class="cap"><b>Proof</b><small>8/10</small></span></button></div>
+  <p class="lede">Each problem becomes a workflow: read the records, trace, test, prove, draft the report. Our own Beyond-LLM models find what a new failure looks like, the agent assembles audit evidence, it plugs into what you already run, and it is scored before it goes live.</p>
+  <div class="tabs3d" role="tablist" aria-label="What VERITAS does"><button type="button" role="tab" id="t-wfp" aria-controls="wfp" aria-selected="true" tabindex="0" data-tab="wfp"><span class="cap"><b>Workflows</b><small>11 live</small></span></button><button type="button" role="tab" id="t-core" aria-controls="core" aria-selected="false" tabindex="-1" data-tab="core"><span class="cap"><b>Beyond LLM</b><small>7 models</small></span></button><button type="button" role="tab" id="t-stack" aria-controls="stack" aria-selected="false" tabindex="-1" data-tab="stack"><span class="cap"><b>The stack</b><small>6 layers</small></span></button><button type="button" role="tab" id="t-arch" aria-controls="arch" aria-selected="false" tabindex="-1" data-tab="arch"><span class="cap"><b>How it fits in</b><small>read-only</small></span></button><button type="button" role="tab" id="t-audit" aria-controls="audit" aria-selected="false" tabindex="-1" data-tab="audit"><span class="cap"><b>Audit &amp; compliance</b><small>IATF 16949</small></span></button><button type="button" role="tab" id="t-proof" aria-controls="proof" aria-selected="false" tabindex="-1" data-tab="proof"><span class="cap"><b>Proof</b><small>8/10</small></span></button></div>
 <div class="tpanes"><div class="tp" id="wfp" role="tabpanel" aria-labelledby="t-wfp"><h3 class="tph">The workflows. Tap one to watch it.</h3><div class="wfs" id="wfs"></div>
 </div>
 <div class="tp" id="core" role="tabpanel" aria-labelledby="t-core" hidden><h3 class="tph">Beyond LLM: models that learn the plant.</h3>
   <p class="tpl">Reading claims and manuals is the easy part, and language models do it well. The hard part is knowing which part, signal or past case a new failure looks like. Our own models learn that from your sensor, part and drawing data, without labels. Seven things they make possible:</p>
-  <svg id="jepa" viewBox="0 0 1180 300" role="img" aria-label="A sensor signal with a hidden stretch goes into our encoder, which predicts the hidden part in latent space and finds the nearest past cases">
-    <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#9aa3ab">
-      <text x="0" y="24">1  plant signal, part hidden</text>
-      <path d="M0 150 C30 140 50 160 80 150 S130 140 160 152 S210 160 240 146" fill="none" stroke="#3d444b" stroke-width="1.6"/>
-      <rect x="244" y="90" width="92" height="120" fill="none" stroke="#f0a530" stroke-dasharray="5 4"/>
-      <text x="252" y="232" fill="#f0a530">hidden</text>
-      <path d="M340 148 C370 152 390 140 420 150" fill="none" stroke="#3d444b" stroke-width="1.6"/>
-      <path d="M440 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
-      <text x="530" y="24">2  our model predicts it</text>
-      <rect x="530" y="95" width="210" height="110" fill="#ffffff" stroke="#cdd2d7"/>
-      <text x="548" y="140" fill="#14171a" font-family="Inter Tight, sans-serif" font-size="20">encoder</text>
-      <text x="548" y="168">in latent space,</text>
-      <text x="548" y="186">not pixel by pixel</text>
-      <path d="M750 150h70" stroke="#5d646a" marker-end="url(#ar2)"/>
-      <text x="840" y="24">3  nearest past cases</text>
-      <g id="dots"></g>
-    </g>
-    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5d646a"/></marker></defs>
-  </svg>
+  <div class="t3" data-s="beyond"><span class="arch-hint">Drag to turn</span></div>
   <div class="bl" id="blList"></div>
   <p class="fine">Every suggestion is scored against your closed cases before it is used, and people still decide.</p>
   </div>
-<div class="tp" id="stack" role="tabpanel" aria-labelledby="t-stack" hidden><h3 class="tph">The stack behind it.</h3><p class=tpl>Each layer does one job, and the final check is rules, not AI.</p><div class="stack" aria-label="The VERITAS technology stack">
+<div class="tp" id="stack" role="tabpanel" aria-labelledby="t-stack" hidden><h3 class="tph">The stack behind it.</h3><p class=tpl>Each layer does one job, and the final check is rules, not AI. Tap a layer.</p><div class="t3" data-s="stack"><span class="arch-hint">Drag to turn · tap a layer</span></div><div class="stack vh" aria-label="The VERITAS technology stack">
         <div><em>Reasoning</em><b>AI investigator</b><span>Forms hypotheses and calls data tools. Claude, or open-weight models on your servers</span></div>
     <div><em>Vision</em><b>Document reader</b><span>Scans, handwritten CAPAs, drawings, GD&amp;T, photos</span></div>
     <div><em>Learning</em><b>Beyond-LLM models</b><span>Our own JEPA-based models: similar past cases and early warning</span></div>
@@ -540,8 +541,9 @@ section.l .lede{color:var(--ink2)}
     <div class="arch-side"><ol class="arch-tour" id="archTour"></ol><p class="arch-note" id="archNote"></p><p class="fine">Read-only at every level. Runs in your cloud (Azure, AWS, GCP) or on your own servers.</p></div>
   </div>
 </div>
+<div class="tp" id="audit" role="tabpanel" aria-labelledby="t-audit" hidden><h3 class="tph">Audit evidence, gathered by the agent.</h3><p class=tpl>The AI agent pulls 8Ds, CAPAs, control plans, calibration, training and supplier PPAP records, maps each to IATF 16949 (formerly ISO/TS 16949) and ISO 9001 clauses, and drafts an audit-readiness report. Every finding links to its evidence. Your auditor decides. <span class="stat s-in">In development</span></p><div class="t3" data-s="audit"><span class="arch-hint">Drag to turn</span></div></div>
 <div class="tp" id="proof" role="tabpanel" aria-labelledby="t-proof" hidden><h3 class="tph">Scored on your closed cases first.</h3><p class=tpl>Before it touches a live case, VERITAS replays complaints you have already solved and is scored against your own answers.</p><div class="proof">
-    <div class="nums"><div><b>8<span style="font:inherit;color:#5d646a">/10</span></b><span>right root cause</span></div><div><b>9<span style="font:inherit;color:#5d646a">/10</span></b><span>affected batches found</span></div></div>
+    <div class="t3" data-s="proof"><span class="arch-hint">Drag to turn</span></div>
     <div><div class="board" role="img" aria-label="Example replay scoreboard">
       <div class="r"><span>complaint</span><span>expected</span><span>found</span><span>score</span></div>
       <div class="r"><span>QM-200481</span><span>ST-05 torque</span><span>ST-05 torque</span><span>100</span></div>
@@ -641,7 +643,7 @@ document.getElementById("wfs").innerHTML = WF.map(([k,n,d,a]) =>
   let h = pts.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i < 3 ? 4.5 : 3}" fill="${i < 3 ? "#14171a" : "#b5bcc3"}"/>`).join("");
   h += pts.slice(0, 3).map(p => `<line x1="${q[0]}" y1="${q[1]}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#f0a530"/>`).join("");
   h += `<rect x="${q[0]-6}" y="${q[1]-6}" width="12" height="12" fill="#f0a530"/><text x="${pts[0][0]+10}" y="${pts[0][1]-8}" fill="#14171a">CASE-2025-014</text>`;
-  document.getElementById("dots").innerHTML = h;
+  { const d = document.getElementById("dots"); if (d) d.innerHTML = h; }
 })();
 </script>
 
@@ -1068,8 +1070,15 @@ document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEv
 // the plant window: step through the investigation with buttons instead of scrolling
 const NAMES = ["Overview", "Complaint", "Trace", "Test", "Prove", "Close"];
 let soloStep = 0, soloPlaying = true, soloTimer = 0;
+// each demo plant in the working app (sign-in needed); electronics and food are site illustrations only
+const APP = {car:"car", pharma:"tablets", fasteners:"fasteners", steel:"steel", moulding:"moulding"};
+function appLink(k){
+  const el = document.getElementById("soloApp"); if (!el) return;
+  el.innerHTML = APP[k] ? `<a href="/twin/?plant=${APP[k]}" target="_blank" rel="noopener">Open the working ${PLANTS[k].name.toLowerCase()} plant ↗</a><span>live app · sign-in</span>` : `<span>Site illustration · not in the demo app yet</span>`;
+}
 function soloGo(i){
   if (!SOLO) return;
+  appLink(order[cur]);
   soloStep = (i + NAMES.length) % NAMES.length; progress = soloStep; soloTimer = performance.now();
   document.querySelectorAll("#soloTabs button").forEach((b, k) => b.setAttribute("aria-current", k === soloStep ? "step" : "false"));
   document.getElementById("soloN").textContent = soloStep ? `/0.${soloStep} ${NAMES[soloStep]}` : `Live · simulated ${P.name.toLowerCase()} plant`;
@@ -1832,6 +1841,222 @@ document.querySelectorAll("[data-tip]").forEach(el => io.observe(el));
 bubble.onclick = () => openChat(tip);
 bubble.onkeydown = e => e.key === "Enter" && openChat(tip);
 </script>
+<script type="module">
+/* ---------- chapter 02 tabs in 3D: Beyond LLM, the stack, proof, audit and compliance ---------- */
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const AMBER = 0xf0a530, RED = 0xe5484d, GREEN = 0x1fbf6a, BLUE = 0x2f79b3, VIOLET = 0x8b7cff, INK = 0x1b2a3a, SLATE = 0x5f7a96;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (x) => Math.max(0, Math.min(1, x)), ph = (t, a, b) => clamp((t - a) / (b - a)), ease = (x) => x*x*(3 - 2*x);
+const V = THREE.Vector3;
+
+const stages = {};
+document.querySelectorAll(".t3[data-s]").forEach(el => { const l = document.createElement("div"); l.className = "t3l"; el.appendChild(l); stages[el.dataset.s] = {el, labels:l}; });
+
+const cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true");
+const r = new THREE.WebGLRenderer({canvas:cv, antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(34, 1, .1, 200);
+
+function world(){
+  const s = new THREE.Scene(); s.background = new THREE.Color(0xf3f5f7); s.environment = env; s.environmentIntensity = .6;
+  s.add(new THREE.HemisphereLight(0xffffff, 0xc5ccd3, 1.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(6, 14, 9); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {left:-14, right:14, top:14, bottom:-14}); s.add(sun);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(26, 48), new THREE.MeshStandardMaterial({color:0xe6e9ed, roughness:.95})); fl.rotation.x = -Math.PI/2; fl.receiveShadow = true; s.add(fl);
+  const g = new THREE.GridHelper(52, 52, 0xcfd4da, 0xdde1e6); g.position.y = .005; s.add(g);
+  return s;
+}
+const M = (c, o={}) => new THREE.MeshStandardMaterial({color:c, metalness:o.m ?? .3, roughness:o.r ?? .45, transparent:o.op !== undefined, opacity:o.op ?? 1, emissive:o.e ?? 0, emissiveIntensity:o.ei ?? 0, side:o.ds ? THREE.DoubleSide : THREE.FrontSide});
+const box = (g, s, p, mat, rad=.08) => { const m = new THREE.Mesh(new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(rad, Math.min(...s)/2.2)), mat); m.position.set(...p); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+const sph = (g, rad, p, mat) => { const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 18, 14), mat); m.position.set(...p); m.castShadow = true; g.add(m); return m; };
+function line(g, a, b, color){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new V(...a), new V(...b)]), new THREE.LineBasicMaterial({color, transparent:true, opacity:0})); g.add(l); return l; }
+function tag(S, html, p, cls=""){ const el = document.createElement("div"); el.className = "wtag " + cls; el.innerHTML = html; el.style.opacity = 0; S.labels.appendChild(el); const o = {el, p:new V(...p), on:0}; S.tags.push(o); return o; }
+
+/* ---------- the scenes ---------- */
+const SC = {
+beyond:{cam:[1.5, 7, 19], tgt:[.5, 2.2, 0], end:10, build(S){
+  const g = S.scene;
+  box(g, [7.8, 3.4, .14], [-6.7, 1.8, -.45], M(0xffffff, {m:0, r:.8}), .08);
+  const X0 = -10.2, X1 = -3.2, f = u => 1.8 + Math.sin(u*17)*.5 + Math.sin(u*43)*.13, g0 = .52, g1 = .72;
+  const P = (u0, u1, n=70) => Array.from({length:n}, (_, i) => { const u = u0 + (u1 - u0)*i/(n - 1); return new V(X0 + (X1 - X0)*u, f(u), -.3); });
+  const tube = (pts, mat) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length*2, .06, 8), mat); g.add(m); return m; };
+  const A = tube(P(0, g0), M(INK, {m:.1})), B = tube(P(g1, 1), M(INK, {m:.1})), C = tube(P(g0, g1, 30), M(AMBER, {e:AMBER, ei:.8}));
+  const cnt = m => m.geometry.index.count;
+  const hidden = new THREE.Mesh(new THREE.BoxGeometry((g1 - g0)*(X1 - X0), 2.2, .3), new THREE.MeshBasicMaterial({color:AMBER, transparent:true, opacity:0, depthWrite:false}));
+  hidden.position.set(X0 + (X1 - X0)*(g0 + g1)/2, 1.8, -.3); g.add(hidden);
+  const hEdge = new THREE.LineSegments(new THREE.EdgesGeometry(hidden.geometry), new THREE.LineBasicMaterial({color:AMBER, transparent:true, opacity:0})); hidden.add(hEdge);
+  box(g, [3.4, .3, 3.4], [0, .15, 0], M(0x3d444b, {m:.5}), .08);
+  box(g, [2.8, 2.8, 2.8], [0, 1.9, 0], M(0xcfe0ef, {op:.32, m:.1, r:.05}), .4);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.8, 1), new THREE.MeshBasicMaterial({color:AMBER, wireframe:true})); core.position.set(0, 1.9, 0); g.add(core);
+  const CL = [["Torque drift", AMBER, [6.6, 2.5, .8]], ["Weld porosity", BLUE, [9.2, 1.7, -1.4]], ["Supplier lot", VIOLET, [7.8, 3.8, -2.2]], ["Coating", GREEN, [9.6, 3.6, 1.6]]];
+  const per = 70, dots = new THREE.InstancedMesh(new THREE.SphereGeometry(.08, 10, 8), new THREE.MeshStandardMaterial({roughness:.4}), CL.length*per); dots.castShadow = true; g.add(dots);
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647; const gs = () => { let u = 0; for (let i = 0; i < 4; i++) u += rnd(); return (u - 2)*.62; };
+  const pos = [], mtx = new THREE.Matrix4(), grey = new THREE.Color(0xa9b1b9), cols = CL.map(c => new THREE.Color(c[1])), tmpC = new THREE.Color();
+  CL.forEach(([, , p], k) => { for (let i = 0; i < per; i++) pos.push([new V(p[0] + gs()*1.1, Math.max(.3, p[1] + gs()*.85), p[2] + gs()*1.1), k]); });
+  pos.forEach(([v], i) => { mtx.makeTranslation(v.x, v.y, v.z); dots.setMatrixAt(i, mtx); dots.setColorAt(i, grey); });
+  const target = new V(6.7, 2.6, .8);
+  const near = pos.map(([v, k], i) => ({i, d:v.distanceTo(target), k})).filter(o => o.k === 0).sort((a, b) => a.d - b.d).slice(0, 5);
+  const links = near.map(o => line(g, target.toArray(), pos[o.i][0].toArray(), AMBER));
+  const q = sph(g, .2, [0, 0, 0], M(AMBER, {e:AMBER, ei:1.3}));
+  const gapC = new V(X0 + (X1 - X0)*(g0 + g1)/2, 1.8, -.3), encC = new V(0, 1.9, 0), curve = new THREE.QuadraticBezierCurve3(encC, new V(3.6, 4.8, .6), target);
+  const t1 = tag(S, "<b>1 · Plant signal</b>a stretch of it is hidden", [-6.7, 4, -.45], "card"), t2 = tag(S, "<b>2 · Our encoder</b>predicts the hidden part, in latent space", [0, 4.1, 0], "card"), t3 = tag(S, "<b>3 · Memory of past cases</b>grouped by what failed", [8, 5.7, -.6], "card");
+  const cl = CL.map(([nm, , p]) => tag(S, nm, [p[0], p[1] - 1.5, p[2]], "card sm"));
+  const res = tag(S, "<b>Nearest: CASE-2025-014 · 0.94</b>torque tool drift · fix on record", [6.7, 3.7, .8], "card ok");
+  let lastC = -1;
+  return t => {
+    A.geometry.setDrawRange(0, Math.floor(cnt(A)*ease(ph(t, 0, 1.4)))); B.geometry.setDrawRange(0, Math.floor(cnt(B)*ease(ph(t, .5, 1.7))));
+    t1.on = ph(t, .2, .8); const hv = ph(t, 1, 1.5)*(1 - ph(t, 4.4, 4.9)); hidden.material.opacity = .14*hv; hEdge.material.opacity = hv;
+    if (t < 2){ q.visible = false; } else if (t < 3.4){ q.visible = true; q.position.lerpVectors(gapC, encC, ease(ph(t, 2, 3.4))); }
+    else if (t < 5){ q.visible = false; } else { q.visible = true; q.position.copy(curve.getPoint(ease(ph(t, 5, 6.6)))); }
+    const busy = t > 3.4 && t < 5; core.rotation.y += busy ? .12 : .01; core.rotation.x += .004; core.scale.setScalar(busy ? 1 + Math.sin(t*14)*.06 : 1);
+    t2.on = ph(t, 3.2, 3.8); C.geometry.setDrawRange(0, Math.floor(cnt(C)*ease(ph(t, 3.6, 4.8))));
+    const c = Math.round(ph(t, 5.2, 6)*20)/20; if (c !== lastC){ lastC = c; pos.forEach(([, k], i) => dots.setColorAt(i, tmpC.copy(grey).lerp(cols[k], c))); dots.instanceColor.needsUpdate = true; }
+    t3.on = ph(t, 5, 5.6); cl.forEach(x => x.on = ph(t, 5.6, 6.2));
+    links.forEach((l, i) => l.material.opacity = ph(t, 6.6 + i*.12, 6.9 + i*.12)); res.on = ph(t, 7.4, 8);
+  };
+}},
+
+stack:{cam:[10, 8.5, 15.5], tgt:[.4, 4.3, 0], end:11, build(S){
+  const g = S.scene;
+  const L = [["Digital twin", "Simulation", "3D replica of the line, for demos and replay", SLATE], ["Document reader", "Vision", "Scans, handwritten CAPAs, drawings, GD&T, photos", BLUE], ["Beyond-LLM models", "Learning", "Our own JEPA-based models: similar past cases and early warning", VIOLET],
+    ["AI investigator", "Reasoning", "Forms hypotheses and calls data tools. Claude, or open-weight models on your servers", AMBER], ["Check engine", "Rules", "Limits, control plans, tolerances. No AI in the final check", RED], ["Evidence ledger", "Trust", "Hash-chained log of every read and sign-off", GREEN]];
+  const anims = [];
+  const slabs = L.map(([n, k, d, c], i) => {
+    const grp = new THREE.Group(); g.add(grp);
+    const top = box(grp, [7, .42, 4.2], [0, 0, 0], M(0xffffff, {m:.05, r:.6}), .14); top.userData.i = i;
+    box(grp, [7.06, .14, 4.26], [0, -.17, 0], M(c, {m:.2, r:.4}), .05);
+    const e = new THREE.Group(); e.position.set(1.6, .21, 0); grp.add(e);
+    if (i === 0){ box(e, [3, .1, .5], [0, .05, 0], M(0x2a333e)); const it = [0, 1, 2].map(j => box(e, [.3, .25, .3], [-1.2 + j, .23, 0], M(0x9fb4c7, {m:.5}), .04)); anims.push(t => it.forEach((m, j) => m.position.x = -1.3 + ((t*.8 + j) % 3) - .2)); }
+    if (i === 1){ const sh = new THREE.Mesh(new THREE.PlaneGeometry(2, 1.4), M(0xfbfbf7, {m:0, r:.9})); sh.rotation.x = -Math.PI/2; sh.position.y = .02; e.add(sh); for (let j = 0; j < 4; j++) box(e, [1.4 - j*.2, .02, .05], [-.1, .04, -.45 + j*.3], M(0x8a95a2, {m:0}), .01); const bar = box(e, [2.1, .06, .07], [0, .08, 0], M(AMBER, {e:AMBER, ei:.9}), .02); anims.push(t => bar.position.z = Math.sin(t*2)*.65); }
+    if (i === 2){ const cl = new THREE.Group(); cl.position.y = .7; e.add(cl); let sd = 3; const rn = () => (sd = (sd*16807) % 2147483647)/2147483647; for (let j = 0; j < 44; j++) sph(cl, .06, [(rn() - .5)*1.6, (rn() - .5)*.8, (rn() - .5)*1.6], M([VIOLET, AMBER, BLUE][j % 3], {m:.1})); anims.push(t => cl.rotation.y = t*.6); }
+    if (i === 3){ const N = [[0, .7, 0], [-.8, .45, -.5], [.8, .45, -.5], [-.6, .5, .6], [.7, .55, .6]]; const nodes = N.map(p => sph(e, .13, p, M(AMBER, {e:AMBER, ei:.4}))); [[0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [2, 4]].forEach(([a, b]) => { const l = line(e, N[a], N[b], 0x3d444b); l.material.opacity = .8; }); anims.push(t => nodes.forEach((n, j) => n.material.emissiveIntensity = .3 + .9*Math.max(0, Math.sin(t*3 - j)))); }
+    if (i === 4){ [-.7, .7].forEach(x => box(e, [.16, 1, .16], [x, .5, 0], M(0x3d444b))); const arm = box(e, [1.5, .1, .1], [0, .85, 0], M(0xffffff, {m:.2}), .03); const lamp = sph(e, .14, [0, 1.15, 0], M(GREEN, {e:GREEN, ei:1})); anims.push(t => { const ok = Math.sin(t*1.3) > -.3; lamp.material.color.setHex(ok ? GREEN : RED); lamp.material.emissive.setHex(ok ? GREEN : RED); arm.rotation.z = ok ? .5 : 0; }); }
+    if (i === 5){ const ch = new THREE.Group(); ch.position.y = .45; e.add(ch); for (let j = 0; j < 4; j++){ const tor = new THREE.Mesh(new THREE.TorusGeometry(.26, .07, 10, 24), M(GREEN, {m:.6, r:.3})); tor.position.x = -.6 + j*.4; tor.rotation.y = j % 2 ? Math.PI/2 : 0; tor.castShadow = true; ch.add(tor); } anims.push(t => ch.rotation.x = Math.sin(t)*.15); }
+    const tg = tag(S, `<em>${k}</em><b>${n}</b><span>${d}</span>`, [-4.6, 0, 0], "layer");
+    return {grp, top, c, tg};
+  });
+  const pkt = sph(g, .2, [-1.8, 0, 1.4], M(AMBER, {e:AMBER, ei:1.4}));
+  const capt = tag(S, "Rules check the answer. <b>No AI in the final check.</b>", [5.4, 0, 0], "card warn");
+  S.pick = ray => { const h = ray.intersectObjects(slabs.map(s => s.top))[0]; S.pinned = h ? h.object.userData.i : null; };
+  return t => {
+    const gap = .08 + ease(ph(t, 0, 1.4))*.95, y = i => .45 + i*(.42 + gap);
+    const auto = Math.min(5, Math.max(-1, Math.floor((t - 1.6)/1.35))), act = S.pinned ?? auto;
+    slabs.forEach((s, i) => { s.grp.position.y = y(i); s.tg.p.y = y(i) + .1; s.tg.on = ph(t, .3 + i*.12, .8 + i*.12); s.tg.el.classList.toggle("on", i === act);
+      s.top.material.emissive.setHex(s.c); s.top.material.emissiveIntensity = i === act ? .22 : 0; });
+    pkt.position.y = t < 1.6 ? .2 : y(0) + (y(5) - y(0))*ph(t, 1.6, 9.7) + .5; pkt.visible = t > 1.4 && !S.pinned;
+    capt.p.y = y(4) + .2; capt.on = act === 4 ? 1 : 0;
+    anims.forEach(a => a(t));
+  };
+}},
+
+proof:{cam:[0, 9.5, 23], tgt:[0, 4.3, 0], end:13.5, build(S){
+  const g = S.scene;
+  box(g, [13.6, .35, 1.9], [-3.4, .55, 0], M(0x2a333e, {m:.3}), .06); [-9.6, -3.4, 2.8].forEach(x => [-.8, .8].forEach(z => box(g, [.16, .4, .16], [x, .2, z], M(0x3d444b))));
+  [-1.25, 1.25].forEach(z => box(g, [.3, 3.4, .3], [-2, 1.7, z], M(0x3d444b, {m:.5}))); box(g, [.4, .35, 2.9], [-2, 3.45, 0], M(0x3d444b, {m:.5}));
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.8), new THREE.MeshBasicMaterial({color:0x9fd0ff, transparent:true, opacity:.22, side:THREE.DoubleSide, depthWrite:false})); scan.rotation.y = Math.PI/2; scan.position.set(-2, 1.9, 0); g.add(scan);
+  const R1 = [1, 1, 1, 0, 1, 1, 1, 0, 1, 1], R2 = [1, 1, 1, 1, 1, 1, 1, 0, 1, 1];
+  const NAMES = ["QM-200481 · ST-05 torque", "QM-200517 · ST-02 weld", "QM-200533 · supplier lot L-77", "QM-200560 · ST-07 water test", "QM-200588 · ST-03 paint", "QM-200602 · ST-05 torque", "QM-200619 · ST-01 body", "QM-200634 · ST-04 trim", "QM-200650 · ST-06 alignment", "QM-200671 · ST-02 weld"];
+  const cases = R1.map(() => box(g, [1.1, .16, .8], [-12, .82, 0], M(0xffffff, {m:.05, r:.6}), .04));
+  const ghost = () => M(0xdfe3e7, {op:.4, m:.1});
+  const T1 = R1.map((_, i) => box(g, [.82, .78, .82], [5.4, .45 + i*.84, 0], ghost(), .08)), T2 = R2.map((_, i) => box(g, [.82, .78, .82], [9.2, .45 + i*.84, 0], ghost(), .08));
+  const src = tag(S, "<b>Your closed complaints</b>with the answers your engineers found", [-8, 2, 0], "card"), gate = tag(S, "<b>Replay</b>VERITAS never sees the answer", [-2, 4.4, 0], "card");
+  const now = tag(S, "", [-2, 1.4, 1.2], "card sm"), c1 = tag(S, "", [5.4, 9.2, 0], "card"), c2 = tag(S, "", [9.2, 9.2, 0], "card"), fin = tag(S, "Pilot targets · example cases", [7.3, -.2, 2.4], "card sm");
+  const x = (i, t) => -10 + 2.4*(t - .3 - i*.75);
+  return t => {
+    src.on = ph(t, .2, .8); gate.on = ph(t, .8, 1.4); scan.material.opacity = .12 + .12*Math.sin(t*6);
+    let d1 = 0, ok1 = 0, d2 = 0, ok2 = 0, at = -1;
+    cases.forEach((c, i) => { const xi = x(i, t); c.visible = xi > -10.3 && xi < 3.3; c.position.x = xi;
+      const past = xi > -2; c.material.color.setHex(past ? (R1[i] ? 0xbff0d5 : 0xffc9cb) : 0xffffff); if (Math.abs(xi + 2) < .7) at = i;
+      const done = xi >= 3.3, k = ph(xi, 3.3, 4.3);
+      [[T1, R1], [T2, R2]].forEach(([T, R], w) => { const m = T[i].material; if (done){ m.opacity = .4 + .6*k; m.color.setHex(R[i] ? GREEN : RED); T[i].scale.setScalar(1 + .15*Math.sin(k*Math.PI)); } else { m.opacity = .4; m.color.setHex(0xdfe3e7); T[i].scale.setScalar(1); } });
+      if (done){ d1++; ok1 += R1[i]; d2++; ok2 += R2[i]; } });
+    if (at >= 0){ now.on = 1; now.el.innerHTML = `${NAMES[at]} · <b style="display:inline;color:${R1[at] ? "#138a4c" : "#c4262e"}">${R1[at] ? "found ✓" : "missed ✕"}</b>`; } else now.on = 0;
+    c1.on = ph(t, 5.6, 6); c1.el.innerHTML = `<b>${ok1}/${d1 || 0}</b>right root cause`; c2.on = ph(t, 5.6, 6); c2.el.innerHTML = `<b>${ok2}/${d2 || 0}</b>affected batches found`;
+    fin.on = ph(t, 12.6, 13.2);
+  };
+}},
+
+audit:{cam:[1, 8.5, 21], tgt:[1.4, 2.4, 0], end:13.5, build(S){
+  const g = S.scene;
+  const SRC = [["8D reports", AMBER], ["CAPAs", RED], ["Control plans", BLUE], ["Calibration records", VIOLET], ["Training records", GREEN], ["Supplier PPAP", SLATE]];
+  const CLS = [["7.1.5", "Measurement and calibration", 0, "Minor: 2 gauges past calibration"], ["7.2", "Competence", 1, "Conforms · 22 records"], ["8.4", "Supplier control", 1, "Conforms · 9 PPAPs"], ["8.7", "Nonconforming output", 1, "Conforms · 31 NCRs"], ["10.2", "Corrective action", 1, "Conforms · 14 8Ds"]];
+  const sx = -8.6, sz = i => -3.75 + i*1.5, PX = i => 4.6 + i*1.9, px = 0, pz = () => -1.2;
+  SRC.forEach(([n, c], i) => { box(g, [1.3, .12, 1], [sx, .06, sz(i)], M(0x3d444b)); for (let j = 0; j < 6; j++) box(g, [1.1, .08, .8], [sx, .17 + j*.1, sz(i)], M(j % 2 ? 0xffffff : c, {m:0, r:.7}), .02); });
+  const srcT = SRC.map(([n], i) => tag(S, n, [sx - .2, 1.2, sz(i)], "card sm"));
+  box(g, [2.6, .4, 2.6], [0, .2, 0], M(0x3d444b, {m:.5}), .1);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .06, 12, 64), M(AMBER, {e:AMBER, ei:.6})); ring.position.set(0, 2.4, 0); g.add(ring);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.7, 1), new THREE.MeshBasicMaterial({color:AMBER, wireframe:true})); core.position.copy(ring.position); g.add(core);
+  const coreT = tag(S, "<b>AI agent</b>reads every record, maps it to a clause", [0, 4.2, 0], "card");
+  const pil = CLS.map(([id, n, ok], i) => { box(g, [1.3, .2, 1.3], [PX(i), .1, pz(i)], M(0x3d444b)); const fill = box(g, [1, 1, 1], [PX(i), .2, pz(i)], M(ok ? GREEN : AMBER, {m:.2, r:.4, op:.92}), .08); fill.scale.y = .01; return {fill, t:tag(S, `<b>${id}</b>${n}`, [PX(i), 1, pz(i)], "card sm")}; });
+  const PER = 7, N = SRC.length*PER, sheets = [];
+  for (let j = 0; j < N; j++){ const s = j % SRC.length, c = j % CLS.length; const m = box(g, [.55, .04, .4], [sx, 1, sz(s)], M(0xffffff, {m:0, r:.7}), .01); m.add(new THREE.Mesh(new THREE.BoxGeometry(.56, .045, .08), M(SRC[s][1], {m:0}))); m.visible = false; sheets.push({m, s, c, ts:1.2 + j*.14}); }
+  const per = CLS.map((_, c) => sheets.filter(o => o.c === c).length);
+  // the report: drawn once on a canvas
+  const rc = document.createElement("canvas"); rc.width = 1024; rc.height = 1400; const x = rc.getContext("2d");
+  x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, 1024, 1400); x.fillStyle = "#14171a"; x.fillRect(0, 0, 1024, 150);
+  x.fillStyle = "#fff"; x.font = "700 46px Inter Tight, Arial, sans-serif"; x.fillText("Audit readiness report", 56, 92); x.font = "400 26px monospace"; x.fillStyle = "#f0a530"; x.fillText("IATF 16949 · ISO 9001 · Example plant", 56, 132);
+  x.fillStyle = "#14171a"; x.font = "600 28px monospace"; x.fillText("CLAUSE   AREA                    STATUS", 56, 230); x.fillRect(56, 248, 912, 3);
+  CLS.forEach(([id, n, ok, st], i) => { const yy = 310 + i*96; x.font = "600 30px monospace"; x.fillStyle = "#14171a"; x.fillText(id, 56, yy); x.font = "400 28px Arial, sans-serif"; x.fillText(n, 210, yy);
+    x.fillStyle = ok ? "#138a4c" : "#b9770e"; x.font = "600 26px Arial, sans-serif"; x.fillText(st, 210, yy + 38); x.fillStyle = "#dfe3e7"; x.fillRect(56, yy + 58, 912, 2); });
+  x.fillStyle = "#14171a"; x.font = "600 30px Arial, sans-serif"; x.fillText("Summary: 4 clauses conform · 1 minor finding", 56, 870);
+  x.font = "400 26px Arial, sans-serif"; ["Every finding links to the records behind it.", "Evidence pack: 42 records, hash-chained.", "Next: recalibrate gauges G-114 and G-131."].forEach((l, i) => x.fillText(l, 56, 930 + i*44));
+  x.save(); x.translate(700, 1200); x.rotate(-.12); x.strokeStyle = "#c62828"; x.fillStyle = "#c62828"; x.lineWidth = 7; x.strokeRect(-250, -62, 500, 124); x.font = "700 40px Arial, sans-serif"; x.textAlign = "center"; x.fillText("DRAFT · FOR AUDITOR", 0, 14); x.restore();
+  const tex = new THREE.CanvasTexture(rc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const rep = new THREE.Group(); rep.position.set(-.4, 0, 3.6); g.add(rep);
+  box(rep, [3.3, 4.4, .06], [0, 2.4, -.04], M(0x3d444b, {m:.3}), .03);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(3.15, 4.3), new THREE.MeshBasicMaterial({map:tex, toneMapped:false})); face.position.set(0, 2.4, 0); rep.add(face);
+  const repT = tag(S, "<b>Drafted by the agent, signed by people</b>your auditor reviews every finding", [-1.4, 5.1, 3.6], "card ok");
+  const P = new V(), A = new V(), B = new V(), cpos = ring.position;
+  return t => {
+    srcT.forEach((s, i) => s.on = ph(t, .2 + i*.08, .6 + i*.08)); coreT.on = ph(t, .8, 1.4)*(1 - ph(t, 9.4, 9.8));
+    ring.rotation.x = Math.PI/2 + Math.sin(t)*.2; ring.rotation.y += .01; core.rotation.y += t > 1.2 && t < 9 ? .08 : .01;
+    const arrived = CLS.map(() => 0);
+    sheets.forEach(o => { const k = t - o.ts; o.m.visible = k > 0 && k < 2; if (k >= 2) arrived[o.c]++;
+      if (!o.m.visible) return; A.set(sx, 1, sz(o.s)); B.set(PX(o.c), .4 + 2.6*(arrived[o.c] + 1)/per[o.c], pz(o.c));
+      if (k < 1){ const u = ease(k); P.lerpVectors(A, cpos, u); P.y += Math.sin(u*Math.PI)*1.2; } else { const u = ease(k - 1); P.lerpVectors(cpos, B, u); P.y += Math.sin(u*Math.PI)*1.4; }
+      o.m.position.copy(P); o.m.rotation.y = k*3; });
+    pil.forEach((p, i) => { const h = .01 + 2.6*(arrived[i]/per[i]); p.fill.scale.y += (h - p.fill.scale.y)*.15; p.fill.position.y = .2 + p.fill.scale.y/2; p.t.p.y = p.fill.scale.y + .9 + (i % 2)*1.1; p.t.on = ph(t, 1, 1.6);
+      if (t > 8.6){ p.t.el.innerHTML = `<b>${CLS[i][0]}</b>${CLS[i][2] ? "Conforms ✓" : "Minor finding"}`; p.t.el.classList.toggle("ok", !!CLS[i][2]); p.t.el.classList.toggle("warn", !CLS[i][2]); } else { p.t.el.innerHTML = `<b>${CLS[i][0]}</b>${CLS[i][1]}`; p.t.el.classList.remove("ok", "warn"); } });
+    const rk = ease(ph(t, 9.6, 10.8)); rep.visible = rk > 0; rep.scale.setScalar(.01 + rk*.99); rep.position.y = (1 - rk)*-2; repT.on = ph(t, 11, 11.6);
+  };
+}},
+};
+
+/* ---------- one renderer, moved into whichever tab is showing ---------- */
+let active = null, t0 = performance.now(), yaw = 0, drag = null, moved = 0, visible = false;
+const io = new IntersectionObserver(([e]) => visible = e.isIntersecting, {threshold:.05});
+function activate(tab){
+  const k = document.getElementById(tab)?.querySelector(".t3[data-s]")?.dataset.s;
+  const S = SC[k]; if (!S || !stages[k]){ active = null; return; }
+  if (!S.built){ S.scene = world(); S.tags = []; S.labels = stages[k].labels; S.update = S.build(S); S.built = true; }
+  stages[k].el.prepend(cv); active = S; t0 = performance.now(); yaw = 0; S.pinned = null;
+  io.disconnect(); io.observe(stages[k].el); size();
+}
+function size(){ if (!active) return; const el = cv.parentElement, w = el.clientWidth, h = el.clientHeight; if (!w) return; r.setSize(w, h, false); cam.aspect = w/h; cam.fov = w < 700 ? 48 : 34; cam.updateProjectionMatrix(); }
+addEventListener("resize", size);
+document.addEventListener("tab:show", e => activate(e.detail));
+const sel = document.querySelector(".tabs3d [aria-selected=true]"); if (sel) activate(sel.dataset.tab);
+cv.addEventListener("pointerdown", e => { drag = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => { if (drag !== null){ yaw += (e.clientX - drag)*.006; moved += Math.abs(e.clientX - drag); drag = e.clientX; } });
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+cv.addEventListener("pointerup", e => { drag = null; if (moved > 6 || !active?.pick) return; const b = cv.getBoundingClientRect(); ndc.set((e.clientX - b.left)/b.width*2 - 1, -(e.clientY - b.top)/b.height*2 + 1); ray.setFromCamera(ndc, cam); active.pick(ray); });
+const v = new V(), tg = new V(), up = new V(0, 1, 0);
+(function loop(){
+  requestAnimationFrame(loop);
+  if (!active || !visible || document.body.classList.contains("modal-open")) return;
+  const el = (performance.now() - t0)/1000; if (!reduce && el > active.end + 3) t0 = performance.now();
+  const t = reduce ? active.end : Math.min(el, active.end);
+  active.update(t);
+  tg.set(...active.tgt); v.set(...active.cam).sub(tg).applyAxisAngle(up, yaw + (reduce ? 0 : Math.sin(performance.now()/5000)*.08)).add(tg); cam.position.copy(v); cam.lookAt(tg);
+  r.render(active.scene, cam);
+  const w = cv.clientWidth, h = cv.clientHeight;
+  active.tags.forEach(o => { v.copy(o.p).project(cam); o.el.style.transform = `translate(${(v.x*.5 + .5)*w}px, ${(-v.y*.5 + .5)*h}px) translate(-50%, -100%)`; o.el.style.opacity = v.z < 1 ? o.on : 0; });
+})();
+</script>
+
 <script>
 /* chapter 02 tabs: click, arrow keys, and links like #core open the matching tab */
 (() => {
@@ -1841,6 +2066,7 @@ bubble.onkeydown = e => e.key === "Enter" && openChat(tip);
     tabs.forEach(t => { const on = t.dataset.tab === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
     document.querySelectorAll(".tp").forEach(p => p.hidden = p.id !== k);
     dispatchEvent(new Event("resize"));   // the 3D views size themselves once shown
+    document.dispatchEvent(new CustomEvent("tab:show", {detail:k}));
   }
   bar.addEventListener("click", e => { const t = e.target.closest("[role=tab]"); if (t) show(t.dataset.tab); });
   bar.addEventListener("keydown", e => { const i = tabs.indexOf(document.activeElement); if (i < 0) return;

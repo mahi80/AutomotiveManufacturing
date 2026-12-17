@@ -87,6 +87,8 @@ The durations below are indicative elapsed time after a pilot customer, technica
 **Indicative duration:** 2–3 weeks  
 **Priority:** P0; release gate
 
+Execution checklist: [Pilot Security and Tenant-Isolation Test Plan](PILOT_SECURITY_TEST_PLAN.md). This is a test specification; it must not be treated as completed validation until results are recorded against a specific commit and environment.
+
 **Work**
 - Configure a dedicated `CONNECTOR_KEY` in the deployment secret manager; verify encryption, rotation/re-encryption procedure and failure behaviour. Never commit secrets.
 - Review session management, OAuth configuration, email-code flow, invitation policy, role enforcement and default-deny behaviour.

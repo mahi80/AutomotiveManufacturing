@@ -617,6 +617,11 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 .cnav:active{transform:translateY(2px);box-shadow:0 1px 0 #cfd5db}
 .dots b{cursor:pointer}
 @media (pointer:coarse){.cnav{display:none}.cc{flex-basis:58%}}
+
+#bot{touch-action:none}
+#bot.dragging{transition:none;cursor:grabbing;filter:drop-shadow(0 18px 24px rgba(20,23,26,.3))}
+#bot:not(.docked):hover{cursor:grab}
+#bubble.free:after{display:none}
 </style>
 </head>
 <body>
@@ -1393,13 +1398,18 @@ const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.Icosahedr
 const orbit = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.TorusGeometry(1.75, .02, 3, 48)), new THREE.LineBasicMaterial({color:0x6d767e}));
 const core = new THREE.Mesh(new THREE.BoxGeometry(.62, .62, .62), new THREE.MeshBasicMaterial({color:AMBER}));
 const disc = new THREE.Mesh(new THREE.CircleGeometry(1.25, 40), new THREE.MeshBasicMaterial({color:0x14171a}));
-bs.add(disc, shell, orbit, core);
+const head = new THREE.Group(); head.add(disc, shell, orbit, core); bs.add(head);
+let mx = innerWidth/2, my = innerHeight/2; addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+const botEl = document.getElementById("bot");
 window.botState = "idle";
 const bclock = new THREE.Clock();
 (function spin(){
   requestAnimationFrame(spin);
   const t = bclock.getElapsedTime(), fast = window.botState === "thinking" ? 4 : window.botState === "speaking" ? 2.2 : 1;
   if (!reduce){ shell.rotation.y += .008*fast; shell.rotation.x += .004*fast; core.rotation.x += .02*fast; core.rotation.y += .03*fast; orbit.rotation.x = 1.2 + Math.sin(t*.8)*.2; orbit.rotation.y += .01*fast; }
+  const r = botEl.getBoundingClientRect(), lx = Math.max(-1, Math.min(1, (mx - (r.left + r.width/2))/400)), ly = Math.max(-1, Math.min(1, (my - (r.top + r.height/2))/300));
+  if (!reduce){ head.rotation.y += (lx*.55 - head.rotation.y)*.08; head.rotation.x += (ly*.45 - head.rotation.x)*.08;
+    core.position.x += (lx*.42 - core.position.x)*.1; core.position.y += (-ly*.42 - core.position.y)*.1; core.position.z = .45; }
   core.scale.setScalar(window.botState === "thinking" ? 1 + Math.sin(t*10)*.12 : window.botState === "speaking" ? 1 + Math.abs(Math.sin(t*7))*.22 : 1 + Math.sin(t*2)*.04);
   br.render(bs, bcam);
 })();
@@ -2040,6 +2050,28 @@ function openChat(q, opt){
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
 document.querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click", () => chat.classList.contains("open") && b === bot ? closeChat() : openChat()));
+// Nucleus can be dragged anywhere; it remembers the spot (where the browser allows) and the tip bubble follows it
+(() => {
+  let pos = null, start = null, dragging = false;
+  try { pos = JSON.parse(localStorage.getItem("nucleusPos") || "null"); } catch (e) {}
+  const clamp = p => ({x:Math.max(6, Math.min(innerWidth - bot.offsetWidth - 6, p.x)), y:Math.max(70, Math.min(innerHeight - bot.offsetHeight - 6, p.y))});
+  function place(){
+    if (bot.classList.contains("docked") || !pos){ bot.style.left = bot.style.top = bot.style.right = bot.style.bottom = ""; bubble.style.left = bubble.style.top = bubble.style.right = bubble.style.bottom = ""; bubble.classList.remove("free"); return; }
+    pos = clamp(pos); bot.style.left = pos.x + "px"; bot.style.top = pos.y + "px"; bot.style.right = bot.style.bottom = "auto";
+    const left = pos.x + bot.offsetWidth/2 > innerWidth/2;   // bubble on the side with more room
+    bubble.classList.add("free"); bubble.style.right = bubble.style.bottom = "auto";
+    bubble.style.top = Math.max(70, pos.y + bot.offsetHeight/2 - 30) + "px";
+    bubble.style.left = (left ? pos.x - 262 : pos.x + bot.offsetWidth + 10) + "px";
+  }
+  bot.addEventListener("pointerdown", e => { if (bot.classList.contains("docked")) return; const r = bot.getBoundingClientRect(); start = {px:e.clientX, py:e.clientY, x:r.left, y:r.top}; dragging = false; bot.setPointerCapture(e.pointerId); });
+  bot.addEventListener("pointermove", e => { if (!start) return; const dx = e.clientX - start.px, dy = e.clientY - start.py;
+    if (!dragging && Math.hypot(dx, dy) < 6) return; dragging = true; bot.classList.add("dragging"); pos = {x:start.x + dx, y:start.y + dy}; place(); });
+  bot.addEventListener("pointerup", () => { if (!start) return; start = null; bot.classList.remove("dragging"); if (dragging){ try { localStorage.setItem("nucleusPos", JSON.stringify(pos)); } catch (e) {} window.veritasTrack && window.veritasTrack("hover", "bot", "moved Nucleus"); } });
+  bot.addEventListener("click", e => { if (dragging){ e.stopImmediatePropagation(); e.preventDefault(); dragging = false; } }, true);
+  bot.addEventListener("dblclick", () => { pos = null; try { localStorage.removeItem("nucleusPos"); } catch (e) {} place(); });   // double-click: back to the corner
+  new MutationObserver(place).observe(bot, {attributes:true, attributeFilter:["class"]});
+  addEventListener("resize", place); place();
+})();
 document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => openChat(b.dataset.ask)));
 document.querySelectorAll("[data-wf]").forEach(b => b.addEventListener("click", () => window.openWorkflow && window.openWorkflow(b.dataset.wf)));
 document.getElementById("chatClose").onclick = closeChat;

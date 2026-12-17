@@ -24,7 +24,7 @@ Return JSON only, no markdown, with exactly these keys:
  "containment": "<one sensible first containment step>",
  "missing": "<what the complaint does not say that matters most>"}
 Give 3 to 4 hypotheses ranked most likely first, covering process, material or supplier, measurement, and design or handling where relevant. 4 to 6 data rows.
-Use the plant's words (heat, lot, batch, station, torque, CoA). Never claim a root cause is proven. If the text is not a manufacturing problem, return {"summary": "not a manufacturing complaint", "hypotheses": [], "data": [], "containment": "", "missing": ""}.{lang}"""
+Keep every value under 25 words. Use the plant's words (heat, lot, batch, station, torque, CoA). Never claim a root cause is proven. If the text is not a manufacturing problem, return {"summary": "not a manufacturing complaint", "hypotheses": [], "data": [], "containment": "", "missing": ""}.{lang}"""
 
 FALLBACK = [
     (r"torque|loose|bolt|nut|fasten", [("Torque tool drift or wrong program", "Loose joints after assembly", "Torque traces for the affected batch vs limits"),
@@ -76,7 +76,7 @@ async def triage(body: Triage, request: Request):
     try:
         async with httpx.AsyncClient(timeout=45) as c:
             r = await c.post("https://api.anthropic.com/v1/messages", headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                             json={"model": os.environ.get("NUCLEUS_MODEL") or os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5", "max_tokens": 1200,
+                             json={"model": os.environ.get("NUCLEUS_MODEL") or os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5", "max_tokens": 3000,
                                    "system": PROMPT.replace("{lang}", lang), "messages": [{"role": "user", "content": body.text}]})
         r.raise_for_status()
         out = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
@@ -85,4 +85,4 @@ async def triage(body: Triage, request: Request):
         return {"summary": str(j.get("summary", ""))[:300], "hypotheses": list(j.get("hypotheses", []))[:5], "data": list(j.get("data", []))[:8],
                 "containment": str(j.get("containment", ""))[:300], "missing": str(j.get("missing", ""))[:300], "ai": True}
     except (httpx.HTTPError, ValueError, AttributeError, TypeError) as e:
-        return {**fallback(body.text), "why": type(e).__name__}
+        return {**fallback(body.text), "why": type(e).__name__ + (" · " + r.json().get("stop_reason", "") if "r" in dir() and isinstance(e, ValueError) else "")}

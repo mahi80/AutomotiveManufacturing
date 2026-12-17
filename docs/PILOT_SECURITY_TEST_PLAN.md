@@ -124,6 +124,10 @@ Document any authentication flow that is intentionally unavailable in the pilot.
 - [ ] Tests verify that failed or malicious requests cannot trigger source-system mutation.
 - [ ] The product clearly labels any connector capability that is not yet certified as read-only.
 
+- [ ] Live ServiceNow record creation is denied unless `SERVICENOW_WRITEBACK_ENABLED=1` is explicitly configured.
+- [ ] When live ServiceNow write-back is enabled, only workspace admins and quality-role users may invoke it.
+- [ ] The local/mock ServiceNow path is distinguishable from an external live write and cannot be mistaken for a customer-system update.
+
 **Important:** Application-side query checks are not a substitute for read-only credentials enforced by the source system.
 
 ## 7. Upload, document and export controls

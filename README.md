@@ -10,6 +10,10 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 
 ![Status: pre-launch](https://img.shields.io/badge/status-pre--launch-f59e0b) ![Backend: FastAPI](https://img.shields.io/badge/backend-FastAPI-059669) ![Twin: Next.js and Three.js](https://img.shields.io/badge/twin-Next.js%20%2B%20Three.js-111827) ![Data: simulated](https://img.shields.io/badge/data-simulated-64748b)
 
+## Product roadmap
+
+The detailed delivery plan, phases, priorities, engineering workstreams, pilot metrics and release gates are in [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md).
+
 ## What it does
 
 | Capability | What happens |

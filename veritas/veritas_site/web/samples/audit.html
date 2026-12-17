@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sample audit-readiness pack · VERITAS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/index.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#14171a;font:14px/1.55 "Inter Tight",Inter,system-ui,sans-serif}
+.page{max-width:880px;margin:28px auto;background:#fff;border:1px solid #dde1e5;border-radius:18px;padding:40px 46px;box-shadow:0 10px 0 #e3e7eb}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:20px auto 0;padding:0 6px}
+.brand{display:flex;gap:9px;align-items:center;font-weight:600;letter-spacing:.2em;text-decoration:none;color:#14171a}
+button{font:600 14px "Inter Tight",sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0951f;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer}
+.ex{display:inline-block;font:600 11px "IBM Plex Mono",monospace;color:#a3181f;border:1.5px solid #e5484d;border-radius:6px;padding:3px 8px;letter-spacing:.06em}
+h1{font-size:30px;letter-spacing:-.03em;margin:12px 0 4px;font-weight:600}h2{font-size:17px;margin:26px 0 8px;font-weight:600;border-bottom:1px solid #dde1e5;padding-bottom:6px}
+.meta{font:500 12px "IBM Plex Mono",monospace;color:#59616a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #eef0f2;vertical-align:top}th{background:#f3f5f7;font-weight:600}
+.ok{color:#138a4c;font-weight:600}.warn{color:#b9770e;font-weight:600}.bad{color:#c4262e;font-weight:600}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px}.note{background:#fff8ec;border:1px solid #f0d7a8;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:13px}
+ul{margin:4px 0 4px 18px;padding:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid #dde1e5;border-radius:12px;padding:12px 14px}.card b{display:block}
+.foot{margin-top:28px;font:500 11px "IBM Plex Mono",monospace;color:#8a929a;border-top:1px solid #dde1e5;padding-top:10px}
+@media print{body{background:#fff}.bar{display:none}.page{border:0;box-shadow:none;margin:0;padding:0;max-width:none}}
+@media (max-width:700px){.page{padding:24px 20px;margin:12px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><a class="brand" href="../"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a><button onclick="print()">Download PDF</button></div>
+<main class="page">
+<span class="ex">EXAMPLE · SIMULATED</span>
+<h1>Audit-readiness pack · IATF 16949 and ISO 9001</h1><p class="meta">Example plant · prepared by the VERITAS agent · for review by your internal auditor · not a certification</p>
+<h2>Summary</h2><p><b>4 clauses conform · 1 minor finding.</b> 42 records checked. Every line below links to its source record.</p>
+<table><tr><th>Clause</th><th>Area</th><th>Status</th><th>Evidence checked</th></tr>
+<tr><td>7.1.5</td><td>Monitoring and measuring resources (calibration)</td><td class="warn">Minor finding</td><td>Calibration register, 38 gauges. <b>G-114 and G-131 past their calibration date</b> (12 and 19 days).</td></tr>
+<tr><td>7.2</td><td>Competence</td><td class="ok">Conforms</td><td>22 training records for operators on critical stations; all current.</td></tr>
+<tr><td>8.4</td><td>Control of externally provided processes and products</td><td class="ok">Conforms</td><td>9 PPAPs approved; supplier scorecards current.</td></tr>
+<tr><td>8.7</td><td>Control of nonconforming outputs</td><td class="ok">Conforms</td><td>31 NCRs with disposition, segregation and sign-off.</td></tr>
+<tr><td>10.2</td><td>Nonconformity and corrective action</td><td class="ok">Conforms</td><td>14 8Ds closed with verified effectiveness.</td></tr></table>
+<h2>Finding 1 · Minor · 7.1.5</h2><p><b>What:</b> Two gauges (G-114 bore gauge, G-131 torque checker) used past their calibration due date. <b>Risk:</b> parts measured with them may be unverified. <b>Proposed action:</b> recalibrate both, check parts measured since the due date, and block overdue gauges in the calibration system.</p>
+<h2>Evidence index</h2>
+<table><tr><th>#</th><th>Record</th><th>Source</th></tr>
+<tr><td>E-01</td><td>Calibration register export, 38 gauges</td><td class="mono">QMS · CAL-REG</td></tr>
+<tr><td>E-02</td><td>Training matrix, critical stations</td><td class="mono">HR / LMS</td></tr>
+<tr><td>E-03</td><td>PPAP approvals and scorecards</td><td class="mono">Supplier portal</td></tr>
+<tr><td>E-04</td><td>NCR log with dispositions</td><td class="mono">SAP QM · notifications</td></tr>
+<tr><td>E-05</td><td>8D register with effectiveness checks</td><td class="mono">QMS · 8D</td></tr></table>
+<div class="note">IATF 16949 replaced ISO/TS 16949 in 2016. This pack helps you prepare for an audit; the auditor and your quality head decide.</div><p class="foot">EXAMPLE · simulated plant data · no real company, person or record · prepared to show what VERITAS produces</p></main></body></html>

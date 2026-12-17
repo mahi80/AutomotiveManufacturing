@@ -622,6 +622,97 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 #bot.dragging{transition:none;cursor:grabbing;filter:drop-shadow(0 18px 24px rgba(20,23,26,.3))}
 #bot:not(.docked):hover{cursor:grab}
 #bubble.free:after{display:none}
+
+/* mission */
+.mission{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:68px 0 64px}
+.mission .m1{font:600 clamp(34px,5vw,64px)/1.02 var(--sans);letter-spacing:-.04em;margin:0}
+.mission .m2{color:var(--ink2);font-size:clamp(17px,1.6vw,21px);max-width:62ch;margin:18px 0 0;line-height:1.5}
+.mission .m3{font:500 13px var(--mono);color:#b9770e;margin:20px 0 0}
+/* try your own complaint */
+.tryc{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:22px 24px;box-shadow:0 10px 0 #e3e7eb}
+.tryc em,.tl-h em,.dl em{font:500 11.5px var(--mono);color:#b9770e;font-style:normal}
+.tryc h3,.tl-h h3{font-weight:500;font-size:clamp(22px,2.3vw,28px);letter-spacing:-.02em;margin:4px 0}
+.tryc p{color:var(--ink2);font-size:14.5px;max-width:62ch}
+/* 8D timeline */
+.tl8d{margin-top:22px;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:24px;box-shadow:0 10px 0 #e3e7eb}
+.tl-axis{display:flex;justify-content:space-between;margin:16px 0 6px 128px;font:500 11px var(--mono);color:var(--ink3)}
+.tl-row{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:center;margin:10px 0}
+.tl-row>b{font-size:14px}
+.tl-bar{display:flex;height:46px;border-radius:12px;background:#f3f5f7;overflow:hidden}
+.tl-bar i{width:0;flex:none;background:var(--c);font:600 11.5px var(--sans);font-style:normal;color:#14171a;display:flex;flex-direction:column;justify-content:center;padding:0 8px;white-space:nowrap;overflow:hidden;transition:width 1.1s cubic-bezier(.2,.8,.2,1);border-right:2px solid #fff}
+.tl-bar i small{font:500 10.5px var(--mono);opacity:.75}
+.tl8d.go .tl-bar i{width:var(--w)}
+.tl-row.vx .tl-bar i{box-shadow:0 0 0 0 rgba(240,165,48,.5);animation:ping 1.6s infinite}
+.tl-end{grid-column:2;font:500 12px var(--mono);color:var(--ink2)}
+.tl-end b{color:#138a4c}
+.tl-zoom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px 128px}
+.tl-zoom span{background:#fff8ec;border:1px solid #f0d7a8;border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--ink2)}
+.tl-zoom b{display:block;color:#14171a;font-size:13.5px}
+/* downloads */
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.dl em{width:100%}
+.dl a{display:flex;flex-direction:column;text-decoration:none;color:#14171a;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #dfe3e7;border-radius:14px;padding:10px 14px;box-shadow:0 4px 0 #cfd5db;transition:transform .15s}
+.dl a:hover{transform:translateY(-2px)}.dl a b{font-size:14px}.dl a span{font:500 11px var(--mono);color:var(--ink3)}
+/* chat: triage card, language switch */
+#chat .lang{display:inline-flex;border:1px solid #dfe3e7;border-radius:999px;background:#f3f5f7;padding:2px;margin-left:auto;margin-right:6px;cursor:pointer}
+#chat .lang span{font:600 11.5px var(--sans);padding:3px 8px;border-radius:999px;color:var(--ink3)}
+#chat .lang span.on{background:#fff;color:#14171a;box-shadow:0 1px 3px rgba(20,23,26,.15)}
+.m.tri{max-width:100%}
+.m.tri .hyp{margin:8px 0 4px 18px;padding:0;display:grid;gap:7px}
+.m.tri .hyp li b{display:block;font-size:13.5px}.m.tri .hyp li span{display:block;font-size:12.5px;color:var(--ink2)}.m.tri .hyp li small{display:block;font:500 11px var(--mono);color:#138a4c}
+.m.tri .dh{font:600 11.5px var(--mono);color:var(--ink3);margin-top:8px}
+.m.tri .dchips{display:grid;gap:4px;margin:4px 0}
+.m.tri .dchips span{font-size:12px;background:#fff;border:1px solid #e3e7eb;border-radius:8px;padding:5px 8px}.m.tri .dchips b{color:#2f79b3}
+.m.tri .cont,.m.tri .miss{font-size:12.5px;margin-top:6px}
+@media (max-width:760px){
+  .mission{padding:44px 0}
+  .tl-axis,.tl-zoom{margin-left:0}.tl-row{grid-template-columns:1fr}.tl-end{grid-column:1}.tl-zoom{grid-template-columns:1fr 1fr}
+  .tl-bar i{font-size:0}.tl-bar i small{font-size:0}
+}
+
+/* hero on one line */
+.plant-pick .watch{margin-left:6px;font:600 14.5px var(--sans);border-radius:12px;padding:8px 16px;background:linear-gradient(180deg,#ffd27a,#f0a530);border:1px solid #e0951f;color:#14171a;box-shadow:0 5px 0 #c47f12,0 10px 18px rgba(240,165,48,.28);transform:none}
+.plant-pick .watch:hover{transform:translateY(-2px);box-shadow:0 7px 0 #c47f12,0 14px 22px rgba(240,165,48,.3)}
+.plant-pick .watch:active{transform:translateY(4px);box-shadow:0 1px 0 #c47f12}
+.plant-pick{flex-wrap:wrap;row-gap:10px}
+/* the tip: small, calm, closable */
+#bubble{display:flex;align-items:center;gap:9px;max-width:280px;padding:8px 8px 8px 12px;border-radius:999px;font:500 13px/1.35 var(--sans);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid #e3e7eb;box-shadow:0 8px 24px rgba(20,23,26,.12)}
+#bubble:after{display:none}
+#bubble .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#f0a530;box-shadow:0 0 0 3px rgba(240,165,48,.2)}
+#bubble #bubbleText{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#bubble #bubbleX{flex:none;width:22px;height:22px;border-radius:50%;border:0;background:#f3f5f7;color:#59616a;cursor:pointer;font:600 14px/1 var(--sans)}
+#bubble #bubbleX:hover{background:#e3e7eb}
+/* movable, resizable chat */
+#chat header{cursor:move;user-select:none}
+#chat.moving{transition:none;user-select:none}
+#chatGrip{position:absolute;right:4px;bottom:4px;width:16px;height:16px;cursor:nwse-resize;z-index:3;background:linear-gradient(135deg,transparent 50%,#cfd5db 50%,#cfd5db 60%,transparent 60%,transparent 70%,#cfd5db 70%,#cfd5db 80%,transparent 80%)}
+@media (pointer:coarse){#chatGrip{display:none}#chat header{cursor:default}}
+
+/* engine modules and applications: click to expand */
+.xh{font:600 12px var(--mono);color:var(--ink3);margin:26px 0 10px}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.xgrid.apps2{grid-template-columns:repeat(4,1fr)}
+.xcard{background:linear-gradient(180deg,#fff,#f6f7f9);border:1px solid #dfe3e7;border-radius:16px;box-shadow:0 5px 0 #d9dee3,0 12px 22px rgba(20,23,26,.05);transition:transform .2s,box-shadow .2s}
+.xcard:hover{transform:translateY(-2px)}
+.xcard[open]{background:#fff;border-color:#f0a530;box-shadow:0 2px 0 #e0951f,0 14px 26px rgba(240,165,48,.15);transform:translateY(3px)}
+.xcard summary{list-style:none;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;cursor:pointer}
+.xcard summary::-webkit-details-marker{display:none}
+.xt{flex:1}.xt b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em}.xt small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.xp{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f3f5f7;font:600 16px/1 var(--sans);font-style:normal;transition:transform .25s,background .2s}
+.xcard[open] .xp{transform:rotate(45deg);background:#f0a530}
+.xcard ul{margin:0;padding:0 16px 14px 34px;color:var(--ink2);font-size:13.5px;display:grid;gap:4px;animation:fadein .3s}
+.xcard.app summary{flex-wrap:wrap}
+.xs{font:600 10.5px var(--mono);padding:3px 8px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.xs.live{color:#138a4c;border-color:#1fbf6a;background:#f0fbf5}.xs.mid{color:#b9770e;border-color:#f0a530;background:#fff8ec}.xs.plan{color:var(--ink3)}
+@media (max-width:1000px){.xgrid,.xgrid.apps2{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.xgrid,.xgrid.apps2{grid-template-columns:1fr}}
+
+.mission .inds{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.mission .inds span{font:500 12px var(--mono);color:var(--ink3);margin-right:4px}
+.mission .inds a{font:500 13px var(--sans);color:#14171a;text-decoration:none;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #dfe3e7;border-radius:10px;padding:6px 11px;box-shadow:0 3px 0 #cfd5db}
+.mission .inds a:hover{transform:translateY(-1px)}
+.xcard.app .xt{flex:1 1 calc(100% - 40px)}
+.xcard.app .xs{order:3;margin-top:2px}
 </style>
 </head>
 <body>
@@ -651,13 +742,20 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
       <h1 class="rise"><span><span>Root cause.</span></span><span><span>Proven.</span></span></h1>
       <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
       <div class="livechip" id="liveChip" aria-live="polite"><i></i><span id="lcText">Reading records…</span></div>
-      <div class="plant-pick" role="group" aria-label="Explore a plant"><span>Showing <b id="plantName">Car assembly</b> · tap a plant to explore</span>
-        <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
-      <div class="cta"><button class="btn solid" type="button" id="watch">Watch it investigate</button><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
+      <div class="plant-pick" role="group" aria-label="Explore a plant"><span><b id="plantName">Car assembly</b> · tap a plant</span>
+        <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button><button class="btn solid watch" type="button" id="watch">Watch it investigate</button></div>
+
     </div></div>
   </div>
 </div>
 
+
+<section class="mission" id="mission" data-tip="What is VERITAS for?"><div class="wrap">
+  <p class="m1">From “we think” to “we know”.</p>
+  <p class="m2">VERITAS makes every business decision provable. It investigates what went wrong, proves why from the original records, and shows what it costs, so people decide on evidence, not guesswork.</p>
+  <p class="m3">AI that investigates. Evidence that holds.</p>
+  <div class="inds"><span>For every kind of plant</span><a href="?for=auto-tier1">Automotive</a><a href="?for=pharma">Pharma</a><a href="?for=steel">Steel and metals</a><a href="?for=fasteners">Fasteners</a><a href="?for=moulding">Plastics</a><a href="?for=electronics">Electronics</a><a href="?for=food">Food and beverage</a></div>
+</div></section>
 
 <section class="l" id="usecases" data-tip="Which problems does VERITAS solve first?"><div class="wrap">
   <div class="head"><div class="idx"><i></i>/01 The problem</div><h2>Every plant loses money in the same four places.</h2></div>
@@ -666,31 +764,31 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M2 16h20v-3l-3-1-3-4H8l-3 4-3 1z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2" fill="#f0a530" stroke="#f0a530"/></svg>
       <h3>Warranty failures</h3><p class="q">Claims arrive months after shipping, each written a different way.</p>
       <p>Groups claims by failure, traces each to the component, supplier lot and the line readings from the week it was built, and sizes the exposure.</p>
-      <div class="ex"><em>Example</em>212 claims → 3 failure modes → 1 supplier lot</div>
+      <div class="ex"><em>Example · auto</em>212 claims → 3 failure modes → 1 supplier lot</div>
       <ul class="src"><li>Warranty claims</li><li>Dealer reports</li><li>Serial genealogy</li><li>SAP QM</li></ul><button type="button" class="ucgo" data-wf="warranty">VERITAS fix: Warranty failures · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/><rect x="15" y="14" width="5" height="5" fill="#f0a530" stroke="none"/></svg>
       <h3>Incoming inspection</h3><p class="q">A supplier lot passes on paper and fails on the line.</p>
       <p>Checks each lot's certificate against the spec and the supplier's history, sets the sampling level, and flags lots to hold before they reach production.</p>
-      <div class="ex"><em>Example</em>Lot L-77: certificate 34 HRC, our test 29 HRC → hold</div>
+      <div class="ex"><em>Example · fasteners</em>Lot L-77: certificate 34 HRC, our test 29 HRC → hold</div>
       <ul class="src"><li>Goods receipts</li><li>Inspection lots</li><li>Certificates (PDF)</li><li>AQL plans</li></ul><button type="button" class="ucgo" data-wf="incoming">VERITAS fix: Incoming QC · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><path d="M12 3v18M5 21h14M4 8l4 7H0zM20 8l4 7h-8z"/><path d="M4 8h16"/><rect x="10" y="1" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
       <h3>Wastage: BOM vs actual</h3><p class="q">The BOM says 12.4 kg per unit. The plant uses 13.1.</p>
       <p>Reconciles the standard BOM with actual goods issues and scrap, by station and revision, and shows whether the gap is scrap, a wrong allowance or an outdated drawing.</p>
-      <div class="ex"><em>Example</em>+5.6% steel · most of it blanking scrap at the press</div>
+      <div class="ex"><em>Example · steel and metals</em>+5.6% material · most of it blanking scrap at the press</div>
       <ul class="src"><li>BOM</li><li>Goods issues</li><li>Scrap logs</li><li>Drawing weights</li></ul><button type="button" class="ucgo" data-wf="waste">VERITAS fix: Wastage · see it</button></article>
     <article class="uc"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><rect x="10" y="10" width="4" height="4" fill="#f0a530" stroke="none"/></svg>
       <h3>Customer complaints</h3><p class="q">A complaint names a symptom, not a cause.</p>
       <p>Traces it to the batch, station and reading that caused it, proves it from the records, and drafts the 8D or CAPA for sign-off.</p>
-      <div class="ex"><em>Example</em>Loose wheel nuts → torque tool drift at station 5</div>
+      <div class="ex"><em>Example · pharma</em>3 lots failing dissolution → granule moisture at 4.1%</div>
       <ul class="src"><li>Complaints</li><li>Batches</li><li>Sensor history</li><li>ServiceNow</li></ul><button type="button" class="ucgo" data-wf="root">VERITAS fix: Root cause · see it</button></article>
   </div>
   <div class="copq" id="copq">
     <div class="copq-h"><em>Your numbers · estimate</em><h3>What poor quality costs you, in 20 seconds.</h3><p>Change the numbers to your plant's. They stay in your browser.</p></div>
     <div class="copq-in">
-      <label>Annual revenue<span>₹ crore</span><input type="number" id="cqRev" value="500" min="1" inputmode="decimal"></label>
+      <label>Annual revenue<span>$ million</span><input type="number" id="cqRev" value="60" min="1" inputmode="decimal"></label>
       <label>Scrap and rework<span>% of revenue</span><input type="number" id="cqScrap" value="2.5" min="0" step="0.1" inputmode="decimal"></label>
       <label>Warranty claims<span>a year</span><input type="number" id="cqClaims" value="400" min="0" inputmode="numeric"></label>
-      <label>Cost per claim<span>₹</span><input type="number" id="cqCpc" value="25000" min="0" inputmode="numeric"></label>
+      <label>Cost per claim<span>$</span><input type="number" id="cqCpc" value="300" min="0" inputmode="numeric"></label>
       <label>8Ds or CAPAs<span>a month</span><input type="number" id="cq8d" value="12" min="0" inputmode="numeric"></label>
       <label>Hours per investigation<span>engineer hours</span><input type="number" id="cqHrs" value="30" min="0" inputmode="numeric"></label>
     </div>
@@ -701,6 +799,22 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
       <button type="button" class="copq-go" data-lead="calculator">Check this on your own data</button>
     </div>
     <p class="fine">Pilot targets, not results: 15% less scrap and rework, 10% fewer warranty claims, 60% less investigation time. A pilot measures your real numbers.</p>
+  </div>
+  <div class="tryc">
+    <div><em>Try it now</em><h3>Paste one of your complaints.</h3><p>Nucleus gives you the likely causes to test, the check for each, and the exact SAP, MES and sensor data VERITAS would pull. Leave out names and personal data.</p></div>
+    <button type="button" class="copq-go" data-triage>Try your own complaint</button>
+  </div>
+  <div class="tl8d" id="tl8d">
+    <div class="tl-h"><em>One complaint, two ways</em><h3>8D in hours, not weeks.</h3></div>
+    <div class="tl-axis" aria-hidden="true"><span>Day 0</span><span>Day 5</span><span>Day 10</span><span>Day 15</span></div>
+    <div class="tl-row"><b>Today</b><div class="tl-bar">
+      <i style="--w:13%;--c:#cfd5db">Team and containment<small>2 days</small></i><i style="--w:20%;--c:#b9c2cb">SAP and MES exports<small>3 days</small></i><i style="--w:33%;--c:#a3adb7">Spreadsheets and meetings<small>5 days</small></i><i style="--w:14%;--c:#8f9aa5">Cause agreed<small>2 days</small></i><i style="--w:13%;--c:#7b8692">Report<small>2 days</small></i>
+    </div><span class="tl-end">10–15 working days</span></div>
+    <div class="tl-row vx"><b>With VERITAS</b><div class="tl-bar">
+      <i style="--w:7%;--c:#f0a530"><small>same day</small></i>
+    </div><span class="tl-end"><b>Same day</b> · read, trace, test, prove, draft · engineer signs</span></div>
+    <div class="tl-zoom"><span><b>Minutes</b> read the complaint</span><span><b>~1 hour</b> trace and test every station</span><span><b>~2 hours</b> proof and draft 8D</span><span><b>Same day</b> engineer reviews and signs</span></div>
+    <p class="fine">Today: a typical manual 8D from industry practice. With VERITAS: pilot targets, not results.</p>
   </div>
 </div></section>
 
@@ -780,14 +894,9 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 </div></section>
 
 <section class="l" id="apps" data-tip="Which application fits my plant?"><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/05 What comes next</div><h2>One engine. Plant first, then the money trail.</h2></div>
-  <p class="lede">Any investigation built on scattered evidence works the same way. Manufacturing quality runs today. Warranty, finance and insurance use the same engine next.</p>
-  <div class="apps">
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 34V18l8 5v-5l8 5v-5l8 5V8h6v26z"/><rect x="29" y="12" width="4" height="4" fill="#f0a530" stroke="none"/></svg><h3>Industrial</h3><p>Any plant: auto, pharma, electronics, food, metals, plastics</p><div class="st live"><i></i>Working demo</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M4 26h32v-5l-5-2-4-6H13l-5 6-4 2z"/><circle cx="11" cy="27" r="3.5"/><circle cx="29" cy="27" r="3.5" fill="#f0a530" stroke="#f0a530"/></svg><h3>Automotive</h3><p>Warranty and dealer claims</p><div class="st"><i></i>Claim reading built</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><rect x="6" y="5" width="22" height="30"/><path d="M11 12h12M11 18h12M11 24h7"/><rect x="24" y="24" width="10" height="10" fill="#f0a530" stroke="none"/></svg><h3>Finance</h3><p>Supplier cost recovery first</p><div class="st"><i></i>Planned</div></div>
-    <div class="app"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0d1013" stroke-width="1.5" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 14-13 17C13 33 7 28 7 19V9z"/><rect x="17" y="16" width="6" height="6" fill="#f0a530" stroke="none"/></svg><h3>Insurance</h3><p>Claims and evidence</p><div class="st"><i></i>Planned</div></div>
-  </div>
+  <div class="head"><div class="idx"><i></i>/05 The platform</div><h2>One engine. Four applications.</h2></div>
+  <p class="lede">VERITAS owns the investigation engine. Each application adds its own industry workflows, rules and integrations on top. Tap any card to open it.</p>
+  <p class="xh">The core engine · shared by every application</p><div class="xgrid core"><details class="xcard "><summary><span class="xt"><b>Document and data intelligence</b><small>Reads every record</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Ingests PDFs, spreadsheets, emails, reports and system records</li><li>Extracts and normalises the facts that matter</li><li>Spots missing, inconsistent and conflicting records</li><li>Builds a connected timeline of the case</li></ul></details><details class="xcard "><summary><span class="xt"><b>AI investigation and reasoning</b><small>Thinks like an investigator</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Understands the problem or exception</li><li>Generates competing explanations</li><li>Works out the evidence each one needs</li><li>Plans the next most useful query and updates as evidence arrives</li></ul></details><details class="xcard "><summary><span class="xt"><b>Evidence verification</b><small>Nothing unproven gets through</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Links every finding to the original record and field</li><li>Re-fetches sources to verify key claims</li><li>Deterministic calculations and business rules</li><li>Flags uncertainty and blocks unsupported conclusions</li></ul></details><details class="xcard "><summary><span class="xt"><b>Impact and risk</b><small>What it costs, what it touches</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Quantifies financial and operational exposure</li><li>Finds every affected batch, supplier, claim or record</li><li>Prioritises by severity, value and risk</li><li>Shows the assumptions behind every number</li></ul></details><details class="xcard "><summary><span class="xt"><b>Reporting and workflow</b><small>Ready for sign-off</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Structured, evidence-linked reports (8D, CAPA, case reports)</li><li>Routes cases to the right reviewer</li><li>Captures approvals, corrections and outcomes</li><li>Complete investigation and audit history</li></ul></details><details class="xcard "><summary><span class="xt"><b>Continuous learning</b><small>Gets measurably better</small></span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Measures accuracy and completeness</li><li>Learns from human corrections and final outcomes</li><li>Builds benchmarks from your closed cases</li><li>Tests every change against history before release</li></ul></details></div><p class="xh">Applications</p><div class="xgrid apps2"><details class="xcard app"><summary><span class="xt"><b>VERITAS Industrial</b><small>Manufacturing quality, production and root cause</small></span><span class="xs live">Working demo</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Production defects and quality failures</li><li>Compares defective batches with good runs</li><li>Traces affected lots, components and supplier materials</li><li>Evidence-backed 8D, CAPA and corrective-action reports</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Automotive</b><small>Vehicle warranty, component failure and dealer claims</small></span><span class="xs mid">Claim reading built</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Warranty claims grouped by failure, not by wording</li><li>Repair histories, service records and component data</li><li>Recurring failures and supplier defect patterns</li><li>Warranty exposure across affected vehicles</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Finance</b><small>Accounts payable, procurement and supplier investigations</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Invoice vs purchase order and goods receipt discrepancies</li><li>Duplicate invoices and payment exceptions</li><li>Supplier bank-detail changes and pricing anomalies</li><li>Contract compliance and audit-ready case reports</li></ul></details><details class="xcard app"><summary><span class="xt"><b>VERITAS Insurance</b><small>Claims, coverage and claims evidence</small></span><span class="xs plan">Planned</span><i class="xp" aria-hidden="true">+</i></summary><ul><li>Claim submissions against policy terms</li><li>Missing, conflicting or contradictory documents</li><li>Repair estimates, invoices, photos and incident reports</li><li>Evidence-backed recommendations for adjusters</li></ul></details></div><p class="fine">Applications are product specialisations of one engine, not separate businesses. Statuses are honest: only Industrial runs as a working demo today.</p>
 </div></section>
 
 <section class="l" id="pilot" data-tip="What does a pilot need from us?"><div class="wrap">
@@ -798,16 +907,23 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
     <div><em>Week 3</em><b>Shadow</b><span>Runs beside your team</span></div>
     <div><em>Week 4</em><b>Decide</b><span>Go or no-go</span></div>
   </div>
+  <div class="dl"><em>Take it with you</em>
+    <a href="security.html" target="_blank" rel="noopener"><b>IT and security</b><span>One page for your IT head</span></a>
+    <a href="samples/8d.html" target="_blank" rel="noopener"><b>Sample 8D</b><span>Example · simulated</span></a>
+    <a href="samples/audit.html" target="_blank" rel="noopener"><b>Audit-readiness pack</b><span>Example · IATF 16949</span></a>
+    <a href="samples/warranty.html" target="_blank" rel="noopener"><b>Warranty analysis</b><span>Example · simulated</span></a>
+  </div>
   <div class="pilot-go"><button type="button" class="copq-go" data-lead="pilot">Book a 4-week pilot</button><span>Nucleus asks six quick questions and gives you a readiness score.</span></div>
 </div></section>
 
-<footer><div class="wrap"><span>VERITAS</span><span>Demo plants are simulated. No customer data is shown. This page records anonymous clicks, scrolls and questions to improve it: no cookies, no personal data.</span></div></footer>
+<footer><div class="wrap"><span>VERITAS · AI that investigates. Evidence that holds.</span><span>Demo plants are simulated. No customer data is shown. This page records anonymous clicks, scrolls and questions to improve it: no cookies, no personal data.</span></div></footer>
 
-<div id="bubble" role="button" tabindex="0"><small>NUCLEUS</small><span id="bubbleText"></span></div>
+<div id="bubble" role="button" tabindex="0"><i class="dot" aria-hidden="true"></i><span id="bubbleText"></span><button type="button" id="bubbleX" aria-label="Close tip">×</button></div>
 <button id="bot" type="button" aria-label="Ask Nucleus" data-chat><canvas id="botgl" width="192" height="192"></canvas></button>
 <div id="chat" role="dialog" aria-label="Ask Nucleus">
-  <header><div><b>Nucleus</b><span id="botState">VERITAS assistant · online</span></div><button type="button" id="voice" class="ib" aria-pressed="false" aria-label="Read answers aloud" title="Read answers aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button type="button" id="chatClose" aria-label="Close chat">×</button></header>
+  <header><div><b>Nucleus</b><span id="botState">VERITAS assistant · online</span></div><button type="button" id="langBtn" class="lang" aria-label="Language: English. Switch to Hindi" title="English / हिन्दी"><span class="on">EN</span><span>हिं</span></button><button type="button" id="voice" class="ib" aria-pressed="false" aria-label="Read answers aloud" title="Read answers aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button type="button" id="chatClose" aria-label="Close chat">×</button></header>
   <div id="log" aria-live="polite"></div>
+  <span id="chatGrip" aria-hidden="true" title="Drag to resize"></span>
   <div class="chips" id="chips"></div>
   <div class="sapmode"><button type="button" id="sapToggle" aria-pressed="false"><i></i>Steel plant SAP</button><span>Ask the demo steel plant’s SAP and MES</span></div>
   <form id="chatForm"><input id="chatIn" placeholder="Ask anything…" autocomplete="off" aria-label="Your question"><button type="button" id="mic" class="ib" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="submit">Send</button></form>
@@ -1272,7 +1388,23 @@ function openPlant(k, step){
   m.querySelector("iframe").setAttribute("aria-label", `${PLANTS[k].name}: live plant view`);
   document.body.classList.add("modal-open");
 }
-let picked = !!SOLO, progress = 0, shown = 0;
+// industry links for sales outreach: /veritas/?for=auto-tier1 pins that plant and speaks that industry's language
+const FOR = {
+  "auto-tier1": {plant:"car", label:"Tier-1 auto suppliers", sub:"From an OEM complaint to the station, batch and reading, with the 8D ready for your customer. IATF 16949 and PPAP evidence on file."},
+  "pharma": {plant:"pharma", label:"pharma manufacturers", sub:"From a deviation or OOS result to the batch step and reading that caused it, with the CAPA drafted for QA. GMP evidence on file."},
+  "steel": {plant:"steel", label:"steel plants", sub:"From a coil rejection to the heat, line and reading that caused it, with every affected coil found."},
+  "fasteners": {plant:"fasteners", label:"fastener makers", sub:"From a field failure to the heat-treat lot and furnace reading, with the 8D ready for your customer."},
+  "moulding": {plant:"moulding", label:"plastic moulders", sub:"From flash or short shots to the press, mould and parameter that drifted, with every affected run found."},
+  "electronics": {plant:"electronics", label:"electronics assembly", sub:"From field returns to the reflow profile and panel lot that caused them."},
+  "food": {plant:"food", label:"food and beverage plants", sub:"From a spoilage complaint to the batch and the CCP reading, with every batch to hold found."},
+};
+const FORK = FOR[new URLSearchParams(location.search).get("for")] || null;
+if (FORK && !SOLO){
+  const sub = document.querySelector(".hero .wrap>p"); if (sub) sub.textContent = FORK.sub;
+  const idx = document.querySelector(".hero .idx"); if (idx) idx.lastChild.textContent = `/0.0 Manufacturing intelligence for ${FORK.label}`;
+  window.veritasFor = FORK.label;
+}
+let picked = !!SOLO || !!FORK, progress = 0, shown = 0;
 const order = Object.keys(PLANTS); let cur = 0;
 document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEventListener("click", () => {
   if (!SOLO){ openPlant(b.dataset.plant); return; }
@@ -1307,7 +1439,8 @@ if (SOLO){
   setInterval(() => { if (soloPlaying && performance.now() - soloTimer > (soloStep ? 5200 : 9000)) soloGo(soloStep + 1); }, 400);
   cur = order.indexOf(SOLO); document.title = `${PLANTS[SOLO].name} · VERITAS`;
 }
-setPlant(SOLO || "car");
+const FIRST = SOLO || (FORK && FORK.plant) || order[Math.floor(Math.random()*order.length)];   // a different plant each visit
+setPlant(FIRST); if (!SOLO) cur = order.indexOf(FIRST);
 if (SOLO) soloGo(new URLSearchParams(location.search).has("step") ? 1 : 0);
 document.querySelectorAll("#watch,[data-watch]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); openPlant(order[cur], true); }));
 if (!reduce) setInterval(() => { if (!picked && progress < .4 && !document.hidden){ cur = (cur + 1) % order.length; setPlant(order[cur]); } }, 6500);
@@ -1947,7 +2080,7 @@ async function answer(q){
   convo.push({role:"user", content:q});
   let reply = "";
   try {
-    const r = await fetch("/api/nucleus", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({messages:convo.slice(-12)})});
+    const r = await fetch("/api/nucleus", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({messages:convo.slice(-12), lang:window.nucLang || "en"})});
     const j = await r.json().catch(() => ({}));
     if (r.ok) reply = j.reply; else if (r.status === 429) reply = j.detail;
   } catch (e) {}
@@ -1963,7 +2096,7 @@ const SAPRE = /production order|behind schedule|safety stock|raw material|\bheat
 const sapT = document.getElementById("sapToggle");
 function setSap(on){ sapMode = on; sapT.setAttribute("aria-pressed", on); chat.classList.toggle("sap", on); document.getElementById("chatIn").placeholder = on ? "Ask the steel plant, e.g. which heats of grade 304 are open?" : "Ask anything…"; }
 sapT.onclick = () => { setSap(!sapMode); document.getElementById("chatIn").focus(); };
-const fmtN = v => typeof v === "number" ? v.toLocaleString("en-IN", {maximumFractionDigits:2}) : esc(String(v ?? "—"));
+const fmtN = v => typeof v === "number" ? v.toLocaleString("en-US", {maximumFractionDigits:2}) : esc(String(v ?? "—"));
 async function answerSap(q){
   add("u", q); setState(true);
   const t = add("b sapm", '<span class="typing"><i></i><i></i><i></i></span>');
@@ -2041,11 +2174,52 @@ log.addEventListener("click", e => {
   const l = e.target.closest("[data-lead]"); if (l) startLead("chat");
 });
 document.addEventListener("click", e => { const l = e.target.closest("[data-lead]"); if (l && !l.closest("#chat")) startLead(l.dataset.lead); });
-function route(q){ if (lead.on) return leadInput(q); window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
+// Hindi: a switch in the header, and automatic when someone types in Devanagari
+window.nucLang = "en";
+const langBtn = document.getElementById("langBtn");
+function setLang(l, say){ window.nucLang = l; langBtn.children[0].classList.toggle("on", l === "en"); langBtn.children[1].classList.toggle("on", l === "hi");
+  langBtn.setAttribute("aria-label", l === "hi" ? "भाषा: हिन्दी। English पर जाएँ" : "Language: English. Switch to Hindi");
+  document.getElementById("chatIn").placeholder = l === "hi" ? "कुछ भी पूछिए…" : "Ask anything…";
+  if (say) add("b", l === "hi" ? "<p>नमस्ते! मैं <b>Nucleus</b> हूँ। अब मैं हिन्दी में जवाब दूँगा, बोलकर भी पूछ सकते हैं।</p>" : "<p>Switched to English.</p>"); }
+langBtn.onclick = () => setLang(window.nucLang === "hi" ? "en" : "hi", true);
+// Try your own complaint: the next message is treated as a complaint and triaged
+let triageOn = false;
+function startTriage(from){
+  chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); setSap(false); lead.on = false; triageOn = true;
+  window.veritasTrack && window.veritasTrack("ask", "triage", "start · " + (from || "chat"));
+  add("b", window.nucLang === "hi" ? "<p>अपनी एक शिकायत, NCR या 8D का हिस्सा यहाँ पेस्ट करें। नाम या निजी जानकारी हटा दें। मैं जाँचने लायक कारण और ज़रूरी डेटा बताऊँगा।</p>"
+    : "<p>Paste one complaint, NCR or part of an 8D. Leave out names and personal data. I'll give you the likely causes to test and the data VERITAS would pull.</p>");
+  document.getElementById("chatIn").focus();
+}
+window.startTriage = startTriage;
+async function doTriage(text){
+  triageOn = false; add("u", text.length > 400 ? text.slice(0, 400) + "…" : text); setState(true);
+  const t = add("b tri", '<span class="typing"><i></i><i></i><i></i></span>');
+  window.veritasTrack && window.veritasTrack("ask", "triage", text.slice(0, 160));
+  try {
+    const r = await fetch("/api/triage", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({text, lang:window.nucLang || "en"})});
+    const j = await r.json();
+    if (r.status === 422){ t.innerHTML = "<p>That's a bit short. Paste a few lines: what failed, where, and how many.</p>"; triageOn = true; return; }
+    if (!r.ok){ t.innerHTML = md(j.detail || "I couldn't triage that just now."); return; }
+    if (!j.hypotheses.length){ t.innerHTML = "<p>That doesn't read like a manufacturing complaint. Paste what failed, on which part, and where it showed up.</p>"; triageOn = true; return; }
+    const hi = window.nucLang === "hi";
+    t.innerHTML = `<em class="sapk">${hi ? "पहली जाँच · अनुमान, फ़ैसला नहीं" : "First triage · hypotheses, not a verdict"}</em><p><b>${esc(j.summary)}</b></p>
+      <ol class="hyp">${j.hypotheses.map(h => `<li><b>${esc(h.cause)}</b><span>${esc(h.why || "")}</span><small>${hi ? "जाँच" : "Check"}: ${esc(h.check || "")}</small></li>`).join("")}</ol>
+      <p class="dh">${hi ? "VERITAS यह डेटा खींचेगा" : "Data VERITAS would pull"}</p><div class="dchips">${j.data.map(d => `<span><b>${esc(d.system)}</b> ${esc(d.what)}</span>`).join("")}</div>
+      ${j.containment ? `<p class="cont"><b>${hi ? "अभी रोकथाम" : "Contain now"}:</b> ${esc(j.containment)}</p>` : ""}${j.missing ? `<p class="miss"><b>${hi ? "शिकायत में कमी" : "Missing from the complaint"}:</b> ${esc(j.missing)}</p>` : ""}
+      <div class="qr"><button type="button" data-lead="triage" class="done">${hi ? "अपने डेटा पर साबित करें · 4-week pilot" : "Prove it on your data · Book a 4-week pilot"}</button></div>`;
+    window.speakReply && window.speakReply(j.summary);
+  } catch (e) { t.innerHTML = "<p>The server is waking up. Paste it again in a minute.</p>"; triageOn = true; }
+  finally { setState(false); log.scrollTop = log.scrollHeight; }
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-triage]"); if (b) startTriage(b.dataset.triage || "page"); });
+function route(q){ if (/[\u0900-\u097F]/.test(q) && window.nucLang !== "hi") setLang("hi", false);
+  if (lead.on) return leadInput(q);
+  if (triageOn || (q.length > 180 && /complain|customer|fail|reject|defect|crack|leak|loose|8d|ncr|batch|lot/i.test(q))) return doTriage(q); window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
 function openChat(q, opt){
   if (opt && opt.sap) setSap(true);
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
-  if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6,7]); }
+  if (!log.children.length){ add("b", window.veritasFor ? `Hey, I'm <b>Nucleus</b> 👋 I work with ${window.veritasFor}. Paste a complaint, book a pilot, or ask me anything.` : "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6,7,8]); }
   if (typeof q === "string") route(q); else document.getElementById("chatIn").focus();
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
@@ -2056,6 +2230,7 @@ document.querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click"
   try { pos = JSON.parse(localStorage.getItem("nucleusPos") || "null"); } catch (e) {}
   const clamp = p => ({x:Math.max(6, Math.min(innerWidth - bot.offsetWidth - 6, p.x)), y:Math.max(70, Math.min(innerHeight - bot.offsetHeight - 6, p.y))});
   function place(){
+    if (bot.classList.contains("docked") && chat.classList.contains("free")){ const r = chat.getBoundingClientRect(); Object.assign(bot.style, {left:(r.left - 22) + "px", top:(r.top - 22) + "px", right:"auto", bottom:"auto"}); return; }
     if (bot.classList.contains("docked") || !pos){ bot.style.left = bot.style.top = bot.style.right = bot.style.bottom = ""; bubble.style.left = bubble.style.top = bubble.style.right = bubble.style.bottom = ""; bubble.classList.remove("free"); return; }
     pos = clamp(pos); bot.style.left = pos.x + "px"; bot.style.top = pos.y + "px"; bot.style.right = bot.style.bottom = "auto";
     const left = pos.x + bot.offsetWidth/2 > innerWidth/2;   // bubble on the side with more room
@@ -2081,6 +2256,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.cont
 
 // ---- carousel cards: swipeable prompts with a little depth
 const CARDS = [
+  {k:"30 seconds", t:"Try your own complaint", d:"Causes to test, data to pull", g:"rgba(47,121,179,.45)", triage:true},
   {k:"1 minute", t:"Book a 4-week pilot", d:"Get a readiness score", g:"rgba(31,191,106,.45)", lead:true},
   {k:"60-sec tour", t:"Watch an investigation", d:"Complaint to root cause", g:"rgba(240,165,48,.55)", q:"Walk me through how VERITAS investigates a complaint, step by step."},
   {k:"our tech", t:"Beyond LLM", d:"Models that learn your plant", g:"rgba(139,124,255,.6)", q:"What do you mean by beyond LLM?"},
@@ -2098,7 +2274,7 @@ function showCards(idx){
   const wrap = document.createElement("div"); wrap.className = "m cards";
   const rail = document.createElement("div"); rail.className = "rail2"; rail.setAttribute("role", "list");
   idx.forEach(i => { const c = CARDS[i], b = document.createElement("button"); b.type = "button"; b.className = "cc"; b.style.setProperty("--g", c.g); b.setAttribute("role", "listitem");
-    b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => c.lead ? startLead("card") : answer(c.q); rail.appendChild(b); });
+    b.innerHTML = `<i>${c.k}</i><b>${c.t}</b><span>${c.d}</span>`; b.onclick = () => c.lead ? startLead("card") : c.triage ? startTriage("card") : answer(c.q); rail.appendChild(b); });
   const dots = document.createElement("div"); dots.className = "dots"; dots.innerHTML = idx.map((_, i) => `<b class="${i ? "" : "on"}"></b>`).join("");
   const step = () => rail.firstChild.offsetWidth + 8;
   rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / step()); [...dots.children].forEach((d, j) => d.classList.toggle("on", j === i));
@@ -2120,8 +2296,8 @@ function showCards(idx){
 }
 window.followCards = (q, asked) => {
   const f = FOLLOW.find(([re]) => re.test(q));
-  let idx = (f ? f[1].map(i => i + 1) : [0, 1, 5]).filter(i => CARDS[i].q !== asked);
-  for (let i = 1; idx.length < 3 && i < CARDS.length; i++) if (!idx.includes(i) && CARDS[i].q !== asked) idx.push(i);
+  let idx = (f ? f[1].map(i => i + 2) : [0, 1, 2]).filter(i => CARDS[i].q !== asked);
+  for (let i = 2; idx.length < 3 && i < CARDS.length; i++) if (!idx.includes(i) && CARDS[i].q !== asked) idx.push(i);
   showCards(idx.slice(0, 3));
 };
 
@@ -2129,14 +2305,16 @@ window.followCards = (q, asked) => {
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const synth = window.speechSynthesis;
 const micBtn = document.getElementById("mic"), voiceBtn = document.getElementById("voice"), input = document.getElementById("chatIn");
-const LANG = (navigator.language || "").toLowerCase().startsWith("en") ? navigator.language : "en-US";
+const EN = (navigator.language || "").toLowerCase().startsWith("en") ? navigator.language : "en-US";
+const langTag = () => window.nucLang === "hi" ? "hi-IN" : EN;
 let speakOn = false, rec = null, voices = [];
-const loadVoices = () => { voices = synth ? synth.getVoices().filter(v => v.lang.toLowerCase().startsWith("en")) : []; };
+const loadVoices = () => { voices = synth ? synth.getVoices() : []; };
 if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; } else voiceBtn.style.display = "none";
 function pickVoice(){
-  const pref = [/natural|neural|online/i, /google uk english|google us english|samantha|daniel|serena|aria|guy/i];
-  for (const re of pref){ const v = voices.find(v => re.test(v.name)); if (v) return v; }
-  return voices.find(v => v.lang === LANG) || voices[0];
+  const want = window.nucLang === "hi" ? "hi" : "en", pool = voices.filter(v => v.lang.toLowerCase().startsWith(want));
+  const pref = want === "hi" ? [/google|neural|natural|lekha|swara|madhur/i] : [/natural|neural|online/i, /google uk english|google us english|samantha|daniel|serena|aria|guy/i];
+  for (const re of pref){ const v = pool.find(v => re.test(v.name)); if (v) return v; }
+  return pool.find(v => v.lang === langTag()) || pool[0];
 }
 function setSpeak(on){ speakOn = on; voiceBtn.setAttribute("aria-pressed", on); if (!on && synth) synth.cancel(); }
 voiceBtn.onclick = () => setSpeak(!speakOn);
@@ -2145,7 +2323,7 @@ window.speakReply = text => {
   synth.cancel();
   const plain = text.replace(/\*\*/g, "").replace(/^\s*[-•]\s+/gm, "").replace(/·/g, ",").replace(/→/g, " to ").replace(/N·m/g, "newton metres");
   const u = new SpeechSynthesisUtterance(plain);
-  const v = pickVoice(); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = LANG;
+  const v = pickVoice(); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = langTag();
   u.rate = 1.02;
   u.onstart = () => { window.botState = "speaking"; document.getElementById("botState").textContent = "speaking…"; };
   u.onend = u.onerror = () => { window.botState = "open"; document.getElementById("botState").textContent = "VERITAS assistant · online"; };
@@ -2157,7 +2335,7 @@ micBtn.onclick = () => {
   if (rec){ rec.stop(); return; }
   if (synth) synth.cancel();
   setSpeak(true);                       // asked by voice, answered by voice
-  rec = new SR(); rec.lang = LANG; rec.interimResults = true; rec.maxAlternatives = 1;
+  rec = new SR(); rec.lang = langTag(); rec.interimResults = true; rec.maxAlternatives = 1;
   let finalText = "";
   micBtn.classList.add("on"); input.placeholder = "Listening…"; document.getElementById("botState").textContent = "listening…";
   rec.onresult = e => { let t = ""; for (const r of e.results){ t += r[0].transcript; if (r.isFinal) finalText = t; } input.value = t; };
@@ -2175,16 +2353,11 @@ micBtn.onclick = () => {
 // the bot follows you down the page and offers a question that fits the section on screen
 let tip = "", tipTimer;
 const QUIET = !matchMedia("(pointer:fine)").matches;   // phones and tablets: no pop-ups, the Nucleus button is enough
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (QUIET || !e.isIntersecting || chat.classList.contains("open")) return;
-  const next = e.target.dataset.tip; if (next === tip) return;
-  tip = next; tipQ = next; bubble.classList.remove("show");
-  clearTimeout(tipTimer); tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = tip; bubble.classList.add("show"); }, 500);
-}), {threshold:.55});
-document.querySelectorAll("[data-tip]").forEach(el => io.observe(el));
 let tipQ = "";
-window.showTip = (text, q) => { if (QUIET || chat.classList.contains("open")) return; tip = text; tipQ = q || text; bubble.classList.remove("show"); clearTimeout(tipTimer);
-  tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = text; bubble.classList.add("show"); }, 250); };
+let hideTimer;
+window.showTip = (text, q) => { if (QUIET || chat.classList.contains("open")) return; tip = text; tipQ = q || text; bubble.classList.remove("show"); clearTimeout(tipTimer); clearTimeout(hideTimer);
+  tipTimer = setTimeout(() => { document.getElementById("bubbleText").textContent = text; bubble.classList.add("show"); hideTimer = setTimeout(() => bubble.classList.remove("show"), 8000); }, 250); };
+document.getElementById("bubbleX").onclick = e => { e.stopPropagation(); bubble.classList.remove("show"); window.veritasTrack && window.veritasTrack("nudge", "", "closed"); };
 const askTip = () => { window.veritasTrack && window.veritasTrack("nudge_open", "", tipQ || tip); openChat(tipQ || tip); };
 bubble.onclick = askTip;
 bubble.onkeydown = e => e.key === "Enter" && askTip();
@@ -2499,9 +2672,10 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   const NAME = {usecases:"the four problems", workflows:"the workflows", core:"Beyond LLM", stack:"the stack", arch:"how it connects", audit:"audit and compliance", proof:"the proof", partners:"partners", apps:"what comes next", pilot:"the pilot", hero:"the plant demo"};
   const name = sec => NAME[sec] || "this part";
   let last = 0, shown = 0, ignored = 0;
+  const LOUD = new Set(["rage", "select", "exit"]);   // only clear signs of being stuck show a tip; everything else is recorded quietly
   function nudge(kind, sec, text, q){
     const now = Date.now(), gap = ignored >= 3 ? 45000 : 15000;
-    if (!fine || chat.classList.contains("open") || document.body.classList.contains("modal-open") || now - last < gap || shown >= 8) return;
+    if (!LOUD.has(kind) || !fine || chat.classList.contains("open") || document.body.classList.contains("modal-open") || now - last < 60000 || shown >= 2) return;
     last = now; shown++; window.showTip && window.showTip(text, q); send("nudge", sec, kind);
     setTimeout(() => { if (bubble.classList.contains("show")) ignored++; }, 9000);
   }
@@ -2520,7 +2694,7 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
       const t = (tile.querySelector("b,h3,h4") || tile).textContent.trim().replace(/^\d+\.\s*/, "").slice(0, 60);
       if (!t) return;
       nudge("hover", secOf(tile), `“${t}”: want the 20-second version?`, `Explain "${t}" in plain words: what it does and how mature it is.`); send("hover", secOf(tile), t);
-    } else { const t = tipOf(key); if (t && t !== hovTip){ hovTip = t; window.showTip && !chat.classList.contains("open") && window.showTip(t, t); } }
+    }
   }, {passive:true});
 
   // clicks that do nothing, and repeated clicks in one spot
@@ -2581,7 +2755,7 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
     const me = ++run, total = 2400 + Math.floor(Math.random()*3600), t0 = performance.now();
     chip.classList.remove("done");
     const tick = () => { if (me !== run) return; const k = Math.min(1, (performance.now() - t0)/1700);
-      txt.innerHTML = `Investigating “${d.complaint.replace(/\.$/, "")}” · ${Math.round(total*k*k).toLocaleString("en-IN")} records read`;
+      txt.innerHTML = `Investigating “${d.complaint.replace(/\.$/, "")}” · ${Math.round(total*k*k).toLocaleString("en-US")} records read`;
       if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { if (me !== run) return; chip.classList.add("done"); txt.innerHTML = `Root cause: <b>${d.cause.replace(/\.$/, "")}</b> · ${d.where.replace(/<[^>]+>/g, "")} · proven in ${(1.6 + Math.random()).toFixed(1)} s`; }, 250); };
     tick();
   }
@@ -2593,15 +2767,51 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
 (() => {
   const $ = id => document.getElementById(id); if (!$("copq")) return;
   const ids = ["cqRev", "cqScrap", "cqClaims", "cqCpc", "cq8d", "cqHrs"];
-  const cr = v => "₹" + (v/1e7).toLocaleString("en-IN", {maximumFractionDigits: v < 1e8 ? 2 : 1}) + " crore";
+  const cr = v => v >= 1e6 ? "$" + (v/1e6).toLocaleString("en-US", {maximumFractionDigits: v < 1e7 ? 2 : 1}) + " million" : "$" + Math.round(v).toLocaleString("en-US");
   function calc(){
     const [rev, scrap, claims, cpc, n8d, hrs] = ids.map(i => Math.max(0, parseFloat($(i).value) || 0));
-    const scrapCost = rev*1e7*scrap/100, warranty = claims*cpc;
+    const scrapCost = rev*1e6*scrap/100, warranty = claims*cpc;
     $("cqLost").textContent = cr(scrapCost + warranty);
     $("cqBack").textContent = cr(scrapCost*.15 + warranty*.10);
-    $("cqTime").textContent = Math.round(n8d*12*hrs*.6).toLocaleString("en-IN");
+    $("cqTime").textContent = Math.round(n8d*12*hrs*.6).toLocaleString("en-US");
   }
   ids.forEach(i => $(i).addEventListener("input", calc)); calc();
+})();
+</script>
+<script>
+/* the 8D timeline fills in when it comes into view */
+(() => { const el = document.getElementById("tl8d"); if (!el) return;
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ el.classList.add("go"); o.disconnect(); } }), {threshold:.4}).observe(el); })();
+</script>
+<script>
+/* the chat window can be moved by its header and resized from the corner; it remembers both (where the browser allows) */
+(() => {
+  const chat = document.getElementById("chat"), head = chat.querySelector("header"), grip = document.getElementById("chatGrip"), bot = document.getElementById("bot");
+  if (!matchMedia("(pointer:fine)").matches) return;
+  let box = null; try { box = JSON.parse(localStorage.getItem("nucleusChat") || "null"); } catch (e) {}
+  const fit = b => { const w = Math.min(Math.max(b.w, 340), innerWidth - 16), h = Math.min(Math.max(b.h, 420), innerHeight - 16);
+    return {w, h, x:Math.min(Math.max(b.x, 8), innerWidth - w - 8), y:Math.min(Math.max(b.y, 8), innerHeight - h - 8)}; };
+  function apply(){
+    if (!box){ chat.style.cssText = ""; if (chat.classList.contains("free")) chat.classList.remove("free"); return; }
+    box = fit(box); if (!chat.classList.contains("free")) chat.classList.add("free");
+    Object.assign(chat.style, {left:box.x + "px", top:box.y + "px", width:box.w + "px", height:box.h + "px", right:"auto", bottom:"auto"});
+    if (bot.classList.contains("docked")) Object.assign(bot.style, {left:(box.x - 22) + "px", top:(box.y - 22) + "px", right:"auto", bottom:"auto"});
+  }
+  const save = () => { try { localStorage.setItem("nucleusChat", JSON.stringify(box)); } catch (e) {} };
+  const now = () => { const r = chat.getBoundingClientRect(); return {x:r.left, y:r.top, w:r.width, h:r.height}; };
+  function drag(e, mode){
+    if (e.button !== 0 || e.target.closest("button")) return; e.preventDefault();
+    const start = {px:e.clientX, py:e.clientY, ...now()}; chat.classList.add("moving");
+    const move = ev => { const dx = ev.clientX - start.px, dy = ev.clientY - start.py;
+      box = mode === "move" ? {x:start.x + dx, y:start.y + dy, w:start.w, h:start.h} : {x:start.x, y:start.y, w:start.w + dx, h:start.h + dy}; apply(); };
+    const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); chat.classList.remove("moving"); save(); };
+    addEventListener("pointermove", move); addEventListener("pointerup", up);
+  }
+  head.addEventListener("pointerdown", e => drag(e, "move"));
+  grip.addEventListener("pointerdown", e => drag(e, "size"));
+  head.addEventListener("dblclick", e => { if (e.target.closest("button")) return; box = null; try { localStorage.removeItem("nucleusChat"); } catch (er) {} apply(); });
+  new MutationObserver(() => { if (chat.classList.contains("open")) apply(); }).observe(chat, {attributes:true, attributeFilter:["class"]});
+  addEventListener("resize", () => box && apply());
 })();
 </script>
 </body>

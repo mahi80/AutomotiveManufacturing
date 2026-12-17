@@ -103,7 +103,7 @@ def _build() -> sqlite3.Connection:
     for mid, desc, mt in MATERIALS:
         ins("sap_mm_mara", mid, mt, "STEEL", "TON"); ins("sap_mm_makt", mid, "EN", desc)
         for p in PLANTS:
-            sf, st, pr = round(rnd.uniform(20, 150), 3), round(rnd.uniform(5, 200), 3), round(rnd.uniform(50000, 250000), 2)
+            sf, st, pr = round(rnd.uniform(20, 150), 3), round(rnd.uniform(5, 200), 3), round(rnd.uniform(600, 3000), 2)
             ins("sap_mm_marc", mid, p, sf, rnd.randint(5, 30)); ins("sap_mm_mard", mid, p, "0001", st, round(rnd.uniform(0, 20), 3), round(rnd.uniform(0, 10), 3))
             ins("sap_mm_mbew", mid, p, round(pr * .98, 2), round(pr * st, 2), st)
     for i, hid in enumerate(heats):
@@ -117,8 +117,8 @@ def _build() -> sqlite3.Connection:
     for c in CUSTOMERS: ins("sap_sd_kna1", *c)
     for i in range(60):
         vb = str(5000000 + i); cu = rnd.choice(CUSTOMERS); mat = rnd.choice(MATERIALS[:8]); od = base + timedelta(days=rnd.randint(0, 80))
-        qt = round(rnd.uniform(10, 50), 3); pr = round(qt * rnd.uniform(55000, 85000), 2)
-        ins("sap_sd_vbak", vb, d(od), cu[0], pr, "INR"); ins("sap_sd_vbap", vb, "000010", mat[0], qt, pr, rnd.choice(PLANTS))
+        qt = round(rnd.uniform(10, 50), 3); pr = round(qt * rnd.uniform(2000, 3200), 2)
+        ins("sap_sd_vbak", vb, d(od), cu[0], pr, "USD"); ins("sap_sd_vbap", vb, "000010", mat[0], qt, pr, rnd.choice(PLANTS))
         if rnd.random() > .2:
             dn = str(8000000 + i); gi = od + timedelta(days=rnd.randint(5, 20))
             ins("sap_sd_likp", dn, d(od), d(gi), cu[0]); ins("sap_sd_lips", dn, mat[0], qt, rnd.choice(heats), vb, rnd.choice(PLANTS))
@@ -137,11 +137,11 @@ def _build() -> sqlite3.Connection:
     for c in COST_CENTERS:
         ins("sap_co_csks", *c)
         for ce in COST_ELEMENTS:
-            actual = sum(rnd.uniform(500000, 5000000) for _ in range(6)); ins("sap_co_cost", c[0], ce, "04", round(actual, 2)); ins("sap_co_cost", c[0], ce, "01", round(actual * rnd.uniform(.9, 1.1), 2))
+            actual = sum(rnd.uniform(6000, 60000) for _ in range(6)); ins("sap_co_cost", c[0], ce, "04", round(actual, 2)); ins("sap_co_cost", c[0], ce, "01", round(actual * rnd.uniform(.9, 1.1), 2))
     for v in VENDORS: ins("sap_mm_lfa1", *v)
     for i in range(40):
-        po = f"PO-{4500000 + i}"; ins("sap_mm_ekko", po, rnd.choice(VENDORS)[0], d(base + timedelta(days=rnd.randint(0, 80))), "INR")
-        ins("sap_mm_ekpo", po, "00010", rnd.choice(MATERIALS)[0], round(rnd.uniform(10, 200), 3), round(rnd.uniform(40000, 200000), 2), rnd.choice(PLANTS))
+        po = f"PO-{4500000 + i}"; ins("sap_mm_ekko", po, rnd.choice(VENDORS)[0], d(base + timedelta(days=rnd.randint(0, 80))), "USD")
+        ins("sap_mm_ekpo", po, "00010", rnd.choice(MATERIALS)[0], round(rnd.uniform(10, 200), 3), round(rnd.uniform(500, 2500), 2), rnd.choice(PLANTS))
     db.commit()
     return db
 
@@ -174,20 +174,20 @@ T = [
                 LEFT JOIN sap_mm_makt mk ON m.matnr = mk.matnr LEFT JOIN sap_mm_mbew b ON m.matnr = b.matnr AND d.werks = b.bwkey
                 WHERE m.mtart = 'ROH' AND d.labst < c.eisbe ORDER BY shortfall ASC LIMIT 15"""),
     dict(name="Top customers by order value", kw=["top customer", "customer order", "order value", "customer revenue", "best customer"], dom=["Sales & Distribution"], intent="AGGREGATION", conf=.93,
-         sql="""SELECT k.kunnr AS customer, k.name1 AS customer_name, k.ort01 AS city, COUNT(DISTINCT v.vbeln) AS orders, ROUND(SUM(v.netwr)) AS order_value_inr
-                FROM sap_sd_vbak v JOIN sap_sd_kna1 k ON v.kunnr = k.kunnr GROUP BY k.kunnr ORDER BY order_value_inr DESC LIMIT 10"""),
+         sql="""SELECT k.kunnr AS customer, k.name1 AS customer_name, k.ort01 AS city, COUNT(DISTINCT v.vbeln) AS orders, ROUND(SUM(v.netwr)) AS order_value_usd
+                FROM sap_sd_vbak v JOIN sap_sd_kna1 k ON v.kunnr = k.kunnr GROUP BY k.kunnr ORDER BY order_value_usd DESC LIMIT 10"""),
     dict(name="Open maintenance orders by priority", kw=["maintenance order", "priority", "overdue maintenance", "equipment maintenance", "pm order"], dom=["Plant Maintenance"], intent="LOOKUP", conf=.93,
          sql=f"""SELECT a.aufnr AS order_number, a.ktext AS description, a.priok AS priority, a.gstrp AS planned_start, a.gltrp AS planned_finish, a.stat AS status,
                  ek.eqktx AS equipment, {AGE.format('a.gltrp')} AS days_since_due
                  FROM sap_pm_aufk a LEFT JOIN sap_pm_eqkt ek ON a.equnr = ek.equnr WHERE a.stat <> 'TECO' ORDER BY a.priok, days_since_due DESC LIMIT 15"""),
     dict(name="Supplier spend", kw=["vendor", "supplier", "spend", "purchase order", "procurement"], dom=["Materials Management"], intent="AGGREGATION", conf=.90,
-         sql="""SELECT l.lifnr AS supplier, l.name1 AS supplier_name, COUNT(DISTINCT h.ebeln) AS purchase_orders, ROUND(SUM(p.netpr * p.menge)) AS spend_inr, COUNT(DISTINCT p.matnr) AS materials
-                FROM sap_mm_ekko h JOIN sap_mm_ekpo p ON h.ebeln = p.ebeln JOIN sap_mm_lfa1 l ON h.lifnr = l.lifnr GROUP BY l.lifnr ORDER BY spend_inr DESC LIMIT 10"""),
+         sql="""SELECT l.lifnr AS supplier, l.name1 AS supplier_name, COUNT(DISTINCT h.ebeln) AS purchase_orders, ROUND(SUM(p.netpr * p.menge)) AS spend_usd, COUNT(DISTINCT p.matnr) AS materials
+                FROM sap_mm_ekko h JOIN sap_mm_ekpo p ON h.ebeln = p.ebeln JOIN sap_mm_lfa1 l ON h.lifnr = l.lifnr GROUP BY l.lifnr ORDER BY spend_usd DESC LIMIT 10"""),
     dict(name="Actual vs planned cost by cost centre", kw=["actual vs planned", "cost center", "cost centre", "budget", "variance"], dom=["Cost Controlling"], intent="COMPARISON", conf=.89,
          sql="""SELECT c.ktext AS cost_centre, c.kostl AS code,
-                ROUND(SUM(CASE WHEN x.wrttp = '04' THEN x.h1 END)) AS actual_h1_inr, ROUND(SUM(CASE WHEN x.wrttp = '01' THEN x.h1 END)) AS planned_h1_inr,
-                ROUND(SUM(CASE WHEN x.wrttp = '04' THEN x.h1 ELSE -x.h1 END)) AS variance_inr
-                FROM sap_co_csks c JOIN sap_co_cost x ON x.kostl = c.kostl GROUP BY c.kostl ORDER BY variance_inr DESC LIMIT 10"""),
+                ROUND(SUM(CASE WHEN x.wrttp = '04' THEN x.h1 END)) AS actual_h1_usd, ROUND(SUM(CASE WHEN x.wrttp = '01' THEN x.h1 END)) AS planned_h1_usd,
+                ROUND(SUM(CASE WHEN x.wrttp = '04' THEN x.h1 ELSE -x.h1 END)) AS variance_usd
+                FROM sap_co_csks c JOIN sap_co_cost x ON x.kostl = c.kostl GROUP BY c.kostl ORDER BY variance_usd DESC LIMIT 10"""),
     dict(name="Yield vs scrap by production order", kw=["yield", "scrap", "confirmation", "scrap ratio", "wastage"], dom=["Production Planning"], intent="AGGREGATION", conf=.91,
          sql="""SELECT a.aufnr AS order_number, a.plnbez AS material, a.werks AS plant, SUM(r.lmnga) AS yield_t, SUM(r.xmnga) AS scrap_t,
                 ROUND(SUM(r.xmnga) * 100.0 / (SUM(r.lmnga) + SUM(r.xmnga)), 2) AS scrap_pct
@@ -219,7 +219,7 @@ T = [
                 FROM sap_qm_qals q JOIN sap_qm_qave d ON q.prueflos = d.prueflos JOIN sap_sd_lips li ON q.heat_id = li.charg
                 JOIN sap_sd_vbak v ON li.vgbel = v.vbeln JOIN sap_sd_kna1 k ON v.kunnr = k.kunnr GROUP BY k.kunnr ORDER BY rejection_pct DESC LIMIT 10"""),
     dict(name="Inventory by value", kw=["inventory", "stock", "warehouse", "storage"], dom=["Materials Management"], intent="LOOKUP", conf=.92,
-         sql="""SELECT m.matnr AS material, mk.maktx AS description, d.werks AS plant, d.labst AS unrestricted, d.insme AS in_inspection, d.speme AS blocked, ROUND(b.salk3) AS stock_value_inr
+         sql="""SELECT m.matnr AS material, mk.maktx AS description, d.werks AS plant, d.labst AS unrestricted, d.insme AS in_inspection, d.speme AS blocked, ROUND(b.salk3) AS stock_value_usd
                 FROM sap_mm_mara m JOIN sap_mm_mard d ON m.matnr = d.matnr LEFT JOIN sap_mm_makt mk ON m.matnr = mk.matnr LEFT JOIN sap_mm_mbew b ON m.matnr = b.matnr AND d.werks = b.bwkey
                 ORDER BY b.salk3 DESC LIMIT 20"""),
     dict(name="Planned vs actual finish, with MES heat", kw=["schedule", "planned vs actual", "order delay", "finish date", "delay"], dom=["Production Planning", "MES"], intent="COMPARISON", conf=.92,
@@ -272,7 +272,7 @@ Patterns (id: name [domains]):
 Reply with JSON only: {{"id": <number or null>, "why": "<one short sentence>"}}. Use null when no pattern answers the question."""
 WRITE = """You answer a plant manager's question from SAP and MES query results for an example stainless-steel plant (simulated data).
 Say it is the steel plant's data where natural. Lead with the direct answer in one or two sentences, then call out the key numbers, outliers and what to look at next. 3 to 5 sentences, plain text, no markdown tables.
-Use only the rows given. Quote IDs (order, heat, lot, customer) from the rows. Amounts are INR; write ₹ with Indian digit grouping. Never invent data."""
+Use only the rows given. Quote IDs (order, heat, lot, customer) from the rows. Amounts are US dollars; write them as $ with thousands separators. Never invent data."""
 
 
 async def pick(q: str) -> tuple[int | None, str, bool]:

@@ -20,7 +20,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
-OPEN_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat", "/api/insight/event", "/api/lead/new", "/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/", "/twin/media/", "/twin/thumbs/demo-poster.jpg")
+OPEN_PATHS = ("/veritas", "/api/nucleus", "/api/sapchat", "/api/insight/event", "/api/lead/new", "/api/triage", "/login", "/auth", "/logout", "/healthz", "/favicon.ico", "/static/", "/twin/media/", "/twin/thumbs/demo-poster.jpg")
 
 # Microsoft sign-in (for Microsoft 365 companies such as aelumconsulting.com): only these Entra tenants.
 # A tenant can only own a domain it has verified, so the tenant check is what makes the domain trustworthy.

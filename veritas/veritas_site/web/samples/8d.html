@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sample 8D report · VERITAS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter-tight@5/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/index.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#14171a;font:14px/1.55 "Inter Tight",Inter,system-ui,sans-serif}
+.page{max-width:880px;margin:28px auto;background:#fff;border:1px solid #dde1e5;border-radius:18px;padding:40px 46px;box-shadow:0 10px 0 #e3e7eb}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:20px auto 0;padding:0 6px}
+.brand{display:flex;gap:9px;align-items:center;font-weight:600;letter-spacing:.2em;text-decoration:none;color:#14171a}
+button{font:600 14px "Inter Tight",sans-serif;padding:9px 16px;border-radius:12px;border:1px solid #e0951f;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer}
+.ex{display:inline-block;font:600 11px "IBM Plex Mono",monospace;color:#a3181f;border:1.5px solid #e5484d;border-radius:6px;padding:3px 8px;letter-spacing:.06em}
+h1{font-size:30px;letter-spacing:-.03em;margin:12px 0 4px;font-weight:600}h2{font-size:17px;margin:26px 0 8px;font-weight:600;border-bottom:1px solid #dde1e5;padding-bottom:6px}
+.meta{font:500 12px "IBM Plex Mono",monospace;color:#59616a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #eef0f2;vertical-align:top}th{background:#f3f5f7;font-weight:600}
+.ok{color:#138a4c;font-weight:600}.warn{color:#b9770e;font-weight:600}.bad{color:#c4262e;font-weight:600}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px}.note{background:#fff8ec;border:1px solid #f0d7a8;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:13px}
+ul{margin:4px 0 4px 18px;padding:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid #dde1e5;border-radius:12px;padding:12px 14px}.card b{display:block}
+.foot{margin-top:28px;font:500 11px "IBM Plex Mono",monospace;color:#8a929a;border-top:1px solid #dde1e5;padding-top:10px}
+@media print{body{background:#fff}.bar{display:none}.page{border:0;box-shadow:none;margin:0;padding:0;max-width:none}}
+@media (max-width:700px){.page{padding:24px 20px;margin:12px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><a class="brand" href="../"><svg width="20" height="20" viewBox="0 0 22 22"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a><button onclick="print()">Download PDF</button></div>
+<main class="page">
+<span class="ex">EXAMPLE · SIMULATED</span>
+<h1>8D report · Loose wheel nuts on 14 cars</h1><p class="meta">CASE-2026-014 · Complaint QM-200481 · Car assembly line A · drafted by VERITAS, for engineer review</p>
+<h2>D1 · Team</h2><p>Quality lead (owner), production engineer (line A), maintenance (tooling), supplier quality. VERITAS prepared the evidence and this draft.</p>
+<h2>D2 · Problem</h2><table><tr><th>What</th><td>Wheel nuts found loose on 14 vehicles at dealer pre-delivery inspection</td></tr><tr><th>Where</th><td>Front left and front right wheels</td></tr><tr><th>When</th><td>Built on shift B, batch R-1002</td></tr><tr><th>How many</th><td>14 confirmed; batches R-1003 and R-1004 at risk</td></tr></table>
+<h2>D3 · Containment</h2><ul><li>Hold and re-torque all vehicles from R-1002 to R-1004 in the yard: 312 vehicles.</li><li>Ask dealers to re-check wheel torque on vehicles from these batches before delivery.</li><li>Switch station 5 to the spare torque tool until the cause is confirmed.</li></ul>
+<h2>D4 · Root cause, with evidence</h2>
+<p><b>Torque tool at station 5 (wheel torque) drifted high: 262 N·m against a limit of 250 N·m</b>, which stretched the studs and lost clamp load in service.</p>
+<table><tr><th>Evidence</th><th>Record</th><th>Finding</th></tr>
+<tr><td>Torque traces</td><td class="mono">Ignition · LINE_A/ST05/Torque · shift B</td><td>Mean 262 N·m from 05 Jan 06:00; limit 250</td></tr>
+<tr><td>Tool calibration</td><td class="mono">SAP PM · equipment EQ-TT-05</td><td>Calibration overdue by 9 days</td></tr>
+<tr><td>Batch genealogy</td><td class="mono">SAP PP · R-1002 to R-1004</td><td>All 14 complaint vehicles passed station 5 in the drift window</td></tr>
+<tr><td>Other stations</td><td class="mono">Stations 1 to 4, 6 to 8</td><td>All within limits; ruled out</td></tr></table>
+<p class="meta">Other hypotheses tested and ruled out: fastener lot from supplier (hardness and thread OK), operator method (no change), dealer handling (failures cluster by build time, not by dealer).</p>
+<h2>D5 · Corrective actions</h2><ul><li>Recalibrate EQ-TT-05; add a daily torque audit at station 5.</li><li>Replace studs on the 14 vehicles.</li></ul>
+<h2>D6 · Verification</h2><p>Torque on the next 3 shifts: mean 241 N·m, all readings within 230 to 250 N·m.</p>
+<h2>D7 · Prevent recurrence</h2><ul><li>Alarm in Ignition when the rolling torque mean leaves the band.</li><li>Calibration due dates for torque tools tracked in SAP PM with a block on overdue tools.</li><li>Control plan and PFMEA updated for station 5.</li></ul>
+<h2>D8 · Closure</h2><p><b>Engineer sign-off:</b> ____________ &nbsp; <b>Date:</b> ________ &nbsp; Signed in VERITAS with name and reason; recorded in the evidence ledger.</p><p class="foot">EXAMPLE · simulated plant data · no real company, person or record · prepared to show what VERITAS produces</p></main></body></html>

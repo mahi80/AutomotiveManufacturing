@@ -356,6 +356,63 @@ section.d{border-top:1px solid var(--rule)}
 #feed li span{overflow:hidden;text-overflow:ellipsis;color:var(--ink2);margin:0}
 #feed li time{color:var(--ink3);font-size:10px}
 #feed li.k0 span{color:#138a4c}
+
+/* workflow viewer */
+#wfModal{position:fixed;inset:0;z-index:36;display:none;align-items:center;justify-content:center;background:rgba(20,23,26,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#wfModal.open{display:flex}
+#wfModal .box{position:relative;width:min(1240px,94vw);height:min(760px,88vh);display:grid;grid-template-columns:1fr 340px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(20,23,26,.35),0 0 0 1px rgba(20,23,26,.08);animation:pop .4s cubic-bezier(.2,.9,.2,1.1)}
+#wfModal .x{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid #cdd2d7;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.wf3d{position:relative;background:#f3f5f7;min-height:0}
+.wf3d canvas{width:100%;height:100%;display:block;cursor:grab}
+.wftags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wtag{position:absolute;left:0;top:0;white-space:nowrap;font:500 12px var(--sans);color:var(--ink);transition:opacity .35s}
+.wtag.dim{font:500 11.5px var(--mono);color:#1f6fa8;background:rgba(255,255,255,.9);padding:2px 6px;border-radius:5px}
+.wtag.gdt{font:500 12px var(--mono);background:#fff;border:1.5px solid #14171a;padding:3px 7px}
+.wtag.ok:not(.card):after,.wtag.check.ok:before{content:" ✓";color:#138a4c}
+.wtag.gdt.ok{border-color:#138a4c}
+.wtag.bad{border-color:#e5484d;color:#c4262e}
+.wtag.card{font:400 12px var(--sans);background:#fff;border:1px solid #dfe3e7;border-radius:10px;padding:8px 11px;box-shadow:0 8px 22px rgba(20,23,26,.12);white-space:normal;width:max-content;max-width:240px}
+.wtag.card b{display:block;font-weight:600;margin-bottom:1px}
+.wtag.card.sm{padding:5px 9px;font-size:11.5px}
+.wtag.card.warn{border-color:#f0a530;background:#fff8ec}
+.wtag.card.bad{border-color:#e5484d;background:#fff1f1;color:#a3181f}
+.wtag.card.ok{border-color:#1fbf6a;background:#f0fbf5}
+.wtag.rev{font:600 13px var(--mono);background:#14171a;color:#fff;padding:4px 8px;border-radius:6px}.wtag.rev.new{background:var(--signal);color:#17120a}
+.wtag.node{font:500 11.5px var(--sans)}
+.wtag.step{font:600 12px var(--sans);background:#fff;border-radius:999px;padding:5px 10px;box-shadow:0 4px 14px rgba(20,23,26,.1)}.wtag.step.bad{background:#fff1f1}
+.wtag.check{font:500 13px var(--sans);background:#fff;border:1px solid #dfe3e7;border-radius:8px;padding:6px 10px;min-width:200px}.wtag.check:before{content:"○ ";color:var(--ink3)}.wtag.check.ok:before{content:"✓ ";color:#138a4c}.wtag.check.ok:after{content:none}.wtag.check.bad:before{content:"✕ ";color:#c4262e}
+#wfModal aside{padding:28px 26px;overflow:auto;display:flex;flex-direction:column}
+.wfk{font-style:normal;font-family:var(--mono);font-size:12px;color:#b9770e}
+.wft{font-weight:500;font-size:30px;letter-spacing:-.02em;margin:6px 0 8px}
+.wfl{color:var(--ink2);font-size:15px}
+.wfb{list-style:none;margin:20px 0;display:grid;gap:8px;counter-reset:b}
+.wfb li{position:relative;padding:9px 12px 9px 40px;border:1px solid var(--rule);border-radius:12px;font-size:14px;color:var(--ink3);counter-increment:b;transition:all .3s}
+.wfb li:before{content:counter(b);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;border:1px solid #c9ced3;font:400 10px var(--mono);display:grid;place-items:center}
+.wfb li.done{color:var(--ink2)}.wfb li.done:before{content:"✓";background:#e8f8ef;border-color:#1fbf6a;color:#138a4c}
+.wfb li.on{color:var(--ink);border-color:var(--signal);background:#fff8ec}.wfb li.on:before{background:var(--signal);border-color:var(--signal);color:#17120a}
+#wfModal .src{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+#wfModal .src li{font-family:var(--mono);font-size:10.5px;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
+.wfa{display:flex;gap:8px;margin-top:18px}
+.wfa .ask{flex:1;border:0;border-radius:999px;padding:10px;font:500 13.5px var(--sans);color:#17120a;background:linear-gradient(135deg,var(--signal),#ff7a6b);cursor:pointer}
+.wfa .replay{border:1px solid #cdd2d7;background:#fff;border-radius:999px;padding:10px 14px;font:500 13.5px var(--sans);cursor:pointer}
+#wfModal .fine{margin-top:auto;padding-top:14px}
+.wf em u{text-decoration:none;color:#b9770e}
+@media (max-width:860px){#wfModal .box{grid-template-columns:1fr;grid-template-rows:55% 45%}}
+
+.bl{display:grid;gap:0;margin-top:10px;border-top:1px solid var(--rule)}
+.blu{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:20px 4px;cursor:pointer;font:inherit;color:inherit;transition:background .2s}
+.blu:hover{background:#fff}
+.blu img{width:200px;height:142px;object-fit:cover;border-radius:12px;border:1px solid var(--rule);background:#fff;box-shadow:0 6px 16px rgba(20,23,26,.06)}
+.blu h4{font-weight:600;font-size:18px;margin-bottom:6px}
+.blu p{color:var(--ink2);font-size:15px}.blu .ex{margin-top:6px}.blu .ex b{color:var(--ink);font-weight:500}
+.blu .stat{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--rule);color:var(--ink3)}
+.blu .s-prototype,.blu .s-in{color:#b9770e;border-color:#f0a530;background:#fff8ec}
+.blu .see{margin-left:10px;font:500 13px var(--sans);color:#b9770e}
+.blu:hover .see{text-decoration:underline}
+@media (max-width:700px){.blu{grid-template-columns:110px 1fr}.blu img{width:110px;height:80px}}
+.wtag.wstep{font:600 12px var(--sans);background:#fff;border-radius:999px;padding:5px 10px;box-shadow:0 4px 14px rgba(20,23,26,.1)}.wtag.wstep.bad{background:#fff1f1}
+.wtag.dim2{opacity:.45 !important}
+.wtag.mono{font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -455,11 +512,7 @@ section.d{border-top:1px solid var(--rule)}
     </g>
     <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#5d646a"/></marker></defs>
   </svg>
-  <div class="jcols">
-    <div><b>Sensor patterns</b><span>Matches a drift to past root causes, and warns early</span><em class="dev">In development</em></div>
-    <div><b>Parts and drawings</b><span>Finds look-alike parts for ECO impact and reuse</span><em class="dev">Prototype</em></div>
-    <div><b>Defect images</b><span>Recognises a defect seen before</span><em>Planned</em></div>
-  </div>
+  <div class="bl" id="blList"></div>
   <p class="fine">Every suggestion is scored against your closed cases before it is used, and people still decide.</p>
   <div class="stack" aria-label="The VERITAS technology stack">
     <div class="stk-h"><span>/2.1 The stack</span></div>
@@ -473,7 +526,7 @@ section.d{border-top:1px solid var(--rule)}
 </div></section>
 
 <section class="l" id="workflows" style="background:var(--paper2)" data-tip="Tap any workflow and I'll explain it."><div class="wrap">
-  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Workflows.</h2></div>
+  <div class="head"><div class="idx"><i></i>/3.0</div><h2>Workflows. Tap one to see it live.</h2></div>
   <div class="wfs" id="wfs"></div>
 </div></section>
 
@@ -560,7 +613,7 @@ const WF = [
   ["yours","Your workflow","Ask if it fits your plant","Any industry"],
 ];
 document.getElementById("wfs").innerHTML = WF.map(([k,n,d,a]) =>
-  `<button class="wf" type="button" data-ask="${k === "yours" ? "Can VERITAS handle a workflow specific to my plant?" : `Explain the ${n} workflow`}"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}</em></div></button>`).join("");
+  `<button class="wf" type="button" ${k === "yours" ? 'data-ask="Can VERITAS handle a workflow specific to my plant?"' : `data-wf="${k}"`}><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0d1013" stroke-width="1.4" aria-hidden="true">${I[k]}</svg><div><b>${n}</b><span>${d}</span><em>${a}${k === "yours" ? "" : " · <u>see it live</u>"}</em></div></button>`).join("");
 // latent-space scatter for the technology diagram: the new case (amber) and its three nearest past cases
 (() => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1241,6 +1294,361 @@ setStep(0);
   if (popB){ popB.getWorldPosition(v); v.y += 1.2; v.project(cam); pop.style.left = Math.min(w - 290, Math.max(8, (v.x*.5+.5)*w + 20)) + "px"; pop.style.top = Math.max(8, (-v.y*.5+.5)*h - 40) + "px"; }
 })();
 </script>
+<script type="module">
+/* ---------- workflow viewer: each workflow and research model shown live in 3D, in a popup ---------- */
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const AMBER = 0xf0a530, RED = 0xe5484d, GREEN = 0x1fbf6a, BLUE = 0x2f79b3;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (x) => Math.max(0, Math.min(1, x)), ph = (t, a, b) => clamp((t - a) / (b - a)), ease = (x) => x*x*(3 - 2*x);
+
+/* ---------- engineering drawings, drawn on a canvas ---------- */
+function drawSheet(o = {}){
+  const W = 2048, H = 1448, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const ink = "#1b2a3a"; x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, W, H); x.strokeStyle = ink; x.fillStyle = ink; x.lineCap = "round";
+  const L = (a, b, c2, d, w = 2, dash) => { x.lineWidth = w; x.setLineDash(dash || []); x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); x.setLineDash([]); };
+  const R = (a, b, w, h, lw = 2) => { x.lineWidth = lw; x.setLineDash([]); x.strokeRect(a, b, w, h); };
+  const T = (s, a, b, sz = 24, al = "left", wt = "500") => { x.font = `${wt} ${sz}px "IBM Plex Mono", ui-monospace, monospace`; x.textAlign = al; x.fillText(s, a, b); };
+  const arrow = (px, py, ang) => { x.beginPath(); x.moveTo(px, py); x.lineTo(px - 18*Math.cos(ang - .3), py - 18*Math.sin(ang - .3)); x.lineTo(px - 18*Math.cos(ang + .3), py - 18*Math.sin(ang + .3)); x.closePath(); x.fill(); };
+  const dimH = (x1, x2, y, yo, txt) => { L(x1, yo, x1, y + 10, 1.5); L(x2, yo, x2, y + 10, 1.5); L(x1, y, x2, y, 1.5); arrow(x1, y, Math.PI); arrow(x2, y, 0); T(txt, (x1 + x2)/2, y - 10, 26, "center"); };
+  const dimV = (x0, y1, y2, xo, txt) => { L(xo, y1, x0 - 10, y1, 1.5); L(xo, y2, x0 - 10, y2, 1.5); L(x0, y1, x0, y2, 1.5); arrow(x0, y1, Math.PI/2); arrow(x0, y2, -Math.PI/2); x.save(); x.translate(x0 - 12, (y1 + y2)/2); x.rotate(-Math.PI/2); T(txt, 0, 0, 26, "center"); x.restore(); };
+  const fcf = (px, py, cells) => { let cx = px; cells.forEach(cl => { x.font = `500 26px "IBM Plex Mono", ui-monospace, monospace`; const w = Math.max(48, x.measureText(cl).width + 22); R(cx, py, w, 44, 2); T(cl, cx + w/2, py + 31, 26, "center"); cx += w; }); };
+  const datum = (px, py, ch) => { x.beginPath(); x.moveTo(px - 14, py); x.lineTo(px + 14, py); x.lineTo(px, py + 22); x.closePath(); x.fill(); L(px, py + 22, px, py + 52, 2); R(px - 22, py + 52, 44, 44, 2); T(ch, px, py + 84, 28, "center", "600"); };
+  // frame and zones
+  R(24, 24, W - 48, H - 48, 3); R(64, 64, W - 128, H - 128, 4);
+  for (let i = 0; i < 8; i++){ const zx = 64 + (W - 128)*(i + .5)/8; T(String(8 - i), zx, 54, 24, "center"); T(String(8 - i), zx, H - 32, 24, "center"); if (i) { L(64 + (W - 128)*i/8, 24, 64 + (W - 128)*i/8, 64, 2); L(64 + (W - 128)*i/8, H - 64, 64 + (W - 128)*i/8, H - 24, 2); } }
+  "FEDCBA".split("").forEach((ch, i) => { const zy = 64 + (H - 128)*(i + .5)/6; T(ch, 44, zy + 8, 24, "center"); T(ch, W - 44, zy + 8, 24, "center"); });
+  const s = o.scale || 3.4, len = o.len || 120, h = o.h || 75, t = 8, wid = o.wid || 80, hole = o.hole || 10, nH = o.holes || 2;
+  const fx = 250, fy = 640;
+  // front view
+  x.lineWidth = 4; x.beginPath(); x.moveTo(fx, fy); x.lineTo(fx + len*s, fy); x.lineTo(fx + len*s, fy - t*s); x.lineTo(fx + t*s, fy - t*s); x.lineTo(fx + t*s, fy - h*s); x.lineTo(fx, fy - h*s); x.closePath(); x.stroke();
+  const hx = fx + (len - 30)*s; L(hx - hole/2*s, fy, hx - hole/2*s, fy - t*s, 2, [10, 7]); L(hx + hole/2*s, fy, hx + hole/2*s, fy - t*s, 2, [10, 7]); L(hx, fy + 30, hx, fy - t*s - 30, 1.5, [30, 8, 4, 8]);
+  const uy = fy - (h - 25)*s; L(fx, uy - 6*s, fx + t*s, uy - 6*s, 2, [10, 7]); L(fx, uy + 6*s, fx + t*s, uy + 6*s, 2, [10, 7]); L(fx - 30, uy, fx + t*s + 30, uy, 1.5, [30, 8, 4, 8]);
+  // top view
+  const ty = fy + 120; R(fx, ty, len*s, wid*s, 4); L(fx + t*s, ty, fx + t*s, ty + wid*s, 3);
+  const hy = nH === 1 ? [wid/2] : nH === 3 ? [15, wid/2, wid - 15] : [wid/2 - 20, wid/2 + 20];
+  hy.forEach(yy => { x.lineWidth = 3; x.beginPath(); x.arc(hx, ty + yy*s, hole/2*s, 0, Math.PI*2); x.stroke(); L(hx - hole*s, ty + yy*s, hx + hole*s, ty + yy*s, 1.5, [20, 6, 4, 6]); L(hx, ty + yy*s - hole*s, hx, ty + yy*s + hole*s, 1.5, [20, 6, 4, 6]); });
+  // side view
+  const sx0 = fx + len*s + 170; R(sx0, fy - h*s, wid*s, h*s, 4); L(sx0, fy - t*s, sx0 + wid*s, fy - t*s, 3);
+  x.lineWidth = 3; x.beginPath(); x.arc(sx0 + wid*s/2, uy, 6*s, 0, Math.PI*2); x.stroke(); L(sx0 + wid*s/2 - 30, uy, sx0 + wid*s/2 + 30, uy, 1.5, [20, 6, 4, 6]);
+  // dimensions
+  dimH(fx, fx + len*s, ty + wid*s + 80, ty + wid*s + 10, `${len} ±0.2`);
+  dimV(fx - 90, fy, fy - h*s, fx - 10, `${h}`);
+  dimV(fx + len*s + 70, fy, fy - t*s, fx + len*s + 10, `${t} ±0.1`);
+  dimH(sx0, sx0 + wid*s, fy + 70, fy + 10, `${wid}`);
+  // hole callout with position tolerance, and datums
+  L(hx + hole/2*s + 4, ty + hy[0]*s - 10, hx + 170, ty - 40, 1.5); L(hx + 170, ty - 40, hx + 250, ty - 40, 1.5);
+  T(`${nH}× Ø${hole} H7`, hx + 260, ty - 50, 26); fcf(hx + 260, ty - 30, ["⌖", "Ø0.2 Ⓜ", "A", "B"]);
+  datum(fx + len*s*.55, fy + 2, "A"); datum(fx - 2, fy - h*s*.7, "B");
+  if (!o.noFlat) fcf(fx + len*s*.3, fy + 34, ["⏥", "0.05"]);
+  if (o.cloud){ x.lineWidth = 3; x.strokeStyle = "#c0392b"; for (let a = 0; a < Math.PI*2; a += Math.PI/9){ x.beginPath(); x.arc(fx + t*s/2 + Math.cos(a)*120, fy - h*s*.6 + Math.sin(a)*190, 26, a + 1.2, a + 4.2); x.stroke(); } x.strokeStyle = ink; x.fillStyle = "#c0392b"; T(`△ ${o.rev || "C"}`, fx + t*s + 140, fy - h*s*.6 - 160, 28, "left", "700"); x.fillStyle = ink; }
+  // notes
+  ["NOTES:", "1. REMOVE ALL BURRS AND SHARP EDGES.", "2. UNTOLERANCED DIMENSIONS ±0.5.", `3. MATERIAL ${o.mat || "S355"}, FINISH ZINC 8 µm.`, "4. INTERPRET PER ISO 1101."].forEach((n, i) => T(n, 110, H - 300 + i*38, 24, "left", i ? "400" : "600"));
+  // revision table
+  const rx = W - 700, ryy = 96; R(rx, ryy, 620, 170, 2); ["REV", "DESCRIPTION", "DATE"].forEach((h2, i) => T(h2, rx + [20, 110, 470][i], ryy + 34, 22, "left", "600")); L(rx, ryy + 48, rx + 620, ryy + 48, 2);
+  [["B", "HOLE Ø9 → Ø10", "12-11-25"], ["C", "UPRIGHT +20 mm", "05-01-26"], ...(o.rev === "D" ? [["D", `MATERIAL → ${o.mat}`, "17-12-26"]] : [])].forEach((r, i) => r.forEach((v, k) => T(v, rx + [20, 110, 470][k], ryy + 84 + i*36, 22)));
+  // title block
+  const bx = W - 780, by = H - 330, bw = 716, bh = 266; R(bx, by, bw, bh, 3);
+  [[0, 70], [0, 140], [0, 205]].forEach(([, yy]) => L(bx, by + yy, bx + bw, by + yy, 2)); L(bx + 360, by + 70, bx + 360, by + bh, 2); L(bx + 560, by + 140, bx + 560, by + bh, 2);
+  T(o.company || "VERITAS · DEMO DRAWING", bx + 20, by + 46, 30, "left", "700");
+  T("PART NO.", bx + 20, by + 96, 18); T(o.pn || "BR-44021", bx + 20, by + 128, 30, "left", "700");
+  T("TITLE", bx + 380, by + 96, 18); T(o.title || "BRACKET, MOUNTING", bx + 380, by + 128, 26, "left", "600");
+  T("MATERIAL", bx + 20, by + 166, 18); T(o.mat || "S355 · t=8", bx + 20, by + 196, 24);
+  T("SCALE", bx + 380, by + 166, 18); T("1:2", bx + 380, by + 196, 24); T("REV", bx + 580, by + 166, 18); T(o.rev || "C", bx + 580, by + 196, 30, "left", "700");
+  T("DRAWN MB  05-01-26", bx + 20, by + 245, 20); T("CHECKED —", bx + 380, by + 245, 20); T("SHEET 1/1", bx + 580, by + 245, 20);
+  if (o.stamp){ x.save(); x.translate(W/2 + 220, H/2 - 120); x.rotate(-.18); x.strokeStyle = "#c62828"; x.fillStyle = "#c62828"; x.lineWidth = 8; R(-250, -70, 500, 140, 8); T(o.stamp, 0, 24, 72, "center", "700"); x.restore(); }
+  return c;
+}
+function thumb(c, w = 360, h = 255){ const t = document.createElement("canvas"); t.width = w; t.height = h; t.getContext("2d").drawImage(c, 0, 0, w, h); return t.toDataURL("image/jpeg", .82); }
+function drawExploded(){ const c = document.createElement("canvas"); c.width = 720; c.height = 510; const x = c.getContext("2d"); x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, 720, 510); x.strokeStyle = "#1b2a3a"; x.fillStyle = "#1b2a3a"; x.lineWidth = 2; x.strokeRect(10, 10, 700, 490);
+  const iso = (cx, cy, w, d, hh) => { x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + w, cy - w*.5); x.lineTo(cx + w - d, cy - w*.5 - d*.5); x.lineTo(cx - d, cy - d*.5); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx, cy + hh); x.lineTo(cx + w, cy + hh - w*.5); x.lineTo(cx + w, cy - w*.5); x.stroke(); x.beginPath(); x.moveTo(cx, cy + hh); x.lineTo(cx - d, cy + hh - d*.5); x.lineTo(cx - d, cy - d*.5); x.stroke(); };
+  iso(200, 400, 220, 120, 26); iso(230, 260, 160, 90, 60); iso(250, 140, 120, 60, 22); [[470, 120], [520, 160], [570, 200]].forEach(([a, b]) => { x.beginPath(); x.ellipse(a, b, 16, 8, 0, 0, 7); x.stroke(); x.beginPath(); x.moveTo(a - 16, b); x.lineTo(a - 16, b + 60); x.moveTo(a + 16, b); x.lineTo(a + 16, b + 60); x.stroke(); });
+  x.setLineDash([8, 6]); [[300, 300, 300, 200], [310, 190, 310, 160]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); }); x.setLineDash([]);
+  [[130, 420, "1"], [160, 270, "2"], [180, 140, "3"], [620, 120, "4"]].forEach(([a, b, n]) => { x.beginPath(); x.arc(a, b, 20, 0, 7); x.stroke(); x.font = "600 20px monospace"; x.textAlign = "center"; x.fillText(n, a, b + 7); });
+  x.strokeRect(470, 330, 220, 150); ["ITEM PART  QTY", "1  P-1182   1", "2  BR-31007 1", "3  CL-22    2", "4  M10      4"].forEach((r, i) => { x.font = `${i ? 400 : 600} 16px monospace`; x.textAlign = "left"; x.fillText(r, 482, 358 + i*28); });
+  return c; }
+function drawDefect(variant = 0){ const c = document.createElement("canvas"); c.width = 480; c.height = 360; const x = c.getContext("2d"); const g = x.createLinearGradient(0, 0, 480, 360); g.addColorStop(0, ["#8f99a3", "#a7b0b8", "#7d8791", "#9aa3ab"][variant % 4]); g.addColorStop(1, "#5b646c"); x.fillStyle = g; x.fillRect(0, 0, 480, 360);
+  for (let i = 0; i < 2400; i++){ x.fillStyle = `rgba(255,255,255,${Math.random()*.06})`; x.fillRect(Math.random()*480, Math.random()*360, 2, 2); }
+  x.strokeStyle = "rgba(240,244,248,.85)"; x.lineWidth = 3 + variant % 2; x.beginPath(); const sx = 120 + variant*20, sy = 120 + variant*12; x.moveTo(sx, sy); x.bezierCurveTo(sx + 60, sy + 20 + variant*5, sx + 140, sy + 60, sx + 220, sy + 80 - variant*8); x.stroke();
+  x.strokeStyle = "#e5484d"; x.lineWidth = 4; x.strokeRect(sx - 24, sy - 30, 270, 140); return c; }
+function drawChart(){ const c = document.createElement("canvas"); c.width = 480; c.height = 360; const x = c.getContext("2d"); x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, 480, 360);
+  x.fillStyle = "rgba(47,121,179,.14)"; x.beginPath(); for (let i = 0; i <= 48; i++) x.lineTo(20 + i*9, 190 - Math.sin(i/4)*18 - 22); for (let i = 48; i >= 0; i--) x.lineTo(20 + i*9, 190 - Math.sin(i/4)*18 + 22); x.fill();
+  x.strokeStyle = "#1b2a3a"; x.lineWidth = 3; x.beginPath(); for (let i = 0; i <= 48; i++) x.lineTo(20 + i*9, 190 - Math.sin(i/4)*18 - (i > 32 ? (i - 32)*4 : 0)); x.stroke();
+  x.strokeStyle = "#e5484d"; x.setLineDash([10, 8]); x.beginPath(); x.moveTo(20, 70); x.lineTo(460, 70); x.stroke(); x.setLineDash([]); x.fillStyle = "#f0a530"; x.beginPath(); x.arc(20 + 36*9, 190 - Math.sin(9)*18 - 16, 10, 0, 7); x.fill(); return c; }
+function drawSchema(){ const c = document.createElement("canvas"); c.width = 480; c.height = 360; const x = c.getContext("2d"); x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, 480, 360);
+  const col = (cx, title, rows) => { x.fillStyle = "#1b2a3a"; x.fillRect(cx, 30, 150, 36); x.fillStyle = "#fff"; x.font = "600 16px monospace"; x.fillText(title, cx + 10, 54); rows.forEach((r, i) => { x.strokeStyle = "#1b2a3a"; x.lineWidth = 2; x.strokeRect(cx, 66 + i*52, 150, 52); x.fillStyle = "#1b2a3a"; x.font = "400 15px monospace"; x.fillText(r, cx + 10, 98 + i*52); }); };
+  col(30, "ERP · MARA", ["MATNR", "MAKTX", "MATKL", "ZZ_HARD", "MEINS"]); col(300, "PLM · part", ["part_number", "description", "group", "hardness_hrc", "unit"]);
+  x.strokeStyle = "#f0a530"; x.lineWidth = 3; for (let i = 0; i < 5; i++){ x.beginPath(); x.moveTo(180, 92 + i*52); x.bezierCurveTo(240, 92 + i*52, 240, 92 + i*52, 300, 92 + i*52); x.stroke(); } return c; }
+function drawNcr(){ const c = document.createElement("canvas"); c.width = 480; c.height = 360; const x = c.getContext("2d"); x.fillStyle = "#eef1f4"; x.fillRect(0, 0, 480, 360);
+  [[40, 40, "#ffffff"], [70, 80, "#ffffff"], [100, 120, "#fff8ec"]].forEach(([a, b, f], i) => { x.fillStyle = f; x.strokeStyle = i === 2 ? "#f0a530" : "#c9ced3"; x.lineWidth = 3; x.fillRect(a, b, 300, 190); x.strokeRect(a, b, 300, 190); x.fillStyle = "#1b2a3a"; x.font = "600 22px monospace"; x.fillText(`NCR-04${10 + i}`, a + 20, b + 40); x.font = "400 16px monospace"; x.fillText("burr on edge · press 2", a + 20, b + 72);
+    for (let k = 0; k < 8; k++){ const hh = 20 + Math.abs(Math.sin(k + i))*50; x.fillStyle = i === 2 ? "#f0a530" : "#9aa3ab"; x.fillRect(a + 20 + k*32, b + 170 - hh, 20, hh); } }); return c; }
+
+const WF = {
+  root:{k:"Workflow", title:"Root Cause", line:"From a complaint to the exact station, batch and reading that caused it.", src:["Complaints","Batches","Sensor history","ServiceNow"], beats:["A complaint arrives","Trace the batch through every station","Test each station's readings","Name the cause, with the record"]},
+  eco:{k:"Workflow", title:"ECO impact", line:"When a part changes revision, see everything it touches before it reaches the line.", src:["PLM / ECO","BOM","Drawings","Work instructions","Line data"], beats:["Part BR-44021 goes Rev B → Rev C","Find every assembly that uses it","Find the drawings and work instructions","Check the line data for a change point"]},
+  bom:{k:"Workflow", title:"BOM compare", line:"Two versions or variants side by side: what was added, removed or changed, and what it costs.", src:["SAP BOM","PLM","Cost master"], beats:["Load both BOM versions","A part added","A part removed","A quantity changed · cost impact"]},
+  waste:{k:"Workflow", title:"Wastage: BOM vs actual", line:"The BOM says one thing, the shop floor uses another. Find where the gap comes from.", src:["BOM","Goods issues","Scrap logs","Drawing weights"], beats:["Standard: 12.4 kg per unit","Actual: 13.1 kg per unit","Nest the blanks: the skeleton is scrap","Most of the gap: blanking scrap at the press"]},
+  incoming:{k:"Workflow", title:"Incoming QC", line:"Supplier lots checked against the spec and their own certificate before they reach production.", src:["Goods receipts","Inspection lots","Certificates (PDF)","AQL plans"], beats:["Lot L-77 arrives with its certificate","Certificate says 34 HRC","Our sample tests at 29 HRC","Sample rejected · lot on hold"]},
+  draw:{k:"Workflow", title:"Drawing check", line:"Reads the drawing like an engineer, then checks the real part against it.", src:["Drawings (PDF, DWG)","Drawing standard","Control plan","CMM results"], beats:["Read the title block and revision","Read dimensions and GD&T","Measure the part against the drawing","Ø10.12 is outside Ø10 H7 · part rejected, NCR raised"]},
+  asm:{k:"Workflow", title:"Assembly instructions", line:"Ordered shop-floor steps built from the BOM and existing SOPs, with safety and torque checks.", src:["BOM","SOPs","Torque specs"], beats:["Base plate","Bracket onto the plate","Four M10 bolts","Missing step flagged: torque 48 N·m"]},
+  review:{k:"Workflow", title:"Design review", line:"Everything that blocks release, checked before the package goes out.", src:["CAD metadata","BOM","Drawings","ECOs","Approvals"], beats:["BOM complete","Drawing revisions aligned","Approvals in place","Blocked: ECO-130 still open"]},
+  search:{k:"Workflow", title:"Cited search", line:"Answers from manuals and drawings for the right revision, with the section it came from.", src:["Manuals","Drawings","Specifications"], beats:["“Torque for BR-44021 at Rev C?”","Find the right drawing and revision","Read the torque note","48 N·m · Manual §4.2, Rev C"]},
+  warranty:{k:"Workflow", title:"Warranty failures", line:"Claims written a dozen ways, grouped by failure and traced to the part and supplier lot.", src:["Warranty claims","Dealer reports","Serial genealogy","SAP QM"], beats:["212 claims arrive over months","Grouped into 3 failure modes","The big group shares a component","Traced to one supplier lot"]},
+  recover:{k:"Workflow", title:"Supplier recovery", line:"When a defect is traced to a supplier lot, the evidence for the debit note is assembled.", src:["Root cause","Inspection lots","Cost of scrap and rework","Supplier contract"], beats:["Defect traced to lot L-77","Evidence: failure, records, photos","Cost: scrap, rework, line stop","Debit note drafted for approval"]},
+  similar:{k:"Beyond LLM · prototype", title:"Similar drawing and part retrieval", line:"Find geometrically or visually similar parts, even when part numbers, descriptions or metadata differ.", src:["Drawings","CAD","Part master"], beats:["A new bracket, no part number yet","Compare its shape with every past drawing","Top matches by similarity","Reuse BR-31007: same shape, supplier already qualified"]},
+  ecoai:{k:"Beyond LLM · research", title:"ECO impact candidates", line:"Predict which components, assemblies, routings, FMEAs and inspection plans may be related to an engineering change.", src:["PLM","BOM","Routings","FMEA","Inspection plans"], beats:["Material change: S355 → S420","Score every related record","Strong candidates surface","Engineer confirms 4, dismisses 1"]},
+  relate:{k:"Beyond LLM · research", title:"BOM and product relationships", line:"Learn hidden relationships between parts, revisions, suppliers, materials and assemblies.", src:["BOM","Part master (two ERPs)","Routings","Suppliers"], beats:["Two plants, two part numbers","Compare shape, material, process, supplier","They match on all four","Candidate: one part, two numbers"]},
+  analog:{k:"Beyond LLM · research", title:"Defect analogues", line:"Retrieve similar past quality cases from machine conditions, materials, process parameters and inspection outcomes.", src:["NCRs","Process parameters","Machine conditions","Inspection results"], beats:["A new NCR: burr on edge, press 2","Read its process pattern","Match past cases with the same pattern","Past fix: regrind the punch at 80k hits"]},
+  visual:{k:"Beyond LLM · research", title:"Visual defect retrieval", line:"Learn from inspection images and retrieve similar confirmed defects.", src:["Inspection images","Defect library","Disposition records"], beats:["A camera inspects the panel","A defect is found","Similar confirmed defects retrieved","Cause on record: gripper pad wear"]},
+  anomaly:{k:"Beyond LLM · in development", title:"Machine anomaly, early", line:"Learn how a machine normally behaves and spot unusual patterns before an alarm threshold is crossed.", src:["Vibration","Temperature","Spindle load","Maintenance logs"], beats:["The model predicts normal behaviour","The machine starts to drift","Still under the alarm threshold","Anomaly flagged 6 h before the alarm"]},
+  schema:{k:"Beyond LLM · research", title:"Enterprise schema migration", line:"Learn tables, columns and relationships to suggest source-to-target mappings.", src:["ERP tables","PLM schema","Sample data"], beats:["Legacy ERP: cryptic column names","New PLM schema","Mappings suggested with confidence","One low-confidence match sent for review"]},
+};
+
+let built = false, renderer, scene, cam, stage, tagsEl, current = null, t0 = 0, yaw = 0, drag = null, raf = 0;
+const tags = [];
+function init(){
+  built = true;
+  const m = document.createElement("div"); m.id = "wfModal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+  m.innerHTML = `<div class="box"><button type="button" class="x" aria-label="Close">×</button>
+    <div class="wf3d"><canvas aria-hidden="true"></canvas><div class="wftags"></div><span class="arch-hint">Drag to turn</span></div>
+    <aside><em class="wfk"></em><h3 class="wft"></h3><p class="wfl"></p><ol class="wfb"></ol><ul class="src wfs"></ul>
+    <div class="wfa"><button type="button" class="ask">Ask Nucleus about this</button><button type="button" class="replay">Replay</button></div>
+    <p class="fine">Illustration with example values.</p></aside></div>`;
+  document.body.appendChild(m);
+  stage = m.querySelector(".wf3d"); tagsEl = m.querySelector(".wftags");
+  const cv = m.querySelector("canvas");
+  renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene = new THREE.Scene(); scene.background = new THREE.Color(0xf3f5f7);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc5ccd3, 1.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(6, 12, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, {left:-9, right:9, top:9, bottom:-9}); scene.add(sun);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 48), new THREE.MeshStandardMaterial({color:0xe6e9ed, roughness:.95})); floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  const grid = new THREE.GridHelper(32, 32, 0xcfd4da, 0xdde1e6); grid.position.y = .005; scene.add(grid);
+  cam = new THREE.PerspectiveCamera(36, 1, .1, 100);
+  const close = () => { m.classList.remove("open"); document.body.classList.remove("modal-open"); cancelAnimationFrame(raf); };
+  m.querySelector(".x").onclick = close;
+  m.addEventListener("click", e => { if (e.target === m) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("open") && !document.getElementById("chat").classList.contains("open")) close(); });
+  m.querySelector(".ask").onclick = () => window.openChat && window.openChat(`Explain "${WF[current].title}": what VERITAS reads, what it produces, and how mature it is.`);
+  m.querySelector(".replay").onclick = () => t0 = performance.now();
+  cv.addEventListener("pointerdown", e => { drag = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointerup", () => drag = null);
+  cv.addEventListener("pointermove", e => { if (drag !== null){ yaw += (e.clientX - drag) * .008; drag = e.clientX; } });
+  addEventListener("resize", size);
+}
+function size(){ if (!stage) return; const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+
+/* ---------- small kit ---------- */
+const M = (c, o={}) => new THREE.MeshStandardMaterial({color:c, metalness:o.m ?? .4, roughness:o.r ?? .4, transparent:o.op !== undefined, opacity:o.op ?? 1, emissive:o.e ?? 0, emissiveIntensity:o.ei ?? 0});
+const sh = (m) => (m.castShadow = m.receiveShadow = true, m);
+const box = (g, s, p, mat, rad=.06) => { const m = sh(new THREE.Mesh(new RoundedBoxGeometry(s[0], s[1], s[2], 3, Math.min(rad, Math.min(...s)/2.2)), mat)); m.position.set(...p); g.add(m); return m; };
+const cyl = (g, r1, r2, h, p, mat, rot) => { const m = sh(new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 28), mat)); m.position.set(...p); if (rot) m.rotation.set(...rot); g.add(m); return m; };
+function tag(text, p, cls=""){ const el = document.createElement("div"); el.className = "wtag " + cls; el.innerHTML = text; el.style.opacity = 0; tagsEl.appendChild(el); const o = {el, p:new THREE.Vector3(...p), on:0}; tags.push(o); return o; }
+function line(g, a, b, color=0x3d444b){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), new THREE.LineBasicMaterial({color, transparent:true, opacity:0})); g.add(l); return l; }
+function bracket(g, x=0, z=0, color=0x9aa6b2){
+  const grp = new THREE.Group(); grp.position.set(x, 0, z); g.add(grp); const mat = M(color, {m:.75, r:.3});
+  const base = box(grp, [3, .3, 2], [0, .15, 0], mat), up = box(grp, [.3, 2, 2], [-1.35, 1.15, 0], mat);
+  const holeMat = M(0x2a333e, {m:.2, r:.8});
+  const holes = [[.6, -.5], [.6, .5]].map(([hx, hz]) => cyl(grp, .2, .2, .32, [hx, .16, hz], holeMat));
+  holes.push(cyl(grp, .22, .22, .32, [-1.35, 1.5, 0], holeMat, [0, 0, Math.PI/2]));
+  return {grp, mat, base, up, holes};
+}
+function bolt(g, p){ const b = new THREE.Group(); b.position.set(...p); g.add(b); const mat = M(0x6b7580, {m:.85, r:.25}); const head = sh(new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, .14, 6), mat)); head.position.y = .5; b.add(head); cyl(b, .08, .08, .7, [0, .12, 0], mat); return b; }
+function crate(g, p, color=0xa8845a){ const c = new THREE.Group(); c.position.set(...p); g.add(c); const mat = M(color, {m:0, r:.85}); box(c, [1.4, 1, 1.1], [0, .5, 0], mat, .04); for (let i = -1; i <= 1; i++) box(c, [1.45, .08, 1.15], [0, .2 + (i+1)*.3, 0], M(0x8a6a45, {m:0, r:.9}), .02); return {grp:c, mat}; }
+function rejectBin(g, p){ const c = new THREE.Group(); c.position.set(...p); g.add(c); const mat = M(0xd9363e, {m:.2, r:.5}); box(c, [1.6, .12, 1.3], [0, .06, 0], mat, .03); [[0, .5, .62, 1.6, 1, .08], [0, .5, -.62, 1.6, 1, .08], [.78, .5, 0, .08, 1, 1.3], [-.78, .5, 0, .08, 1, 1.3]].forEach(([x, y, z, w, h, d]) => box(c, [w, h, d], [x, y, z], mat, .02)); return c; }
+const TEX = new Map();
+function sheetTex(key, o){ if (!TEX.has(key)){ const t = new THREE.CanvasTexture(o.canvas || drawSheet(o)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX.set(key, t); } return TEX.get(key); }
+function sheet(g, tex, p, w=4.2, ry=0, stand=true){
+  const grp = new THREE.Group(); grp.position.set(...p); grp.rotation.y = ry; g.add(grp); const h = w*1448/2048;
+  const board = box(grp, [w + .16, h + .16, .06], [0, h/2 + (stand ? .9 : 0), -.04], M(0x3d444b, {m:.3}), .02);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:tex, toneMapped:false})); face.position.set(0, h/2 + (stand ? .9 : 0), 0); grp.add(face);
+  if (stand) [-w*.35, w*.35].forEach(x => box(grp, [.08, .95, .08], [x, .45, -.06], M(0x3d444b, {m:.4})));
+  const at = (u, v) => new THREE.Vector3((u/2048 - .5)*w, (.5 - v/1448)*h + h/2 + (stand ? .9 : 0), .02).applyMatrix4(grp.matrixWorld.compose(grp.position, grp.quaternion, grp.scale));
+  const hl = (u0, v0, u1, v1, color=AMBER) => { const r = new THREE.Mesh(new THREE.PlaneGeometry((u1 - u0)/2048*w, (v1 - v0)/1448*h), new THREE.MeshBasicMaterial({color, transparent:true, opacity:0, depthWrite:false})); r.position.set(((u0 + u1)/2/2048 - .5)*w, (.5 - (v0 + v1)/2/1448)*h + h/2 + (stand ? .9 : 0), .01); grp.add(r); return r; };
+  return {grp, face, at, hl, w, h};
+}
+
+/* ---------- the scenes ---------- */
+const BUILD = {
+  draw(g){ const sh1 = sheet(g, sheetTex("main", {}), [-3, 0, -.6], 4.6, .35);
+    const table = box(g, [3.6, .9, 2.6], [2.2, .45, .6], M(0x3b3f44, {m:.1, r:.55}), .03); const b = bracket(g, 2.2, .6); b.grp.position.y = .9; b.grp.scale.setScalar(.75);
+    const col = box(g, [.25, 3.2, .25], [3.7, 2.5, -.4], M(0xc9ced3, {m:.6})); const arm = box(g, [2.2, .18, .18], [2.8, 3.6, -.4], M(0xc9ced3, {m:.6}));
+    const stylus = cyl(g, .03, .03, 1.2, [2.6, 3, -.4], M(0x8a95a2, {m:.8})); const ball = sh(new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), M(0xc62828, {m:.2, r:.2}))); g.add(ball);
+    const bin = rejectBin(g, [5.2, 0, 2]); const binT = tag("Reject bin", [5.2, 1.3, 2], "card sm bad");
+    const hTB = sh1.hl(1268, 1118, 1984, 1384), hD = sh1.hl(150, 120, 1240, 1150, BLUE), hH = sh1.hl(1200, 680, 1700, 800);
+    const tTB = tag("<b>Title block</b>BR-44021 · Rev C · S355", [-1.2, 1.4, .6], "card"), tGD = tag("2× Ø10 H7 · ⌖ Ø0.2 Ⓜ A B", [-2.2, 3.2, .3], "gdt");
+    const tM = tag("<b>Measured Ø10.12</b>Ø10 H7 allows 10.000–10.015", [2.4, 2.4, 1.6], "card warn"), stamp = tag("REJECTED · NCR-0419 raised", [2.2, 2.2, .6], "card bad");
+    return t => { hTB.material.opacity = ph(t, .3, .8)*.35*(1 - ph(t, 2.4, 2.8)); tTB.on = ph(t, .4, 1) - ph(t, 2.4, 2.8);
+      hD.material.opacity = ph(t, 2.5, 3)*.18*(1 - ph(t, 4.8, 5.2)); hH.material.opacity = ph(t, 3.2, 3.6)*.4*(1 - ph(t, 4.8, 5.2)); tGD.on = ph(t, 3.2, 3.8) - ph(t, 4.8, 5.2);
+      const k = ease(ph(t, 5, 6.2)); const bx = b.grp.position.x + .45, bz = b.grp.position.z - .38; stylus.position.set(2.6 + (bx - 2.6)*k, 3 - k*1.75, -.4 + (bz + .4)*k); ball.position.copy(stylus.position).add(new THREE.Vector3(0, -.6, 0));
+      tM.on = ph(t, 6.2, 6.7); const r = ph(t, 7.4, 7.8); b.mat.color.setHex(r > .5 ? 0xd98a8c : 0x9aa6b2); stamp.on = r;
+      const d = ease(ph(t, 8.2, 9.4)); if (t > 8.2){ stylus.position.y = 3; ball.position.copy(stylus.position).add(new THREE.Vector3(0, -.6, 0)); }
+      b.grp.position.set(2.2 + (5.2 - 2.2)*d, .9 + Math.sin(d*Math.PI)*1.2 - d*.6, .6 + (2 - .6)*d); b.grp.rotation.z = d*.8; binT.on = ph(t, 8, 8.4); stamp.p.copy(b.grp.position).add(new THREE.Vector3(0, 1.4, 0)); }; },
+  eco(g){ const b = bracket(g, -2.2, 0); const rev = tag("Rev B", [-3.55, 2.6, 0], "rev");
+    const sh2 = sheet(g, sheetTex("rev", {cloud:true, rev:"C"}), [-2.2, 0, -2.6], 3.4, 0, true);
+    const items = [["Assembly A-210", [2.6, 0, -2.2]], ["Drawing D-44021", [3, 0, 0]], ["Work instruction WI-17", [2.6, 0, 2.2]]].map(([n, p]) => { const c = box(g, [1.6, .9, 1.2], p, M(0xdfe4e8, {m:.2, r:.5})); c.position.y = .45; const l = line(g, [-.6, .4, 0], [p[0] - .8, .45, p[2]], AMBER); return {c, l, t:tag(n, [p[0], 1.25, p[2]], "card sm")}; });
+    const cp = tag("Change point · 05 Jan 06:00 · torque +8%", [1, 3, 0], "card warn");
+    return t => { const k = ease(ph(t, 1, 2.6)); b.up.scale.x = 1 + k*.6; b.holes[2].position.y = 1.5 + k*.3; rev.el.textContent = k > .5 ? "Rev C" : "Rev B"; rev.on = 1; rev.el.classList.toggle("new", k > .5);
+      items.forEach((it, i) => { const on = ph(t, 3.4 + i*.7, 3.9 + i*.7); it.l.material.opacity = on; it.t.on = on; it.c.material.color.setHex(on > .5 ? 0xffe3b0 : 0xdfe4e8); }); cp.on = ph(t, 7.4, 8); }; },
+  bom(g){ const mk = (n, x, y) => { const c = box(g, [1.5, .55, .8], [x, y, 0], M(0xe3e8ee, {m:.15, r:.5})); return {c, t:tag(n, [x, y + .5, 0], "node")}; };
+    const root = mk("Bracket assy", 0, 3); const kids = [["Plate", -3.6], ["Bracket", -1.8], ["Bolt M10 ×4", 0], ["Gasket", 1.8], ["Washer", 3.6]].map(([n, x]) => mk(n, x, 1.2));
+    const ls = kids.map(k => line(g, [0, 2.72, 0], [k.c.position.x, 1.48, 0], 0x8a95a2)); const cost = tag("Cost per unit +$1.84", [0, 4.2, 0], "card warn");
+    return t => { root.t.on = ph(t, .2, .6); kids.forEach((k, i) => { const on = i === 4 ? ph(t, 2.4, 3) : ph(t, .4 + i*.15, .9 + i*.15); k.t.on = on; ls[i].material.opacity = on*.9; k.c.visible = on > 0; k.c.scale.setScalar(.01 + .99*ease(on)); });
+      kids[4].c.material.color.setHex(t > 2.6 ? 0xc7f2d9 : 0xe3e8ee); kids[4].t.el.classList.toggle("ok", t > 2.6);
+      const rem = ph(t, 4.4, 5); kids[3].c.material.color.setHex(rem > .5 ? 0xffd1d2 : 0xe3e8ee); kids[3].t.el.classList.toggle("bad", rem > .5); kids[3].c.position.y = 1.2 - rem*.5;
+      const q = ph(t, 6.4, 7); kids[2].c.material.color.setHex(q > .5 ? 0xffe3b0 : 0xe3e8ee); kids[2].t.el.innerHTML = q > .5 ? "Bolt M10 ×4 → ×6" : "Bolt M10 ×4"; cost.on = ph(t, 7.4, 8); }; },
+  waste(g){ const plate = box(g, [6, .05, 3.6], [0, .03, .6], M(0x9aa6b2, {m:.6, r:.35}), .01); const blanks = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) blanks.push(box(g, [1.2, .06, .9], [-2.1 + c*1.4, .1, -.55 + r*1.15], M(0x5f7a96, {m:.6, r:.3}), .15));
+    const std = box(g, [.8, 1, .8], [-1, .5, -2.6], M(0x9aa3ab, {m:.2})), act = box(g, [.8, 1, .8], [1, .5, -2.6], M(AMBER, {m:.2}));
+    const ts = tag("Standard 12.4 kg", [-1, 1, -2.6], "card sm"), ta = tag("Actual 13.1 kg", [1, 1, -2.6], "card sm warn"), why = tag("Gap +5.6% · 70% of it blanking scrap at the press", [0, 2, 2.6], "card warn"), skel = tag("Skeleton = scrap", [-2.6, .4, 2.4], "gdt bad");
+    return t => { const a = ease(ph(t, .3, 1.6)), b2 = ease(ph(t, 2, 3.4)); std.scale.y = .01 + a*2.48; std.position.y = std.scale.y*.5; act.scale.y = .01 + b2*2.62; act.position.y = act.scale.y*.5;
+      ts.on = a; ts.p.y = std.scale.y + .3; ta.on = b2; ta.p.y = act.scale.y + .3;
+      blanks.forEach((bl, i) => { const k = ph(t, 4 + i*.1, 4.3 + i*.1); bl.visible = k > 0; bl.position.y = .1 + (t > 6.2 ? ease(ph(t, 6.2, 7))*1.4 : 0); });
+      plate.material.color.setHex(t > 6.6 ? 0xd9a5a5 : 0x9aa6b2); skel.on = ph(t, 6.6, 7.1); why.on = ph(t, 7.6, 8.2); }; },
+  incoming(g){ const crates = [-2.4, 0, 2.4].map(x => crate(g, [x, 0, -1])); const lot = tag("Lot L-77 · 1,240 parts", [0, 1.5, -1], "card sm");
+    const cs = sheet(g, sheetTex("coa", {canvas:(() => { const c = document.createElement("canvas"); c.width = 1024; c.height = 724; const x = c.getContext("2d"); x.fillStyle = "#fbfbf7"; x.fillRect(0, 0, 1024, 724); x.strokeStyle = "#1b2a3a"; x.lineWidth = 6; x.strokeRect(20, 20, 984, 684); x.fillStyle = "#1b2a3a"; x.font = "700 52px monospace"; x.fillText("CERTIFICATE OF ANALYSIS", 60, 110); x.font = "400 34px monospace"; ["Supplier: Apex Forge Pvt Ltd", "Lot: L-77    Part: BR-44021", "Material: S355", "Hardness: 34 HRC   ✓", "Tensile: 510 MPa   ✓", "Signed: QA, 02-12-26"].forEach((l, i) => x.fillText(l, 60, 200 + i*72)); return c; })()}), [-3.6, 0, 1.6], 2.4, .5);
+    const bench = box(g, [2.4, .9, 1.4], [2.4, .45, 1.8], M(0x3b3f44, {m:.1})); const smp = bracket(g, 2.4, 1.8); smp.grp.scale.setScalar(.4); smp.grp.position.y = .9;
+    const tester = box(g, [.5, 1.6, .5], [3.3, 1.7, 1.5], M(0xc9ced3, {m:.5})); const ind = cyl(g, .05, .02, .5, [2.5, 2.2, 1.8], M(0x3d444b, {m:.8}));
+    const test = tag("<b>Our sample · n=13 · AQL 1.0</b>Hardness 29 HRC ✕", [2.4, 2.9, 1.8], "card warn"), cert = tag("Certificate: 34 HRC", [-3.6, 3.1, 1.6], "card sm");
+    const bin = rejectBin(g, [5, 0, 1.8]); const hold = tag("Sample rejected · lot on hold · supplier notified", [0, 2.4, -1], "card bad");
+    return t => { lot.on = ph(t, .3, .9) * (1 - ph(t, 7.4, 7.8)); crates.forEach((c, i) => c.grp.position.z = -1 - 6*(1 - ease(ph(t, i*.3, 1.4 + i*.3)))); cert.on = ph(t, 2.2, 2.8);
+      ind.position.y = 2.2 - ease(ph(t, 4.2, 4.8))*1 + ease(ph(t, 5.4, 6))*1; test.on = ph(t, 4.8, 5.4);
+      const d = ease(ph(t, 6.8, 7.8)); smp.grp.position.set(2.4 + 2.6*d, .9 + Math.sin(d*Math.PI)*1 - d*.6, 1.8); smp.mat.color.setHex(t > 6.4 ? 0xd98a8c : 0x9aa6b2);
+      const h = ph(t, 7.6, 8.1); crates[1].mat.color.setHex(h > .5 ? 0xe58a8c : 0xa8845a); hold.on = h; }; },
+  asm(g){ box(g, [4, .25, 2.6], [0, .125, 0], M(0x5a6878, {m:.5}));
+    const b = bracket(g, 0, 0); b.grp.position.y = .25; const bolts = [[.6, -.5], [.6, .5], [-.4, -.5], [-.4, .5]].map(([x, z]) => bolt(g, [x, .45, z]));
+    const s = [tag("1 · Base plate", [-1.6, .6, 1.4], "wstep"), tag("2 · Bracket onto plate", [-1.6, 2.6, 1.2], "wstep"), tag("3 · Four M10 bolts", [1.4, 1.4, 1.4], "wstep"), tag("4 · Torque 48 N·m · missing in SOP", [1.4, 2.2, -1.2], "wstep bad")];
+    return t => { s[0].on = ph(t, .2, .8); const k = ease(ph(t, 2, 3.4)); b.grp.position.y = .25 + (1 - k)*3; b.grp.visible = t > 1.9; s[1].on = ph(t, 2, 2.6);
+      bolts.forEach((bo, i) => { const q = ease(ph(t, 4 + i*.3, 4.8 + i*.3)); bo.position.y = .45 + (1 - q)*2.4; bo.visible = t > 3.9 + i*.3; bo.rotation.y = q*6; }); s[2].on = ph(t, 4, 4.6);
+      s[3].on = ph(t, 7, 7.6); bolts.forEach(bo => bo.children[0].material.emissive.setHex(t > 7 ? 0x7a2020 : 0)); }; },
+  review(g){ const sh3 = sheet(g, sheetTex("main", {}), [-2.6, 0, -1.2], 3.4, .3); const b = bracket(g, -1.2, 1.4); b.grp.scale.setScalar(.7);
+    const items = ["BOM complete", "Drawing revisions aligned", "Approvals in place", "ECO-130 still open"].map((n, i) => tag(n, [1.9, 3.1 - i*.75, 0], "check"));
+    const block = tag("Release blocked", [-1.2, 2.6, 1.4], "card bad");
+    return t => { items.forEach((it, i) => { it.on = ph(t, .4 + i*.3, .9 + i*.3); it.el.classList.toggle("ok", t > 2.2 + i*1.6 && i < 3); it.el.classList.toggle("bad", i === 3 && t > 7); });
+      block.on = ph(t, 7.4, 8); b.mat.color.setHex(t > 7.4 ? 0xc9a0a0 : 0x9aa6b2); }; },
+  search(g){ const s1 = sheet(g, sheetTex("main", {}), [-1, 0, -1], 4.6, 0); const s0 = sheet(g, sheetTex("revB", {rev:"B", len:120, h:55}), [-4, 0, -1.6], 2.8, .4); const sp = sheet(g, sheetTex("revA", {rev:"A", h:50}), [2.8, 0, -1.6], 2.8, -.4);
+    const note = s1.hl(100, 1120, 900, 1310); const q = tag("“Torque for BR-44021 at Rev C?”", [-1, 4.8, -1], "card"), ans = tag("<b>48 N·m · M10 class 8.8</b>Manual §4.2 · Drawing BR-44021 Rev C", [1.6, 2.2, .6], "card ok"), cite = tag("Rev B and Rev A skipped: wrong revision", [-4, 3.4, -1.6], "card sm");
+    return t => { q.on = ph(t, .2, .8); cite.on = ph(t, 2.4, 3); s0.face.material.color.setHex(t > 2.6 ? 0xbfc4c9 : 0xffffff); sp.face.material.color.setHex(t > 2.6 ? 0xbfc4c9 : 0xffffff); note.material.opacity = ph(t, 4.4, 5)*.35; ans.on = ph(t, 6.4, 7); }; },
+  root(g){ const xs = [-4, -2, 0, 2, 4]; const st = xs.map(x => { box(g, [1.3, 1.2, 1.2], [x, .6, -1], M(0x5a6878, {m:.4})); const l = cyl(g, .12, .12, .3, [x + .5, 1.45, -1.4], M(GREEN, {e:GREEN, ei:1.2})); return {l}; });
+    box(g, [10.5, .12, 1], [0, .3, .4], M(0x2a333e, {m:.3})); const items = [0, 1, 2, 3].map(i => box(g, [.6, .3, .5], [-5 + i*3, .5, .4], M(0x9fb4c7, {m:.5})));
+    const c = tag("Complaint · loose wheel nuts", [4.6, 1.6, .4], "card warn"), cause = tag("Station 3 · torque 262 N·m > 250", [0, 2.4, -1], "card bad"), batch = tag("Batch R-1002", [-3, 1.4, .8], "card sm");
+    return t => { c.on = ph(t, .2, .8); items.forEach((it, i) => it.position.x = -5 + i*3 + ((t*1.2) % 3)); batch.on = ph(t, 2, 2.6);
+      st.forEach((s, i) => { const bad = i === 2 && t > 6; s.l.material.color.setHex(bad ? RED : GREEN); s.l.material.emissive.setHex(bad ? RED : GREEN); s.l.material.emissiveIntensity = bad ? 1.5 + Math.sin(t*10) : t > 3.6 + i*.5 ? 1.2 : .3; });
+      cause.on = ph(t, 6.4, 7); }; },
+  warranty(g){ const dots = []; const cols = [0xe5484d, BLUE, 0x8b7cff]; let seed = 3; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 60; i++){ const grp = i < 34 ? 0 : i < 50 ? 1 : 2; const m = sh(new THREE.Mesh(new THREE.SphereGeometry(.12, 12, 10), M(0x9aa3ab, {m:.1}))); m.userData = {from:new THREE.Vector3((rnd() - .5)*9, .12, (rnd() - .5)*5), to:new THREE.Vector3([-2.6, 0, 2.6][grp] + (rnd() - .5)*1.1, .12 + rnd()*.4, -.6 + (rnd() - .5)*1.1), grp}; g.add(m); dots.push(m); }
+    const labs = [tag("Brake judder · 34", [-2.6, 1.3, -.6], "card sm"), tag("Door rattle · 16", [0, 1.3, -.6], "card sm"), tag("Wiper noise · 10", [2.6, 1.3, -.6], "card sm")];
+    const comp = tag("All on rotor RT-55", [-2.6, 2.1, -.6], "card warn"), lot = crate(g, [-2.6, 0, 1.9]), lt = tag("Supplier lot L-77", [-2.6, 1.5, 1.9], "card bad");
+    const link = line(g, [-2.6, .6, -.2], [-2.6, .6, 1.4], RED);
+    return t => { const k = ease(ph(t, 2, 3.6)); dots.forEach((d, i) => { d.visible = t > i*.025; d.position.copy(d.userData.from).lerp(d.userData.to, k); d.material.color.setHex(k > .6 ? cols[d.userData.grp] : 0x9aa3ab); });
+      labs.forEach((l, i) => l.on = ph(t, 3.8 + i*.2, 4.3 + i*.2)); comp.on = ph(t, 5.4, 6); lot.grp.visible = t > 7; link.material.opacity = ph(t, 7, 7.5); lt.on = ph(t, 7.2, 7.8); }; },
+  recover(g){ const lot = crate(g, [-3.2, 0, 0]); const cards = [["Failure: hardness 29 HRC", -.8, 1.6], ["Records: inspection lot, 8D", -.8, 0], ["Photos: 14", -.8, -1.6]].map(([n, x, z]) => { const s = box(g, [1.8, .06, 1.1], [x, .05, z], M(0xffe9c2, {m:0, r:.7}), .02); return {s, t:tag(n, [x, .5, z], "card sm")}; });
+    const cost = tag("<b>Cost</b>Scrap $3,120 · rework $1,480 · line stop $2,400", [1.4, 1.4, 2], "card warn"), note = box(g, [2.1, .05, 2.8], [2.8, .06, 0], M(0xc9f0d8, {m:0, r:.7}), .02), nt = tag("<b>Debit note DN-221</b>Lot L-77 · $7,000 · awaiting approval", [2.8, .9, 0], "card ok");
+    const lines2 = cards.map(c => line(g, [c.s.position.x + .9, .1, c.s.position.z], [1.75, .1, 0], AMBER));
+    return t => { lot.mat.color.setHex(t > .5 ? 0xe58a8c : 0xa8845a); cards.forEach((c, i) => { const k = ph(t, 1.8 + i*.4, 2.4 + i*.4); c.s.visible = k > 0; c.s.position.y = .05 + (1 - ease(k))*1.5; c.t.on = k; lines2[i].material.opacity = ph(t, 6.6, 7.2); });
+      cost.on = ph(t, 4.4, 5); note.visible = t > 6.6; nt.on = ph(t, 7, 7.6); }; },
+  // ---- beyond LLM ----
+  similar(g){ const q = bracket(g, 0, 2.4, 0xb9c4ce); q.grp.scale.setScalar(.7); const qt = tag("New bracket · no part number yet", [0, 2, 2.4], "card");
+    const V = [{pn:"BR-31007", len:120, h:75, s:.94}, {pn:"BR-27715", len:118, h:72, s:.91}, {pn:"BR-40218", len:125, h:80, s:.88}, {pn:"CL-10044", len:90, h:40, holes:1, s:.41}, {pn:"PL-55120", len:160, h:20, holes:3, s:.33}, {pn:"BR-12090", len:100, h:110, s:.52}];
+    const sheets = V.map((v, i) => { const a = -1.05 + i*.42, r = 6; const s = sheet(g, sheetTex("sim" + i, {pn:v.pn, len:v.len, h:v.h, holes:v.holes || 2}), [Math.sin(a)*r, 0, -Math.cos(a)*r + 2.4], 2.6, -a, true); return {s, v, t:tag(`${v.pn} · ${v.s.toFixed(2)}`, [Math.sin(a)*r, 3.2, -Math.cos(a)*r + 2.4], "card sm")}; });
+    const order = [0, 1, 2]; const reuse = tag("Reuse BR-31007 · same shape · supplier already qualified", [0, 3.2, 1], "card ok"); const links = sheets.map(s => line(g, [0, .8, 2.4], [s.s.grp.position.x, 1.8, s.s.grp.position.z], AMBER));
+    const scan = sheets.map(s => s.s.hl(150, 120, 1240, 1150, BLUE));
+    return t => { qt.on = ph(t, .2, .8); sheets.forEach((s, i) => { scan[i].material.opacity = (ph(t, 2.4 + i*.3, 2.7 + i*.3) - ph(t, 2.9 + i*.3, 3.2 + i*.3))*.25; const top = i < 3; s.t.on = ph(t, 5, 5.5); s.t.el.classList.toggle("ok", top && t > 5); s.s.face.material.color.setHex(t > 5.2 && !top ? 0xc9ced3 : 0xffffff); links[i].material.opacity = top ? ph(t, 5.2, 5.8) : 0; }); reuse.on = ph(t, 7.4, 8); }; },
+  ecoai(g){ const b = bracket(g, 0, 0); b.grp.scale.setScalar(.8); const ch = tag("Material S355 → S420", [0, 2.4, 0], "rev new");
+    const C = [["Assembly A-210", .92], ["Routing RT-14 · press 2", .81], ["FMEA F-33 · weld crack", .77], ["Inspection plan IP-9", .74], ["Drawing D-88", .41]];
+    const nodes = C.map(([n, sc], i) => { const a = -1.2 + i*.6, r = 4.2, p = [Math.sin(a)*r, 0, -Math.cos(a)*r*.8]; const c = box(g, [1.5, .7, .9], [p[0], .35, p[2]], M(0xe3e8ee, {m:.15})); const l = line(g, [0, .6, 0], [p[0], .5, p[2]], AMBER); return {c, l, sc, t:tag(`${n} · ${sc.toFixed(2)}`, [p[0], 1.2, p[2]], "card sm")}; });
+    const done = tag("Engineer confirms 4 · dismisses 1", [0, 3.4, 1.4], "card ok");
+    return t => { ch.on = ph(t, .3, .9); nodes.forEach((n, i) => { const on = ph(t, 2.4 + i*.3, 2.9 + i*.3); n.t.on = on; n.l.material.opacity = on*n.sc; const strong = n.sc > .7; n.c.material.color.setHex(t > 5 ? (strong ? 0xffe3b0 : 0xe3e8ee) : 0xe3e8ee);
+      if (t > 7.4){ n.t.el.classList.toggle("ok", strong); n.t.el.classList.toggle("dim2", !strong); } }); done.on = ph(t, 7.6, 8.2); }; },
+  relate(g){ const a = bracket(g, -2.6, 0, 0x9aa6b2), b = bracket(g, 2.6, 0, 0x8fa0b0); a.grp.scale.setScalar(.75); b.grp.scale.setScalar(.75); b.up.scale.x = 1.1;
+    const ta = tag("<b>P-1182</b>Plant 1 ERP", [-2.6, 2.4, 0], "card"), tb = tag("<b>X-77-A</b>Plant 2 ERP", [2.6, 2.4, 0], "card");
+    const chips = ["Shape · 0.93", "Material S355", "Press 2 · 400 t", "Supplier Apex Forge"].map((n, i) => tag(n, [0, .6 + i*.55, 0], "card sm"));
+    const l = line(g, [-1.5, 1, 0], [1.5, 1, 0], AMBER); const res = tag("Candidate: one part, two numbers · 0.89", [0, 3.4, 0], "card ok");
+    return t => { ta.on = ph(t, .2, .8); tb.on = ph(t, .6, 1.2); chips.forEach((c, i) => { c.on = ph(t, 3 + i*.5, 3.4 + i*.5); c.el.classList.toggle("ok", t > 5.2); }); l.material.opacity = ph(t, 5, 5.6); res.on = ph(t, 7.4, 8); }; },
+  analog(g){ const shelves = [[-3.4, -1], [-3.4, 1.2], [3.4, -1], [3.4, 1.2], [-1.2, -2.6], [1.2, -2.6]];
+    const cases = shelves.map(([x, z], i) => { const c = box(g, [1.7, .05, 1.1], [x, .05, z], M(0xffffff, {m:0, r:.8}), .02); const bars = [0, 1, 2, 3, 4].map(k => box(g, [.18, .4 + Math.abs(Math.sin(i*1.7 + k))*(i < 2 ? .9 : .6), .18], [x - .6 + k*.3, .4, z], M(i < 2 ? AMBER : 0x9aa3ab, {m:.2}), .02)); bars.forEach(bb => bb.position.y = bb.geometry.parameters ? .3 : .3); return {c, bars, t:tag(`NCR-0${300 + i*17} · ${[.91, .87, .52, .48, .44, .39][i].toFixed(2)}`, [x, 1.4, z], "card sm")}; });
+    const nc = box(g, [2, .06, 1.3], [0, .05, 1.2], M(0xfff8ec, {m:0}), .02); const nb = [0, 1, 2, 3, 4].map(k => box(g, [.2, .5 + Math.abs(Math.sin(k))*.9, .2], [-.7 + k*.35, .45, 1.2], M(AMBER, {m:.2}), .02));
+    const nt = tag("<b>NCR-0412 · new</b>Burr on edge · press 2", [0, 1.8, 1.2], "card warn"), fix = tag("Past fix: regrind the punch at 80k hits", [-3.4, 2.4, 0], "card ok");
+    return t => { nt.on = ph(t, .2, .8); nb.forEach((bb, k) => bb.scale.y = .01 + ease(ph(t, 2.2 + k*.15, 2.8 + k*.15))*.99);
+      cases.forEach((c, i) => { c.t.on = ph(t, 4.4 + i*.1, 4.9 + i*.1); c.t.el.classList.toggle("ok", i < 2 && t > 5.6); c.c.material.color.setHex(i < 2 && t > 5.6 ? 0xfff1d6 : 0xffffff); }); fix.on = ph(t, 7.4, 8); }; },
+  visual(g){ const panel = box(g, [3.2, .12, 1.8], [0, 1, 0], M(0x6e7d8c, {m:.7, r:.25}), .05); panel.rotation.x = -.15; [-1.2, 1.2].forEach(x => box(g, [.15, 1, .15], [x, .5, 0], M(0x3d444b)));
+    const scratch = line(g, [-.6, 1.12, -.2], [.5, 1.16, .2], 0xffffff); const gantry = [-2, 2].map(x => box(g, [.18, 3.4, .18], [x, 1.7, -.4], M(0xc9ced3, {m:.5}))); box(g, [4.2, .2, .2], [0, 3.4, -.4], M(0xc9ced3, {m:.5}));
+    const camB = box(g, [.4, .35, .5], [0, 3.1, -.2], M(0x1b2a3a, {m:.4})); const beam = new THREE.Mesh(new THREE.ConeGeometry(1.4, 2, 24, 1, true), new THREE.MeshBasicMaterial({color:0x9fd0ff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false})); beam.position.set(0, 2, -.1); g.add(beam);
+    const tiles = [0, 1, 2, 3].map(i => { const tex = sheetTex("def" + i, {canvas:drawDefect(i)}); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.12), new THREE.MeshBasicMaterial({map:tex, toneMapped:false, transparent:true, opacity:0})); m.position.set(-2.4 + i*1.6, 2.6, -2.6); g.add(m); return {m, t:tag(["0.93 · handling scratch", "0.88 · handling scratch", "0.61 · die mark", "0.42 · weld spatter"][i], [-2.4 + i*1.6, 3.3, -2.6], "card sm")}; });
+    const box2 = tag("Defect found · scratch 38 mm", [0, 1.8, .6], "card bad"), cause = tag("Cause on record: gripper pad wear · robot 4", [0, 4.2, -2.6], "card ok");
+    return t => { beam.material.opacity = (Math.sin(t*3)*.5 + .5)*.18*(t < 4.5 ? 1 : .3); camB.position.x = t < 2 ? Math.sin(t*2)*1.2 : 0; scratch.material.opacity = ph(t, 2.4, 2.8); box2.on = ph(t, 2.6, 3.2);
+      tiles.forEach((tl, i) => { tl.m.material.opacity = ph(t, 4.4 + i*.25, 4.9 + i*.25); tl.t.on = ph(t, 4.6 + i*.25, 5.1 + i*.25); tl.t.el.classList.toggle("ok", i < 2 && t > 5.6); }); cause.on = ph(t, 7.4, 8); }; },
+  anomaly(g){ box(g, [2.4, 2.4, 2], [-2.8, 1.2, 0], M(0x3b4756, {m:.5})); box(g, [1.4, 1, .1], [-2.8, 1.6, 1.02], M(0x86b9d4, {m:.3, r:.05})); const sp = cyl(g, .25, .25, .8, [-2.8, 1.6, .4], M(0xc9ced3, {m:.8}));
+    const N = 90, W = 6, base = new THREE.Vector3(-.5, 1, 0); const mk = (color) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:N}, () => new THREE.Vector3())), new THREE.LineBasicMaterial({color})); g.add(l); return l; };
+    const act = mk(0x1b2a3a), up = mk(0x2f79b3), lo = mk(0x2f79b3); const thr = line(g, [-.5, 3.2, 0], [-.5 + W, 3.2, 0], RED); thr.material.opacity = .9; box(g, [W + .3, 2.8, .04], [-.5 + W/2, 2.1, -.05], M(0xffffff, {m:0, r:.9}), .03);
+    const tt = tag("Alarm threshold", [W - .9, 3.4, 0], "card sm bad"), flag = tag("Anomaly · 6 h before the alarm", [-.5 + W*.62, 2.9, .1], "card warn"), pred = tag("Predicted normal band", [.6, 2.4, 0], "card sm");
+    const y = (i, t) => { const u = i/(N - 1), drift = u > .55 ? (u - .55)*2.2*ph(t, 3, 6) : 0; return 1.6 + Math.sin(u*28 + t*2)*.14 + drift; };
+    return t => { sp.rotation.y = t*12; const n = Math.floor(N*Math.min(1, t/2.2)); const pa = act.geometry.attributes.position, pu = up.geometry.attributes.position, pl = lo.geometry.attributes.position;
+      for (let i = 0; i < N; i++){ const X = -.5 + W*i/(N - 1), k = Math.min(i, n); pa.setXYZ(i, -.5 + W*k/(N - 1), y(k, t), .02); pu.setXYZ(i, X, 1.6 + Math.sin(i/(N - 1)*28 + t*2)*.14 + .3, .01); pl.setXYZ(i, X, 1.6 + Math.sin(i/(N - 1)*28 + t*2)*.14 - .3, .01); }
+      pa.needsUpdate = pu.needsUpdate = pl.needsUpdate = true; up.material.opacity = lo.material.opacity = 1; pred.on = ph(t, .6, 1.2); tt.on = ph(t, 5, 5.5); flag.on = ph(t, 7, 7.6); act.material.color.setHex(t > 7 ? 0xe5484d : 0x1b2a3a); }; },
+  schema(g){ const L1 = ["MATNR", "MAKTX", "MATKL", "ZZ_HARD", "MEINS", "ZZ_PLT2"], R1 = ["part_number", "description", "material_group", "hardness_hrc", "unit", "?"];
+    const left = L1.map((n, i) => { box(g, [2, .3, .9], [-2.6, .3 + i*.4, 0], M(0xe3e8ee, {m:.1}), .03); return tag(n, [-2.6, .55 + i*.4, .5], "node mono"); });
+    const right = R1.map((n, i) => { box(g, [2.2, .3, .9], [2.6, .3 + i*.4, 0], M(0xdbe8f5, {m:.1}), .03); return tag(n, [2.6, .55 + i*.4, .5], "node mono"); });
+    const h1 = tag("Legacy ERP · MARA", [-2.6, 3, 0], "card sm"), h2 = tag("New PLM · part", [2.6, 3, 0], "card sm");
+    const conf = [.98, .95, .9, .86, .97, .41]; const links = conf.map((c, i) => line(g, [-1.6, .3 + i*.4, .45], [1.5, .3 + i*.4, .45], c > .6 ? AMBER : RED));
+    const cl = conf.map((c, i) => tag(c.toFixed(2), [0, .42 + i*.4, .45], "card sm" + (c > .6 ? " ok" : " bad"))); const rv = tag("ZZ_PLT2 → sent for review", [0, 3.3, 0], "card warn");
+    return t => { left.forEach((l, i) => l.on = ph(t, .2 + i*.1, .6 + i*.1)); h1.on = ph(t, .2, .6); right.forEach((r, i) => r.on = ph(t, 2.4 + i*.1, 2.8 + i*.1)); h2.on = ph(t, 2.4, 2.8);
+      links.forEach((l, i) => l.material.opacity = ph(t, 4.6 + i*.25, 5 + i*.25)); cl.forEach((c, i) => c.on = ph(t, 4.8 + i*.25, 5.2 + i*.25)); rv.on = ph(t, 7.4, 8); }; },
+};
+const CAMS = {draw:[3, 5.5, 10], eco:[1, 6.5, 11], bom:[0, 4.6, 11.5], waste:[0, 7.5, 8.5], incoming:[0, 5.5, 11], asm:[4.5, 4.5, 6.5], review:[1.5, 4.5, 9], search:[0, 4.5, 9], root:[0, 6.5, 11.5], warranty:[0, 7.5, 10.5], recover:[0, 7.5, 9.5],
+  similar:[0, 6, 11], ecoai:[0, 6.5, 8.5], relate:[0, 4.5, 8.5], analog:[0, 7.5, 8.5], visual:[0, 4.5, 8.5], anomaly:[1, 3.4, 9], schema:[0, 3.4, 8.5]};
+const TGT = {bom:[0, 2.2, 0], anomaly:[.6, 2, 0], schema:[0, 1.5, 0], visual:[0, 2, -.8], search:[-1, 2.2, -1], similar:[0, 1.6, 0], review:[0, 1.5, 0], draw:[.6, 1.6, 0]};
+
+let group = null, update = null;
+function open(key){
+  if (!built) init();
+  const m = document.getElementById("wfModal"), d = WF[key];
+  current = key; yaw = 0; tags.length = 0; tagsEl.innerHTML = "";
+  if (group) scene.remove(group); group = new THREE.Group(); scene.add(group); update = BUILD[key](group);
+  m.querySelector(".wfk").textContent = d.k; m.querySelector(".wft").textContent = d.title; m.querySelector(".wfl").textContent = d.line;
+  m.querySelector(".wfb").innerHTML = d.beats.map(b => `<li>${b}</li>`).join("");
+  m.querySelector(".wfs").innerHTML = d.src.map(s => `<li>${s}</li>`).join("");
+  m.classList.add("open"); document.body.classList.add("modal-open"); size(); t0 = performance.now();
+  cancelAnimationFrame(raf); loop();
+}
+const v = new THREE.Vector3(), tg = new THREE.Vector3();
+function loop(){
+  raf = requestAnimationFrame(loop);
+  const el = (performance.now() - t0) / 1000, t = reduce ? 10 : Math.min(10, el);
+  if (!reduce && el > 12.5) t0 = performance.now();      // replay after a short pause
+  update(t);
+  const beat = Math.min(3, Math.floor(Math.min(t, 9.9) / 2.5));
+  document.querySelectorAll("#wfModal .wfb li").forEach((li, i) => { li.classList.toggle("on", i === beat); li.classList.toggle("done", i < beat); });
+  const c = CAMS[current], ang = yaw + (reduce ? 0 : Math.sin(performance.now()/4000)*.1);
+  tg.set(...(TGT[current] || [0, 1, 0])); v.set(...c).sub(tg).applyAxisAngle(new THREE.Vector3(0, 1, 0), ang).add(tg); cam.position.copy(v); cam.lookAt(tg);
+  renderer.render(scene, cam);
+  const w = stage.clientWidth, h = stage.clientHeight;
+  tags.forEach(o => { v.copy(o.p).project(cam); o.el.style.transform = `translate(${(v.x*.5+.5)*w}px, ${(-v.y*.5+.5)*h}px) translate(-50%, -100%)`; o.el.style.opacity = v.z < 1 ? o.on : 0; });
+}
+window.openWorkflow = open;
+
+/* ---------- the Beyond LLM list: real-looking thumbnails, each opens its 3D scene ---------- */
+const BL = [
+  ["similar", "Similar drawing and part retrieval", "Find geometrically or visually similar parts, even when part numbers, descriptions or metadata differ.", "An engineer sketches a new bracket and finds the qualified one that already exists.", "Prototype", () => drawSheet({pn:"BR-31007"})],
+  ["ecoai", "ECO impact candidate discovery", "Predict which components, assemblies, routings, FMEAs and inspection plans may be related to an engineering change.", "A material change on one part surfaces the assemblies and quality records to check.", "Research", () => drawSheet({cloud:true, rev:"D", mat:"S420"})],
+  ["relate", "BOM and product relationships", "Learn relationships between parts, revisions, suppliers, materials and assemblies.", "Two plants, two part numbers, one part.", "Research", drawExploded],
+  ["analog", "Defect analogues", "Retrieve similar past quality cases from machine conditions, materials, process parameters and inspection outcomes.", "A new NCR is matched with past cases that had the same process pattern.", "Research", drawNcr],
+  ["visual", "Visual defect retrieval", "Learn from inspection images and retrieve similar confirmed defects.", "A new surface scratch is matched to confirmed defects and their cause.", "Research", () => drawDefect(0)],
+  ["anomaly", "Machine anomaly, early", "Learn how a machine normally behaves and predict where it is heading.", "An unusual vibration pattern is flagged before the alarm threshold is crossed.", "In development", drawChart],
+  ["schema", "Enterprise schema migration", "Learn tables, columns and relationships to suggest source-to-target mappings.", "Legacy ERP material fields mapped to a new PLM schema, even when names differ.", "Research", drawSchema],
+];
+const list = document.getElementById("blList");
+if (list){
+  list.innerHTML = BL.map(([k, t, d, ex, st], i) => `<button type="button" class="blu" data-wf="${k}"><img alt="" data-i="${i}"><div><h4>${i + 1}. ${t}</h4><p>${d}</p><p class="ex"><b>Example:</b> ${ex}</p><span class="stat s-${st.split(" ")[0].toLowerCase()}">${st}</span><span class="see">See it in 3D</span></div></button>`).join("");
+  const imgs = list.querySelectorAll("img"); const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ const i = +e.target.dataset.i; e.target.src = thumb(BL[i][5]()); io.unobserve(e.target); } }), {rootMargin:"300px"}); imgs.forEach(im => io.observe(im));
+  list.addEventListener("click", e => { const b = e.target.closest("[data-wf]"); if (b) open(b.dataset.wf); });
+}
+</script>
+
+
 
 
 <script>
@@ -1311,6 +1719,7 @@ function openChat(q){
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
 document.querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click", () => chat.classList.contains("open") && b === bot ? closeChat() : openChat()));
 document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click", () => openChat(b.dataset.ask)));
+document.querySelectorAll("[data-wf]").forEach(b => b.addEventListener("click", () => window.openWorkflow && window.openWorkflow(b.dataset.wf)));
 document.getElementById("chatClose").onclick = closeChat;
 CHIPS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => answer(c); document.getElementById("chips").appendChild(b); });
 document.getElementById("chatForm").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatIn"); if (i.value.trim()) answer(i.value.trim()); i.value = ""; };

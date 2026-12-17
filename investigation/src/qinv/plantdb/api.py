@@ -320,10 +320,18 @@ def sn_status():
 
 @router.post("/api/servicenow/raise")
 async def sn_raise(body: Raise, request: Request):
+    # The first commercial pilot is read-only. Creating a ServiceNow record is an external
+    # side effect, so it stays disabled unless an operator explicitly enables write-back.
+    if os.environ.get("SERVICENOW_WRITEBACK_ENABLED") != "1":
+        raise HTTPException(403, "ServiceNow write-back is disabled. Enable it only after customer approval and a reviewed write-back workflow.")
+    user = _user(request)
+    if os.environ.get("AUTH_MODE") != "off":
+        from .team import roles_of
+        if not roles_of(user) & {"admin", "quality"}:
+            raise HTTPException(403, "Only a workspace admin or quality role may create a ServiceNow record.")
     if not known(body.plant) or body.kind not in ("problem", "incident"):
         raise HTTPException(400, "bad request")
     inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
-    user = _user(request)
     now = datetime.utcnow()
     from ..connectors.api import servicenow_for
     from ..connectors.core import ConnectorError

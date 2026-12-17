@@ -77,11 +77,12 @@ async def triage(body: Triage, request: Request):
         async with httpx.AsyncClient(timeout=45) as c:
             r = await c.post("https://api.anthropic.com/v1/messages", headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
                              json={"model": os.environ.get("NUCLEUS_MODEL") or os.environ.get("ANTHROPIC_MODEL") or "claude-sonnet-5-5", "max_tokens": 1200,
-                                   "system": PROMPT.replace("{lang}", lang), "messages": [{"role": "user", "content": body.text}]})
+                                   "system": PROMPT.replace("{lang}", lang), "messages": [{"role": "user", "content": body.text}, {"role": "assistant", "content": "{"}]})
         r.raise_for_status()
-        out = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
-        j = json.loads(re.search(r"\{.*\}", out, re.S).group(0))
+        out = "{" + "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
+        out = out[:out.rfind("}") + 1]
+        j = json.loads(out, strict=False)
         return {"summary": str(j.get("summary", ""))[:300], "hypotheses": list(j.get("hypotheses", []))[:5], "data": list(j.get("data", []))[:8],
                 "containment": str(j.get("containment", ""))[:300], "missing": str(j.get("missing", ""))[:300], "ai": True}
-    except (httpx.HTTPError, ValueError, AttributeError, TypeError):
-        return fallback(body.text)
+    except (httpx.HTTPError, ValueError, AttributeError, TypeError) as e:
+        return {**fallback(body.text), "why": type(e).__name__}

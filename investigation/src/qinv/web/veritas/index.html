@@ -189,6 +189,16 @@ body.solo #feed{top:128px}
 .uc .src li{font-family:var(--mono);font-size:10.5px;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:3px 8px}
 @media (max-width:1050px){.ucs{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.ucs{grid-template-columns:1fr}}
+#plantModal{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:rgba(20,23,26,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.modal-open{overflow:hidden}
+body.modal-open #plantModal{display:flex}
+#plantModal .box{position:relative;width:min(1400px,94vw);height:min(880px,88vh);border-radius:22px;overflow:hidden;background:#e9ecef;box-shadow:0 40px 100px rgba(20,23,26,.35),0 0 0 1px rgba(20,23,26,.08);animation:pop .4s cubic-bezier(.2,.9,.2,1.1)}
+#plantModal iframe{width:100%;height:100%;border:0;display:block}
+#plantModal .x{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid #cdd2d7;background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(20,23,26,.12)}
+body.modal-open #bubble{display:none}
+body.embed nav,body.embed #bot,body.embed #bubble,body.embed #chat,body.embed .solo-back{display:none}
+body.embed .solo-top{top:14px;right:64px}
+body.embed #feed{top:64px}
 #hub{width:100%;height:auto;display:block}
 
 .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -333,6 +343,19 @@ body.solo #bubble{display:none}
 .typing i{background:var(--ink3)}
 footer{background:#f3f4f6;color:var(--ink2);border-top:1px solid var(--rule)}
 section.d{border-top:1px solid var(--rule)}
+
+/* compact alarm card: three one-line alerts at most, above the labels */
+#feed{z-index:5;width:260px;padding:9px 12px 8px;border-radius:12px}
+.pop{z-index:6}
+#feed h4{margin-bottom:5px}
+#feed ol{gap:3px;min-height:0}
+#feed li{display:grid;grid-template-columns:8px auto 1fr auto;gap:7px;align-items:center;font-size:11px;white-space:nowrap}
+#feed li i{width:7px;height:7px;border-radius:50%;background:#1fbf6a}
+#feed li.k1 i{background:var(--signal)}#feed li.k2 i{background:#e5484d;animation:blink .8s infinite}
+#feed li b{font-weight:500}
+#feed li span{overflow:hidden;text-overflow:ellipsis;color:var(--ink2);margin:0}
+#feed li time{color:var(--ink3);font-size:10px}
+#feed li.k0 span{color:#138a4c}
 </style>
 </head>
 <body>
@@ -354,14 +377,14 @@ section.d{border-top:1px solid var(--rule)}
       <div class="solo-ctl"><button type="button" id="soloPrev">Back</button><button type="button" id="soloPlay">Pause</button><button type="button" id="soloNext" class="go">Next</button></div>
     </div>
   </div>
-  <div id="labels"><div id="pop" class="pop" hidden></div><div id="feed" aria-live="polite"><h4>Live alarms · <span>Car assembly</span></h4><ol></ol><p>Kepware · Ignition · MES · SAP</p></div></div>
+  <div id="labels"><div id="pop" class="pop" hidden></div><div id="feed" aria-live="polite"><h4>Alarms · <span>Car assembly</span></h4><ol></ol></div></div>
   <div class="over" id="top">
     <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
     <div class="hero" data-tip="Want to see a real investigation run? Scroll down."><div class="wrap">
       <div class="idx" style="color:var(--ntext2)"><i></i>/0.0 Manufacturing intelligence</div>
       <h1>Root cause.<br>Proven.</h1>
       <p>From a complaint to the exact station, batch and reading. In any kind of plant.</p>
-      <div class="plant-pick" role="group" aria-label="Open a plant in a new window"><span>Showing <b id="plantName">Car assembly</b> · open a plant ↗</span>
+      <div class="plant-pick" role="group" aria-label="Explore a plant"><span>Showing <b id="plantName">Car assembly</b> · tap a plant to explore</span>
         <button type="button" data-plant="car">Car assembly</button><button type="button" data-plant="pharma">Pharma</button><button type="button" data-plant="fasteners">Fasteners</button><button type="button" data-plant="steel">Steel</button><button type="button" data-plant="moulding">Moulding</button><button type="button" data-plant="electronics">Electronics</button><button type="button" data-plant="food">Food &amp; beverage</button><button type="button" class="yours" data-ask="Can VERITAS work for my kind of plant?">+ Your plant</button></div>
       <div class="cta"><a class="btn solid" href="#how">Watch it investigate</a><button class="btn" type="button" data-chat>Ask Nucleus</button></div>
     </div></div>
@@ -901,14 +924,17 @@ function renderPop(t){
     <dl><dt>Normal</dt><dd>${nom.toFixed(dec)} ${unit}</dd><dt>Source</dt><dd>${pathFor(i, src)}</dd><dt>Batch here</dt><dd>${["R-1002","G-0412","H-221","C-5530","M-14/3","P-0917","B-77"][Object.keys(PLANTS).indexOf(order[cur])]}</dd></dl>
     <button type="button" data-q="What does VERITAS check at the ${P.st[i].toLowerCase()} station in a ${P.name.toLowerCase()} plant, and which data does it read?">Ask Nucleus about this station</button>`;
 }
-pop.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (b && window.openChat) window.openChat(b.dataset.q); });
+pop.addEventListener("click", e => { const b = e.target.closest("button[data-q]"); if (!b) return; const ask = EMBED && window.parent !== window && window.parent.openChat ? window.parent.openChat : window.openChat; if (ask) ask(b.dataset.q); });
 const lines = [];
-function log(kind, i, text){ const d = new Date(); const ts = d.toTimeString().slice(0, 8);
-  lines.unshift(`<li class="k${kind}"><span>${ts}</span><b>ST-0${i+1} ${P.st[i]}</b> ${text}</li>`); lines.length = Math.min(lines.length, 4); feed.querySelector("ol").innerHTML = lines.join(""); }
+function log(kind, i, text){
+  if (kind === 0) return;                                   // only warnings and alarms make the list
+  const ts = new Date().toTimeString().slice(0, 5);
+  lines.unshift(`<li class="k${kind}" title="ST-0${i+1} ${P.st[i]}: ${text}"><i></i><b>ST-0${i+1}</b><span>${text}</span><time>${ts}</time></li>`); lines.length = Math.min(lines.length, 3); renderFeed(); }
+function renderFeed(){ feed.querySelector("ol").innerHTML = lines.length ? lines.join("") : '<li class="k0"><i></i><span>All stations running</span></li>'; }
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(e){ const r = canvas.getBoundingClientRect(); ndc.set((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(hits)[0]; return h ? h.object.userData.i : -1; }
 canvas.addEventListener("pointermove", e => { canvas.style.cursor = pick(e) >= 0 ? "pointer" : "default"; });
-canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.getElapsedTime(); if (!SOLO && i >= 0 && shown < .4){ window.open(`?plant=${order[cur]}`, "_blank", "noopener"); return; } if (i >= 0) showPop(i, true); else { pop.hidden = true; popAt = -1; } });
+canvas.addEventListener("click", e => { const i = pick(e); lastTouch = clock.getElapsedTime(); if (!SOLO && i >= 0 && shown < .4){ openPlant(order[cur]); return; } if (i >= 0) showPop(i, true); else { pop.hidden = true; popAt = -1; } });
 
 function setPlant(key){
   P = PLANTS[key];
@@ -939,16 +965,33 @@ function setPlant(key){
   document.querySelectorAll(".step").forEach((el, i) => { el.querySelector("h3").textContent = P.steps[i][0]; el.querySelector(".rec").innerHTML = P.steps[i][1]; });
   document.querySelectorAll(".plant-pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.plant === key));
   document.getElementById("plantName").textContent = P.name;
-  status.fill(0); lines.length = 0; feed.querySelector("ol").innerHTML = ""; feed.querySelector("h4 span").textContent = P.name;
-  [7, 4, 0].forEach(i => log(0, i, `connected · ${TAGS[key][i][4]}`));
+  status.fill(0); lines.length = 0; renderFeed(); feed.querySelector("h4 span").textContent = P.name;
   if (popAt >= 0) renderPop(0);
 }
 const SOLO = (() => { const q = new URLSearchParams(location.search).get("plant"); return q && PLANTS[q] ? q : null; })();
+const EMBED = !!SOLO && new URLSearchParams(location.search).has("embed");
 if (SOLO) document.body.classList.add("solo");
+if (EMBED){ document.body.classList.add("embed"); addEventListener("keydown", e => { if (e.key === "Escape" && window.parent.closePlant) window.parent.closePlant(); }); }
+// on the homepage a plant opens in a popup: the plant view loads inside it, Nucleus stays on top
+function openPlant(k){
+  let m = document.getElementById("plantModal");
+  if (!m){
+    m = document.createElement("div"); m.id = "plantModal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true");
+    m.innerHTML = '<div class="box"><button type="button" class="x" aria-label="Close the plant view">×</button><iframe title="Plant view"></iframe></div>';
+    document.body.appendChild(m);
+    const close = window.closePlant = () => { document.body.classList.remove("modal-open"); m.querySelector("iframe").src = "about:blank"; };
+    m.querySelector(".x").onclick = close;
+    m.addEventListener("click", e => { if (e.target === m) close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("modal-open") && !document.getElementById("chat").classList.contains("open")) close(); });
+  }
+  m.querySelector("iframe").src = `?plant=${k}&embed=1`;
+  m.querySelector("iframe").setAttribute("aria-label", `${PLANTS[k].name}: live plant view`);
+  document.body.classList.add("modal-open");
+}
 let picked = !!SOLO, progress = 0, shown = 0;
 const order = Object.keys(PLANTS); let cur = 0;
 document.querySelectorAll(".plant-pick button[data-plant]").forEach(b => b.addEventListener("click", () => {
-  if (!SOLO){ window.open(`?plant=${b.dataset.plant}`, "_blank", "noopener"); return; }      // each plant opens in its own window
+  if (!SOLO){ openPlant(b.dataset.plant); return; }
   cur = order.indexOf(b.dataset.plant); window.history.replaceState(null, "", `?plant=${b.dataset.plant}`); setPlant(b.dataset.plant); soloGo(0);
 }));
 // the plant window: step through the investigation with buttons instead of scrolling
@@ -999,7 +1042,7 @@ let stageVisible = true;
 new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(document.getElementById("stage"));
 function tick(){
   requestAnimationFrame(tick);
-  if (!stageVisible) return;
+  if (!stageVisible || document.body.classList.contains("modal-open")) return;
   const t = clock.getElapsedTime(), f = P.fault, plantKey = order[cur];
   shown += (progress - shown) * (reduce ? 1 : .06);
   key(shown, cp, "p"); key(shown, ct, "t");
@@ -1030,8 +1073,8 @@ function tick(){
   // alarms: the fault station goes red during the story; other stations raise the odd warning
   const wasAlarm = status[f] === 2;
   status[f] = fault > .3 ? 2 : (status[f] === 2 ? 0 : status[f]);
-  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab} ${reading(f, t)} · limit breached`); if (SOLO && popAt !== f) showPop(f, false); }
-  if (!reduce && Math.random() < .004){ const i = Math.floor(Math.random()*7); if (i !== f && status[i] === 0){ status[i] = 1; log(1, i, `${TAGS[order[cur]][i][0]} drifting · ${TAGS[order[cur]][i][4]}`); setTimeout(() => { if (status[i] === 1) status[i] = 0; }, 4500); } }
+  if (status[f] === 2 && !wasAlarm){ const [lab, unit, nom] = TAGS[order[cur]][f]; log(2, f, `${lab.toLowerCase()} ${reading(f, t)}`); if (SOLO && popAt !== f) showPop(f, false); }
+  if (!reduce && Math.random() < .0012){ const i = Math.floor(Math.random()*7); if (i !== f && status[i] === 0){ status[i] = 1; const line = `${TAGS[order[cur]][i][0].toLowerCase()} drifting`; log(1, i, line); setTimeout(() => { if (status[i] === 1) status[i] = 0; const k = lines.findIndex(l => l.includes(`<b>ST-0${i+1}</b><span>${line}`)); if (k >= 0){ lines.splice(k, 1); renderFeed(); } }, 6000); } }
   stack.forEach((segs, i) => { const s = status[i], blink = s === 2 ? (Math.sin(t*12) > 0) : s === 1 ? (Math.sin(t*6) > 0) : true;
     segs[0].material.emissiveIntensity = s === 0 ? 2.2 : .05; segs[1].material.emissiveIntensity = s === 1 && blink ? 2.6 : .05; segs[2].material.emissiveIntensity = s === 2 && blink ? 3 : .05; });
   packets.forEach(p => { p.userData.u = (p.userData.u + (reduce ? 0 : .004)) % 1; p.userData.c.at(p.userData.u, p.position); p.material.color.setHex(p.userData.i >= 0 && status[p.userData.i] === 2 ? AMBER : 0x38bdf8); });
@@ -1047,7 +1090,7 @@ function tick(){
     const el = labels[i]; el.style.left = (v.x*.5+.5)*w + "px"; el.style.top = (-v.y*.5+.5)*h + "px"; el.style.opacity = v.z < 1 ? 1 : 0;
     el.classList.toggle("hot", (i === f && fault > .3) || (i === 7 && p1 > .3));
   });
-  if (popAt >= 0){ v.set(sx[popAt] + 1.2, 4.6, -1).project(camera); pop.style.left = Math.min(w - 300, Math.max(w < 860 ? 12 : w*.47, (v.x*.5+.5)*w + 30)) + "px"; pop.style.top = Math.min(h - 260, Math.max(SOLO ? 130 : 80, (-v.y*.5+.5)*h - 60)) + "px"; pop.style.opacity = v.z < 1 ? 1 : 0; }
+  if (popAt >= 0){ v.set(sx[popAt] + 1.2, 4.6, -1).project(camera); pop.style.left = Math.min(w - 300, Math.max(w < 860 ? 12 : w*.47, (v.x*.5+.5)*w + 30)) + "px"; pop.style.top = Math.min(h - 270, Math.max(SOLO ? 190 : 170, (-v.y*.5+.5)*h - 60)) + "px"; pop.style.opacity = v.z < 1 ? 1 : 0; }
   v.set(sx[f]-2.6, 7.9, -3.6).project(camera);
   chartLabel.style.left = (v.x*.5+.5)*w + 70 + "px"; chartLabel.style.top = (-v.y*.5+.5)*h + "px"; chartLabel.style.opacity = c;
 }

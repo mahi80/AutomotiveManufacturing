@@ -458,6 +458,7 @@ section.l .lede{color:var(--ink2)}
 .sapc-h em{font:500 11.5px var(--mono);color:#138a4c;font-style:normal}
 .sapc-h h4{font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;margin:4px 0 6px}
 .sapc-h p{color:var(--ink2);max-width:60ch;font-size:15px}
+.sapc-badge{display:inline-block;font:600 12px var(--sans);color:#14171a;background:#fff8ec;border:1px solid #f0a530;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
 .sapc-mods{display:grid;grid-template-columns:repeat(4,46px);gap:8px;perspective:500px}
 .sapc-mods b{display:grid;place-items:center;height:40px;font:600 12px var(--mono);border-radius:10px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #d9dee3;box-shadow:0 5px 0 #cfd5db;transform:rotateX(16deg);transition:all .3s}
 .sapc-mods b.on{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 2px 0 #c47f12;transform:rotateX(0) translateY(3px)}
@@ -584,12 +585,12 @@ section.l .lede{color:var(--ink2)}
     </div><p class="fine">Pilot targets. Example rows. Demo plants are simulated.</p></div>
   </div>
   <div class="sapc" id="sapc">
-    <div class="sapc-h"><div><em>Already built · live</em><h4>Ask SAP in plain English.</h4><p>Our SAP semantic layer, running on a simulated stainless-steel plant: SAP PP, MM, QM, SD, PM, CO and MES. It picks the query, reads the tables and answers from the rows.</p></div>
+    <div class="sapc-h"><div><em>Already built · live · steel plant</em><h4>Ask a steel plant's SAP in plain English.</h4><p><span class="sapc-badge">Stainless-steel plant · meltshop to finishing</span> Our SAP semantic layer, running on a simulated stainless-steel plant (EAF, AOD, caster, hot and cold rolling): SAP PP, MM, QM, SD, PM, CO and MES. Heats, grades, coils and tap weights included. It picks the query, reads the tables and answers from the rows.</p></div>
       <div class="sapc-mods" aria-hidden="true"><b>PP</b><b>MM</b><b>QM</b><b>SD</b><b>PM</b><b>CO</b><b class="mes">MES</b></div></div>
     <div class="sapc-chips" id="sapChips"></div>
-    <form class="sapc-in" id="sapForm"><input id="sapQ" maxlength="400" placeholder="e.g. Which production orders are behind schedule?" aria-label="Ask a question about the plant's SAP data"><button type="submit">Ask</button></form>
+    <form class="sapc-in" id="sapForm"><input id="sapQ" maxlength="400" placeholder="Ask the steel plant, e.g. which heats of grade 304 are linked to open orders?" aria-label="Ask a question about the steel plant's SAP data"><button type="submit">Ask</button></form>
     <div class="sapc-out" id="sapOut" aria-live="polite" hidden></div>
-    <p class="fine">Simulated data · generic customer and supplier names · read-only.</p>
+    <p class="fine">Simulated stainless-steel plant data · generic customer and supplier names · read-only.</p>
   </div>
 </div>
 </div>
@@ -2127,7 +2128,7 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   let busy = false;
   async function ask(){
     const text = q.value.trim(); if (!text || busy) return; busy = true;
-    out.hidden = false; out.innerHTML = '<p class="sapc-wait">Reading SAP and MES…</p>'; mods.forEach(m => m.classList.remove("on"));
+    out.hidden = false; out.innerHTML = '<p class="sapc-wait">Reading the steel plant’s SAP and MES…</p>'; mods.forEach(m => m.classList.remove("on"));
     try {
       const r = await fetch("/api/sapchat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({q:text})});
       if (r.status === 429){ out.innerHTML = '<p class="sapc-wait">Too many questions for now. Try again later.</p>'; return; }

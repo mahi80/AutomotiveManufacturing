@@ -271,7 +271,7 @@ Patterns (id: name [domains]):
 {patterns}
 Reply with JSON only: {{"id": <number or null>, "why": "<one short sentence>"}}. Use null when no pattern answers the question."""
 WRITE = """You answer a plant manager's question from SAP and MES query results for an example stainless-steel plant (simulated data).
-Lead with the direct answer in one or two sentences, then call out the key numbers, outliers and what to look at next. 3 to 5 sentences, plain text, no markdown tables.
+Say it is the steel plant's data where natural. Lead with the direct answer in one or two sentences, then call out the key numbers, outliers and what to look at next. 3 to 5 sentences, plain text, no markdown tables.
 Use only the rows given. Quote IDs (order, heat, lot, customer) from the rows. Amounts are INR; write ₹ with Indian digit grouping. Never invent data."""
 
 
@@ -295,7 +295,7 @@ def plain(t: dict, cols: list[str], rows: list[list]) -> str:
     if not rows:
         return f"No rows matched for “{t['name']}”."
     first = ", ".join(f"{c.replace('_', ' ')} {v}" for c, v in list(zip(cols, rows[0]))[:4])
-    return f"{t['name']}: {len(rows)} rows from {', '.join(t['dom'])}. Top row: {first}."
+    return f"Steel plant · {t['name']}: {len(rows)} rows from {', '.join(t['dom'])}. Top row: {first}."
 
 
 class Ask(BaseModel):
@@ -316,7 +316,7 @@ async def ask(body: Ask, request: Request):
     i, why, ai1 = await pick(body.q)
     t1 = time.perf_counter()
     if i is None:
-        return {"answer": "That question is outside this demo's SAP data. Try production orders, stock, quality lots, customers, suppliers, costs or maintenance.",
+        return {"answer": "That question is outside this steel plant demo's SAP data. Try production orders, stock, quality lots, customers, suppliers, costs or maintenance.",
                 "samples": SAMPLES, "columns": [], "rows": [], "trace": []}
     t = T[i]
     cols, rows = run(i)

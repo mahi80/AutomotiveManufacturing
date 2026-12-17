@@ -204,3 +204,33 @@ Record the reviewer, date, commit SHA, environment and any accepted exceptions. 
 | Date | Commit SHA | Environment | Test suite / review | Result | Evidence / issue |
 |---|---|---|---|---|---|
 | 2026-12-17 | `a4e648b` | GitHub branch / CI pending | Added custom-plant cross-workspace API regression test | Not run | Workflow execution not yet observed; do not treat as passing. |
+
+
+## 13. Focused code-audit findings (2026-12-18)
+
+These are source-review findings, not executed security-test results.
+
+### Background sync ownership
+
+- The sync scheduler intentionally enumerates due jobs across workspaces, then sets the tenant context from each stored plant key before running the job.
+- The run-status/cursor update previously matched only sync ID. It now matches both the tenant-scoped plant key and sync ID.
+- The initial post-create sync-row lookups now also include the tenant-scoped plant key.
+- A focused regression test was added to assert that the worker's status update includes both predicates. It has not yet been executed; do not mark it Pass until CI or a local run confirms it.
+
+### Search, uploads and evidence exports
+
+- Engineering search resolves the plant through the tenant-aware known() check and builds its engineering corpus through pack(p), whose cache key is the tenant-scoped plant key.
+- Engineering imports, uploads, upload downloads, audit-pack source files and audit-log writes use the tenant-scoped plant key in the inspected code paths.
+- These code paths have not yet received complete two-workspace negative integration coverage. Source review alone is not a release gate.
+
+### Workspace identity collision — unresolved release blocker
+
+The current workspace derivation needs a compatibility-safe redesign before multi-customer production use:
+
+- Public-mail workspaces are derived from only the first 30 sanitized characters of the email local part. The same local part on different public providers can therefore map to the same workspace; long local parts can also collide after truncation.
+- Company workspaces are derived from only the first DNS label. Distinct domains with the same first label can map to the same workspace unless an explicit TENANT_MAP entry separates them.
+- Sanitization and truncation can create additional collisions. Since the workspace key is the isolation boundary, a collision can become cross-customer data exposure, not merely a naming issue.
+
+Do not change the derivation algorithm in place without a migration plan: existing qi_app rows, memberships/invitations, custom-plant ownership, raw-store scopes and cached references may depend on the current workspace IDs. Before production, define a canonical workspace registry with unique immutable IDs, explicit domain-to-workspace assignments, verified email membership/invitations, collision detection, and a migration that preserves ownership and encrypted connector access. Add tests proving that distinct verified organisations and distinct public-mail identities cannot resolve to the same workspace unless intentionally joined by an invitation or explicit mapping.
+
+**Current disposition:** sync query scoping has been corrected in the PR branch; workspace identity collision remains unresolved. Neither item is a substitute for executed integration tests.

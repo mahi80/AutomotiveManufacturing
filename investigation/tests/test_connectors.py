@@ -87,7 +87,10 @@ def test_private_addresses_refused(monkeypatch):
     assert unseal(seal({"password": "x"})) == {"password": "x"}
 
 
-def test_http_connectors(mock):
+def test_http_connectors(mock, monkeypatch):
+    # This local stand-in deliberately exercises the explicitly enabled mock write-back path.
+    monkeypatch.setenv("SERVICENOW_WRITEBACK_ENABLED", "1")
+    monkeypatch.setenv("AUTH_MODE", "off")
     base, app = mock
     assert ensure()["ready"]
     c = _client()

@@ -452,6 +452,37 @@ section.l .lede{color:var(--ink2)}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tp .proof{grid-template-columns:1fr;gap:18px}.tp .proof .board{max-width:760px}
 @media (max-width:860px){.t3{height:420px}.tp .proof{grid-template-columns:1fr}}
+
+.sapc{margin-top:34px;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:26px 26px 18px;box-shadow:0 1px 0 #fff inset,0 10px 0 #e3e7eb,0 24px 40px rgba(20,23,26,.08)}
+.sapc-h{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.sapc-h em{font:500 11.5px var(--mono);color:#138a4c;font-style:normal}
+.sapc-h h4{font-weight:500;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;margin:4px 0 6px}
+.sapc-h p{color:var(--ink2);max-width:60ch;font-size:15px}
+.sapc-mods{display:grid;grid-template-columns:repeat(4,46px);gap:8px;perspective:500px}
+.sapc-mods b{display:grid;place-items:center;height:40px;font:600 12px var(--mono);border-radius:10px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #d9dee3;box-shadow:0 5px 0 #cfd5db;transform:rotateX(16deg);transition:all .3s}
+.sapc-mods b.on{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 2px 0 #c47f12;transform:rotateX(0) translateY(3px)}
+.sapc-mods b.mes{grid-column:span 2}
+.sapc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.sapc-chips button{font:500 13px var(--sans);background:#f3f5f7;border:1px solid #dfe3e7;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
+.sapc-chips button:hover{border-color:#f0a530;background:#fff8ec}
+.sapc-in{display:flex;gap:10px}
+.sapc-in input{flex:1;font:400 16px var(--sans);padding:13px 16px;border:1px solid #cfd5db;border-radius:14px;background:#fbfbfc}
+.sapc-in input:focus{outline:2px solid #f0a530;outline-offset:1px}
+.sapc-in button{font:600 15px var(--sans);padding:0 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer}
+.sapc-in button:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
+.sapc-out{margin-top:18px}
+.sapc-ans{font-size:16.5px;line-height:1.55;max-width:80ch}
+.sapc-ans small{display:block;font:500 11.5px var(--mono);color:var(--ink3);margin-top:6px}
+.sapc-trace{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.sapc-trace span{font:500 11.5px var(--mono);padding:5px 9px;border-radius:8px;background:#f0fbf5;border:1px solid #bfe8d1;color:#14171a;opacity:0;transform:translateY(6px);animation:sapin .35s forwards}
+.sapc-trace span i{font-style:normal;color:#138a4c;margin-right:4px}
+@keyframes sapin{to{opacity:1;transform:none}}
+.sapc-tbl{overflow:auto;max-height:340px;border:1px solid var(--rule);border-radius:12px}
+.sapc-tbl table{border-collapse:collapse;width:100%;font:400 12.5px var(--mono)}
+.sapc-tbl th{position:sticky;top:0;background:#f3f5f7;text-align:left;font-weight:600;padding:8px 10px;white-space:nowrap}
+.sapc-tbl td{padding:7px 10px;border-top:1px solid #eef0f2;white-space:nowrap}
+.sapc-wait{font:500 13px var(--mono);color:var(--ink3)}
+@media (max-width:700px){.sapc{padding:18px}.sapc-in{flex-direction:column}.sapc-in button{height:46px}}
 </style>
 </head>
 <body>
@@ -551,6 +582,14 @@ section.l .lede{color:var(--ink2)}
       <div class="r"><span>QM-200533</span><span>supplier lot L-77</span><span>supplier lot L-77</span><span class="x">85</span></div>
       <div class="r"><span>QM-200560</span><span>ST-07 water test</span><span class="x">ST-06 alignment</span><span class="x">0</span></div>
     </div><p class="fine">Pilot targets. Example rows. Demo plants are simulated.</p></div>
+  </div>
+  <div class="sapc" id="sapc">
+    <div class="sapc-h"><div><em>Already built · live</em><h4>Ask SAP in plain English.</h4><p>Our SAP semantic layer, running on a simulated stainless-steel plant: SAP PP, MM, QM, SD, PM, CO and MES. It picks the query, reads the tables and answers from the rows.</p></div>
+      <div class="sapc-mods" aria-hidden="true"><b>PP</b><b>MM</b><b>QM</b><b>SD</b><b>PM</b><b>CO</b><b class="mes">MES</b></div></div>
+    <div class="sapc-chips" id="sapChips"></div>
+    <form class="sapc-in" id="sapForm"><input id="sapQ" maxlength="400" placeholder="e.g. Which production orders are behind schedule?" aria-label="Ask a question about the plant's SAP data"><button type="submit">Ask</button></form>
+    <div class="sapc-out" id="sapOut" aria-live="polite" hidden></div>
+    <p class="fine">Simulated data · generic customer and supplier names · read-only.</p>
   </div>
 </div>
 </div>
@@ -2074,6 +2113,33 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const k = a.getAttribute("href").slice(1);
     if (tabs.some(t => t.dataset.tab === k)){ e.preventDefault(); show(k); document.getElementById("workflows").scrollIntoView({behavior:"smooth"}); } });
   const h = location.hash.slice(1); if (tabs.some(t => t.dataset.tab === h)) show(h);
+})();
+</script>
+<script>
+/* Ask SAP: the team's SAP semantic layer, on simulated steel-plant data */
+(() => {
+  const f = document.getElementById("sapForm"); if (!f) return;
+  const q = document.getElementById("sapQ"), out = document.getElementById("sapOut"), chips = document.getElementById("sapChips"), mods = [...document.querySelectorAll(".sapc-mods b")];
+  const esc = s => String(s ?? "—").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = v => typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("en-IN") : v.toLocaleString("en-IN", {maximumFractionDigits:2})) : esc(v);
+  ["Which production orders are behind schedule?", "Which raw materials are below safety stock?", "Trace our latest sales orders back to the heat", "What is the rejection rate by customer?", "Actual vs planned cost by cost centre", "Which equipment has open maintenance and recent downtime?"]
+    .forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { q.value = t; ask(); }; chips.appendChild(b); });
+  let busy = false;
+  async function ask(){
+    const text = q.value.trim(); if (!text || busy) return; busy = true;
+    out.hidden = false; out.innerHTML = '<p class="sapc-wait">Reading SAP and MES…</p>'; mods.forEach(m => m.classList.remove("on"));
+    try {
+      const r = await fetch("/api/sapchat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({q:text})});
+      if (r.status === 429){ out.innerHTML = '<p class="sapc-wait">Too many questions for now. Try again later.</p>'; return; }
+      const j = await r.json();
+      mods.forEach(m => m.classList.toggle("on", (j.modules || []).includes(m.textContent)));
+      const tr = (j.trace || []).map((s, i) => `<span style="animation-delay:${i*.12}s"><i>${i + 1}</i>${esc(s.step)}${s.ms ? ` · ${s.ms} ms` : ""}</span>`).join("");
+      const tbl = j.columns && j.columns.length ? `<div class="sapc-tbl"><table><thead><tr>${j.columns.map(c => `<th>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${j.rows.map(r => `<tr>${r.map(v => `<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+      out.innerHTML = `<p class="sapc-ans">${esc(j.answer)}${j.pattern ? `<small>${esc(j.pattern)} · ${j.row_count} rows</small>` : ""}</p><div class="sapc-trace">${tr}</div>${tbl}`;
+    } catch (e) { out.innerHTML = '<p class="sapc-wait">The demo server is waking up. Try again in a minute.</p>'; }
+    finally { busy = false; }
+  }
+  f.addEventListener("submit", e => { e.preventDefault(); ask(); });
 })();
 </script>
 </body>

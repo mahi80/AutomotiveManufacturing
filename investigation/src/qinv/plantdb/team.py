@@ -102,7 +102,7 @@ def log(email: str | None, method: str, path: str, status: int) -> None:
 
 
 # what a viewer may still do with POST (reads that use POST)
-READ_POSTS = re.compile(r"^/api/(nucleus|plant/[^/]+/(investigate|eng/search|eng/bom/diff|eng/wastage/check|eng/drawings/[^/]+/measure|map/suggest|connectors/[^/]+/preview|connectors/test)|connector-types)$")
+READ_POSTS = re.compile(r"^/api/(nucleus|sapchat|plant/[^/]+/(investigate|eng/search|eng/bom/diff|eng/wastage/check|eng/drawings/[^/]+/measure|map/suggest|connectors/[^/]+/preview|connectors/test)|connector-types)$")
 ADMIN_ONLY = re.compile(r"^/api/(team(/.*)?|workspace/reset)$")
 LOGGED_GETS = re.compile(r"/(audit/pack|audit/report|uploads/[^/]+/file|raw/[^/]+|connectors/[^/]+/client-cert)$")
 

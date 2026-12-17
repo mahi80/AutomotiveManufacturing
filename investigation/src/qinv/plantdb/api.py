@@ -320,23 +320,25 @@ def sn_status():
 
 @router.post("/api/servicenow/raise")
 async def sn_raise(body: Raise, request: Request):
-    # The first commercial pilot is read-only. Creating a ServiceNow record is an external
-    # side effect, so it stays disabled unless an operator explicitly enables write-back.
-    if os.environ.get("SERVICENOW_WRITEBACK_ENABLED") != "1":
-        raise HTTPException(403, "ServiceNow write-back is disabled. Enable it only after customer approval and a reviewed write-back workflow.")
-    user = _user(request)
-    if os.environ.get("AUTH_MODE") != "off":
-        from .team import roles_of
-        if not roles_of(user) & {"admin", "quality"}:
-            raise HTTPException(403, "Only a workspace admin or quality role may create a ServiceNow record.")
     if not known(body.plant) or body.kind not in ("problem", "incident"):
         raise HTTPException(400, "bad request")
     inst = os.environ.get("SN_INSTANCE", "").strip().rstrip("/")
-    now = datetime.utcnow()
+    user = _user(request)
     from ..connectors.api import servicenow_for
     from ..connectors.core import ConnectorError
     from ..connectors.types import TYPES
     conn = servicenow_for(body.plant)
+    live_instance = bool(inst and os.environ.get("SN_CLIENT_ID") and os.environ.get("SN_CLIENT_SECRET"))
+    # The first commercial pilot is read-only. Guard only actual external writes so the
+    # local/mock demonstration remains usable without enabling ServiceNow write-back.
+    if conn or live_instance:
+        if os.environ.get("SERVICENOW_WRITEBACK_ENABLED") != "1":
+            raise HTTPException(403, "ServiceNow write-back is disabled. Enable it only after customer approval and a reviewed write-back workflow.")
+        if os.environ.get("AUTH_MODE") != "off":
+            from .team import roles_of
+            if not roles_of(user) & {"admin", "quality"}:
+                raise HTTPException(403, "Only a workspace admin or quality role may create a ServiceNow record.")
+    now = datetime.utcnow()
     if conn:
         try:
             rec = await TYPES["servicenow"].create(conn["cfg"], conn["sec"], body.kind, {"short_description": body.short_description[:160], "description": body.description,

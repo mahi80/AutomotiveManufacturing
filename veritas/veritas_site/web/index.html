@@ -466,22 +466,8 @@ section.l .lede{color:var(--ink2)}
 .sapc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
 .sapc-chips button{font:500 13px var(--sans);background:#f3f5f7;border:1px solid #dfe3e7;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--ink)}
 .sapc-chips button:hover{border-color:#f0a530;background:#fff8ec}
-.sapc-in{display:flex;gap:10px}
-.sapc-in input{flex:1;font:400 16px var(--sans);padding:13px 16px;border:1px solid #cfd5db;border-radius:14px;background:#fbfbfc}
-.sapc-in input:focus{outline:2px solid #f0a530;outline-offset:1px}
-.sapc-in button{font:600 15px var(--sans);padding:0 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer}
-.sapc-in button:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
-.sapc-out{margin-top:18px}
-.sapc-ans{font-size:16.5px;line-height:1.55;max-width:80ch}
-.sapc-ans small{display:block;font:500 11.5px var(--mono);color:var(--ink3);margin-top:6px}
-.sapc-trace{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-.sapc-trace span{font:500 11.5px var(--mono);padding:5px 9px;border-radius:8px;background:#f0fbf5;border:1px solid #bfe8d1;color:#14171a;opacity:0;transform:translateY(6px);animation:sapin .35s forwards}
-.sapc-trace span i{font-style:normal;color:#138a4c;margin-right:4px}
-@keyframes sapin{to{opacity:1;transform:none}}
-.sapc-tbl{overflow:auto;max-height:340px;border:1px solid var(--rule);border-radius:12px}
-.sapc-tbl table{border-collapse:collapse;width:100%;font:400 12.5px var(--mono)}
-.sapc-tbl th{position:sticky;top:0;background:#f3f5f7;text-align:left;font-weight:600;padding:8px 10px;white-space:nowrap}
-.sapc-tbl td{padding:7px 10px;border-top:1px solid #eef0f2;white-space:nowrap}
+.sapc-go{font:600 15px var(--sans);padding:13px 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer;margin:4px 0 6px}
+.sapc-go:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
 .sapc-wait{font:500 13px var(--mono);color:var(--ink3)}
 @media (max-width:700px){.sapc{padding:18px}.sapc-in{flex-direction:column}.sapc-in button{height:46px}}
 
@@ -494,6 +480,38 @@ section.l .lede{color:var(--ink2)}
 .pchips span{font:500 12px var(--sans);background:#f3f5f7;border:1px solid #dfe3e7;border-radius:999px;padding:5px 10px}
 .pchips span.pl{background:#fff8ec;border-color:#f0a530}
 @media (max-width:900px){.pgrid{grid-template-columns:1fr}}
+
+.sapmode{display:flex;align-items:center;gap:8px;padding:6px 14px 0;font:500 11.5px var(--mono);color:var(--ink3);flex-wrap:wrap}
+.sapmode button{display:inline-flex;align-items:center;gap:7px;font:600 12px var(--sans);border:1px solid #dfe3e7;background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;color:#14171a}
+.sapmode button i{width:26px;height:14px;border-radius:999px;background:#cfd5db;position:relative;transition:background .2s}
+.sapmode button i:after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s}
+.sapmode button[aria-pressed=true]{border-color:#f0a530;background:#fff8ec}
+.sapmode button[aria-pressed=true] i{background:#f0a530}.sapmode button[aria-pressed=true] i:after{left:14px}
+#chat.sap #chatIn{border-color:#f0a530}
+.m.sapm{max-width:100%}
+.m.sapm .sapk{display:block;font:600 11px var(--mono);color:#b9770e;font-style:normal;margin-bottom:4px}
+.m.sapm .strace{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.m.sapm .strace span{font:500 10.5px var(--mono);padding:3px 7px;border-radius:7px;background:#f0fbf5;border:1px solid #bfe8d1;opacity:0;animation:sapin .35s forwards}
+.m.sapm .strace span i{font-style:normal;color:#138a4c;margin-right:3px}
+.m.sapm .stbl{overflow:auto;max-height:230px;border:1px solid #e3e7eb;border-radius:10px;background:#fff}
+.m.sapm table{border-collapse:collapse;font:400 11px var(--mono);width:100%}
+.m.sapm th{position:sticky;top:0;background:#f3f5f7;text-align:left;font-weight:600;padding:6px 8px;white-space:nowrap}
+.m.sapm td{padding:5px 8px;border-top:1px solid #eef0f2;white-space:nowrap}
+@keyframes sapin{to{opacity:1;transform:none}}
+.m.sapm .sapf{display:block;font:500 10.5px var(--mono);color:var(--ink3);margin-top:6px}
+
+/* main menu: 3D keys, the current chapter pressed in */
+nav .links{gap:6px;padding:5px;border-radius:16px;background:rgba(243,245,247,.85);border:1px solid #dfe3e7;box-shadow:inset 0 1px 2px rgba(20,23,26,.06);perspective:600px;font-size:13.5px}
+nav .links a{opacity:1;padding:7px 12px 6px;border-radius:11px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #dfe3e7;box-shadow:0 3px 0 #cfd5db;transform:rotateX(10deg) translateY(-1px);transition:transform .2s,box-shadow .2s,background .2s;font-weight:500;color:#14171a}
+nav .links a:hover{transform:rotateX(4deg) translateY(-3px);box-shadow:0 5px 0 #cfd5db,0 8px 14px rgba(20,23,26,.08)}
+nav .links a.on{background:linear-gradient(180deg,#ffd27a,#f0a530);border-color:#e0951f;box-shadow:0 1px 0 #c47f12;transform:rotateX(0) translateY(2px)}
+nav .links a:focus-visible{outline:2px solid #14171a;outline-offset:2px}
+nav .navask{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--sans);color:#14171a;border:1px solid #e0951f;border-radius:14px;padding:9px 16px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12,0 10px 18px rgba(240,165,48,.25);transition:transform .15s,box-shadow .15s}
+nav .navask:hover{transform:translateY(-1px);box-shadow:0 5px 0 #c47f12,0 14px 22px rgba(240,165,48,.3)}
+nav .navask:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
+nav .navask .orb{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#14171a 60%);box-shadow:0 0 0 0 rgba(20,23,26,.35);animation:orb 2.4s infinite}
+@keyframes orb{0%{box-shadow:0 0 0 0 rgba(20,23,26,.35)}70%{box-shadow:0 0 0 7px rgba(20,23,26,0)}100%{box-shadow:0 0 0 0 rgba(20,23,26,0)}}
+@media (prefers-reduced-motion:reduce){nav .navask .orb{animation:none}}
 </style>
 </head>
 <body>
@@ -501,7 +519,7 @@ section.l .lede{color:var(--ink2)}
 <nav id="nav">
   <a class="brand" href="#top" aria-label="VERITAS home"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 3h5l4 12 4-12h5L13 20H9z" fill="currentColor"/><rect x="17" y="17" width="4" height="4" fill="#f0a530"/></svg>VERITAS</a>
   <div class="links"><a href="#usecases">Problem</a><a href="#workflows">What it does</a><a href="#core">Beyond LLM</a><a href="#arch">How it fits</a><a href="#proof">Proof</a><a href="#partners">Partners</a><a href="#pilot">Pilot</a></div>
-  <button class="btn" type="button" data-chat>Ask Nucleus</button>
+  <button class="btn navask" type="button" data-chat><span class="orb" aria-hidden="true"></span>Ask Nucleus</button>
 </nav>
 
 <div id="stage">
@@ -595,11 +613,10 @@ section.l .lede{color:var(--ink2)}
     </div><p class="fine">Pilot targets. Example rows. Demo plants are simulated.</p></div>
   </div>
   <div class="sapc" id="sapc">
-    <div class="sapc-h"><div><em>Already built · live · steel plant</em><h4>Ask a steel plant's SAP in plain English.</h4><p><span class="sapc-badge">Stainless-steel plant · meltshop to finishing</span> Our SAP semantic layer, running on a simulated stainless-steel plant (EAF, AOD, caster, hot and cold rolling): SAP PP, MM, QM, SD, PM, CO and MES. Heats, grades, coils and tap weights included. It picks the query, reads the tables and answers from the rows.</p></div>
+    <div class="sapc-h"><div><em>Already built · live · steel plant</em><h4>Ask a steel plant's SAP in plain English.</h4><p><span class="sapc-badge">Stainless-steel plant · meltshop to finishing</span> Our SAP semantic layer, running on a simulated stainless-steel plant (EAF, AOD, caster, hot and cold rolling): SAP PP, MM, QM, SD, PM, CO and MES. Heats, grades, coils and tap weights included. Ask in Nucleus: it picks the query, reads the tables and answers from the rows.</p></div>
       <div class="sapc-mods" aria-hidden="true"><b>PP</b><b>MM</b><b>QM</b><b>SD</b><b>PM</b><b>CO</b><b class="mes">MES</b></div></div>
     <div class="sapc-chips" id="sapChips"></div>
-    <form class="sapc-in" id="sapForm"><input id="sapQ" maxlength="400" placeholder="Ask the steel plant, e.g. which heats of grade 304 are linked to open orders?" aria-label="Ask a question about the steel plant's SAP data"><button type="submit">Ask</button></form>
-    <div class="sapc-out" id="sapOut" aria-live="polite" hidden></div>
+    <button type="button" class="sapc-go" id="sapGo">Ask the steel plant in Nucleus</button>
     <p class="fine">Simulated stainless-steel plant data · generic customer and supplier names · read-only.</p>
   </div>
 </div>
@@ -662,6 +679,7 @@ section.l .lede{color:var(--ink2)}
   <header><div><b>Nucleus</b><span id="botState">VERITAS assistant · online</span></div><button type="button" id="voice" class="ib" aria-pressed="false" aria-label="Read answers aloud" title="Read answers aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button><button type="button" id="chatClose" aria-label="Close chat">×</button></header>
   <div id="log" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
+  <div class="sapmode"><button type="button" id="sapToggle" aria-pressed="false"><i></i>Steel plant SAP</button><span>Ask the demo steel plant’s SAP and MES</span></div>
   <form id="chatForm"><input id="chatIn" placeholder="Ask anything…" autocomplete="off" aria-label="Your question"><button type="button" id="mic" class="ib" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="submit">Send</button></form>
 </div>
 
@@ -1800,10 +1818,36 @@ async function answer(q){
   if (window.followCards) window.followCards(q + " " + (reply || ""), q);
   setState(false); log.scrollTop = log.scrollHeight;
 }
-function openChat(q){
+// Ask SAP inside Nucleus: steel-plant SAP + MES questions go to /api/sapchat and come back with the trace and the rows
+let sapMode = false;
+const SAPRE = /production order|behind schedule|safety stock|raw material|\bheats?\b|grade 304|rejection rate|inspection lot|cost cent|maintenance order|open maintenance|downtime|supplier spend|vendor spend|inventory|stock value|scrap|\byield\b|sales order|steel plant|\bsap\b/i;
+const sapT = document.getElementById("sapToggle");
+function setSap(on){ sapMode = on; sapT.setAttribute("aria-pressed", on); chat.classList.toggle("sap", on); document.getElementById("chatIn").placeholder = on ? "Ask the steel plant, e.g. which heats of grade 304 are open?" : "Ask anything…"; }
+sapT.onclick = () => { setSap(!sapMode); document.getElementById("chatIn").focus(); };
+const fmtN = v => typeof v === "number" ? v.toLocaleString("en-IN", {maximumFractionDigits:2}) : esc(String(v ?? "—"));
+async function answerSap(q){
+  add("u", q); setState(true);
+  const t = add("b sapm", '<span class="typing"><i></i><i></i><i></i></span>');
+  try {
+    const r = await fetch("/api/sapchat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({q})});
+    const j = await r.json();
+    if (r.status === 429){ t.innerHTML = md(j.detail || "Too many questions for now."); return; }
+    if (!j.pattern){ t.innerHTML = md(j.answer + " Or switch off Steel plant SAP to ask me about VERITAS."); return; }
+    const tr = j.trace.map((s, i) => `<span style="animation-delay:${i*.1}s"><i>${i + 1}</i>${esc(s.step)}</span>`).join("");
+    const tbl = `<div class="stbl"><table><thead><tr>${j.columns.map(c => `<th>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${j.rows.slice(0, 8).map(r => `<tr>${r.map(v => `<td>${fmtN(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    t.innerHTML = `<em class="sapk">Steel plant SAP · ${j.modules.join(" + ")}</em>${md(j.answer)}<div class="strace">${tr}</div>${tbl}<small class="sapf">${esc(j.pattern)} · ${j.row_count} rows${j.row_count > 8 ? " · first 8 shown" : ""} · simulated stainless-steel plant</small>`;
+    convo.push({role:"user", content:q}, {role:"assistant", content:j.answer});
+    window.speakReply && window.speakReply(j.answer);
+    document.querySelectorAll(".sapc-mods b").forEach(m => m.classList.toggle("on", j.modules.includes(m.textContent)));
+  } catch (e) { t.innerHTML = "The steel plant demo is waking up. Ask again in a minute."; }
+  finally { setState(false); log.scrollTop = log.scrollHeight; }
+}
+function route(q){ return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
+function openChat(q, opt){
+  if (opt && opt.sap) setSap(true);
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
   if (!log.children.length){ add("b", "Hey, I'm <b>Nucleus</b> 👋 I know everything about VERITAS. Swipe a card, type, or tap the mic."); showCards([0,1,2,3,4,5,6]); }
-  if (typeof q === "string") answer(q); else document.getElementById("chatIn").focus();
+  if (typeof q === "string") route(q); else document.getElementById("chatIn").focus();
 }
 function closeChat(){ if (window.speechSynthesis) speechSynthesis.cancel(); chat.classList.remove("open"); bot.classList.remove("docked"); window.botState = "idle"; }
 document.querySelectorAll("[data-chat]").forEach(b => b.addEventListener("click", () => chat.classList.contains("open") && b === bot ? closeChat() : openChat()));
@@ -1811,7 +1855,7 @@ document.querySelectorAll("[data-ask]").forEach(b => b.addEventListener("click",
 document.querySelectorAll("[data-wf]").forEach(b => b.addEventListener("click", () => window.openWorkflow && window.openWorkflow(b.dataset.wf)));
 document.getElementById("chatClose").onclick = closeChat;
 CHIPS.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => answer(c); document.getElementById("chips").appendChild(b); });
-document.getElementById("chatForm").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatIn"); if (i.value.trim()) answer(i.value.trim()); i.value = ""; };
+document.getElementById("chatForm").onsubmit = e => { e.preventDefault(); const i = document.getElementById("chatIn"); if (i.value.trim()) route(i.value.trim()); i.value = ""; };
 addEventListener("keydown", e => { if (e.key === "Escape" && chat.classList.contains("open")) closeChat(); });
 
 // ---- carousel cards: swipeable prompts with a little depth
@@ -2170,30 +2214,29 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
 })();
 </script>
 <script>
-/* Ask SAP: the team's SAP semantic layer, on simulated steel-plant data */
+/* Ask SAP card: sample questions open Nucleus in steel-plant SAP mode */
 (() => {
-  const f = document.getElementById("sapForm"); if (!f) return;
-  const q = document.getElementById("sapQ"), out = document.getElementById("sapOut"), chips = document.getElementById("sapChips"), mods = [...document.querySelectorAll(".sapc-mods b")];
-  const esc = s => String(s ?? "—").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const fmt = v => typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("en-IN") : v.toLocaleString("en-IN", {maximumFractionDigits:2})) : esc(v);
+  const chips = document.getElementById("sapChips"); if (!chips) return;
   ["Which production orders are behind schedule?", "Which raw materials are below safety stock?", "Trace our latest sales orders back to the heat", "What is the rejection rate by customer?", "Actual vs planned cost by cost centre", "Which equipment has open maintenance and recent downtime?"]
-    .forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { q.value = t; ask(); }; chips.appendChild(b); });
-  let busy = false;
-  async function ask(){
-    const text = q.value.trim(); if (!text || busy) return; busy = true;
-    out.hidden = false; out.innerHTML = '<p class="sapc-wait">Reading the steel plant’s SAP and MES…</p>'; mods.forEach(m => m.classList.remove("on"));
-    try {
-      const r = await fetch("/api/sapchat", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({q:text})});
-      if (r.status === 429){ out.innerHTML = '<p class="sapc-wait">Too many questions for now. Try again later.</p>'; return; }
-      const j = await r.json();
-      mods.forEach(m => m.classList.toggle("on", (j.modules || []).includes(m.textContent)));
-      const tr = (j.trace || []).map((s, i) => `<span style="animation-delay:${i*.12}s"><i>${i + 1}</i>${esc(s.step)}${s.ms ? ` · ${s.ms} ms` : ""}</span>`).join("");
-      const tbl = j.columns && j.columns.length ? `<div class="sapc-tbl"><table><thead><tr>${j.columns.map(c => `<th>${esc(c.replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${j.rows.map(r => `<tr>${r.map(v => `<td>${fmt(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
-      out.innerHTML = `<p class="sapc-ans">${esc(j.answer)}${j.pattern ? `<small>${esc(j.pattern)} · ${j.row_count} rows</small>` : ""}</p><div class="sapc-trace">${tr}</div>${tbl}`;
-    } catch (e) { out.innerHTML = '<p class="sapc-wait">The demo server is waking up. Try again in a minute.</p>'; }
-    finally { busy = false; }
+    .forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => window.openChat && window.openChat(t, {sap:true}); chips.appendChild(b); });
+  document.getElementById("sapGo").onclick = () => window.openChat && window.openChat(null, {sap:true});
+})();
+</script>
+<script>
+/* main menu: press in the key for the chapter on screen (and the open tab inside chapter 02) */
+(() => {
+  const links = [...document.querySelectorAll("nav .links a")]; if (!links.length) return;
+  const TAB = {wfp:"#workflows", stack:"#workflows", audit:"#workflows", core:"#core", arch:"#arch", proof:"#proof"};
+  const secs = ["usecases", "workflows", "partners", "apps", "pilot"].map(id => document.getElementById(id)).filter(Boolean);
+  function mark(){
+    const mid = innerHeight*.35; let cur = null;
+    secs.forEach(sec => { const r = sec.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) cur = sec.id; });
+    let href = cur ? "#" + cur : null;
+    if (cur === "workflows"){ const t = document.querySelector(".tabs3d [aria-selected=true]"); href = TAB[t?.dataset.tab] || "#workflows"; }
+    if (cur === "apps") href = "#partners";
+    links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === href));
   }
-  f.addEventListener("submit", e => { e.preventDefault(); ask(); });
+  addEventListener("scroll", mark, {passive:true}); document.addEventListener("tab:show", mark); document.addEventListener("click", () => setTimeout(mark, 50)); mark();
 })();
 </script>
 </body>

@@ -30,6 +30,14 @@ def test_site_is_served(client):
     assert client.get("/veritas", follow_redirects=False).headers["location"] == "/veritas/"
 
 
+def test_sample_pages_are_linked_and_served(client):
+    index = client.get("/veritas/").text
+    for name in ("8d", "warranty", "audit"):
+        assert f'href="samples/{name}.html"' in index
+        r = client.get(f"/veritas/samples/{name}.html")
+        assert r.status_code == 200 and "<html" in r.text.lower()
+
+
 def test_nucleus_answers_without_sign_in_and_is_grounded(client):
     r = client.post("/api/nucleus", json={"messages": [{"role": "user", "content": "What do you do?"}]})
     assert r.status_code == 200 and r.json()["reply"].startswith("VERITAS")

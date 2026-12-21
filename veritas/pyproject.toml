@@ -16,4 +16,4 @@ test = ["pytest", "uvicorn"]
 include = ["veritas_site*"]
 
 [tool.setuptools.package-data]
-veritas_site = ["web/*"]
+veritas_site = ["web/*", "web/samples/*"]

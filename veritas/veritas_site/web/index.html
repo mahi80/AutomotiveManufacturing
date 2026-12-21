@@ -469,6 +469,20 @@ section.l .lede{color:var(--ink2)}
 .sapc-go{font:600 15px var(--sans);padding:13px 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#ffd27a,#f0a530);box-shadow:0 4px 0 #c47f12;cursor:pointer;margin:4px 0 6px}
 .sapc-go:active{transform:translateY(3px);box-shadow:0 1px 0 #c47f12}
 .sapc-wait{font:500 13px var(--mono);color:var(--ink3)}
+.coc .sapc-h em{color:#2563c9}
+.sapc-badge.co{background:#eef4ff;border-color:#7aa7ef}
+.co-db{display:grid;grid-template-columns:repeat(3,58px);gap:8px;perspective:500px}
+.co-db b{display:grid;place-items:center;height:40px;font:600 11.5px var(--mono);border-radius:10px;background:linear-gradient(180deg,#fff,#eef1f4);border:1px solid #d9dee3;box-shadow:0 5px 0 #cfd5db;transform:rotateX(16deg);transition:all .3s}
+.co-db b.on{background:linear-gradient(180deg,#bcd4ff,#7aa7ef);border-color:#5b8fe0;box-shadow:0 2px 0 #3f74c7;transform:rotateX(0) translateY(3px)}
+.co-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 8px}
+.co-up{display:inline-block}
+.co-sample{font:600 15px var(--sans);padding:12px 20px;border-radius:14px;border:1px solid #cfd5db;background:#fff;box-shadow:0 4px 0 #d9dee3;cursor:pointer}
+.co-sample:active{transform:translateY(3px);box-shadow:0 1px 0 #d9dee3}
+#chat.co #chatIn{border-color:#7aa7ef}
+.m.sapm.com .sapk{color:#2563c9}
+.m.sapm .sqlq{display:block;font:500 11px var(--mono);background:#f6f8fa;border:1px solid #e3e7eb;border-radius:8px;padding:6px 8px;margin:6px 0;white-space:pre-wrap;word-break:break-word;color:#3c4650}
+.sapmode button.cot[aria-pressed=true]{border-color:#7aa7ef;background:#eef4ff}.sapmode button.cot[aria-pressed=true] i{background:#7aa7ef}
+@media (max-width:700px){.co-db{display:none}}
 @media (max-width:700px){.sapc{padding:18px}.sapc-in{flex-direction:column}.sapc-in button{height:46px}}
 
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
@@ -904,6 +918,12 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
     <button type="button" class="sapc-go" id="sapGo">Ask the steel plant in Nucleus</button>
     <p class="fine">Simulated stainless-steel plant data · generic customer and supplier names · read-only.</p>
   </div>
+  <div class="sapc coc" id="coc">
+    <div class="sapc-h"><div><em>Built · live · your own data</em><h4>Ask your company. One AI over all your data.</h4><p><span class="sapc-badge co">Excel today · SAP, MES and SQL databases in a pilot</span> Drop in an Excel workbook: every sheet becomes a table. Ask in plain English and Nucleus writes the query, checks it is read-only, runs it and answers from the rows, with the query shown. No Excel to hand? Use our sample manufacturing company.</p></div>
+      <div class="co-db" aria-hidden="true"><b>XLSX</b><b>SAP</b><b>MES</b><b>SQL</b><b>CRM</b><b>Sheets</b></div></div>
+    <div class="co-act"><label class="sapc-go co-up">Upload an Excel<input type="file" id="coFile" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label><button type="button" class="co-sample" id="coSample">Try the sample company</button><span class="sapc-wait" id="coWait"></span></div>
+    <p class="fine">Up to 2 MB · .xlsx · kept in memory only, never stored, gone 30 minutes after your last question · queries are read-only.</p>
+  </div>
 </div>
 </div>
 </div></section>
@@ -959,7 +979,7 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
   <div id="log" aria-live="polite"></div>
   <span id="chatGrip" aria-hidden="true" title="Drag to resize"></span>
   <div class="chips" id="chips"></div>
-  <div class="sapmode"><button type="button" id="sapToggle" aria-pressed="false"><i></i>Steel plant SAP</button><span>Ask the demo steel plant’s SAP and MES</span></div>
+  <div class="sapmode"><button type="button" id="sapToggle" aria-pressed="false"><i></i>Steel plant SAP</button><span>Ask the demo steel plant’s SAP and MES</span><button type="button" id="coToggle" class="cot" aria-pressed="false" hidden><i></i>Your data</button></div>
   <form id="chatForm"><input id="chatIn" placeholder="Ask anything…" autocomplete="off" aria-label="Your question"><button type="button" id="mic" class="ib" aria-label="Speak your question" title="Speak your question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="submit">Send</button></form>
 </div>
 
@@ -2128,7 +2148,7 @@ async function answer(q){
 let sapMode = false;
 const SAPRE = /production order|behind schedule|safety stock|raw material|\bheats?\b|grade 304|rejection rate|inspection lot|cost cent|maintenance order|open maintenance|downtime|supplier spend|vendor spend|inventory|stock value|scrap|\byield\b|sales order|steel plant|\bsap\b/i;
 const sapT = document.getElementById("sapToggle");
-function setSap(on){ sapMode = on; sapT.setAttribute("aria-pressed", on); chat.classList.toggle("sap", on); document.getElementById("chatIn").placeholder = on ? "Ask the steel plant, e.g. which heats of grade 304 are open?" : "Ask anything…"; }
+function setSap(on){ sapMode = on; if (on && typeof co !== "undefined" && co.on){ co.on = false; coT.setAttribute("aria-pressed", false); chat.classList.remove("co"); } sapT.setAttribute("aria-pressed", on); chat.classList.toggle("sap", on); document.getElementById("chatIn").placeholder = on ? "Ask the steel plant, e.g. which heats of grade 304 are open?" : "Ask anything…"; }
 sapT.onclick = () => { setSap(!sapMode); document.getElementById("chatIn").focus(); };
 const fmtN = v => typeof v === "number" ? v.toLocaleString("en-US", {maximumFractionDigits:2}) : esc(String(v ?? "—"));
 async function answerSap(q){
@@ -2146,6 +2166,49 @@ async function answerSap(q){
     window.speakReply && window.speakReply(j.answer);
     document.querySelectorAll(".sapc-mods b").forEach(m => m.classList.toggle("on", j.modules.includes(m.textContent)));
   } catch (e) { t.innerHTML = "The steel plant demo is waking up. Ask again in a minute."; }
+  finally { setState(false); log.scrollTop = log.scrollHeight; }
+}
+// Ask your company inside Nucleus: an uploaded workbook (or the sample company) is queried by /api/askco
+var co = {on:false, token:null, label:""};
+const coT = document.getElementById("coToggle");
+function setCo(on){ if (on && !co.token) return; co.on = on; coT.setAttribute("aria-pressed", on); chat.classList.toggle("co", on); if (on && sapMode) setSap(false);
+  document.getElementById("chatIn").placeholder = on ? `Ask ${co.label === "Sample company" ? "the sample company" : "your workbook"}, e.g. top customers by value` : (sapMode ? document.getElementById("chatIn").placeholder : "Ask anything…"); }
+coT.onclick = () => { setCo(!co.on); document.getElementById("chatIn").focus(); };
+sapT.addEventListener("click", () => { if (sapMode && co.on) setCo(false); });
+async function coLoad(req, label){
+  const w = document.getElementById("coWait"); if (w) w.textContent = "Reading your tables…";
+  window.openChat && window.openChat(null);
+  const t = add("b sapm com", '<span class="typing"><i></i><i></i><i></i></span>'); setState(true);
+  try {
+    const r = await req(); const j = await r.json();
+    if (!r.ok){ t.innerHTML = `<p>${esc(j.detail || "That file couldn't be read.")}</p>`; return; }
+    co.token = j.token; co.label = j.label; coT.hidden = false; setCo(true);
+    const tl = j.tables.map(x => `<span><b>${esc(x.sheet)}</b> ${x.rows.toLocaleString("en-US")} rows</span>`).join("");
+    t.innerHTML = `<em class="sapk">${j.label === "Sample company" ? "Sample company · made-up data" : "Your workbook · " + esc(j.label)}</em><p>Loaded ${j.tables.length} table${j.tables.length > 1 ? "s" : ""}. Ask me anything about ${j.label === "Sample company" ? "it" : "them"}: I'll write the query, show it and answer from the rows.</p><div class="dchips">${tl}</div>
+      <div class="qr">${(j.samples || []).map(q => `<button type="button" data-coq="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
+    window.veritasTrack && window.veritasTrack("ask", "askco", "loaded " + (j.label === "Sample company" ? "sample" : "upload"));
+  } catch (e) { t.innerHTML = "<p>The server is waking up. Try again in a minute.</p>"; }
+  finally { setState(false); if (w) w.textContent = ""; log.scrollTop = log.scrollHeight; }
+}
+window.coUpload = f => coLoad(() => fetch("/api/askco/upload", {method:"POST", headers:{"content-type":"application/octet-stream", "x-filename":(f.name || "workbook.xlsx").replace(/[^\w .-]/g, "")}, body:f}), f.name);
+window.coSample = () => coLoad(() => fetch("/api/askco/sample", {method:"POST"}), "Sample company");
+document.addEventListener("click", e => { const b = e.target.closest("[data-coq]"); if (b){ setCo(true); route(b.dataset.coq); } });
+async function answerCo(q){
+  add("u", q); setState(true);
+  const t = add("b sapm com", '<span class="typing"><i></i><i></i><i></i></span>');
+  try {
+    const r = await fetch("/api/askco", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({token:co.token, q})});
+    const j = await r.json();
+    if (r.status === 410){ co.token = null; setCo(false); coT.hidden = true; t.innerHTML = `<p>${esc(j.detail)}</p><div class="qr"><button type="button" onclick="coSample()">Use the sample company</button></div>`; return; }
+    if (!r.ok){ t.innerHTML = md(j.detail || "Too many questions for now."); return; }
+    const tr = (j.trace || []).map((s, i) => `<span style="animation-delay:${i*.1}s"><i>${i + 1}</i>${esc(s.step)}</span>`).join("");
+    const tbl = j.columns && j.columns.length ? `<div class="stbl"><table><thead><tr>${j.columns.map(c => `<th>${esc(String(c).replace(/_/g, " "))}</th>`).join("")}</tr></thead><tbody>${j.rows.slice(0, 8).map(r => `<tr>${r.map(v => `<td>${fmtN(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    t.innerHTML = `<em class="sapk">${co.label === "Sample company" ? "Sample company" : "Your workbook"}${j.sheets && j.sheets.length ? " · " + j.sheets.map(esc).join(" + ") : ""}</em>${md(j.answer)}${tr ? `<div class="strace">${tr}</div>` : ""}${j.sql ? `<code class="sqlq">${esc(j.sql)}</code>` : ""}${tbl}${j.row_count != null ? `<small class="sapf">${j.row_count} rows${j.row_count > 8 ? " · first 8 shown" : ""} · read-only query</small>` : ""}`;
+    if (!j.sql) window.veritasTrack && window.veritasTrack("unanswered", "askco", q);
+    convo.push({role:"user", content:q}, {role:"assistant", content:j.answer});
+    window.speakReply && window.speakReply(j.answer);
+    document.querySelectorAll(".co-db b").forEach((m, i) => m.classList.toggle("on", i === 0));
+  } catch (e) { t.innerHTML = "<p>The server is waking up. Ask again in a minute.</p>"; }
   finally { setState(false); log.scrollTop = log.scrollHeight; }
 }
 // Pilot booking inside Nucleus: six quick questions, a readiness score, and the lead is saved for the team
@@ -2249,7 +2312,7 @@ async function doTriage(text){
 document.addEventListener("click", e => { const b = e.target.closest("[data-triage]"); if (b) startTriage(b.dataset.triage || "page"); });
 function route(q){ if (/[\u0900-\u097F]/.test(q) && window.nucLang !== "hi") setLang("hi", false);
   if (lead.on) return leadInput(q);
-  if (triageOn || (q.length > 180 && /complain|customer|fail|reject|defect|crack|leak|loose|8d|ncr|batch|lot/i.test(q))) return doTriage(q); window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
+  if (triageOn || (q.length > 180 && /complain|customer|fail|reject|defect|crack|leak|loose|8d|ncr|batch|lot/i.test(q))) return doTriage(q); window.veritasTrack && window.veritasTrack("ask", window.veritasSection && window.veritasSection(), q); return co.on ? answerCo(q) : (sapMode || (SAPRE.test(q) && !/veritas|pilot|nucleus|price/i.test(q))) ? answerSap(q) : answer(q); }
 function openChat(q, opt){
   if (opt && opt.sap) setSap(true);
   chat.classList.add("open"); bot.classList.add("docked"); bubble.classList.remove("show"); window.botState = "open";
@@ -2669,6 +2732,8 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   ["Which production orders are behind schedule?", "Which raw materials are below safety stock?", "Trace our latest sales orders back to the heat", "What is the rejection rate by customer?", "Actual vs planned cost by cost centre", "Which equipment has open maintenance and recent downtime?"]
     .forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => window.openChat && window.openChat(t, {sap:true}); chips.appendChild(b); });
   document.getElementById("sapGo").onclick = () => window.openChat && window.openChat(null, {sap:true});
+  const cf = document.getElementById("coFile"); if (cf) cf.onchange = () => { if (cf.files[0]) window.coUpload(cf.files[0]); cf.value = ""; };
+  const cs = document.getElementById("coSample"); if (cs) cs.onclick = () => window.coSample();
 })();
 </script>
 <script>

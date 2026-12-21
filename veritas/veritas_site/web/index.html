@@ -2659,7 +2659,7 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
     if (e.key === "ArrowRight" || e.key === "ArrowLeft"){ e.preventDefault(); show(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length].dataset.tab, true); } });
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const k = a.getAttribute("href").slice(1);
     if (tabs.some(t => t.dataset.tab === k)){ e.preventDefault(); show(k); document.getElementById("workflows").scrollIntoView({behavior:"smooth"}); } });
-  const h = location.hash.slice(1); if (tabs.some(t => t.dataset.tab === h)) show(h);
+  const h = location.hash.slice(1); if (tabs.some(t => t.dataset.tab === h)){ show(h); setTimeout(() => document.getElementById("workflows").scrollIntoView(), 300); }
 })();
 </script>
 <script>

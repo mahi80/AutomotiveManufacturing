@@ -677,6 +677,8 @@ h1.rise>span:nth-child(2)>span{animation-delay:.18s}
 .m.tri .dh{font:600 11.5px var(--mono);color:var(--ink3);margin-top:8px}
 .m.tri .dchips{display:grid;gap:4px;margin:4px 0}
 .m.tri .dchips span{font-size:12px;background:#fff;border:1px solid #e3e7eb;border-radius:8px;padding:5px 8px}.m.tri .dchips b{color:#2f79b3}
+.m.com .dchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.m.com .dchips span{font-size:12px;background:#fff;border:1px solid #e3e7eb;border-radius:8px;padding:4px 8px}.m.com .dchips b{color:#2563c9;margin-right:4px}
 .m.tri .cont,.m.tri .miss{font-size:12.5px;margin-top:6px}
 @media (max-width:760px){
   .mission{padding:44px 0}
@@ -2734,6 +2736,13 @@ const v = new V(), tg = new V(), up = new V(0, 1, 0);
   document.getElementById("sapGo").onclick = () => window.openChat && window.openChat(null, {sap:true});
   const cf = document.getElementById("coFile"); if (cf) cf.onchange = () => { if (cf.files[0]) window.coUpload(cf.files[0]); cf.value = ""; };
   const cs = document.getElementById("coSample"); if (cs) cs.onclick = () => window.coSample();
+  // deep links for messages: #askco opens Nucleus with the sample company loaded, #sap opens it in steel-plant SAP mode
+  const deep = () => { const h = location.hash.slice(1); if (h !== "askco" && h !== "sap") return;
+    const tab = document.getElementById("t-proof"); if (tab) tab.click();
+    setTimeout(() => { const el = document.getElementById(h === "askco" ? "coc" : "sapc"); if (el) el.scrollIntoView({block:"center"});
+      if (h === "askco") window.coSample && window.coSample(); else window.openChat && window.openChat(null, {sap:true}); }, 400); };
+  if (document.readyState === "complete") deep(); else addEventListener("load", deep);
+  addEventListener("hashchange", deep);
 })();
 </script>
 <script>

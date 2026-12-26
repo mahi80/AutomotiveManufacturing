@@ -24,6 +24,14 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 | **Uploads and audit evidence** | Warranty claims, CAPA and 8D reports, handwritten notes, camera frames and drawings, read by a vision model; IATF 16949 and ISO 9001 clause checks, an 8D drafted from records, and a zipped evidence pack with SHA-256 manifest |
 | **ROI and pilot** | ROI calculator per plant type, a 4-week pilot plan, and an infrastructure table per cloud (Azure, AWS) |
 
+## Universal HMI Intelligence Platform (proposed)
+
+This repository is the first potential domain application for a broader **Human–Machine Interaction Intelligence (HMII)** platform: a governed intelligence layer for interactions across people, machines, software, robots, vehicles, AI agents and connected environments.
+
+The proposed platform captures permissioned interaction events, resolves intent and context, coordinates approved workflows, verifies outcomes against source systems, and evaluates interaction quality. The target architecture, canonical event schema, privacy and safety principles, MVP, differentiation and business model are documented in [docs/universal-hmi-intelligence-platform.md](docs/universal-hmi-intelligence-platform.md).
+
+**Status: strategy and target architecture only.** This is not an implemented universal HMI runtime. The existing application remains the manufacturing system of record; the proposal adds a future shared platform layer and a manufacturing adapter without changing the current read-only connector boundary, evidence ledger or engineer approvals.
+
 ## JEPA representation learning (planned)
 
 A separate Rust + Candle research project is being planned to improve engineering drawing similarity, ECO impact candidate discovery, design-review evidence retrieval, and later inspection-image / plant-twin fault-case retrieval. JEPA will rank candidate representations; it will **not** replace OCR, CAD geometry, GD&T / tolerance checks, BOM effectivity, the evidence ledger, or engineer sign-off.

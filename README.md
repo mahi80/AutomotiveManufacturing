@@ -24,6 +24,14 @@ Live site: https://quality-investigation.onrender.com (sign-in required). Every 
 | **Uploads and audit evidence** | Warranty claims, CAPA and 8D reports, handwritten notes, camera frames and drawings, read by a vision model; IATF 16949 and ISO 9001 clause checks, an 8D drafted from records, and a zipped evidence pack with SHA-256 manifest |
 | **ROI and pilot** | ROI calculator per plant type, a 4-week pilot plan, and an infrastructure table per cloud (Azure, AWS) |
 
+## Human–Machine Interaction Intelligence (proposed)
+
+An industrial HMI intelligence platform is proposed to turn permissioned operator/engineer interactions and machine context into traceable operational knowledge. The first vertical slice is a read-only, evidence-grounded troubleshooting workflow for one simulated automotive assembly station. It reuses this application's tenant controls, plant connectors, ISA-95 graph, evidence ledger, approvals and audit; it adds no machine-control capability.
+
+- Product, architecture, MVP, differentiation, business model, governance and roadmap: [hmi/README.md](hmi/README.md)
+
+**Status: proposal only.** No HMI interaction service, voice capture or live operator integration is implemented yet.
+
 ## JEPA representation learning (planned)
 
 A separate Rust + Candle research project is being planned to improve engineering drawing similarity, ECO impact candidate discovery, design-review evidence retrieval, and later inspection-image / plant-twin fault-case retrieval. JEPA will rank candidate representations; it will **not** replace OCR, CAD geometry, GD&T / tolerance checks, BOM effectivity, the evidence ledger, or engineer sign-off.
